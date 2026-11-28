@@ -1,0 +1,15 @@
+# Arquivos da CipSoft (não distribuir)
+Tibia.dat
+Tibia.spr
+
+# Build / debug
+*.pdb
+*.obj
+*.iobj
+*.ipdb
+*.ilk
+*.log
+*.old.exe
+
+# Repositório próprio (github.com/wesleyalexsander/otui-preview)
+client/preview/

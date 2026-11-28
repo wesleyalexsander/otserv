@@ -1,0 +1,230 @@
+DemoSectionLabel < Label
+  color: #969eae
+  text-auto-resize: true
+
+DemoCard < FlatPanel
+  height: 56
+  padding: 8
+
+DemoCardTitle < Label
+  anchors.top: parent.top
+  anchors.left: parent.left
+  text-auto-resize: true
+
+DemoCardBar < ProgressBar
+  anchors.left: parent.left
+  anchors.right: parent.right
+  anchors.bottom: parent.bottom
+  height: 14
+  background-color: #3f78e6
+  on: true
+
+DemoListItem < Label
+  height: 18
+  padding-left: 4
+  text-offset: 0 2
+  phantom: false
+  focusable: true
+
+  $hover !focus:
+    background-color: #ffffff12
+
+  $focus:
+    background-color: #4c7fe0
+    color: #ffffff
+
+MainWindow
+  id: demoWindow
+  !text: tr('Demo UI')
+  size: 340 580
+  @onEscape: modules.client_demo_ui.toggle()
+
+  DemoSectionLabel
+    id: formLabel
+    !text: tr('Formulario')
+    anchors.top: parent.top
+    anchors.left: parent.left
+
+  TextEdit
+    id: nameEdit
+    anchors.top: prev.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 4
+    text: Nome do personagem
+    max-length: 30
+
+  PasswordTextEdit
+    id: passwordEdit
+    anchors.top: prev.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 6
+    text: segredo
+
+  ComboBox
+    id: vocation
+    anchors.top: prev.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 6
+    @onSetup: |
+      self:addOption('Knight')
+      self:addOption('Paladin')
+      self:addOption('Sorcerer')
+      self:addOption('Druid')
+
+  CheckBox
+    id: rememberCheck
+    !text: tr('Lembrar senha')
+    anchors.top: prev.bottom
+    anchors.left: parent.left
+    width: 140
+    margin-top: 8
+    checked: true
+
+  CheckBox
+    id: autoLoginCheck
+    !text: tr('Entrar automaticamente')
+    anchors.top: prev.top
+    anchors.left: prev.right
+    width: 160
+
+  HorizontalSeparator
+    anchors.top: prev.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 10
+
+  DemoSectionLabel
+    !text: tr('Status')
+    anchors.top: prev.bottom
+    anchors.left: parent.left
+    margin-top: 8
+
+  DemoCard
+    id: healthCard
+    anchors.top: prev.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 4
+
+    DemoCardTitle
+      id: title
+      !text: tr('Vida')
+
+    DemoCardBar
+      id: bar
+      background-color: #e5534b
+
+  DemoCard
+    id: manaCard
+    anchors.top: prev.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 6
+
+    DemoCardTitle
+      id: title
+      !text: tr('Mana')
+
+    DemoCardBar
+      id: bar
+
+  Label
+    id: volumeLabel
+    !text: tr('Volume')
+    anchors.top: prev.bottom
+    anchors.left: parent.left
+    margin-top: 10
+    width: 60
+
+  HorizontalScrollBar
+    id: volumeScroll
+    anchors.top: prev.top
+    anchors.left: prev.right
+    anchors.right: parent.right
+    minimum: 0
+    maximum: 100
+    value: 70
+    step: 1
+    show-value: true
+    symbol: %
+
+  HorizontalSeparator
+    anchors.top: prev.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 10
+
+  DemoSectionLabel
+    !text: tr('Lista')
+    anchors.top: prev.bottom
+    anchors.left: parent.left
+    margin-top: 8
+
+  TextList
+    id: itemList
+    anchors.top: prev.bottom
+    anchors.left: parent.left
+    anchors.right: itemScroll.left
+    height: 72
+    margin-top: 4
+    vertical-scrollbar: itemScroll
+
+    DemoListItem
+      text: Espada longa
+    DemoListItem
+      text: Escudo de madeira
+    DemoListItem
+      text: Pocao de vida
+    DemoListItem
+      text: Pocao de mana
+    DemoListItem
+      text: Arco curto
+    DemoListItem
+      text: Flechas (x100)
+    DemoListItem
+      text: Corda
+    DemoListItem
+      text: Pa
+
+  VerticalScrollBar
+    id: itemScroll
+    anchors.top: itemList.top
+    anchors.bottom: itemList.bottom
+    anchors.right: parent.right
+    step: 14
+    pixels-scroll: true
+
+  DemoSectionLabel
+    !text: tr('Anotacoes')
+    anchors.top: itemList.bottom
+    anchors.left: parent.left
+    margin-top: 8
+
+  MultilineTextEdit
+    id: notesEdit
+    anchors.top: prev.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 44
+    margin-top: 4
+    text: Enter quebra linha aqui.
+
+  Button
+    id: okButton
+    !text: tr('Ok')
+    width: 72
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    @onClick: modules.client_demo_ui.toggle()
+
+  Button
+    id: cancelButton
+    !text: tr('Cancelar')
+    width: 72
+    anchors.right: prev.left
+    anchors.bottom: parent.bottom
+    margin-right: 8
+    @onClick: modules.client_demo_ui.toggle()

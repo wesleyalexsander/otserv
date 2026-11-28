@@ -1,0 +1,9 @@
+Module
+  name: client_demo_ui
+  description: Janela de demonstracao dos widgets do tema (para o preview OTUI)
+  author: Wesley Alexsander
+  sandboxed: true
+  autoload: false
+  scripts: [ demo_ui ]
+  @onLoad: init()
+  @onUnload: terminate()

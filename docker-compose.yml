@@ -1,0 +1,46 @@
+# Banco de dados do servidor (MariaDB, compatível com o libmariadb do TFS 1.4.2) + phpMyAdmin.
+# Portas abertas só em 127.0.0.1, ou seja, acessíveis apenas deste computador.
+#
+#   iniciar:  docker compose up -d      (ou iniciar-banco.bat)
+#   parar:    docker compose down
+#   zerar:    docker compose down -v    (APAGA o banco; na próxima subida schema + seed rodam de novo)
+
+services:
+  db:
+    image: mariadb:10.11
+    container_name: otserv-db
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: otserv123
+      MARIADB_DATABASE: forgottenserver
+      MARIADB_USER: forgottenserver
+      MARIADB_PASSWORD: otserv123
+    ports:
+      - "127.0.0.1:3307:3306"   # 3306 ja e usada pelo MySQL instalado no Windows
+    volumes:
+      - db-data:/var/lib/mysql
+      # executados em ordem alfabética, só quando o volume está vazio
+      - ./server/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/02-seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  phpmyadmin:
+    image: phpmyadmin:5
+    container_name: otserv-phpmyadmin
+    restart: unless-stopped
+    environment:
+      PMA_HOST: db
+      PMA_USER: root
+      PMA_PASSWORD: otserv123
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:
