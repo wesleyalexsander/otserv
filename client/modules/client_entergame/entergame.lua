@@ -1,26 +1,32 @@
+-- Tela de login. Os servidores vem da tabela Servers do init.lua, no formato ip:porta:versao[:recursos].
+-- A lista so aparece quando ha mais de um servidor; com um so, o nome dele fica no topo da janela.
 EnterGame = { }
 
 -- private variables
 local loadBox
 local enterGame
-local enterGameButton
-local clientBox
 local protocolLogin
-local server = nil
-local versionsFound = false
-
-local customServerSelectorPanel
-local serverSelectorPanel
 local serverSelector
-local clientVersionSelector
-local serverHostTextEdit
 local rememberPasswordBox
-local protos = {"740", "760", "772", "792", "800", "810", "854", "860", "870", "910", "961", "1000", "1077", "1090", "1096", "1098", "1099", "1100", "1200", "1220"}
+local accountEdit
+local passwordEdit
+local passwordPlainEdit
 
 local checkedByUpdater = {}
-local waitingForHttpResults = 0
+
+-- o codigo-fonte e UTF-8, mas o client desenha bytes Latin-1
+local function L(text)
+  return (text:gsub('([\194\195])([\128-\191])', function(a, b)
+    return string.char((a:byte() - 192) * 64 + (b:byte() - 128))
+  end))
+end
 
 -- private functions
+-- campo de senha em uso (o com asteriscos ou o com o texto visivel)
+local function activePasswordEdit()
+  return passwordPlainEdit:isVisible() and passwordPlainEdit or passwordEdit
+end
+
 local function onProtocolError(protocol, message, errorCode)
   if errorCode then
     return EnterGame.onError(message)
@@ -34,11 +40,8 @@ end
 
 local function onCharacterList(protocol, characters, account, otui)
   if rememberPasswordBox:isChecked() then
-    local account = g_crypt.encrypt(G.account)
-    local password = g_crypt.encrypt(G.password)
-
-    g_settings.set('account', account)
-    g_settings.set('password', password)
+    g_settings.set('account', g_crypt.encrypt(G.account))
+    g_settings.set('password', g_crypt.encrypt(G.password))
   else
     EnterGame.clearAccountFields()
   end
@@ -53,7 +56,7 @@ local function onCharacterList(protocol, characters, account, otui)
     loadBox:destroy()
     loadBox = nil
   end
-    
+
   CharacterList.create(characters, account, otui)
   CharacterList.show()
 
@@ -61,7 +64,7 @@ local function onCharacterList(protocol, characters, account, otui)
 end
 
 local function onUpdateNeeded(protocol, signature)
-  return EnterGame.onError(tr('Your client needs updating, try redownloading it.'))
+  return EnterGame.onError(L('O client precisa ser atualizado. Baixe a versão mais recente.'))
 end
 
 local function onProxyList(protocol, proxies)
@@ -70,16 +73,7 @@ local function onProxyList(protocol, proxies)
   end
 end
 
-local function parseFeatures(features)
-  for feature_id, value in pairs(features) do
-      if value == "1" or value == "true" or value == true then
-        g_game.enableFeature(feature_id)
-      else
-        g_game.disableFeature(feature_id)
-      end
-  end  
-end
-
+-- confere se os arquivos do Tibia (dat/spr) da versao existem em data/things
 local function validateThings(things)
   local incorrectThings = ""
   local missingFiles = false
@@ -106,244 +100,92 @@ local function validateThings(things)
     g_settings.setNode("things", {})
   end
   if missingFiles then
-    incorrectThings = incorrectThings .. "\nYou should open data/things and create directory " .. versionForMissingFiles .. 
+    incorrectThings = incorrectThings .. "\nYou should open data/things and create directory " .. versionForMissingFiles ..
     ".\nIn this directory (data/things/" .. versionForMissingFiles .. ") you should put missing\nfiles (Tibia.dat and Tibia.spr/Tibia.cwm) " ..
     "from correct Tibia version."
   end
   return incorrectThings
 end
 
-local function onTibia12HTTPResult(session, playdata)
-  local characters = {}
-  local worlds = {}
-  local account = {
-    status = 0,
-    subStatus = 0,
-    premDays = 0
-  }
-  if session["status"] ~= "active" then
-    account.status = 1
+local function serverNames()
+  local names = {}
+  for name in pairs(Servers or {}) do
+    table.insert(names, name)
   end
-  if session["ispremium"] then
-    account.subStatus = 1 -- premium
-  end
-  if session["premiumuntil"] > g_clock.seconds() then
-    account.subStatus = math.floor((session["premiumuntil"] - g_clock.seconds()) / 86400)
-  end
-    
-  local things = {
-    data = {G.clientVersion .. "/Tibia.dat", ""},
-    sprites = {G.clientVersion .. "/Tibia.cwm", ""},
-  }
-
-  local incorrectThings = validateThings(things)
-  if #incorrectThings > 0 then
-    things = {
-      data = {G.clientVersion .. "/Tibia.dat", ""},
-      sprites = {G.clientVersion .. "/Tibia.spr", ""},
-    }  
-    incorrectThings = validateThings(things)
-  end
-  
-  if #incorrectThings > 0 then
-    g_logger.error(incorrectThings)
-    if Updater and not checkedByUpdater[G.clientVersion] then
-      checkedByUpdater[G.clientVersion] = true
-      return Updater.check({
-        version = G.clientVersion,
-        host = G.host
-      })
-    else
-      return EnterGame.onError(incorrectThings)
-    end
-  end
-  
-  onSessionKey(nil, session["sessionkey"])
-  
-  for _, world in pairs(playdata["worlds"]) do
-    worlds[world.id] = {
-      name = world.name,
-      port = world.externalportunprotected or world.externalportprotected or world.externaladdress,
-      address = world.externaladdressunprotected or world.externaladdressprotected or world.externalport
-    }
-  end
-  
-  for _, character in pairs(playdata["characters"]) do
-    local world = worlds[character.worldid]
-    if world then
-      table.insert(characters, {
-        name = character.name,
-        worldName = world.name,
-        worldIp = world.address,
-        worldPort = world.port
-      })
-    end
-  end
-  
-  -- proxies
-  if g_proxy then
-    g_proxy.clear()
-    if playdata["proxies"] then
-      for i, proxy in ipairs(playdata["proxies"]) do
-        g_proxy.addProxy(proxy["host"], tonumber(proxy["port"]), tonumber(proxy["priority"]))
-      end
-    end
-  end
-  
-  g_game.setCustomProtocolVersion(0)
-  g_game.chooseRsa(G.host)
-  g_game.setClientVersion(G.clientVersion)
-  g_game.setProtocolVersion(g_game.getClientProtocolVersion(G.clientVersion))
-  g_game.setCustomOs(-1) -- disable
-  if not g_game.getFeature(GameExtendedOpcode) then
-    g_game.setCustomOs(5) -- set os to windows if opcodes are disabled
-  end
-  
-  onCharacterList(nil, characters, account, nil)  
+  table.sort(names)
+  return names
 end
 
-local function onHTTPResult(data, err)
-  if waitingForHttpResults == 0 then
-    return
+local function currentServer()
+  if serverSelector:getOptionsCount() > 0 then
+    return serverSelector:getText()
   end
-  
-  waitingForHttpResults = waitingForHttpResults - 1
-  if err and waitingForHttpResults > 0 then
-    return -- ignore, wait for other requests
-  end
-
-  if err then
-    return EnterGame.onError(err)
-  end
-  waitingForHttpResults = 0 
-  if data['error'] and data['error']:len() > 0 then
-    return EnterGame.onLoginError(data['error'])
-  elseif data['errorMessage'] and data['errorMessage']:len() > 0 then
-    return EnterGame.onLoginError(data['errorMessage'])
-  end
-  
-  if type(data["session"]) == "table" and type(data["playdata"]) == "table" then
-    return onTibia12HTTPResult(data["session"], data["playdata"])
-  end  
-  
-  local characters = data["characters"]
-  local account = data["account"]
-  local session = data["session"]
- 
-  local version = data["version"]
-  local things = data["things"]
-  local customProtocol = data["customProtocol"]
-
-  local features = data["features"]
-  local settings = data["settings"]
-  local rsa = data["rsa"]
-  local proxies = data["proxies"]
-
-  local incorrectThings = validateThings(things)
-  if #incorrectThings > 0 then
-    g_logger.info(incorrectThings)
-    return EnterGame.onError(incorrectThings)
-  end
-  
-  -- custom protocol
-  g_game.setCustomProtocolVersion(0)
-  if customProtocol ~= nil then
-    customProtocol = tonumber(customProtocol)
-    if customProtocol ~= nil and customProtocol > 0 then
-      g_game.setCustomProtocolVersion(customProtocol)
-    end
-  end
-  
-  -- force player settings
-  if settings ~= nil then
-    for option, value in pairs(settings) do
-      modules.client_options.setOption(option, value, true)
-    end
-  end
-    
-  -- version
-  G.clientVersion = version
-  g_game.setClientVersion(version)
-  g_game.setProtocolVersion(g_game.getClientProtocolVersion(version))  
-  g_game.setCustomOs(-1) -- disable
-  
-  if rsa ~= nil then
-    g_game.setRsa(rsa)
-  end
-
-  if features ~= nil then
-    parseFeatures(features)
-  end
-
-  if session ~= nil and session:len() > 0 then
-    onSessionKey(nil, session)
-  end
-  
-  -- proxies
-  if g_proxy then
-    g_proxy.clear()
-    if proxies then
-      for i, proxy in ipairs(proxies) do
-        g_proxy.addProxy(proxy["host"], tonumber(proxy["port"]), tonumber(proxy["priority"]))
-      end
-    end
-  end
-  
-  onCharacterList(nil, characters, account, nil)  
+  return serverNames()[1]
 end
 
+-- texto embaixo do nome do servidor: endereco e versao
+local function updateServerInfo()
+  local name = currentServer()
+  local host = name and Servers[name]
+  enterGame:getChildById('serverName'):setText(name or L('Nenhum servidor'))
+  if type(host) == 'string' then
+    local params = host:split(':')
+    local text = params[1] .. ':' .. (params[2] or '7171')
+    if params[3] then text = text .. L('  ·  versão ') .. params[3] end
+    enterGame:getChildById('serverInfo'):setText(L(text))
+  else
+    enterGame:getChildById('serverInfo'):setText(L('Configure os servidores no init.lua'))
+  end
+end
 
 -- public functions
 function EnterGame.init()
   if USE_NEW_ENERGAME then return end
   enterGame = g_ui.displayUI('entergame')
-  
-  serverSelectorPanel = enterGame:getChildById('serverSelectorPanel')
-  customServerSelectorPanel = enterGame:getChildById('customServerSelectorPanel')
-  
-  serverSelector = serverSelectorPanel:getChildById('serverSelector')
+
+  local fields = enterGame:getChildById('fields')
+  accountEdit = fields:getChildById('accountNameTextEdit')
+  passwordEdit = fields:getChildById('accountPasswordTextEdit')
+  passwordPlainEdit = fields:getChildById('accountPasswordPlainEdit')
+  fields:getChildById('showPassword'):raise()
   rememberPasswordBox = enterGame:getChildById('rememberPasswordBox')
-  serverHostTextEdit = customServerSelectorPanel:getChildById('serverHostTextEdit')
-  clientVersionSelector = customServerSelectorPanel:getChildById('clientVersionSelector')
-  
-  if Servers ~= nil then 
-    for name,server in pairs(Servers) do
+  local selectorPanel = enterGame:getChildById('serverSelectorPanel')
+  serverSelector = selectorPanel:getChildById('serverSelector')
+
+  enterGame:setText(L('Entrar no jogo'))
+  fields:getChildById('accountLabel'):setText(L('Conta'))
+  fields:getChildById('passwordLabel'):setText(L('Senha'))
+  accountEdit:setPlaceholder(L('Nome da conta'))
+  passwordEdit:setPlaceholder(L('Senha'))
+  passwordPlainEdit:setPlaceholder(L('Senha'))
+  fields:getChildById('showPassword'):setText(L('Mostrar'))
+  rememberPasswordBox:setText(L('Lembrar conta e senha'))
+  rememberPasswordBox:setTooltip(L('Preenche a conta e a senha quando o client abrir'))
+  enterGame:getChildById('loginButton'):setText(L('Entrar'))
+  selectorPanel:getChildById('serverLabel'):setText(L('Servidor'))
+
+  -- com mais de um servidor, mostra a lista acima dos campos
+  local names = serverNames()
+  if #names > 1 then
+    for _, name in ipairs(names) do
       serverSelector:addOption(name)
     end
+    selectorPanel:show()
+    fields:setMarginTop(fields:getMarginTop() + selectorPanel:getHeight() + 14)
+    enterGame:setHeight(enterGame:getHeight() + selectorPanel:getHeight() + 14)
+    local saved = g_settings.get('server')
+    if serverSelector:isOption(saved) then
+      serverSelector:setCurrentOption(saved, false)
+    end
   end
-  if serverSelector:getOptionsCount() == 0 or ALLOW_CUSTOM_SERVERS then
-    serverSelector:addOption(tr("Another"))    
-  end  
-  for i,proto in pairs(protos) do
-    clientVersionSelector:addOption(proto)
-  end
+  updateServerInfo()
 
-  if serverSelector:getOptionsCount() == 1 then
-    enterGame:setHeight(enterGame:getHeight() - serverSelectorPanel:getHeight())
-    serverSelectorPanel:setOn(false)
-  end
-  
   local account = g_crypt.decrypt(g_settings.get('account'))
   local password = g_crypt.decrypt(g_settings.get('password'))
-  local server = g_settings.get('server')
-  local host = g_settings.get('host')
-  local clientVersion = g_settings.get('client-version')
-
-  if serverSelector:isOption(server) then
-    serverSelector:setCurrentOption(server, false)
-    if Servers == nil or Servers[server] == nil then
-      serverHostTextEdit:setText(host)
-    end
-    clientVersionSelector:setOption(clientVersion)
-  else
-    server = ""
-    host = ""
-  end
-  
-  enterGame:getChildById('accountPasswordTextEdit'):setText(password)
-  enterGame:getChildById('accountNameTextEdit'):setText(account)
+  passwordEdit:setText(password)
+  accountEdit:setText(account)
   rememberPasswordBox:setChecked(#account > 0)
-    
+
   g_keyboard.bindKeyDown('Ctrl+G', EnterGame.openWindow)
 
   if g_game.isOnline() then
@@ -358,7 +200,7 @@ end
 function EnterGame.terminate()
   if not enterGame then return end
   g_keyboard.unbindKeyDown('Ctrl+G')
-  
+
   enterGame:destroy()
   if loadBox then
     loadBox:destroy()
@@ -376,7 +218,11 @@ function EnterGame.show()
   enterGame:show()
   enterGame:raise()
   enterGame:focus()
-  enterGame:getChildById('accountNameTextEdit'):focus()
+  if #accountEdit:getText() > 0 then
+    activePasswordEdit():focus()
+  else
+    accountEdit:focus()
+  end
 end
 
 function EnterGame.hide()
@@ -393,96 +239,76 @@ function EnterGame.openWindow()
 end
 
 function EnterGame.clearAccountFields()
-  enterGame:getChildById('accountNameTextEdit'):clearText()
-  enterGame:getChildById('accountPasswordTextEdit'):clearText()
-  enterGame:getChildById('accountTokenTextEdit'):clearText()
-  enterGame:getChildById('accountNameTextEdit'):focus()
+  accountEdit:clearText()
+  passwordEdit:clearText()
+  passwordPlainEdit:clearText()
+  accountEdit:focus()
   g_settings.remove('account')
   g_settings.remove('password')
 end
 
 function EnterGame.onServerChange()
-  server = serverSelector:getText()
-  if server == tr("Another") then
-    if not customServerSelectorPanel:isOn() then
-      serverHostTextEdit:setText("")
-      customServerSelectorPanel:setOn(true)  
-      enterGame:setHeight(enterGame:getHeight() + customServerSelectorPanel:getHeight())
-    end
-  elseif customServerSelectorPanel:isOn() then
-    enterGame:setHeight(enterGame:getHeight() - customServerSelectorPanel:getHeight())
-    customServerSelectorPanel:setOn(false)
-  end
-  if Servers and Servers[server] ~= nil then
-    if type(Servers[server]) == "table" then
-      serverHostTextEdit:setText(Servers[server][1])
-    else
-      serverHostTextEdit:setText(Servers[server])
-    end
-  end
+  updateServerInfo()
+end
+
+function EnterGame.togglePassword()
+  local showing = not passwordPlainEdit:isVisible()
+  local from, to = activePasswordEdit(), showing and passwordPlainEdit or passwordEdit
+  to:setText(from:getText())
+  from:hide()
+  to:show()
+  to:focus()
+  to:setCursorPos(-1)
+  enterGame:getChildById('fields'):getChildById('showPassword'):setText(L(showing and 'Ocultar' or 'Mostrar'))
 end
 
 function EnterGame.doLogin(account, password, token, host)
   if g_game.isOnline() then
-    local errorBox = displayErrorBox(tr('Login Error'), tr('Cannot login while already in game.'))
+    local errorBox = displayErrorBox(L('Erro de login'), L('Você já está no jogo.'))
     connect(errorBox, { onOk = EnterGame.show })
     return
   end
-  
-  G.account = account or enterGame:getChildById('accountNameTextEdit'):getText()
-  G.password = password or enterGame:getChildById('accountPasswordTextEdit'):getText()
-  G.authenticatorToken = token or enterGame:getChildById('accountTokenTextEdit'):getText()
+
+  local server = currentServer()
+  G.account = account or accountEdit:getText()
+  G.password = password or activePasswordEdit():getText()
+  G.authenticatorToken = token or ''
   G.stayLogged = true
-  G.server = serverSelector:getText():trim()
-  G.host = host or serverHostTextEdit:getText()
-  G.clientVersion = tonumber(clientVersionSelector:getText())  
- 
+  G.server = server
+  G.host = host or (server and Servers[server]) or ''
+
+  if #G.account == 0 or #G.password == 0 then
+    return EnterGame.onError(L('Preencha a conta e a senha.'))
+  end
+
   if not rememberPasswordBox:isChecked() then
     g_settings.set('account', G.account)
-    g_settings.set('password', G.password)  
+    g_settings.set('password', G.password)
   end
   g_settings.set('host', G.host)
   g_settings.set('server', G.server)
-  g_settings.set('client-version', G.clientVersion)
   g_settings.save()
 
   local server_params = G.host:split(":")
-  if G.host:lower():find("http") ~= nil then
-    if #server_params >= 4 then
-      G.host = server_params[1] .. ":" .. server_params[2] .. ":" .. server_params[3] 
-      G.clientVersion = tonumber(server_params[4])
-    elseif #server_params >= 3 then
-      if tostring(tonumber(server_params[3])) == server_params[3] then
-        G.host = server_params[1] .. ":" .. server_params[2] 
-        G.clientVersion = tonumber(server_params[3])
-      end
-    end
-    return EnterGame.doLoginHttp()      
-  end
-  
   local server_ip = server_params[1]
-  local server_port = 7171
-  if #server_params >= 2 then
-    server_port = tonumber(server_params[2])
+  local server_port = tonumber(server_params[2]) or 7171
+  G.clientVersion = tonumber(server_params[3])
+  g_settings.set('client-version', G.clientVersion)
+  if type(server_ip) ~= 'string' or server_ip:len() <= 3 or not G.clientVersion then
+    return EnterGame.onError(L('Servidor inválido: use o formato IP:PORTA:VERSÃO no init.lua.'))
   end
-  if #server_params >= 3 then
-    G.clientVersion = tonumber(server_params[3])
-  end
-  if type(server_ip) ~= 'string' or server_ip:len() <= 3 or not server_port or not G.clientVersion then
-    return EnterGame.onError("Invalid server, it should be in format IP:PORT or it should be http url to login script")  
-  end
-  
+
   local things = {
     data = {G.clientVersion .. "/Tibia.dat", ""},
     sprites = {G.clientVersion .. "/Tibia.cwm", ""},
   }
-  
+
   local incorrectThings = validateThings(things)
   if #incorrectThings > 0 then
     things = {
       data = {G.clientVersion .. "/Tibia.dat", ""},
       sprites = {G.clientVersion .. "/Tibia.spr", ""},
-    }  
+    }
     incorrectThings = validateThings(things)
   end
   if #incorrectThings > 0 then
@@ -506,17 +332,13 @@ function EnterGame.doLogin(account, password, token, host)
   protocolLogin.onProxyList = onProxyList
 
   EnterGame.hide()
-  loadBox = displayCancelBox(tr('Please wait'), tr('Connecting to login server...'))
+  loadBox = displayCancelBox(L('Aguarde'), L('Conectando ao servidor de login...'))
   connect(loadBox, { onCancel = function(msgbox)
                                   loadBox = nil
                                   protocolLogin:cancelLogin()
                                   EnterGame.show()
                                 end })
 
-  if G.clientVersion == 1000 then -- some people don't understand that tibia 10 uses 1100 protocol
-    G.clientVersion = 1100
-  end
-  -- if you have custom rsa or protocol edit it here
   g_game.setClientVersion(G.clientVersion)
   g_game.setProtocolVersion(g_game.getClientProtocolVersion(G.clientVersion))
   g_game.setCustomProtocolVersion(0)
@@ -526,16 +348,15 @@ function EnterGame.doLogin(account, password, token, host)
     g_game.setCustomOs(2) -- set os to windows if opcodes are disabled
   end
 
-  -- extra features from init.lua
+  -- recursos extras do init.lua (ip:porta:versao:recurso:recurso...)
   for i = 4, #server_params do
     g_game.enableFeature(tonumber(server_params[i]))
   end
-  
-  -- proxies
+
   if g_proxy then
     g_proxy.clear()
   end
-  
+
   if modules.game_things.isLoaded() then
     g_logger.info("Connecting to: " .. server_ip .. ":" .. server_port)
     protocolLogin:login(server_ip, server_port, G.account, G.password, G.authenticatorToken, G.stayLogged)
@@ -546,52 +367,12 @@ function EnterGame.doLogin(account, password, token, host)
   end
 end
 
-function EnterGame.doLoginHttp()
-  if G.host == nil or G.host:len() < 10 then
-    return EnterGame.onError("Invalid server url: " .. G.host)    
-  end
-
-  loadBox = displayCancelBox(tr('Please wait'), tr('Connecting to login server...'))
-  connect(loadBox, { onCancel = function(msgbox)
-                                  loadBox = nil
-                                  EnterGame.show()
-                                end })                                
-                              
-  local data = {
-    type = "login",
-    account = G.account,
-    accountname = G.account,
-    email = G.account,
-    password = G.password,
-    accountpassword = G.password,
-    token = G.authenticatorToken,
-    version = APP_VERSION,
-    uid = G.UUID,
-    stayloggedin = true
-  }
-  
-  local server = serverSelector:getText()
-  if Servers and Servers[server] ~= nil then
-    if type(Servers[server]) == "table" then
-      local urls = Servers[server]      
-      waitingForHttpResults = #urls
-      for _, url in ipairs(urls) do
-        HTTP.postJSON(url, data, onHTTPResult)
-      end
-    else
-      waitingForHttpResults = 1
-      HTTP.postJSON(G.host, data, onHTTPResult)    
-    end
-  end
-  EnterGame.hide()
-end
-
 function EnterGame.onError(err)
   if loadBox then
     loadBox:destroy()
     loadBox = nil
   end
-  local errorBox = displayErrorBox(tr('Login Error'), err)
+  local errorBox = displayErrorBox(L('Erro de login'), err)
   errorBox.onOk = EnterGame.show
 end
 
@@ -600,7 +381,7 @@ function EnterGame.onLoginError(err)
     loadBox:destroy()
     loadBox = nil
   end
-  local errorBox = displayErrorBox(tr('Login Error'), err)
+  local errorBox = displayErrorBox(L('Erro de login'), err)
   errorBox.onOk = EnterGame.show
   if err:lower():find("invalid") or err:lower():find("not correct") or err:lower():find("or password") then
     EnterGame.clearAccountFields()

@@ -28,7 +28,7 @@ Servers = {
 --Server = "ws://otclient.ovh:3000/"
 --Server = "ws://127.0.0.1:88/"
 --USE_NEW_ENERGAME = true -- uses entergamev2 based on websockets instead of entergame
-ALLOW_CUSTOM_SERVERS = true -- if true it shows option ANOTHER on server list
+ALLOW_CUSTOM_SERVERS = false -- a tela de login so usa os servidores da lista Servers acima
 
 g_app.setName("OTCv8")
 -- CONFIG END
