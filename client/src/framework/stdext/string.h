@@ -56,6 +56,9 @@ void replace_all(std::string& str, const std::string& search, const std::string&
 
 bool is_valid_utf8(const std::string& src);
 std::string utf8_to_latin1(const std::string& src);
+// texto para as fontes do client (bytes Windows-1252): converte se for UTF-8 com acentos,
+// senao devolve como veio (texto em Latin-1 do servidor ou digitado no client)
+std::string utf8_to_display(const std::string& src);
 std::string latin1_to_utf8(const std::string& src);
 
 #ifdef WIN32

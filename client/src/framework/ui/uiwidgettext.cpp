@@ -113,6 +113,9 @@ void UIWidget::onFontChange(const std::string& font)
 
 void UIWidget::setText(std::string text, bool dontFireLuaCall)
 {
+    // aceita UTF-8 (otui, Lua, servidor): as fontes desenham bytes Windows-1252
+    text = stdext::utf8_to_display(text);
+
     if(m_textOnlyUpperCase)
         stdext::toupper(text);
 
@@ -140,8 +143,10 @@ void UIWidget::setColoredText(const std::vector<std::string>& texts, bool dontFi
     for(size_t i = 0, p = 0; i < texts.size() - 1; i += 2) {
         Color c(Color::white);
         stdext::cast<Color>(texts[i + 1], c);
-        text += texts[i];
-        for (auto& c : texts[i]) {
+        // cada trecho e convertido antes de contar os caracteres (a posicao das cores depende disso)
+        std::string part = stdext::utf8_to_display(texts[i]);
+        text += part;
+        for (auto& c : part) {
             if ((uint8)c >= 32)
                 p += 1;
         }

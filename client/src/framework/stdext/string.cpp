@@ -188,6 +188,83 @@ std::string utf8_to_latin1(const std::string& src)
     return out;
 }
 
+std::string utf8_to_display(const std::string& src)
+{
+    // so texto com bytes acima de 0x7F e que seja UTF-8 valido e convertido; texto em Latin-1
+    // (como o que vem do servidor) quase nunca forma uma sequencia UTF-8 valida
+    bool hasHighBytes = false;
+    for(uchar c : src) {
+        if(c >= 0x80) {
+            hasHighBytes = true;
+            break;
+        }
+    }
+    if(!hasHighBytes || !is_valid_utf8(src))
+        return src;
+
+    std::string out;
+    out.reserve(src.length());
+    for(size_t i = 0; i < src.length();) {
+        uchar c = src[i];
+        uint32 codepoint;
+        size_t length;
+        if(c < 0x80) {
+            codepoint = c;
+            length = 1;
+        } else if((c & 0xE0) == 0xC0) {
+            codepoint = c & 0x1F;
+            length = 2;
+        } else if((c & 0xF0) == 0xE0) {
+            codepoint = c & 0x0F;
+            length = 3;
+        } else {
+            codepoint = c & 0x07;
+            length = 4;
+        }
+        for(size_t k = 1; k < length && i + k < src.length(); ++k)
+            codepoint = (codepoint << 6) | (src[i + k] & 0x3F);
+        i += length;
+
+        if(codepoint < 0x80 || (codepoint >= 0xA0 && codepoint <= 0xFF)) {
+            out += (char)codepoint;
+            continue;
+        }
+        // caracteres que o Windows-1252 coloca entre 0x80 e 0x9F (as fontes do client tem esses glifos)
+        switch(codepoint) {
+            case 0x20AC: out += '\x80'; break; // euro
+            case 0x201A: out += '\x82'; break;
+            case 0x0192: out += '\x83'; break;
+            case 0x201E: out += '\x84'; break;
+            case 0x2026: out += '\x85'; break; // reticencias
+            case 0x2020: out += '\x86'; break;
+            case 0x2021: out += '\x87'; break;
+            case 0x02C6: out += '\x88'; break;
+            case 0x2030: out += '\x89'; break;
+            case 0x0160: out += '\x8A'; break;
+            case 0x2039: out += '\x8B'; break;
+            case 0x0152: out += '\x8C'; break;
+            case 0x017D: out += '\x8E'; break;
+            case 0x2018: out += '\x91'; break; // aspas simples
+            case 0x2019: out += '\x92'; break;
+            case 0x201C: out += '\x93'; break; // aspas duplas
+            case 0x201D: out += '\x94'; break;
+            case 0x2022: out += '\x95'; break; // marcador
+            case 0x2013: out += '\x96'; break; // meia-risca
+            case 0x2014: out += '\x97'; break; // travessao
+            case 0x02DC: out += '\x98'; break;
+            case 0x2122: out += '\x99'; break;
+            case 0x0161: out += '\x9A'; break;
+            case 0x203A: out += '\x9B'; break;
+            case 0x0153: out += '\x9C'; break;
+            case 0x017E: out += '\x9E'; break;
+            case 0x0178: out += '\x9F'; break;
+            case 0x2212: out += '-'; break; // sinal de menos
+            default: out += '?'; break;
+        }
+    }
+    return out;
+}
+
 std::string latin1_to_utf8(const std::string& src)
 {
     std::string out;
