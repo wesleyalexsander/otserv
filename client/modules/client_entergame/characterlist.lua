@@ -13,6 +13,13 @@ local loginEvent
 local autoReconnectEvent
 local lastLogout = 0
 
+-- o codigo-fonte e UTF-8, mas o client desenha bytes Latin-1
+local function L(text)
+  return (text:gsub('([\194\195])([\128-\191])', function(a, b)
+    return string.char((a:byte() - 192) * 64 + (b:byte() - 128))
+  end))
+end
+
 -- private functions
 local function tryLogin(charInfo, tries)
   tries = tries or 1
@@ -165,7 +172,7 @@ function scheduleAutoReconnect()
 end
 
 function executeAutoReconnect()  
-  if not autoReconnectButton or not autoReconnectButton:isOn() or g_game.isOnline() then
+  if not autoReconnectButton or not autoReconnectButton:isChecked() or g_game.isOnline() then
     return
   end
   if errorBox then
@@ -238,6 +245,66 @@ function CharacterList.terminate()
   CharacterList = nil
 end
 
+-- cores por vocacao: main = texto/faixa/banner, badge = fundo do selo de level
+local VOCATION_COLORS = {
+  knight = { main = '#e8806e', badge = '#8a3b30' },
+  paladin = { main = '#e3b65a', badge = '#7d5f1f' },
+  sorcerer = { main = '#7f9bf5', badge = '#33478f' },
+  druid = { main = '#63c99a', badge = '#2a6e4e' },
+  none = { main = '#aab1c2', badge = '#3a4150' }
+}
+
+local function vocationColors(vocation)
+  local name = (vocation or ''):lower()
+  for key, colors in pairs(VOCATION_COLORS) do
+    if key ~= 'none' and name:find(key, 1, true) then return colors end
+  end
+  return VOCATION_COLORS.none
+end
+
+-- texto do selo com largura ajustada ao conteudo
+local function setBadge(badge, text, color)
+  badge:setText(text)
+  badge:setImageColor(color)
+  badge:setWidth(badge:getTextSize().width + 20)
+  badge:setVisible(text ~= '')
+end
+
+-- painel da direita com o personagem selecionado
+local function showDetails(widget)
+  if not charactersWindow or not widget then return end
+  local details = charactersWindow:getChildById('details')
+  local banner = details:getChildById('banner')
+  local preview = banner:getChildById('preview')
+  local noPreview = banner:getChildById('noPreview')
+  local colors = vocationColors(widget.charVocation)
+
+  banner:setImageColor(colors.main)
+  if widget.charOutfit then
+    preview:setOutfit(widget.charOutfit)
+    preview:setCenter(true)
+    preview:setAnimate(false)
+    preview:setDirection(Directions.South)
+    preview:show()
+    noPreview:hide()
+  else
+    preview:hide()
+    noPreview:setText(L('Sem visualização'))
+    noPreview:show()
+  end
+  setBadge(banner:getChildById('bannerLevel'), widget.charLevel and ('Level ' .. widget.charLevel) or '', colors.badge)
+
+  details:getChildById('detailName'):setText(widget.characterName)
+  local vocationLabel = details:getChildById('detailVocation')
+  vocationLabel:setText(widget.charVocation or L('Sem vocação'))
+  vocationLabel:setColor(colors.main)
+
+  local stats = details:getChildById('stats')
+  stats.levelStat.value:setText(widget.charLevel and tostring(widget.charLevel) or '-')
+  stats.vocationStat.value:setText(widget.charVocation or '-')
+  stats.worldStat.value:setText(widget.worldName or '-')
+end
+
 function CharacterList.create(characters, account, otui)
   if not otui then otui = 'characterlist' end
   if charactersWindow then
@@ -248,30 +315,61 @@ function CharacterList.create(characters, account, otui)
   characterList = charactersWindow:getChildById('characters')
   autoReconnectButton = charactersWindow:getChildById('autoReconnect')
 
+  charactersWindow:setText(L('Seleção de personagem'))
+  charactersWindow:getChildById('listTitle'):setText(L('Personagens'))
+  charactersWindow:getChildById('listCount'):setText(#characters == 1 and L('1 personagem') or L(#characters .. ' personagens'))
+  charactersWindow:getChildById('buttonOk'):setText(L('Entrar'))
+  charactersWindow:getChildById('buttonCancel'):setText(L('Voltar'))
+  autoReconnectButton:setText(L('Reconectar automaticamente'))
+  local emptyLabel = charactersWindow:getChildById('emptyLabel')
+  emptyLabel:setText(L('Nenhum personagem nesta conta.'))
+  emptyLabel:setVisible(#characters == 0)
+
+  local details = charactersWindow:getChildById('details')
+  local stats = details:getChildById('stats')
+  stats.levelStat.title:setText(L('Level'))
+  stats.vocationStat.title:setText(L('Vocação'))
+  stats.worldStat.title:setText(L('Mundo'))
+  -- largura dos tres quadros (o painel so tem largura depois do layout)
+  addEvent(function()
+    if not charactersWindow then return end
+    -- o level e curto; vocacao e mundo ficam com mais espaco
+    local free = stats:getWidth() - 16
+    local level = math.floor(free * 0.24)
+    local vocation = math.floor(free * 0.38)
+    stats.levelStat:setWidth(level)
+    stats.vocationStat:setWidth(vocation)
+    stats.worldStat:setWidth(free - level - vocation)
+  end)
+
   -- characters
   G.characters = characters
   G.characterAccount = account
 
   characterList:destroyChildren()
-  local accountStatusLabel = charactersWindow:getChildById('accountStatusLabel')
+  local accountStatusLabel = details:getChildById('accountStatusLabel')
   local focusLabel
-  for i,characterInfo in ipairs(characters) do
+  for i, characterInfo in ipairs(characters) do
     local widget = g_ui.createWidget('CharacterWidget', characterList)
-    for key,value in pairs(characterInfo) do
-      local subWidget = widget:getChildById(key)
-      if subWidget then
-        if key == 'outfit' then -- it's an exception
-          subWidget:setOutfit(value)
-        else
-          local text = value
-          if subWidget.baseText and subWidget.baseTranslate then
-            text = tr(subWidget.baseText, text)
-          elseif subWidget.baseText then
-            text = string.format(subWidget.baseText, text)
-          end
-          subWidget:setText(text)
-        end
-      end
+    -- roupa, level e vocacao so existem quando o servidor manda os detalhes (opcode 102)
+    local vocation = characterInfo.vocation ~= 'None' and characterInfo.vocation or nil
+    local colors = vocationColors(vocation)
+
+    widget.name:setText(characterInfo.name)
+    widget.accent:setBackgroundColor(colors.main)
+    if characterInfo.level then
+      widget.vocation:setText(vocation or L('Sem vocação'))
+      widget.vocation:setColor(colors.main)
+      setBadge(widget.level, 'Lv ' .. characterInfo.level, colors.badge)
+    else
+      widget.vocation:setText(characterInfo.worldName or '')
+      widget.level:hide()
+    end
+    if characterInfo.outfit then
+      widget.avatar.outfit:setOutfit(characterInfo.outfit)
+      widget.avatar.outfit:setCenter(true)
+    else
+      widget.avatar.outfit:hide()
     end
 
     -- these are used by login
@@ -279,6 +377,9 @@ function CharacterList.create(characters, account, otui)
     widget.worldName = characterInfo.worldName
     widget.worldHost = characterInfo.worldIp
     widget.worldPort = characterInfo.worldPort
+    widget.charLevel = characterInfo.level
+    widget.charVocation = vocation
+    widget.charOutfit = characterInfo.outfit
 
     connect(widget, { onDoubleClick = function () CharacterList.doLogin() return true end } )
 
@@ -287,31 +388,33 @@ function CharacterList.create(characters, account, otui)
     end
   end
 
+  characterList.onChildFocusChange = function(list, focused)
+    removeEvent(autoReconnectEvent)
+    autoReconnectEvent = nil
+    showDetails(focused)
+  end
+
   if focusLabel then
     characterList:focusChild(focusLabel, KeyboardFocusReason)
     addEvent(function() characterList:ensureChildVisible(focusLabel) end)
   end
-  
-  characterList.onChildFocusChange = function()
-    removeEvent(autoReconnectEvent)
-    autoReconnectEvent = nil
-  end
+  showDetails(characterList:getFocusedChild())
 
   -- account
   local status = ''
   if account.status == AccountStatus.Frozen then
-    status = tr(' (Frozen)')
+    status = L(' (congelada)')
   elseif account.status == AccountStatus.Suspended then
-    status = tr(' (Suspended)')
+    status = L(' (suspensa)')
   end
 
   if account.subStatus == SubscriptionStatus.Free and account.premDays < 1 then
-    accountStatusLabel:setText(('%s%s'):format(tr('Free Account'), status))
+    accountStatusLabel:setText(L('Conta gratuita') .. status)
   else
     if account.premDays == 0 or account.premDays == 65535 then
-      accountStatusLabel:setText(('%s%s'):format(tr('Gratis Premium Account'), status))
+      accountStatusLabel:setText(L('Conta premium grátis') .. status)
     else
-      accountStatusLabel:setText(('%s%s'):format(tr('Premium Account (%s) days left', account.premDays), status))
+      accountStatusLabel:setText(L('Conta premium: ' .. account.premDays .. ' dias restantes') .. status)
     end
   end
 
@@ -320,10 +423,10 @@ function CharacterList.create(characters, account, otui)
   else
     accountStatusLabel:setOn(false)
   end
-  
+
   autoReconnectButton.onClick = function(widget)
     local autoReconnect = not g_settings.getBoolean('autoReconnect', true)
-    autoReconnectButton:setOn(autoReconnect)
+    autoReconnectButton:setChecked(autoReconnect)
     g_settings.set('autoReconnect', autoReconnect)
   end
 end
@@ -345,7 +448,7 @@ function CharacterList.show()
   charactersWindow:focus()
   
   local autoReconnect = g_settings.getBoolean('autoReconnect', true)
-  autoReconnectButton:setOn(autoReconnect)
+  autoReconnectButton:setChecked(autoReconnect)
 end
 
 function CharacterList.hide(showLogin)
@@ -390,7 +493,7 @@ function CharacterList.doLogin()
     end
     tryLogin(charInfo)
   else
-    displayErrorBox(tr('Error'), tr('You must select a character to login!'))
+    displayErrorBox(tr('Error'), L('Selecione um personagem para entrar.'))
   end
 end
 

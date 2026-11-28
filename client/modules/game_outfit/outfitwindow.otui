@@ -1,6 +1,412 @@
+// textos com acento sao definidos no outfit.lua (L() converte UTF-8 para Latin-1)
+
 FloorTile < UIWidget
   image-source: /images/game/floor
   size: 32 32
   phantom: true
 
-OutfitWindow
+// botoes de girar o personagem (coluna da imagem: 0 = esquerda, 22 = direita)
+OwRotateButton < UIButton
+  size: 22 22
+  anchors.bottom: parent.bottom
+  image-source: /images/ui/rotate_arrows
+  change-cursor-image: true
+  cursor: pointer
+
+OwSectionLabel < Label
+  color: #969ead
+  text-auto-resize: true
+
+OwChip < ButtonBox
+  height: 22
+
+OwTab < ButtonBox
+  height: 24
+
+// parte do corpo que recebe a cor; a faixa embaixo do nome mostra a cor atual
+// (a largura de cada botao e ajustada no outfit.lua pelo tamanho do texto)
+OwColorPart < ButtonBox
+  width: 64
+  height: 26
+  text-offset: 0 -3
+
+  UIWidget
+    id: swatch
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-left: 6
+    margin-right: 6
+    margin-bottom: 4
+    height: 3
+    phantom: true
+
+// item do catalogo (roupa, montaria, asas...)
+OwCard < UIWidget
+  background-color: #1a1d23
+  border-width: 1
+  border-color: #2a2f39
+  focusable: true
+  phantom: false
+
+  $hover !focus:
+    background-color: #20242c
+    border-color: #4e586c
+
+  $focus:
+    background-color: #22304a
+    border-color: #4c7fe0
+
+  UICreature
+    id: outfit
+    size: 64 64
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 6
+    phantom: true
+
+  UIWidget
+    id: bar
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.verticalCenter: outfit.verticalCenter
+    phantom: true
+    visible: false
+
+  Label
+    id: name
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-left: 4
+    margin-right: 4
+    margin-bottom: 6
+    height: 14
+    text-align: center
+    color: #969ead
+    phantom: true
+
+OwPresetCard < OwCard
+  TextEdit
+    id: rename
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-left: 4
+    margin-right: 4
+    margin-bottom: 3
+    max-length: 24
+    visible: false
+
+MainWindow
+  id: outfitWindow
+  size: 800 540
+  @onEnter: modules.game_outfit.accept()
+  @onEscape: modules.game_outfit.destroy()
+
+  // ---------------------------------------------------------- coluna esquerda: personagem
+  FlatPanel
+    id: preview
+    anchors.top: parent.top
+    anchors.left: parent.left
+    size: 266 230
+    padding: 1
+    clipping: true
+
+    Panel
+      id: floor
+      anchors.centerIn: parent
+      size: 448 448
+      layout:
+        type: grid
+        cell-size: 64 64
+        flow: true
+
+    UICreature
+      id: creature
+      anchors.centerIn: parent
+      size: 128 128
+      margin-right: 32
+      margin-bottom: 32
+      outfit-shader: outfit_default
+
+    Panel
+      id: bars
+      anchors.horizontalCenter: prev.horizontalCenter
+      anchors.top: prev.top
+      margin-top: 47
+      margin-left: 28
+      size: 300 32
+
+      Label
+        id: name
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        font: verdana-11px-rounded
+        color: #00BC00
+        text-align: center
+
+      Panel
+        id: healthBar
+        anchors.top: name.bottom
+        anchors.horizontalCenter: name.horizontalCenter
+        size: 27 4
+        margin-top: 1
+        background: #00BC00
+        border: 1 black
+
+        Panel
+          id: image
+          anchors.centerIn: parent
+
+      Panel
+        id: manaBar
+        anchors.top: prev.bottom
+        anchors.horizontalCenter: name.horizontalCenter
+        size: 27 4
+        background: #0000FF
+        border: 1 black
+
+        Panel
+          id: image
+          anchors.centerIn: parent
+
+    OwRotateButton
+      id: rotateLeft
+      anchors.left: parent.left
+      margin-left: 6
+      margin-bottom: 6
+      image-clip: 0 0 22 22
+      @onClick: modules.game_outfit.rotate(-1)
+
+      $hover:
+        image-clip: 0 22 22 22
+
+      $pressed:
+        image-clip: 0 44 22 22
+
+    OwRotateButton
+      id: rotateRight
+      anchors.right: parent.right
+      margin-right: 6
+      margin-bottom: 6
+      image-clip: 22 0 22 22
+      @onClick: modules.game_outfit.rotate(1)
+
+      $hover:
+        image-clip: 22 22 22 22
+
+      $pressed:
+        image-clip: 22 44 22 22
+
+  Panel
+    id: previewOptions
+    anchors.top: preview.bottom
+    anchors.left: preview.left
+    anchors.right: preview.right
+    margin-top: 6
+    layout:
+      type: grid
+      cell-size: 63 22
+      cell-spacing: 4
+      flow: true
+      fit-children: true
+
+    OwChip
+      id: movement
+    OwChip
+      id: showFloor
+    OwChip
+      id: showMount
+    OwChip
+      id: showWings
+    OwChip
+      id: showAura
+    OwChip
+      id: showShader
+    OwChip
+      id: showBars
+
+  OwSectionLabel
+    id: colorsLabel
+    anchors.top: previewOptions.bottom
+    anchors.left: preview.left
+    margin-top: 12
+
+  Panel
+    id: colorMode
+    anchors.top: colorsLabel.bottom
+    anchors.left: preview.left
+    anchors.right: preview.right
+    margin-top: 5
+    height: 26
+    layout:
+      type: horizontalBox
+      spacing: 3
+
+    OwColorPart
+      id: head
+    OwColorPart
+      id: primary
+    OwColorPart
+      id: secondary
+    OwColorPart
+      id: detail
+
+  Panel
+    id: colorBoxPanel
+    anchors.top: colorMode.bottom
+    anchors.left: preview.left
+    anchors.right: preview.right
+    margin-top: 5
+    height: 98
+    layout:
+      type: grid
+      cell-size: 13 13
+      cell-spacing: 1
+      num-columns: 19
+      num-lines: 7
+
+  CheckBox
+    id: addon1
+    anchors.top: colorBoxPanel.bottom
+    anchors.left: preview.left
+    margin-top: 12
+    width: 80
+
+  CheckBox
+    id: addon2
+    anchors.top: prev.top
+    anchors.left: prev.right
+    width: 80
+
+  CheckBox
+    id: mounted
+    anchors.top: prev.top
+    anchors.left: prev.right
+    width: 100
+
+  // ---------------------------------------------------------- coluna direita: catalogo
+  Panel
+    id: tabs
+    anchors.top: parent.top
+    anchors.left: preview.right
+    margin-left: 12
+    height: 24
+    layout:
+      type: horizontalBox
+      spacing: 4
+      fit-children: true
+
+    OwTab
+      id: outfit
+    OwTab
+      id: mount
+    OwTab
+      id: wings
+    OwTab
+      id: aura
+    OwTab
+      id: shader
+    OwTab
+      id: healthBar
+    OwTab
+      id: manaBar
+    OwTab
+      id: preset
+
+  // busca (abas de catalogo) e botoes de preset dividem a mesma linha das abas
+  TextEdit
+    id: search
+    anchors.top: tabs.top
+    anchors.left: tabs.right
+    anchors.right: parent.right
+    margin-left: 12
+    height: 24
+
+  Panel
+    id: presetButtons
+    anchors.top: tabs.top
+    anchors.left: tabs.right
+    anchors.right: parent.right
+    margin-left: 12
+    height: 24
+    layout:
+      type: horizontalBox
+      spacing: 4
+
+    Button
+      id: newPreset
+      width: 92
+      @onClick: modules.game_outfit.newPreset()
+    Button
+      id: savePreset
+      width: 92
+      @onClick: modules.game_outfit.savePreset()
+    Button
+      id: renamePreset
+      width: 92
+      @onClick: modules.game_outfit.renamePreset()
+    Button
+      id: deletePreset
+      width: 92
+      @onClick: modules.game_outfit.deletePreset()
+
+  ScrollablePanel
+    id: list
+    anchors.top: tabs.bottom
+    anchors.left: tabs.left
+    anchors.right: parent.right
+    anchors.bottom: okButton.top
+    margin-top: 8
+    margin-bottom: 12
+    image-source: /images/ui/panel_flat
+    image-border: 1
+    padding: 4
+    padding-right: 16
+    vertical-scrollbar: listScroll
+    auto-focus: none
+    layout:
+      type: grid
+      cell-size: 90 96
+      cell-spacing: 4
+      flow: true
+
+  VerticalScrollBar
+    id: listScroll
+    anchors.top: list.top
+    anchors.right: list.right
+    anchors.bottom: list.bottom
+    step: 50
+    pixels-scroll: true
+
+  Label
+    id: emptyLabel
+    anchors.centerIn: list
+    color: #969ead
+    text-auto-resize: true
+    visible: false
+
+  // ---------------------------------------------------------- rodape
+  Label
+    id: summary
+    anchors.left: parent.left
+    anchors.right: okButton.left
+    anchors.verticalCenter: okButton.verticalCenter
+    margin-right: 10
+    color: #969ead
+
+  Button
+    id: okButton
+    width: 80
+    anchors.right: cancelButton.left
+    anchors.bottom: parent.bottom
+    margin-right: 6
+    @onClick: modules.game_outfit.accept()
+
+  Button
+    id: cancelButton
+    width: 80
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    @onClick: modules.game_outfit.destroy()

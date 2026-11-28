@@ -1,119 +1,102 @@
+-- acoes especiais que uma hotkey pode executar (alem de mensagem e item)
 extraHotkeys = {}
 
 function addExtraHotkey(name, description, callback)
   table.insert(extraHotkeys, {
     name = name:lower(),
-    description = tr(description),
+    description = description,
     callback = callback
   })
-  
+end
+
+local function attackFromBattleList(step)
+  if not modules.game_battle then return end
+  local creatures = {}
+  local current = nil
+  for _, child in ipairs(modules.game_battle.battlePanel:getChildren()) do
+    if not child.creature or not child:isOn() then
+      break
+    end
+    table.insert(creatures, child.creature)
+    if child.creature == g_game.getAttackingCreature() then
+      current = #creatures
+    end
+  end
+  if #creatures == 0 then return end
+
+  local index
+  if current then
+    index = (current - 1 + step) % #creatures + 1
+  else
+    index = step > 0 and 1 or #creatures
+  end
+  if creatures[index] ~= g_game.getAttackingCreature() then
+    g_game.attack(creatures[index])
+  end
 end
 
 function setupExtraHotkeys(combobox)
-  addExtraHotkey("none", "None", nil)
-  addExtraHotkey("cancelAttack", "Stop attacking", function(repeated)
+  extraHotkeys = {}
+
+  addExtraHotkey("cancelAttack", "Parar de atacar", function(repeated)
     if not repeated then
       g_game.attack(nil)
     end
   end)
-  addExtraHotkey("attackNext", "Attack next target from battle list", function(repeated)
-    if repeated or not modules.game_battle then
-      return
-    end
-    local battlePanel = modules.game_battle.battlePanel
-    local attackedCreature = g_game.getAttackingCreature()
-    local nextChild = nil
-    local breakNext = false
-    for i, child in ipairs(battlePanel:getChildren()) do    
-      if not child.creature or not child:isOn() then
-        break
-      end
-      nextChild = child
-      if breakNext then
-        break
-      end
-      if child.creature == attackedCreature then
-        breakNext = true
-        nextChild = battlePanel:getFirstChild()
-      end
-    end
-    if not breakNext then
-      nextChild = battlePanel:getFirstChild()
-    end
-    if nextChild and nextChild.creature ~= attackedCreature then
-      g_game.attack(nextChild.creature)
-    end
-  end)
-  
-  addExtraHotkey("attackPrevious", "Attack previous target from battle list", function(repeated)
-    if repeated or not modules.game_battle then
-      return
-    end
-    local battlePanel = modules.game_battle.battlePanel
-    local attackedCreature = g_game.getAttackingCreature()
-    local prevChild = nil
-    for i, child in ipairs(battlePanel:getChildren()) do
-      if not child.creature or not child:isOn() then
-        break
-      end
-      if child.creature == attackedCreature then
-        break
-      end
-      prevChild = child    
-    end
-    if prevChild and prevChild.creature ~= attackedCreature then
-      g_game.attack(prevChild.creature)
-    end
+
+  addExtraHotkey("attackNext", "Atacar o próximo da lista de batalha", function(repeated)
+    if not repeated then attackFromBattleList(1) end
   end)
 
-  addExtraHotkey("toogleWsad", "Enable/disable wsad walking", function(repeated)
+  addExtraHotkey("attackPrevious", "Atacar o anterior da lista de batalha", function(repeated)
+    if not repeated then attackFromBattleList(-1) end
+  end)
+
+  addExtraHotkey("toogleWsad", "Ligar/desligar andar com WASD", function(repeated)
     if repeated or not modules.game_console then
       return
     end
     if not modules.game_console.consoleToggleChat:isChecked() then
-      modules.game_console.disableChat(true) 
+      modules.game_console.disableChat(true)
     else
-      modules.game_console.enableChat(true) 
-    end    
-  end)  
-  
-  for index, actionDetails in ipairs(extraHotkeys) do
-    combobox:addOption(actionDetails.description)
-  end
-end
-
-function executeExtraHotkey(action, repeated)
-  action = action:lower()
-  for index, actionDetails in ipairs(extraHotkeys) do
-    if actionDetails.name == action and actionDetails.callback then
-      actionDetails.callback(repeated)
+      modules.game_console.enableChat(true)
     end
+  end)
+
+  for _, actionDetails in ipairs(extraHotkeys) do
+    combobox:addOption(L(actionDetails.description))
   end
 end
 
-function translateActionToActionComboboxIndex(action)
+local function findExtraHotkey(action)
+  if not action then return nil end
   action = action:lower()
   for index, actionDetails in ipairs(extraHotkeys) do
     if actionDetails.name == action then
-      return index
+      return index, actionDetails
     end
-  end
-  return 1
-end
-
-function translateActionComboboxIndexToAction(index)
-  if index > 1 and index <= #extraHotkeys then
-    return extraHotkeys[index].name  
   end
   return nil
 end
 
-function getActionDescription(action)
-  action = action:lower()
-  for index, actionDetails in ipairs(extraHotkeys) do
-    if actionDetails.name == action then
-      return actionDetails.description
-    end
+function executeExtraHotkey(action, repeated)
+  local _, actionDetails = findExtraHotkey(action)
+  if actionDetails and actionDetails.callback then
+    actionDetails.callback(repeated)
   end
-  return "invalid action"
+end
+
+-- posicao da acao no combobox (1 se desconhecida)
+function translateActionToActionComboboxIndex(action)
+  return findExtraHotkey(action) or 1
+end
+
+function translateActionComboboxIndexToAction(index)
+  local actionDetails = extraHotkeys[index]
+  return actionDetails and actionDetails.name or nil
+end
+
+function getActionDescription(action)
+  local _, actionDetails = findExtraHotkey(action)
+  return actionDetails and L(actionDetails.description) or L("Ação inválida")
 end

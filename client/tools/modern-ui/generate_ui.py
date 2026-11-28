@@ -272,7 +272,11 @@ def fields():
     def flat(name, w, h, fill, border, r=1):
         c = Canvas(w, h)
         c.frame(0, 0, w, h, r, fill, border)
-        save(c.result(), name)
+        img = c.result()
+        # o client repete o miolo (image-border: 1): o degradê do antialiasing junto da borda
+        # viraria uma listra a cada repetição, então o miolo fica com a cor sólida
+        img.paste(Image.new('RGBA', (w - 2, h - 2), fill), (1, 1))
+        save(img, name)
 
     flat('textedit', 32, 32, BG_FIELD, BORDER)
     flat('panel_flat', 32, 32, BG_PANEL, BORDER_SOFT)
@@ -451,7 +455,89 @@ def icon_add():
     save(c.result(), 'icon_add')
 
 
+def rotate_arrows():
+    # botões de girar do preview (22x22): coluna 0 = anti-horário, coluna 1 = horário;
+    # linhas = normal, hover, pressionado
+    s = 22
+    img = sheet(s * 2, s * 3)
+    for row, (fill, border, hi) in enumerate(button_states()):
+        c = Canvas(s, s)
+        c.frame(0, 0, s, s, 3, fill, border)
+        if hi:
+            c.rect(3, 1, s - 3, 2, hi)
+        color = ACCENT_H if row == 2 else TEXT
+        # seta circular no sentido horário, ponta embaixo à esquerda
+        cx, cy, r, end = 11, 11.3, 5, 120
+        c.arc(cx, cy, r, 210, 360 + end - 12, 1.6, color)
+        a = math.radians(end)
+        px, py = cx + (r + 0.8) * math.cos(a), cy + (r + 0.8) * math.sin(a)
+        tx, ty = -math.sin(a), math.cos(a)  # tangente no sentido horário
+        nx, ny = math.cos(a), math.sin(a)
+        c.poly([(px + tx * 3.2, py + ty * 3.2),
+                (px + nx * 2.8 - tx * 0.6, py + ny * 2.8 - ty * 0.6),
+                (px - nx * 2.8 - tx * 0.6, py - ny * 2.8 - ty * 0.6)], color)
+        tile = c.result()
+        paste(img, tile.transpose(Image.FLIP_LEFT_RIGHT), 0, row * s)
+        paste(img, tile, s, row * s)
+    save(img, 'rotate_arrows')
+
+
+def slider_knob():
+    # botão do slider (16x16): normal, hover, pressionado
+    s = 16
+    img = sheet(s, s * 3)
+    states = [
+        ((236, 240, 246, 255), ACCENT, 6.0),
+        ((255, 255, 255, 255), ACCENT_H, 6.5),
+        (ACCENT_H, ACCENT_H, 6.5),
+    ]
+    for row, (fill, ring, r) in enumerate(states):
+        c = Canvas(s, s)
+        c.circle(8, 8.6, r, fill=(0, 0, 0, 90))  # sombra
+        c.circle(8, 8, r, fill=ring)
+        c.circle(8, 8, r - 1.6, fill=fill)
+        paste(img, c.result(), 0, row * s)
+    save(img, 'slider_knob')
+
+
+def charlist_assets():
+    # tela de seleção de personagem. As imagens são em tons de cinza e recebem a cor da vocação
+    # pelo image-color, então uma imagem serve para todas as vocações.
+    from PIL import ImageFilter
+
+    # banner (300x150): degradê vertical, brilho atrás do personagem e listras diagonais suaves
+    w, h = 300, 150
+    base = Image.new('RGBA', (w, h))
+    for y in range(h):
+        v = int(120 - 80 * (y / (h - 1)))
+        for x in range(w):
+            base.putpixel((x, y), (v, v, v, 255))
+    glow = Image.new('L', (w, h), 0)
+    ImageDraw.Draw(glow).ellipse([w / 2 - 95, 18, w / 2 + 95, 150], fill=110)
+    glow = glow.filter(ImageFilter.GaussianBlur(26))
+    base = Image.composite(Image.new('RGBA', (w, h), (255, 255, 255, 255)), base,
+                           glow.point(lambda a: a * 0.4))
+    stripes = Image.new('L', (w, h), 0)
+    sd = ImageDraw.Draw(stripes)
+    for x in range(-h, w, 14):
+        sd.line([(x, h), (x + h, 0)], fill=16, width=5)
+    base = Image.composite(Image.new('RGBA', (w, h), (255, 255, 255, 255)), base, stripes)
+    shade = Image.new('L', (w, h), 0)  # escurece a base, onde fica o personagem
+    ImageDraw.Draw(shade).rectangle([0, h - 30, w, h], fill=70)
+    shade = shade.filter(ImageFilter.GaussianBlur(12))
+    base = Image.composite(Image.new('RGBA', (w, h), (0, 0, 0, 255)), base, shade)
+    save(base, 'charlist_banner')
+
+    # selo arredondado (image-border: 8)
+    c = Canvas(24, 18)
+    c.rrect(0, 0, 24, 18, 8.5, WHITE)
+    save(c.result(), 'pill')
+
+
 if __name__ == '__main__':
+    charlist_assets()
+    slider_knob()
+    rotate_arrows()
     buttons()
     checkboxes()
     comboboxes()

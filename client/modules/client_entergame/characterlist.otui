@@ -1,133 +1,279 @@
+// textos com acento e cores da vocacao sao definidos no characterlist.lua
+
+// selo arredondado (level); a cor vem do image-color
+CharacterBadge < Label
+  height: 20
+  image-source: /images/ui/pill
+  image-border: 8
+  color: #ffffff
+  text-align: center
+  phantom: true
+
+// linha da lista: faixa da vocacao, miniatura, nome, vocacao e selo de level
 CharacterWidget < UIWidget
-  height: 14
-  background-color: alpha
-  &updateOnStates: |
-    function(self)
-      local children = self:getChildren()
-      for i=1,#children do
-        children[i]:setOn(self:isFocused())
-      end
-    end
-  @onFocusChange: self:updateOnStates()
-  @onSetup: self:updateOnStates()
+  height: 58
+  background-color: #1d2027
+  border-width: 1
+  border-color: #2a2f39
+  focusable: true
+  phantom: false
+
+  $hover !focus:
+    background-color: #23272f
+    border-color: #3a4150
 
   $focus:
-    background-color: #ffffff22
+    background-color: #22304a
+    border-color: #4c7fe0
+
+  UIWidget
+    id: accent
+    anchors.left: parent.left
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    width: 3
+    phantom: true
+
+  UIWidget
+    id: avatar
+    size: 46 46
+    anchors.left: accent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 6
+    background-color: #13161b
+    border-width: 1
+    border-color: #2a2f39
+    phantom: true
+
+    UICreature
+      id: outfit
+      size: 46 46
+      anchors.centerIn: parent
+      phantom: true
 
   Label
     id: name
-    color: #bbbbbb
+    anchors.left: avatar.right
+    anchors.right: level.left
     anchors.top: parent.top
-    anchors.left: parent.left
-    font: verdana-11px-monochrome
-    text-auto-resize: true
-    background-color: alpha
-    text-offset: 2 0
-
-    $on:
-      color: #ffffff
+    margin-left: 10
+    margin-right: 8
+    margin-top: 13
+    color: #f1f3f8
+    phantom: true
 
   Label
-    id: worldName
-    color: #bbbbbb
-    anchors.top: parent.top
-    anchors.right: parent.right
-    margin-right: 5
-    font: verdana-11px-monochrome
-    text-auto-resize: true
-    background-color: alpha
-    &baseText: '(%s)'
+    id: vocation
+    anchors.left: name.left
+    anchors.right: name.right
+    anchors.top: name.bottom
+    margin-top: 4
+    color: #8a91a3
+    phantom: true
 
-    $on:
-      color: #ffffff
+  CharacterBadge
+    id: level
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 10
+    width: 56
+
+// quadro de informacao do painel do personagem
+CharacterStat < UIWidget
+  height: 44
+  background-color: #13161b
+  border-width: 1
+  border-color: #2a2f39
+  phantom: true
+
+  Label
+    id: title
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: parent.top
+    margin: 7 8 0 8
+    color: #8a91a3
+
+  Label
+    id: value
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin: 0 8 7 8
+    color: #f1f3f8
 
 StaticMainWindow
   id: charactersWindow
-  !text: tr('Character List')
   visible: false
-  size: 350 400
+  size: 680 470
   $mobile:
-    size: 350 280
+    size: 560 320
   @onEnter: CharacterList.doLogin()
   @onEscape: CharacterList.hide(true)
   @onSetup: |
     g_keyboard.bindKeyPress('Up', function() self:getChildById('characters'):focusPreviousChild(KeyboardFocusReason) end, self)
-    g_keyboard.bindKeyPress('Down', function() self:getChildById('characters'):focusNextChild(KeyboardFocusReason) end, self)  
+    g_keyboard.bindKeyPress('Down', function() self:getChildById('characters'):focusNextChild(KeyboardFocusReason) end, self)
+
+  // ---------------------------------------------------------- lista
+  Label
+    id: listTitle
+    anchors.top: parent.top
+    anchors.left: parent.left
+    color: #f1f3f8
+    text-auto-resize: true
+
+  Label
+    id: listCount
+    anchors.verticalCenter: listTitle.verticalCenter
+    anchors.right: characterListScrollBar.right
+    color: #8a91a3
+    text-auto-resize: true
 
   TextList
     id: characters
-    background-color: #565656
-    anchors.top: parent.top
+    anchors.top: listTitle.bottom
     anchors.left: parent.left
-    anchors.right: characterListScrollBar.left
-    anchors.bottom: accountStatusCaption.top
-    margin-bottom: 5
-    padding: 1
+    anchors.bottom: autoReconnect.top
+    margin-top: 8
+    margin-bottom: 14
+    width: 300
+    padding: 4
     focusable: false
     vertical-scrollbar: characterListScrollBar
     auto-focus: first
+    layout:
+      type: verticalBox
+      spacing: 4
 
   VerticalScrollBar
     id: characterListScrollBar
-    anchors.top: parent.top
-    anchors.bottom: accountStatusCaption.top
-    anchors.right: parent.right
-    margin-bottom: 5
-    step: 14
+    anchors.top: characters.top
+    anchors.bottom: characters.bottom
+    anchors.left: characters.right
+    step: 62
     pixels-scroll: true
 
   Label
-    id: accountStatusCaption
-    !text: tr('Account Status') .. ':'
-    anchors.left: parent.left
-    anchors.bottom: separator.top
-    margin-bottom: 5
-
-  Label
-    id: accountStatusLabel
-    !text: tr('Free Account')
-    anchors.right: parent.right
-    anchors.bottom: separator.top
-    margin-bottom: 5
+    id: emptyLabel
+    anchors.centerIn: characters
+    color: #8a91a3
+    text-align: center
     text-auto-resize: true
+    visible: false
 
-    $on:
-      color: #FF0000
-
-  HorizontalSeparator
-    id: separator
-    anchors.left: parent.left
+  // ---------------------------------------------------------- personagem selecionado
+  UIWidget
+    id: details
+    anchors.top: parent.top
+    anchors.left: characterListScrollBar.right
     anchors.right: parent.right
-    anchors.bottom: next.top
-    margin-bottom: 10
+    anchors.bottom: characters.bottom
+    margin-left: 14
+    background-color: #1a1d23
+    border-width: 1
+    border-color: #2a2f39
+    padding: 1
 
-  Button
+    UIWidget
+      id: banner
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      height: 160
+      image-source: /images/ui/charlist_banner
+
+      UICreature
+        id: preview
+        size: 128 128
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.bottom: parent.bottom
+        margin-bottom: 3
+        phantom: true
+
+      Label
+        id: noPreview
+        anchors.centerIn: parent
+        color: #ffffff88
+        text-auto-resize: true
+        visible: false
+
+      CharacterBadge
+        id: bannerLevel
+        anchors.top: parent.top
+        anchors.right: parent.right
+        margin-top: 10
+        margin-right: 10
+        width: 70
+
+    Label
+      id: detailName
+      anchors.top: banner.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 14
+      margin-left: 14
+      margin-right: 14
+      font: sans-bold-16px
+      color: #f1f3f8
+      height: 20
+
+    Label
+      id: detailVocation
+      anchors.top: detailName.bottom
+      anchors.left: detailName.left
+      anchors.right: detailName.right
+      margin-top: 2
+      color: #8a91a3
+
+    Panel
+      id: stats
+      anchors.top: detailVocation.bottom
+      anchors.left: detailName.left
+      anchors.right: detailName.right
+      margin-top: 14
+      height: 44
+      layout:
+        type: horizontalBox
+        spacing: 8
+
+      CharacterStat
+        id: levelStat
+      CharacterStat
+        id: vocationStat
+      CharacterStat
+        id: worldStat
+
+    Label
+      id: accountStatusLabel
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      margin-bottom: 12
+      color: #8a91a3
+      text-align: center
+      text-auto-resize: true
+
+      $on:
+        color: #ff6b6b
+
+  // ---------------------------------------------------------- rodape
+  CheckBox
     id: autoReconnect
-    width: 140
     anchors.left: parent.left
-    anchors.bottom: parent.bottom
-    
-    $!on:
-      image-color: red    
-      !text: tr('Auto reconnect: Off')
-
-    $on:
-      !text: tr('Auto reconnect: On')
-      image-color: green
+    anchors.verticalCenter: buttonOk.verticalCenter
+    width: 220
 
   Button
     id: buttonOk
-    !text: tr('Ok')
-    width: 64
+    width: 90
     anchors.right: next.left
     anchors.bottom: parent.bottom
-    margin-right: 10
+    margin-right: 6
     @onClick: CharacterList.doLogin()
 
   Button
     id: buttonCancel
-    !text: tr('Cancel')
-    width: 64
+    width: 90
     anchors.right: parent.right
     anchors.bottom: parent.bottom
     @onClick: CharacterList.hide(true)

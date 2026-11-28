@@ -1,46 +1,263 @@
-OptionCheckBox < CheckBox
-  @onCheckChange: modules.client_options.setOption(self:getId(), self:isChecked())
-  height: 16
+// as paginas sao montadas pelo options.lua (tabela PAGES); textos com acento ficam no Lua (L())
 
-  $!first:
-    margin-top: 2
+// item do menu lateral
+OptNavButton < UICheckBox
+  height: 28
+  font: verdana-11px-antialised
+  color: #969ead
+  text-align: left
+  text-offset: 14 0
+  background-color: alpha
+  change-cursor-image: true
+  cursor: pointer
 
-OptionScrollbar < HorizontalScrollBar
-  step: 1
-  @onValueChange: modules.client_options.setOption(self:getId(), self:getValue())
-  
-OptionPanel < Panel
+  $hover !checked:
+    background-color: #ffffff0a
+    color: #e6e9ef
+
+  $checked:
+    background-color: #4c7fe026
+    color: #f1f3f8
+
+  UIWidget
+    id: marker
+    anchors.left: parent.left
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    width: 3
+    background-color: #4c7fe0
+    phantom: true
+    visible: false
+
+// pagina: lista rolavel de secoes
+OptPage < ScrollablePanel
+  padding-right: 14
+  auto-focus: none
   layout:
     type: verticalBox
-    
+    spacing: 10
+
+OptPageScroll < VerticalScrollBar
+  anchors.top: parent.top
+  anchors.bottom: parent.bottom
+  anchors.right: parent.right
+  step: 30
+  pixels-scroll: true
+
+// cartao com um grupo de opcoes
+OptSection < UIWidget
+  background-color: #1a1d23
+  border-width: 1
+  border-color: #2a2f39
+  padding: 10 12 12 12
+  phantom: true
+  layout:
+    type: verticalBox
+    fit-children: true
+    spacing: 6
+
+OptSectionTitle < Label
+  color: #f1f3f8
+  height: 16
+  margin-bottom: 2
+
+OptHint < Label
+  color: #8a91a3
+  text-wrap: true
+  text-auto-resize: true
+
+OptCheck < CheckBox
+  height: 18
+
+// linha com varias caixas lado a lado (barras de acao)
+OptInline < UIWidget
+  height: 18
+  phantom: true
+
+  Label
+    id: title
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    width: 90
+    color: #aab1c2
+
+  Panel
+    id: items
+    anchors.left: title.right
+    anchors.right: parent.right
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    layout:
+      type: horizontalBox
+      spacing: 12
+
+// controle deslizante: nome a esquerda, valor a direita, trilho embaixo (comportamento no options.lua)
+OptSlider < UIWidget
+  height: 38
+  phantom: true
+
+  Label
+    id: title
+    anchors.left: parent.left
+    anchors.top: parent.top
+    anchors.right: value.left
+
+  Label
+    id: value
+    anchors.right: parent.right
+    anchors.top: parent.top
+    color: #8fa8ff
+    text-auto-resize: true
+
+    $disabled:
+      color: #8fa8ff66
+
+  // area que recebe clique, arrasto e roda do mouse
+  UIWidget
+    id: area
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    height: 18
+    phantom: false
+    change-cursor-image: true
+    cursor: pointer
+
+    UIWidget
+      id: track
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      height: 4
+      background-color: #2a2f39
+      phantom: true
+
+    UIWidget
+      id: fill
+      anchors.left: track.left
+      anchors.verticalCenter: track.verticalCenter
+      height: 4
+      width: 0
+      background-color: #4c7fe0
+      phantom: true
+
+      $disabled:
+        background-color: #4c7fe055
+
+    UIWidget
+      id: knob
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      size: 16 16
+      image-source: /images/ui/slider_knob
+      image-clip: 0 0 16 16
+      phantom: true
+
+      $disabled:
+        image-color: #ffffff66
+
+// lista de escolha: nome a esquerda, combobox a direita
+OptCombo < UIWidget
+  height: 24
+  phantom: true
+
+  Label
+    id: title
+    anchors.left: parent.left
+    anchors.right: combo.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 10
+
+  ComboBox
+    id: combo
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    width: 190
+    menu-scroll: true
+    menu-height: 125
+    menu-scroll-step: 25
+
+OptButtonRow < UIWidget
+  height: 23
+  phantom: true
+
+  Button
+    id: button
+    anchors.left: parent.left
+    anchors.top: parent.top
+    width: 150
+
 MainWindow
   id: optionsWindow
-  !text: tr('Options')
-  size: 490 500
+  size: 660 480
   $mobile:
-    size: 490 360
+    size: 560 360
 
   @onEnter: modules.client_options.hide()
   @onEscape: modules.client_options.hide()
 
-  TabBarVertical
-    id: optionsTabBar
+  // menu lateral
+  UIWidget
+    id: nav
     anchors.top: parent.top
     anchors.left: parent.left
-    anchors.bottom: parent.bottom
+    anchors.bottom: separator.top
+    margin-bottom: 10
+    width: 150
+    background-color: #191c22
+    border-width: 1
+    border-color: #2a2f39
+    padding: 1
+    layout:
+      type: verticalBox
+      spacing: 2
+
+  Label
+    id: pageTitle
+    anchors.top: parent.top
+    anchors.left: nav.right
+    anchors.right: parent.right
+    margin-left: 16
+    font: sans-bold-16px
+    color: #f1f3f8
+    height: 20
+
+  Label
+    id: pageDescription
+    anchors.top: pageTitle.bottom
+    anchors.left: pageTitle.left
+    anchors.right: parent.right
+    margin-top: 2
+    color: #8a91a3
+    height: 14
 
   Panel
-    id: optionsTabContent
-    anchors.top: optionsTabBar.top
-    anchors.left: optionsTabBar.right
+    id: pages
+    anchors.top: pageDescription.bottom
+    anchors.left: pageTitle.left
     anchors.right: parent.right
-    anchors.bottom: optionsTabBar.bottom
-    margin-left: 10
-    margin-top: 3
+    anchors.bottom: separator.top
+    margin-top: 12
+    margin-bottom: 10
+
+  HorizontalSeparator
+    id: separator
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: closeButton.top
+    margin-bottom: 8
+
+  Label
+    id: footerHint
+    anchors.left: parent.left
+    anchors.right: closeButton.left
+    anchors.verticalCenter: closeButton.verticalCenter
+    margin-right: 10
+    color: #8a91a3
 
   Button
-    !text: tr('Ok')
-    width: 64
+    id: closeButton
+    width: 80
     anchors.right: parent.right
     anchors.bottom: parent.bottom
     @onClick: |

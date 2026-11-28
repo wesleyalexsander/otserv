@@ -484,7 +484,16 @@ def minimap():
     save(img, 'minimap/flagcheckbox')
 
 
+def actionbar():
+    # slot vazio da action bar: o mesmo quadro dos slots do inventário, sem glifo
+    c = Canvas(34, 34)
+    c.frame(0, 0, 34, 34, 2, BG_FIELD, BORDER_SOFT)
+    c.rect(2, 1, 32, 2, (255, 255, 255, 10))
+    save(c.result(), 'actionbar/actionbarslot')
+
+
 if __name__ == '__main__':
+    actionbar()
     slots()
     combatmodes()
     battle()

@@ -10,6 +10,7 @@ LoginServerUpdateNeeded = 30
 LoginServerSessionKey = 40
 LoginServerCharacterList = 100
 LoginServerExtendedCharacterList = 101
+LoginServerCharacterDetails = 102 -- proprio deste servidor: roupa, level e vocacao (vem antes da lista)
 LoginServerProxyList = 110
 
 -- Since 10.76
@@ -181,6 +182,8 @@ function ProtocolLogin:onRecv(msg)
       self:parseCharacterList(msg)
     elseif opcode == LoginServerExtendedCharacterList then
       self:parseExtendedCharacterList(msg)
+    elseif opcode == LoginServerCharacterDetails then
+      self:parseCharacterDetails(msg)
     elseif opcode == LoginServerUpdate then
       local signature = msg:getString()
       signalcall(self.onUpdateNeeded, self, signature)      
@@ -279,7 +282,39 @@ function ProtocolLogin:parseCharacterList(msg)
     account.subStatus = account.premDays > 0 and SubscriptionStatus.Premium or SubscriptionStatus.Free
   end
 
+  for _, character in ipairs(characters) do
+    local details = self.characterDetails and self.characterDetails[character.name]
+    if details then
+      character.level = details.level
+      character.vocation = details.vocation
+      character.outfit = details.outfit
+    end
+  end
+
   signalcall(self.onCharacterList, self, characters, account)
+end
+
+-- guarda os detalhes por nome; parseCharacterList junta com a lista que vem em seguida
+function ProtocolLogin:parseCharacterDetails(msg)
+  self.characterDetails = {}
+  local count = msg:getU8()
+  for i = 1, count do
+    local name = msg:getString()
+    local details = {}
+    details.level = msg:getU32()
+    details.vocation = msg:getString()
+    details.outfit = {
+      type = msg:getU16(),
+      head = msg:getU8(),
+      body = msg:getU8(),
+      legs = msg:getU8(),
+      feet = msg:getU8(),
+      addons = msg:getU8(),
+      -- o mesmo shader do jogo e da janela de roupa; sem ele as cores e as bordas da sprite saem erradas
+      shader = 'outfit_default'
+    }
+    self.characterDetails[name] = details
+  end
 end
 
 function ProtocolLogin:parseExtendedCharacterList(msg)

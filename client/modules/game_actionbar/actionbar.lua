@@ -60,6 +60,44 @@ local function isSpell(text) -- returns bool or table (spelldata, param text)
   return false
 end
 
+-- atalhos do mouse (Mouse3, Mouse4, Mouse5, com Ctrl/Alt/Shift); o teclado continua no g_keyboard
+local mouseBinds = {}
+
+local function isMouseCombo(hotkey)
+  return hotkey:find('Mouse%d$') ~= nil
+end
+
+local function mouseComboDesc(mouseButton)
+  return modules.game_hotkeys and modules.game_hotkeys.getMouseComboDesc(mouseButton)
+end
+
+function bindHotkey(hotkey, callback, widget)
+  if not isMouseCombo(hotkey) then
+    return g_keyboard.bindKeyPress(hotkey, callback, widget)
+  end
+  mouseBinds[hotkey] = mouseBinds[hotkey] or {}
+  table.insert(mouseBinds[hotkey], callback)
+end
+
+function unbindHotkey(hotkey, callback, widget)
+  if not isMouseCombo(hotkey) then
+    return g_keyboard.unbindKeyPress(hotkey, callback, widget)
+  end
+  if mouseBinds[hotkey] then
+    table.removevalue(mouseBinds[hotkey], callback)
+  end
+end
+
+local function onGlobalMousePress(mousePos, mouseButton)
+  local hotkey = mouseComboDesc(mouseButton)
+  if not hotkey or not mouseBinds[hotkey] or not g_game.isOnline() then return end
+  if g_ui.isMouseGrabbed() or (window and not window:isDestroyed()) then return end
+  if modules.game_hotkeys and modules.game_hotkeys.hotkeysWindow and modules.game_hotkeys.hotkeysWindow:isVisible() then return end
+  for _, callback in ipairs(mouseBinds[hotkey]) do
+    callback()
+  end
+end
+
 function init()
   connect(g_game, {
     onGameStart = online,
@@ -67,6 +105,7 @@ function init()
     onSpellGroupCooldown = onSpellGroupCooldown,
     onSpellCooldown = onSpellCooldown
   })
+  connect(g_ui, { onMousePress = onGlobalMousePress })
 
   if g_game.isOnline() then
     online()
@@ -86,6 +125,8 @@ function terminate()
     onSpellGroupCooldown = onSpellGroupCooldown,
     onSpellCooldown = onSpellCooldown
   })
+  disconnect(g_ui, { onMousePress = onGlobalMousePress })
+  mouseBinds = {}
 end
 
 function createActionBars()
@@ -139,11 +180,12 @@ function offline()
 
         if callback and hotkey then
           local gameRootPanel = modules.game_interface.getRootPanel()
-          g_keyboard.unbindKeyPress(hotkey, callback, gameRootPanel)
+          unbindHotkey(hotkey, callback, gameRootPanel)
         end
       end
     end
   end
+  mouseBinds = {}
 
   -- destroy actionbars
   for i, panel in ipairs(actionBars) do
@@ -206,7 +248,8 @@ function translateHotkeyDesc(text)
     {"Enter", "Return"},
     {"Insert", "Ins"},
     {"Delete", "Del"},
-    {"Escape", "Esc"}
+    {"Escape", "Esc"},
+    {"Mouse", "M"}
   }
 
   for i, v in pairs(values) do
@@ -496,7 +539,7 @@ function resetSlot(widget)
   local hotkey = settings[widget:getId()] and settings[widget:getId()].hotkey or nil
   if hotkey and hotkey:len() > 0 and widget.callback then
     local gameRootPanel = modules.game_interface.getRootPanel()
-    g_keyboard.unbindKeyPress(widget.hotkey, widget.callback, gameRootPanel)
+    unbindHotkey(widget.hotkey, widget.callback, gameRootPanel)
   end
   
   if hotkey then
@@ -608,7 +651,7 @@ function assignItem(widget)
     local hotkey = settings[widget:getId()] and settings[widget:getId()].hotkey
     if hotkey and hotkey:len() > 0 and widget.callback then
       local gameRootPanel = modules.game_interface.getRootPanel()
-      g_keyboard.unbindKeyPress(widget.hotkey, widget.callback, gameRootPanel)
+      unbindHotkey(widget.hotkey, widget.callback, gameRootPanel)
     end
 
     settings[widget:getId()] = {hotkey=hotkey}
@@ -682,7 +725,7 @@ function assignText(widget)
     local hotkey = settings[widget:getId()] and settings[widget:getId()].hotkey
     if hotkey and hotkey:len() > 0 and widget.callback then
       local gameRootPanel = modules.game_interface.getRootPanel()
-      g_keyboard.unbindKeyPress(hotkey, widget.callback, gameRootPanel)
+      unbindHotkey(hotkey, widget.callback, gameRootPanel)
     end
 
     settings[widget:getId()] = {hotkey=hotkey}
@@ -863,7 +906,7 @@ function assignSpell(widget)
     local hotkey = settings[widget:getId()] and settings[widget:getId()].hotkey   
     if hotkey and hotkey:len() > 0 and widget.callback then
       local gameRootPanel = modules.game_interface.getRootPanel()
-      g_keyboard.unbindKeyPress(widget.hotkey, widget.callback, gameRootPanel)
+      unbindHotkey(widget.hotkey, widget.callback, gameRootPanel)
     end
 
     settings[widget:getId()] = {hotkey=hotkey}
@@ -924,13 +967,19 @@ function assignHotkey(widget)
     window.display:setText(keyCombo)
     return true
   end
+  window.onMousePress = function(window, mousePos, mouseButton)
+    local keyCombo = mouseComboDesc(mouseButton)
+    if not keyCombo then return false end
+    window.display:setText(keyCombo)
+    return true
+  end
 
   local okFunc = function() 
     local hotkey = window.display:getText()
 
-    if settings[widget:getId()].hotkey and settings[widget:getId()].hotkey:len() > 0 and widget.callback then
+    if widget.hotkey and widget.hotkey:len() > 0 and widget.callback then
       local gameRootPanel = modules.game_interface.getRootPanel()
-      g_keyboard.unbindKeyPress(widget.hotkey, widget.callback, gameRootPanel)
+      unbindHotkey(widget.hotkey, widget.callback, gameRootPanel)
     end
     settings[widget:getId()] = settings[widget:getId()] or {}
     settings[widget:getId()].hotkey = hotkey
@@ -942,9 +991,9 @@ function assignHotkey(widget)
     window.display:setText('')
     local hotkey = window.display:getText()
 
-    if settings[widget:getId()].hotkey and settings[widget:getId()].hotkey:len() > 0 and widget.callback then
+    if widget.hotkey and widget.hotkey:len() > 0 and widget.callback then
       local gameRootPanel = modules.game_interface.getRootPanel()
-      g_keyboard.unbindKeyPress(widget.hotkey, widget.callback, gameRootPanel)
+      unbindHotkey(widget.hotkey, widget.callback, gameRootPanel)
     end
     settings[widget:getId()] = settings[widget:getId()] or {}
     settings[widget:getId()].hotkey = hotkey
@@ -1075,7 +1124,7 @@ function setupAction(widget)
 
   if widget.hotkey and widget.hotkey:len() > 0 and widget.callback then
     local gameRootPanel = modules.game_interface.getRootPanel()
-    g_keyboard.bindKeyPress(widget.hotkey, widget.callback, gameRootPanel)
+    bindHotkey(widget.hotkey, widget.callback, gameRootPanel)
   end
 end
 

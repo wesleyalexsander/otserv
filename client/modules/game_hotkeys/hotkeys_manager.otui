@@ -1,268 +1,413 @@
-HotkeyListLabel < UILabel
-  font: verdana-11px-monochrome
-  background-color: alpha
-  text-offset: 2 0
+// textos com acento sao definidos no hotkeys_manager.lua (L() converte UTF-8 para Latin-1)
+
+HotkeyRow < UIWidget
+  height: 24
   focusable: true
   phantom: false
+  background-color: alpha
+
+  $hover !focus:
+    background-color: #ffffff0d
 
   $focus:
-    background-color: #ffffff22
+    background-color: #4a7fd94d
+
+  FlatLabel
+    id: key
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 3
+    size: 72 18
+    text-offset: 0 2
+    text-align: center
+    phantom: true
+
+  UIItem
+    id: item
+    size: 18 18
+    anchors.left: key.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 6
+    virtual: true
+    phantom: true
+
+  Label
+    id: desc
+    anchors.left: key.right
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 6
+    margin-right: 4
+    height: 14
+    phantom: true
+
+HotkeySectionLabel < Label
+  color: #8a91a3
+  text-auto-resize: true
+
+HotkeyTypeButton < ButtonBox
+  width: 78
+  height: 23
+
+HotkeyUseButton < ButtonBox
+  height: 23
 
 MainWindow
   id: hotkeysWindow
-  !text: tr('Hotkeys')
-  size: 370 475
-
+  size: 620 430
   @onEnter: modules.game_hotkeys.ok()
   @onEscape: modules.game_hotkeys.cancel()
-  
+
+  HotkeySectionLabel
+    id: profileLabel
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-top: 4
+
   ComboBox
     id: configSelector
-    anchors.left: parent.left
-    anchors.right: parent.right
+    anchors.left: prev.right
     anchors.top: parent.top
+    margin-left: 6
+    width: 150
     menu-scroll: true
     menu-height: 125
     menu-scroll-step: 25
     text-offset: 5 2
-    @onOptionChange:  modules.game_hotkeys.onConfigChange()  
-    @onSetup: |
-      self:addOption(tr("Hotkeys config #1"))
-      self:addOption(tr("Hotkeys config #2"))
-      self:addOption(tr("Hotkeys config #3"))
-      self:addOption(tr("Hotkeys config #4"))
-      self:addOption(tr("Hotkeys config #5"))
-    
+    @onOptionChange: modules.game_hotkeys.onConfigChange()
 
-  VerticalScrollBar
-    id: currentHotkeysScrollBar
-    height: 150
-    anchors.top: prev.bottom
+  TextEdit
+    id: searchEdit
     anchors.right: parent.right
-    margin-top: 5
-    step: 14
-    pixels-scroll: true
+    anchors.top: parent.top
+    width: 180
+    @onTextChange: modules.game_hotkeys.applyFilter()
 
   TextList
     id: currentHotkeys
-    vertical-scrollbar: currentHotkeysScrollBar
     anchors.left: parent.left
-    anchors.right: prev.left
-    anchors.top: prev.top
-    anchors.bottom: prev.bottom
+    anchors.top: configSelector.bottom
+    anchors.bottom: addHotkeyButton.top
+    margin-top: 8
+    margin-bottom: 6
+    width: 250
+    vertical-scrollbar: currentHotkeysScrollBar
     focusable: false
 
-  Button
-    id: resetButton
-    width: 96
-    !text: tr('Reset All')
-    anchors.left: parent.left
-    anchors.top: next.top
-    @onClick: modules.game_hotkeys.reset()
-    margin-right: 10
+  VerticalScrollBar
+    id: currentHotkeysScrollBar
+    anchors.left: currentHotkeys.right
+    anchors.top: currentHotkeys.top
+    anchors.bottom: currentHotkeys.bottom
+    step: 24
+    pixels-scroll: true
 
   Button
     id: addHotkeyButton
-    !text: tr('Add')
-    width: 64
-    anchors.right: next.left
-    anchors.top: next.top
-    margin-right: 5
+    anchors.left: parent.left
+    anchors.bottom: separator.top
+    margin-bottom: 8
+    width: 86
     @onClick: modules.game_hotkeys.addHotkey()
 
   Button
     id: removeHotkeyButton
-    !text: tr('Remove')
-    width: 64
+    anchors.left: prev.right
+    anchors.top: prev.top
+    margin-left: 4
+    width: 72
     enabled: false
-    anchors.right: parent.right
-    anchors.top: currentHotkeys.bottom
-    margin-top: 8
     @onClick: modules.game_hotkeys.removeHotkey()
 
-  HorizontalSeparator
-    anchors.left: parent.left
-    anchors.right: parent.right
-    anchors.top: prev.bottom
-    margin-top: 5
-    
-  Label
-    anchors.left: parent.left
-    anchors.top: prev.bottom
-    margin-top: 10
-    !text: tr('Extra action:')    
-  
-  ComboBox
-    id: action
-    anchors.left: prev.right
-    anchors.right: parent.right
-    anchors.top: prev.top
-    margin-left: 5
-    margin-top: -4
-    enabled: false
-    @onOptionChange: modules.game_hotkeys.updateHotkeyAction()
-
-  HorizontalSeparator
-    anchors.left: parent.left
-    anchors.right: parent.right
-    anchors.top: prev.bottom
-    margin-top: 5
-
-  Label
-    id: hotKeyTextLabel
-    !text: tr('Edit hotkey text:')
-    enable: false
-    anchors.left: parent.left
-    anchors.right: parent.right
-    anchors.top: prev.bottom
-    margin-top: 6
-
-  TextEdit
-    id: hotkeyText
-    enabled: false
-    anchors.left: parent.left
-    anchors.right: parent.right
-    anchors.top: prev.bottom
-    margin-top: 2
-    @onTextChange: modules.game_hotkeys.onHotkeyTextChange(self:getText())
-
-  CheckBox
-    id: sendAutomatically
-    !text: tr('Send automatically')
-    anchors.left: parent.left
-    anchors.right: parent.right
-    anchors.top: prev.bottom
-    enabled:false
-    margin-top: 5
-    @onCheckChange: modules.game_hotkeys.onSendAutomaticallyChange(self:isChecked())
-
-  Item
-    id: itemPreview
-    anchors.left: parent.left
-    anchors.top: prev.bottom
-    margin-top: 10
-    virtual: true
-
   Button
-    id: selectObjectButton
-    !text: tr('Select object')
-    width: 128
-    enabled: false
+    id: resetButton
     anchors.left: prev.right
+    anchors.right: currentHotkeysScrollBar.right
     anchors.top: prev.top
+    margin-left: 4
+    @onClick: modules.game_hotkeys.reset()
+
+  FlatPanel
+    id: editor
+    anchors.left: currentHotkeysScrollBar.right
+    anchors.right: parent.right
+    anchors.top: currentHotkeys.top
+    anchors.bottom: resetButton.bottom
     margin-left: 10
-    @onClick: modules.game_hotkeys.startChooseItem()
+    padding: 10
 
-  Button
-    id: clearObjectButton
-    !text: tr('Clear object')
-    width: 128
-    enabled: false
-    anchors.left: prev.left
-    anchors.right: prev.right
-    anchors.top: prev.bottom
-    margin-top: 2
-    @onClick: modules.game_hotkeys.clearObject()
+    Label
+      id: emptyLabel
+      anchors.centerIn: parent
+      color: #8a91a3
+      text-auto-resize: true
 
-  ButtonBox
-    id: useOnSelf
-    !text: tr('Use on yourself')
-    width: 128
-    enabled: false
-    anchors.left: selectObjectButton.right
-    anchors.right: parent.right
-    anchors.top: selectObjectButton.top
-    checked: false
-    margin-left: 10
+    Panel
+      id: content
+      anchors.fill: parent
 
-  ButtonBox
-    id: useOnTarget
-    !text: tr('Use on target')
-    width: 128
-    enabled: false
-    anchors.left: prev.left
-    anchors.right: parent.right
-    anchors.top: prev.bottom
-    checked: false
-    margin-top: 2
+      Label
+        id: keyTitle
+        anchors.left: parent.left
+        anchors.top: parent.top
+        font: sans-bold-16px
+        color: #f1f3f8
+        text-auto-resize: true
 
-  ButtonBox
-    id: useWith
-    !text: tr('With crosshair')
-    width: 128
-    enabled: false
-    anchors.left: prev.left
-    anchors.right: parent.right
-    anchors.top: prev.bottom
-    checked: false
-    margin-top: 2
+      Button
+        id: changeKeyButton
+        anchors.right: parent.right
+        anchors.top: parent.top
+        width: 96
+        @onClick: modules.game_hotkeys.changeKey()
+
+      HotkeySectionLabel
+        id: typeLabel
+        anchors.left: parent.left
+        anchors.top: changeKeyButton.bottom
+        margin-top: 12
+
+      HotkeyTypeButton
+        id: textTypeButton
+        anchors.left: parent.left
+        anchors.top: typeLabel.bottom
+        margin-top: 4
+
+      HotkeyTypeButton
+        id: itemTypeButton
+        anchors.left: prev.right
+        anchors.top: prev.top
+        margin-left: 4
+
+      HotkeyTypeButton
+        id: actionTypeButton
+        anchors.left: prev.right
+        anchors.top: prev.top
+        margin-left: 4
+
+      HorizontalSeparator
+        id: typeSeparator
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.top: textTypeButton.bottom
+        margin-top: 10
+
+      // mensagem
+      Panel
+        id: textPage
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.top: typeSeparator.bottom
+        anchors.bottom: parent.bottom
+        margin-top: 10
+
+        HotkeySectionLabel
+          id: textLabel
+          anchors.left: parent.left
+          anchors.top: parent.top
+
+        TextEdit
+          id: hotkeyText
+          anchors.left: parent.left
+          anchors.right: parent.right
+          anchors.top: prev.bottom
+          margin-top: 4
+          @onTextChange: modules.game_hotkeys.onHotkeyTextChange(self:getText())
+
+        CheckBox
+          id: sendAutomatically
+          anchors.left: parent.left
+          anchors.right: parent.right
+          anchors.top: prev.bottom
+          margin-top: 8
+          @onCheckChange: modules.game_hotkeys.onSendAutomaticallyChange(self:isChecked())
+
+        Label
+          id: textHint
+          anchors.left: parent.left
+          anchors.right: parent.right
+          anchors.top: prev.bottom
+          margin-top: 10
+          color: #8a91a3
+          text-wrap: true
+          text-auto-resize: true
+
+      // item
+      Panel
+        id: itemPage
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.top: typeSeparator.bottom
+        anchors.bottom: parent.bottom
+        margin-top: 10
+
+        Item
+          id: itemPreview
+          anchors.left: parent.left
+          anchors.top: parent.top
+          virtual: true
+
+        Button
+          id: selectObjectButton
+          anchors.left: prev.right
+          anchors.right: parent.right
+          anchors.top: prev.top
+          margin-left: 8
+          @onClick: modules.game_hotkeys.startChooseItem()
+
+        Button
+          id: clearObjectButton
+          anchors.left: prev.left
+          anchors.right: parent.right
+          anchors.top: prev.bottom
+          margin-top: 2
+          @onClick: modules.game_hotkeys.clearObject()
+
+        HotkeySectionLabel
+          id: useLabel
+          anchors.left: parent.left
+          anchors.top: itemPreview.bottom
+          margin-top: 12
+
+        HotkeyUseButton
+          id: useDefault
+          anchors.left: parent.left
+          anchors.right: parent.horizontalCenter
+          anchors.top: useLabel.bottom
+          margin-top: 4
+          margin-right: 2
+
+        HotkeyUseButton
+          id: useOnSelf
+          anchors.left: parent.horizontalCenter
+          anchors.right: parent.right
+          anchors.top: prev.top
+          margin-left: 2
+
+        HotkeyUseButton
+          id: useOnTarget
+          anchors.left: parent.left
+          anchors.right: parent.horizontalCenter
+          anchors.top: useDefault.bottom
+          margin-top: 4
+          margin-right: 2
+
+        HotkeyUseButton
+          id: useWith
+          anchors.left: parent.horizontalCenter
+          anchors.right: parent.right
+          anchors.top: prev.top
+          margin-left: 2
+
+        Label
+          id: itemHint
+          anchors.left: parent.left
+          anchors.right: parent.right
+          anchors.top: useOnTarget.bottom
+          margin-top: 10
+          color: #8a91a3
+          text-wrap: true
+          text-auto-resize: true
+
+      // acao
+      Panel
+        id: actionPage
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.top: typeSeparator.bottom
+        anchors.bottom: parent.bottom
+        margin-top: 10
+
+        HotkeySectionLabel
+          id: actionLabel
+          anchors.left: parent.left
+          anchors.top: parent.top
+
+        ComboBox
+          id: action
+          anchors.left: parent.left
+          anchors.right: parent.right
+          anchors.top: prev.bottom
+          margin-top: 4
+          menu-scroll: true
+          menu-height: 125
+          menu-scroll-step: 25
+          text-offset: 5 2
+          @onOptionChange: modules.game_hotkeys.updateHotkeyAction()
 
   HorizontalSeparator
     id: separator
     anchors.left: parent.left
     anchors.right: parent.right
-    anchors.bottom: next.top
-    margin-bottom: 5
+    anchors.bottom: okButton.top
+    margin-bottom: 8
 
   Button
     id: okButton
-    !text: tr('Ok')
-    width: 64
-    anchors.right: next.left
+    width: 72
+    anchors.right: cancelButton.left
     anchors.bottom: parent.bottom
+    margin-right: 6
     @onClick: modules.game_hotkeys.ok()
-    margin-right: 10
 
   Button
     id: cancelButton
-    !text: tr('Cancel')
-    width: 64
+    width: 72
     anchors.right: parent.right
     anchors.bottom: parent.bottom
     @onClick: modules.game_hotkeys.cancel()
 
 HotkeyAssignWindow < MainWindow
   id: assignWindow
-  !text: tr('Button Assign')
-  size: 360 150
-  @onEscape: self:destroy()
+  size: 340 200
 
   Label
-    !text: tr('Please, press the key you wish to add onto your hotkeys manager')
+    id: instructions
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: parent.top
+    color: #aab1c2
+    text-align: center
+    text-wrap: true
     text-auto-resize: true
-    text-align: left
 
   Label
     id: comboPreview
-    !text: tr('Current hotkey to add: %s', 'none')
     anchors.horizontalCenter: parent.horizontalCenter
     anchors.top: prev.bottom
     margin-top: 10
+    font: sans-bold-16px
+    color: #f1f3f8
+    text-auto-resize: true
+
+  Label
+    id: conflictLabel
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: prev.bottom
+    margin-top: 6
+    color: #f5b325
+    text-align: center
     text-auto-resize: true
 
   HorizontalSeparator
     id: separator
     anchors.left: parent.left
     anchors.right: parent.right
-    anchors.bottom: next.top
-    margin-bottom: 10
+    anchors.bottom: addButton.top
+    margin-bottom: 8
 
   Button
     id: addButton
-    !text: tr('Add')
-    width: 64
-    anchors.right: next.left
+    width: 72
+    anchors.right: cancelButton.left
     anchors.bottom: parent.bottom
-    margin-right: 10
-    @onClick: modules.game_hotkeys.hotkeyCaptureOk(self:getParent(), self:getParent():getChildById('comboPreview').keyCombo)
+    margin-right: 6
+    enabled: false
 
   Button
     id: cancelButton
-    !text: tr('Cancel')
-    width: 64
+    width: 72
     anchors.right: parent.right
     anchors.bottom: parent.bottom
     @onClick: self:getParent():destroy()
