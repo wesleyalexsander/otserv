@@ -33,7 +33,9 @@ Module
     - game_unjustifiedpoints
     - game_walking
     - game_shop
-    - game_gacha
+    - game_eggbanner
+    - game_mew
+    - game_battlepass
     - game_itemselector
     - client_textedit
     - client_profiles

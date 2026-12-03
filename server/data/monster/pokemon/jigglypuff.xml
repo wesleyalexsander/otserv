@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#39 Jigglypuff); aparência: Rabbit -->
+<monster name="Jigglypuff" nameDescription="a Jigglypuff" race="blood" experience="190" speed="120">
+	<health now="669" max="669" />
+	<look type="74" corpse="6017" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-36" />
+		<attack name="holy" interval="2000" chance="15" range="6" target="1" min="-21" max="-43">
+			<attribute key="shootEffect" value="smallholy" />
+			<attribute key="areaEffect" value="holydamage" />
+		</attack>
+	</attacks>
+	<defenses armor="3" defense="3" />
+</monster>

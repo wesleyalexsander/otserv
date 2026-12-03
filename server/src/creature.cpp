@@ -599,8 +599,11 @@ void Creature::onCreatureMove(Creature* creature, const Tile* newTile, const Pos
 	}
 
 	if (creature == followCreature || (creature == this && followCreature)) {
-		if (hasFollowPath) {
+		// recalcula o caminho na hora (como no TFS mais novo); antes so recalculava no proximo think
+		// (1 s) e quem segue alguem andando, como um summon seguindo o dono, ficava para tras
+		if (hasFollowPath || creature != this) {
 			isUpdatingPath = true;
+			g_dispatcher.addTask(createTask(std::bind(&Game::updateCreatureWalk, &g_game, getID())));
 		}
 
 		if (newPos.z != oldPos.z || !canSee(followCreature->getPosition())) {
@@ -1156,6 +1159,11 @@ bool Creature::setMaster(Creature* newMaster) {
 			oldMaster->summons.erase(summon);
 			decrementReferenceCounter();
 		}
+	}
+
+	// com ou sem dono muda por onde o monstro pode andar (summon de jogador entra em zona de protecao)
+	if (isMapLoaded) {
+		updateMapCache();
 	}
 	return true;
 }

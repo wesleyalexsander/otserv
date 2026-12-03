@@ -1,0 +1,164 @@
+-- Domador: comando de GM (conta god) para criar uma criatura editada direto na mochila.
+--
+--   /criatura <especie>[, nivel][, opcoes...]
+-- opcoes (em qualquer ordem, separadas por virgula):
+--   perfeita            IV 31 em tudo, 252 EV no ataque mais forte e no PV, 6 na velocidade e natureza a favor
+--   brilhante           criatura rara
+--   iv=<0-31>           o mesmo IV em todos os atributos
+--   natureza=<nome>     ex.: natureza=Bruta (veja TAMER_NATURES)
+--   habilidade=<nome>   ex.: habilidade=furia ou habilidade=2 (posicao na lista da especie)
+--   apelido=<nome>      so letras e espacos, ate 16
+--   esfera=<tipo>       simples, superior, suprema ou absoluta (padrao: suprema)
+--   para=<jogador>      entrega para outro jogador online
+-- Exemplo: /criatura dragon, 100, perfeita, brilhante, apelido=Rex
+
+local talk = TalkAction("/criatura")
+
+local function trim(text)
+	return (text:gsub("^%s+", ""):gsub("%s+$", ""))
+end
+
+local function findNature(name)
+	for index, nature in ipairs(TAMER_NATURES) do
+		if Tamer.ascii(nature.name):lower() == Tamer.ascii(name):lower() then
+			return index
+		end
+	end
+	return nil
+end
+
+local function natureIndex(up, down)
+	for index, nature in ipairs(TAMER_NATURES) do
+		if nature.up == up and nature.down == down then
+			return index
+		end
+	end
+	return 1
+end
+
+function talk.onSay(player, words, param)
+	if player:getAccountType() < ACCOUNT_TYPE_GOD then
+		return true
+	end
+	local args = {}
+	for part in param:gmatch("[^,]+") do
+		args[#args + 1] = trim(part)
+	end
+	local speciesName = (args[1] or ""):lower()
+	local species = Tamer.getSpecies(speciesName)
+	if not species then
+		local names = {}
+		for name in pairs(TAMER_SPECIES) do
+			names[#names + 1] = name
+		end
+		table.sort(names)
+		player:sendTextMessage(MESSAGE_INFO_DESCR, "Uso: /criatura <especie>[, nivel][, perfeita][, brilhante][, iv=31][, natureza=Bruta]"
+			.. "[, habilidade=furia][, apelido=Rex][, esfera=suprema][, para=Jogador]\nEspécies: " .. table.concat(names, ", "))
+		return false
+	end
+
+	local level = species.wildLevel[2]
+	local options = {}
+	for i = 2, #args do
+		local key, value = args[i]:match("^(%w+)%s*=%s*(.+)$")
+		if key then
+			options[key:lower()] = value
+		elseif tonumber(args[i]) then
+			level = tonumber(args[i])
+		elseif args[i] ~= "" then
+			options[args[i]:lower()] = true
+		end
+	end
+
+	local ballKey = options.esfera and options.esfera:lower() or "suprema"
+	local ball = Tamer.ballByKey(ballKey)
+	if not ball then
+		player:sendTextMessage(MESSAGE_INFO_DESCR, "Esfera inválida: use simples, superior, suprema ou absoluta.")
+		return false
+	end
+
+	local receiver = player
+	if options.para then
+		receiver = Player(options.para)
+		if not receiver then
+			player:sendTextMessage(MESSAGE_INFO_DESCR, "Jogador não encontrado (precisa estar online).")
+			return false
+		end
+	end
+
+	local data = Tamer.newCreature(speciesName, math.max(1, math.min(TAMER.maxLevel, level)), ball.id, receiver:getName())
+	data.shiny = options.brilhante == true
+
+	if options.perfeita then
+		local attack = species.base.atk >= species.base.spatk and "atk" or "spatk"
+		local other = attack == "atk" and "spatk" or "atk"
+		for _, stat in ipairs(TAMER_STATS) do
+			data.iv[stat] = TAMER.maxIv
+			data.ev[stat] = 0
+		end
+		data.ev[attack] = TAMER.maxEv
+		data.ev.hp = TAMER.maxEv
+		data.ev.speed = TAMER.maxEvTotal - 2 * TAMER.maxEv
+		data.nature = natureIndex(attack, other)
+	end
+	if options.iv then
+		local iv = math.max(0, math.min(TAMER.maxIv, tonumber(options.iv) or TAMER.maxIv))
+		for _, stat in ipairs(TAMER_STATS) do
+			data.iv[stat] = iv
+		end
+	end
+	if options.natureza then
+		local index = findNature(options.natureza)
+		if not index then
+			player:sendTextMessage(MESSAGE_INFO_DESCR, "Natureza não encontrada: " .. options.natureza)
+			return false
+		end
+		data.nature = index
+	end
+	if options.habilidade then
+		local slot = tonumber(options.habilidade)
+		if not slot then
+			for index, id in ipairs(species.abilities) do
+				if id == options.habilidade:lower() then
+					slot = index
+				end
+			end
+		end
+		if not slot or not species.abilities[slot] then
+			player:sendTextMessage(MESSAGE_INFO_DESCR, "Habilidade inválida. Essa espécie tem: " .. table.concat(species.abilities, ", "))
+			return false
+		end
+		data.abilitySlot = slot
+	end
+	if options.apelido then
+		local nick = trim(options.apelido)
+		if #nick > 16 or not nick:match("^[%a][%a ]*$") then
+			player:sendTextMessage(MESSAGE_INFO_DESCR, "Apelido inválido: só letras sem acento e espaços (até 16).")
+			return false
+		end
+		data.nick = nick
+	end
+
+	local item = receiver:addItem(ball.filled, 1)
+	if not item then
+		item = Game.createItem(ball.filled, 1, receiver:getPosition())
+	end
+	if not item then
+		player:sendTextMessage(MESSAGE_INFO_DESCR, "Não foi possível criar a esfera.")
+		return false
+	end
+	Tamer.write(item, data)
+	receiver:getPosition():sendMagicEffect(data.shiny and CONST_ME_FIREWORK_YELLOW or CONST_ME_MAGIC_GREEN)
+	Tamer.sendParty(receiver)
+
+	local stats = Tamer.calcStats(data)
+	local ability = TAMER_ABILITIES[Tamer.getAbilityId(data)]
+	player:sendTextMessage(MESSAGE_INFO_DESCR, string.format(
+		"Criada: %s%s nível %d para %s. Natureza %s, habilidade %s.\nPV %d | Atq %d | Def %d | AtE %d | DfE %d | Vel %d",
+		Tamer.displayName(data), data.shiny and " (brilhante)" or "", data.level, receiver:getName(), Tamer.getNature(data).name,
+		ability and ability.name or "-", stats.hp, stats.atk, stats.def, stats.spatk, stats.spdef, stats.speed))
+	return false
+end
+
+talk:separator(" ")
+talk:register()

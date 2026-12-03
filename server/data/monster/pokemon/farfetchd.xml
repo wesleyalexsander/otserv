@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#83 Farfetch'd); aparência: Chicken -->
+<monster name="Farfetch'd" nameDescription="a Farfetch'd" race="blood" experience="264" speed="160">
+	<health now="608" max="608" />
+	<look type="111" corpse="6042" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-64" />
+	</attacks>
+	<defenses armor="9" defense="9" />
+</monster>

@@ -667,6 +667,9 @@ bool Monster::selectTarget(Creature* creature)
 			g_dispatcher.addTask(createTask(std::bind(&Game::checkCreatureAttack, &g_game, getID())));
 		}
 	}
+	if (holdPosition) {
+		return true;
+	}
 	return setFollowCreature(creature);
 }
 
@@ -762,7 +765,18 @@ void Monster::onThink(uint32_t interval)
 		if (!isIdle) {
 			addEventWalk();
 
-			if (isSummon()) {
+			if (isSummon() && holdPosition) {
+				// parado no lugar: ataca o alvo do dono (ou o que ja tinha) sem sair do lugar
+				if (followCreature) {
+					setFollowCreature(nullptr);
+				}
+				if (!attackedCreature && getMaster() && getMaster()->getAttackedCreature()) {
+					Creature* target = getMaster()->getAttackedCreature();
+					if (isTarget(target)) {
+						setAttackedCreature(target);
+					}
+				}
+			} else if (isSummon()) {
 				if (!attackedCreature) {
 					if (getMaster() && getMaster()->getAttackedCreature()) {
 						//This happens if the monster is summoned during combat
@@ -1056,6 +1070,29 @@ bool Monster::walkToSpawn()
 	return true;
 }
 
+void Monster::setHoldPosition(bool hold)
+{
+	holdPosition = hold;
+	if (hold) {
+		setFollowCreature(nullptr);
+	} else {
+		listWalkDir.clear();
+	}
+}
+
+bool Monster::walkTo(const Position& pos)
+{
+	listWalkDir.clear();
+	if (pos == position) {
+		return true;
+	}
+	if (!getPathTo(pos, listWalkDir, 0, 0, true, false, 15)) {
+		return false;
+	}
+	startAutoWalk();
+	return true;
+}
+
 void Monster::onWalk()
 {
 	Creature::onWalk();
@@ -1178,6 +1215,15 @@ bool Monster::getNextStep(Direction& direction, uint32_t& flags)
 		//we don't have anyone watching, might as well stop walking
 		eventWalk = 0;
 		return false;
+	}
+
+	if (holdPosition) {
+		// parado no lugar: so anda o caminho de uma ordem (walkTo), sem passos aleatorios nem "danca"
+		bool result = Creature::getNextStep(direction, flags);
+		if (result) {
+			flags |= FLAG_PATHFINDING;
+		}
+		return result;
 	}
 
 	bool result = false;

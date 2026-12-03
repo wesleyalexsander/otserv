@@ -2544,6 +2544,9 @@ void LuaScriptInterface::registerFunctions()
 
 	registerMethod("Monster", "isWalkingToSpawn", LuaScriptInterface::luaMonsterIsWalkingToSpawn);
 	registerMethod("Monster", "walkToSpawn", LuaScriptInterface::luaMonsterWalkToSpawn);
+	registerMethod("Monster", "isHoldingPosition", LuaScriptInterface::luaMonsterIsHoldingPosition);
+	registerMethod("Monster", "setHoldPosition", LuaScriptInterface::luaMonsterSetHoldPosition);
+	registerMethod("Monster", "walkTo", LuaScriptInterface::luaMonsterWalkTo);
 
 	// Npc
 	registerClass("Npc", "Creature", LuaScriptInterface::luaNpcCreate);
@@ -10645,6 +10648,43 @@ int LuaScriptInterface::luaMonsterWalkToSpawn(lua_State* L)
 	Monster* monster = getUserdata<Monster>(L, 1);
 	if (monster) {
 		pushBoolean(L, monster->walkToSpawn());
+	} else {
+		lua_pushnil(L);
+	}
+	return 1;
+}
+
+int LuaScriptInterface::luaMonsterIsHoldingPosition(lua_State* L)
+{
+	// monster:isHoldingPosition()
+	Monster* monster = getUserdata<Monster>(L, 1);
+	if (monster) {
+		pushBoolean(L, monster->isHoldingPosition());
+	} else {
+		lua_pushnil(L);
+	}
+	return 1;
+}
+
+int LuaScriptInterface::luaMonsterSetHoldPosition(lua_State* L)
+{
+	// monster:setHoldPosition(hold)
+	Monster* monster = getUserdata<Monster>(L, 1);
+	if (monster) {
+		monster->setHoldPosition(getBoolean(L, 2));
+		pushBoolean(L, true);
+	} else {
+		lua_pushnil(L);
+	}
+	return 1;
+}
+
+int LuaScriptInterface::luaMonsterWalkTo(lua_State* L)
+{
+	// monster:walkTo(position)
+	Monster* monster = getUserdata<Monster>(L, 1);
+	if (monster) {
+		pushBoolean(L, monster->walkTo(getPosition(L, 2)));
 	} else {
 		lua_pushnil(L);
 	}

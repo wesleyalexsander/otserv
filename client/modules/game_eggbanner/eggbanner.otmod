@@ -1,0 +1,9 @@
+Module
+  name: game_eggbanner
+  description: Egg Banner (gacha de Pokémon do Domador) com botão no menu do topo
+  author: otserv
+  sandboxed: true
+  scripts: [ eggbanner ]
+  dependencies: [ client_topmenu ]
+  @onLoad: init()
+  @onUnload: terminate()

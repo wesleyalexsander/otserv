@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#17 Pidgeotto); aparência: Seagull -->
+<monster name="Pidgeotto" nameDescription="a Pidgeotto" race="blood" experience="244" speed="171">
+	<health now="608" max="608" />
+	<look type="223" corpse="6076" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-47" />
+	</attacks>
+	<defenses armor="9" defense="9" />
+</monster>

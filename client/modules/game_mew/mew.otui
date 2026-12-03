@@ -1,0 +1,789 @@
+MewText < Label
+  font: gacha-body
+  color: #aab1c2
+  text-auto-resize: true
+
+MewSmall < Label
+  font: gacha-small
+  color: #8a91a3
+  text-auto-resize: true
+
+MewBold < Label
+  font: gacha-bold
+  color: #f1f3f8
+  text-auto-resize: true
+
+MewPanel < UIWidget
+  image-source: /images/game/eggbanner/panel
+  image-border: 8
+  padding: 12
+
+MewIconButton < UIButton
+  size: 30 30
+  image-source: /images/game/eggbanner/iconbutton
+  image-border: 8
+  change-cursor-image: true
+  cursor: pointer
+  $hover:
+    image-source: /images/game/eggbanner/iconbutton_hover
+
+MewCloseButton < MewIconButton
+  UIWidget
+    id: glyph
+    size: 16 16
+    anchors.centerIn: parent
+    phantom: true
+    image-source: /images/game/eggbanner/icon_close
+
+MewInfoButton < MewIconButton
+  UIWidget
+    id: glyph
+    size: 16 16
+    anchors.centerIn: parent
+    phantom: true
+    image-source: /images/game/eggbanner/icon_info
+
+MewChip < UIWidget
+  height: 32
+  image-source: /images/game/eggbanner/chip
+  image-border: 12
+
+  UIWidget
+    id: icon
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 12
+    phantom: true
+
+  Label
+    id: value
+    anchors.left: icon.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 7
+    margin-top: 1
+    font: eggbanner-16
+    color: #f1f3f8
+    text-auto-resize: true
+    phantom: true
+
+  Label
+    id: unit
+    anchors.left: value.right
+    anchors.bottom: value.bottom
+    margin-left: 4
+    margin-bottom: 2
+    font: gacha-small
+    color: #8a91a3
+    text-auto-resize: true
+    phantom: true
+
+MewBar < UIWidget
+  height: 10
+  image-source: /images/game/gacha/bar_track
+  image-border: 5
+
+  UIWidget
+    id: fill
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    width: 0
+    image-source: /images/game/gacha/bar_legendary
+    image-border: 5
+
+MewGoal < UIWidget
+  height: 32
+
+  UIWidget
+    id: line
+    height: 16
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    phantom: true
+
+  MewText
+    id: label
+    anchors.left: parent.left
+    anchors.verticalCenter: line.verticalCenter
+
+  Label
+    id: percent
+    anchors.right: parent.right
+    anchors.verticalCenter: line.verticalCenter
+    font: gacha-bold
+    color: #ffcb05
+    text-auto-resize: true
+
+  UIWidget
+    id: divider
+    size: 1 14
+    anchors.right: percent.left
+    anchors.verticalCenter: line.verticalCenter
+    margin-right: 10
+    background-color: #2c3242
+    phantom: true
+
+  MewText
+    id: value
+    anchors.right: divider.left
+    anchors.verticalCenter: line.verticalCenter
+    margin-right: 10
+
+  MewBar
+    id: bar
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+
+MewGoldButton < UIButton
+  font: gacha-bold
+  color: #2a1a00
+  text-offset: 0 -2
+  image-source: /images/game/gacha/pull_gold
+  change-cursor-image: true
+  cursor: pointer
+  $hover !disabled:
+    image-source: /images/game/gacha/pull_gold_hover
+  $pressed:
+    image-source: /images/game/gacha/pull_gold_down
+  $disabled:
+    image-source: /images/game/gacha/pull_disabled
+    color: #9aa0ae
+
+MewCurrencyOption < UIWidget
+  size: 176 56
+  image-source: /images/game/eggbanner/panel
+  image-border: 8
+  change-cursor-image: true
+  cursor: pointer
+  $hover !on:
+    image-source: /images/game/eggbanner/panel_hover
+  $on:
+    image-source: /images/game/mew/panel_selected
+
+  UIWidget
+    id: icon
+    size: 18 18
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 14
+    phantom: true
+
+  MewBold
+    id: name
+    anchors.top: parent.top
+    anchors.left: icon.right
+    margin-top: 10
+    margin-left: 10
+    phantom: true
+
+  MewSmall
+    id: balance
+    anchors.top: name.bottom
+    anchors.left: name.left
+    phantom: true
+
+MewInput < UITextEdit
+  height: 36
+  font: gacha-body
+  color: #f1f3f8
+  padding: 0 12
+  text-align: topLeft
+  image-source: /images/game/eggbanner/panel
+  image-border: 8
+  selection-color: #ffffff
+  selection-background-color: #4c7fe0
+  change-cursor-image: true
+  $focus:
+    image-source: /images/game/mew/panel_selected
+
+MewModalHeader < UIWidget
+  anchors.top: parent.top
+  anchors.left: parent.left
+  anchors.right: parent.right
+  height: 58
+
+  Label
+    id: title
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 12
+    margin-left: 16
+    font: eggbanner-16
+    color: #f1f3f8
+    text-auto-resize: true
+
+  MewSmall
+    id: subtitle
+    anchors.top: title.bottom
+    anchors.left: title.left
+
+  MewCloseButton
+    id: close
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 14
+    @onClick: modules.game_mew.closeModal()
+
+  UIWidget
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 1
+    background-color: #2c3242
+
+MewModal < UIWidget
+  anchors.centerIn: parent
+  image-source: /images/game/eggbanner/modal
+  image-border: 12
+  visible: false
+
+MewRankRow < UIWidget
+  height: 22
+  image-source: /images/game/eggbanner/panel
+  image-border: 8
+
+  MewBold
+    id: position
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 12
+    margin-top: 2
+    phantom: true
+
+  MewText
+    id: name
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 44
+    margin-top: 2
+    phantom: true
+
+  MewBold
+    id: value
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 12
+    margin-top: 2
+    phantom: true
+
+  UIWidget
+    id: coin
+    size: 14 14
+    anchors.right: value.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 5
+    image-source: /images/game/mew/coin_small
+    phantom: true
+
+MewMeRow < UIWidget
+  height: 46
+  image-source: /images/game/mew/panel_selected
+  image-border: 8
+
+  UIWidget
+    id: medal
+    size: 30 30
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 10
+    image-source: /images/game/eggbanner/round
+    image-border: 8
+    font: gacha-bold
+    text-align: center
+    text-offset: 0 2
+    phantom: true
+
+  MewBold
+    id: name
+    anchors.top: parent.top
+    anchors.left: medal.right
+    margin: 7 0 0 10
+    phantom: true
+
+  UIWidget
+    id: tag
+    height: 16
+    anchors.left: name.right
+    anchors.verticalCenter: name.verticalCenter
+    margin-left: 6
+    image-source: /images/game/eggbanner/round
+    image-border: 8
+    image-color: #ffcb0533
+    font: gacha-small
+    color: #ffcb05
+    text-align: center
+    text-offset: 0 2
+    phantom: true
+
+  MewSmall
+    id: hint
+    anchors.top: name.bottom
+    anchors.left: name.left
+    phantom: true
+
+  Label
+    id: value
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 12
+    margin-top: 1
+    font: eggbanner-16
+    color: #f1f3f8
+    text-auto-resize: true
+    phantom: true
+
+  UIWidget
+    id: coin
+    size: 14 14
+    anchors.right: value.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 6
+    image-source: /images/game/mew/coin_small
+    phantom: true
+
+MewPodium < UIWidget
+  width: 124
+  image-source: /images/game/eggbanner/panel
+  image-border: 8
+  clipping: true
+
+  MewBold
+    id: value
+    anchors.bottom: parent.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-bottom: 10
+    margin-left: 10
+    phantom: true
+
+  UIWidget
+    id: coin
+    size: 14 14
+    anchors.right: value.left
+    anchors.verticalCenter: value.verticalCenter
+    margin-right: 5
+    margin-bottom: 2
+    image-source: /images/game/mew/coin_small
+    phantom: true
+
+  MewText
+    id: name
+    anchors.bottom: value.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 0 8 2 8
+    color: #f1f3f8
+    text-align: center
+    text-auto-resize: false
+    height: 18
+    phantom: true
+
+  UIWidget
+    id: medal
+    size: 34 34
+    anchors.bottom: name.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-bottom: 6
+    image-source: /images/game/eggbanner/round
+    image-border: 8
+    font: gacha-bold
+    text-align: center
+    text-offset: 0 2
+    phantom: true
+
+  UIWidget
+    id: crown
+    size: 20 20
+    anchors.bottom: medal.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-bottom: 2
+    image-source: /images/game/mew/icon_crown
+    image-color: #ffcb05
+    visible: false
+    phantom: true
+
+MewBonusCard < UIWidget
+  height: 58
+  image-source: /images/game/eggbanner/panel
+  image-border: 8
+
+  UIWidget
+    id: tile
+    size: 36 36
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin: 11 0 0 11
+    image-source: /images/game/eggbanner/round
+    image-border: 8
+    phantom: true
+
+  UIWidget
+    id: glyph
+    size: 20 20
+    anchors.centerIn: tile
+    phantom: true
+
+  MewBold
+    id: title
+    anchors.top: parent.top
+    anchors.left: tile.right
+    margin: 10 0 0 12
+    phantom: true
+
+  UIWidget
+    id: tag
+    height: 18
+    anchors.left: title.right
+    anchors.verticalCenter: title.verticalCenter
+    margin-left: 8
+    image-source: /images/game/eggbanner/round
+    image-border: 8
+    font: gacha-small
+    text-align: center
+    text-offset: 0 2
+    phantom: true
+
+  MewSmall
+    id: desc
+    anchors.top: title.bottom
+    anchors.left: title.left
+    anchors.right: parent.right
+    margin: 2 12 0 0
+    text-wrap: true
+    text-auto-resize: true
+    phantom: true
+
+UIWindow
+  id: mewWindow
+  size: 752 446
+  anchors.centerIn: parent
+  image-source: /images/game/gacha/card
+  image-border: 8
+  @onEscape: modules.game_mew.onEscape()
+
+  UIWidget
+    id: header
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 60
+    phantom: true
+
+    MewChip
+      id: coinsChip
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 16
+
+    MewChip
+      id: kksChip
+      anchors.left: coinsChip.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+
+    MewCloseButton
+      id: closeButton
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-right: 16
+      @onClick: modules.game_mew.hide()
+
+    MewInfoButton
+      id: infoButton
+      anchors.right: closeButton.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-right: 8
+      @onClick: modules.game_mew.openInfo()
+
+    UIWidget
+      anchors.bottom: parent.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin: 0 1
+      height: 1
+      background-color: #2c3242
+
+  UIWidget
+    id: banner
+    anchors.top: header.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 16
+    size: 720 238
+    image-source: /images/game/mew/banner
+    phantom: true
+
+  UIWidget
+    anchors.fill: banner
+    image-source: /images/game/eggbanner/corners
+    image-border: 8
+    image-color: #161923
+    phantom: true
+
+  MewPanel
+    id: goal
+    anchors.top: banner.bottom
+    anchors.left: banner.left
+    anchors.right: donateButton.left
+    margin-top: 10
+    margin-right: 10
+    height: 84
+
+    MewBold
+      id: title
+      anchors.top: parent.top
+      anchors.left: parent.left
+
+    Label
+      id: status
+      anchors.right: parent.right
+      anchors.verticalCenter: title.verticalCenter
+      font: gacha-small
+      color: #8a91a3
+      text-auto-resize: true
+
+    MewGoal
+      id: bar
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+
+  MewGoldButton
+    id: donateButton
+    anchors.top: banner.bottom
+    anchors.right: banner.right
+    margin-top: 10
+    size: 130 38
+    image-source: /images/game/mew/button_gold
+    $hover !disabled:
+      image-source: /images/game/mew/button_gold_hover
+    $pressed:
+      image-source: /images/game/mew/button_gold_down
+    $disabled:
+      image-source: /images/game/mew/button_disabled
+    @onClick: modules.game_mew.openDonate()
+
+  MewIconButton
+    id: rankingButton
+    anchors.bottom: goal.bottom
+    anchors.right: banner.right
+    size: 130 38
+    font: gacha-bold
+    color: #f1f3f8
+    @onClick: modules.game_mew.openRanking()
+
+  Label
+    id: watermark
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    margin: 0 12 5 0
+    font: gacha-small
+    color: #ffffff1f
+    text: by Klauszera
+    text-auto-resize: true
+    phantom: true
+
+  Label
+    id: notice
+    anchors.top: goal.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 8
+    font: gacha-small
+    color: #ff6b6b
+    text-align: center
+
+  UIWidget
+    id: overlay
+    anchors.fill: parent
+    margin: 1
+    image-source: /images/game/eggbanner/round
+    image-border: 8
+    image-color: #05060ab8
+    visible: false
+    @onClick: modules.game_mew.closeModal()
+
+    MewModal
+      id: info
+      size: 480 352
+
+      UIWidget
+        id: hero
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin: 1 1 0 1
+        height: 104
+        image-source: /images/game/mew/hero
+        phantom: true
+
+      MewCloseButton
+        id: close
+        anchors.top: parent.top
+        anchors.right: parent.right
+        margin: 12 12 0 0
+        @onClick: modules.game_mew.closeModal()
+
+      Label
+        id: title
+        anchors.bottom: hero.bottom
+        anchors.left: parent.left
+        margin: 0 0 22 18
+        font: eggbanner-16
+        color: #f1f3f8
+        text-auto-resize: true
+
+      MewSmall
+        id: subtitle
+        anchors.top: title.bottom
+        anchors.left: title.left
+        color: #aab1c2
+
+      UIWidget
+        id: rows
+        anchors.top: hero.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin: 12 16 0 16
+        height: 190
+        layout:
+          type: verticalBox
+          spacing: 8
+          fit-children: true
+
+      MewSmall
+        id: footer
+        anchors.bottom: parent.bottom
+        anchors.horizontalCenter: parent.horizontalCenter
+        margin-bottom: 14
+
+    MewModal
+      id: donate
+      size: 400 336
+
+      MewModalHeader
+        id: header
+
+      MewText
+        id: currencyLabel
+        anchors.top: header.bottom
+        anchors.left: parent.left
+        margin: 16 0 0 16
+
+      MewCurrencyOption
+        id: kks
+        anchors.top: currencyLabel.bottom
+        anchors.left: parent.left
+        margin: 6 0 0 16
+        @onClick: modules.game_mew.selectCurrency('kks')
+
+      MewCurrencyOption
+        id: coins
+        anchors.top: kks.top
+        anchors.right: parent.right
+        margin-right: 16
+        @onClick: modules.game_mew.selectCurrency('coins')
+
+      MewText
+        id: amountLabel
+        anchors.top: kks.bottom
+        anchors.left: parent.left
+        margin: 14 0 0 16
+
+      MewInput
+        id: amount
+        anchors.top: amountLabel.bottom
+        anchors.left: parent.left
+        anchors.right: maxButton.left
+        margin: 6 8 0 16
+
+      MewIconButton
+        id: maxButton
+        anchors.top: amountLabel.bottom
+        anchors.right: parent.right
+        margin-top: 6
+        margin-right: 16
+        size: 64 36
+        font: gacha-bold
+        color: #f1f3f8
+        @onClick: modules.game_mew.fillMax()
+
+      MewSmall
+        id: summary
+        anchors.top: amount.bottom
+        anchors.left: parent.left
+        margin: 8 0 0 16
+
+      MewGoldButton
+        id: confirm
+        anchors.bottom: parent.bottom
+        anchors.horizontalCenter: parent.horizontalCenter
+        margin-bottom: 16
+        size: 230 54
+        @onClick: modules.game_mew.confirmDonate()
+
+    MewModal
+      id: ranking
+      size: 420 436
+
+      MewModalHeader
+        id: header
+
+      UIWidget
+        id: podium
+        anchors.top: header.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin: 12 16 0 16
+        height: 118
+
+        MewPodium
+          id: second
+          anchors.bottom: parent.bottom
+          anchors.left: parent.left
+          height: 100
+
+        MewPodium
+          id: first
+          anchors.bottom: parent.bottom
+          anchors.horizontalCenter: parent.horizontalCenter
+          height: 118
+          image-source: /images/game/mew/panel_selected
+
+        MewPodium
+          id: third
+          anchors.bottom: parent.bottom
+          anchors.right: parent.right
+          height: 100
+
+      UIWidget
+        id: rows
+        anchors.top: podium.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin: 10 16 0 16
+        height: 166
+        layout:
+          type: verticalBox
+          spacing: 2
+
+      MewSmall
+        id: empty
+        anchors.top: rows.top
+        anchors.horizontalCenter: parent.horizontalCenter
+        margin-top: 20
+
+      UIWidget
+        anchors.bottom: me.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-bottom: 8
+        height: 1
+        background-color: #2c3242
+
+      MewMeRow
+        id: me
+        anchors.bottom: parent.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin: 0 16 14 16

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Boneco de treino: nao anda, nao ataca, nao da experiencia nem loot e recupera a vida sozinho.
+     Para testar dano de criaturas do Domador e de jogadores. Coloque com /dummy (conta god). -->
+<monster name="Boneco de Treino" nameDescription="um boneco de treino" race="undead" experience="0" speed="0" manacost="0">
+	<health now="1000000" max="1000000" />
+	<look typeex="5787" corpse="0" />
+	<targetchange interval="4000" chance="0" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="0" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="0" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="100" />
+		<flag runonhealth="0" />
+	</flags>
+	<defenses armor="0" defense="0">
+		<defense name="healing" interval="2000" chance="100" min="1000000" max="1000000" />
+	</defenses>
+</monster>

@@ -70,6 +70,34 @@ Se trocar a senha, mude em `docker-compose.yml` e `server/config.lua`. A troca s
 | Itens | `server/data/items/items.xml` |
 | Lista de servidores do client | `client/init.lua` (`Servers`) |
 | Interface do client | `client/modules/`, `client/data/` |
+| Domador (criaturas, golpes, esferas, itens) | `server/data/scripts/lib/tamer_data.lua` |
+
+## Domador (criaturas capturáveis)
+
+Monstros do jogo podem ser capturados, treinados e evoluídos. Cada criatura tem nível e experiência,
+IV (0–31) e EV (até 252 por atributo, 510 no total), natureza (+10% / −10%), uma habilidade passiva,
+até 4 golpes aprendidos por nível e evoluções por nível ou por pedra. A força vem do próprio monstro:
+no nível 50, com IV médio e sem EV, a criatura domada tem a força do monstro selvagem.
+
+- **Capturar**: derrote a criatura e use uma esfera vazia no corpo dela (até 2 minutos depois; o corpo
+  conta como vida mínima). Também dá para usar na criatura viva e enfraquecida. Olhar o monstro ou o
+  corpo mostra a chance.
+- **Soltar / recolher**: use a esfera cheia.
+- **Golpes**: `!m1` … `!m4` (dá para pôr em hotkey). Golpe vai no alvo atual.
+- **Comandos**: `!voltar`, `!apelido <nome>`, `!criaturas`.
+- **Curandeira Lia**: cura todas as criaturas e vende esferas. Coloque com `/s Curandeira Lia` ou pelo
+  editor de mapa.
+
+| Item | ID | Efeito |
+|---|---|---|
+| Esfera Simples / Superior / Suprema / Absoluta | 2143 / 2144 / 5022 / 12410 | captura (×1 / ×1,5 / ×2 / garantida) |
+| Tônico de Cura / Essência Revigorante | 4839 / 5885 | cura 50% / reanima desmaiada |
+| Cristal da Experiência | 7281 | +1 nível |
+| Pós (vitaminas) | 6550, 6547, 6551, 6548, 6549, 4849 | +10 EV em PV, Atq, Def, AtE, DfE, Vel |
+| Cristal do Foco / Equilíbrio / Poder | 9941 / 9942 / 9980 | evolução por pedra |
+
+Os itens são do Tibia (os nomes deles continuam no `items.xml`); trocar IDs e preços é só no
+`tamer_data.lua`. A lógica fica em `server/data/scripts/lib/tamer.lua`.
 
 ## Liberar para outras pessoas
 

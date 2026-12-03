@@ -62,6 +62,7 @@
 	<monster name="Bog Raider" file="monsters/bog_raider.xml" />
 	<monster name="Bone Beast" file="monsters/bonebeast.xml" />
 	<monster name="Bonebeast" file="monsters/bonebeast.xml" />
+	<monster name="Boneco de Treino" file="monsters/boneco_de_treino.xml" />
 	<monster name="Bonelord" file="monsters/bonelord.xml" />
 	<monster name="Bones" file="monsters/bones.xml" />
 	<monster name="Boogey" file="monsters/boogey.xml" />
@@ -300,7 +301,7 @@
 	<monster name="Hairman The Huge" file="monsters/hairman_the_huge.xml" />
 	<monster name="Hand of Cursed Fate" file="monsters/hand_of_cursed_fate.xml" />
 	<monster name="Haunted Treeling" file="monsters/haunted_treeling.xml" />
-	<monster name="Haunter" file="monsters/haunter.xml" />
+	<monster name="Tibia Haunter" file="monsters/haunter.xml" />
 	<monster name="Hell Hole" file="monsters/hell_hole.xml" />
 	<monster name="Hellfire Fighter" file="monsters/hellfire_fighter.xml" />
 	<monster name="Hellgorak" file="monsters/hellgorak.xml" />
@@ -741,4 +742,162 @@
 	<monster name="Zugurosh" file="monsters/zugurosh.xml" />
 	<monster name="Zulazza the Corruptor" file="monsters/zulazza_the_corruptor.xml" />
 	<monster name="Zushuka" file="monsters/zushuka.xml" />
+	<!-- pokemon (gerado) -->
+	<monster name="Bulbasaur" file="pokemon/bulbasaur.xml" />
+	<monster name="Ivysaur" file="pokemon/ivysaur.xml" />
+	<monster name="Venusaur" file="pokemon/venusaur.xml" />
+	<monster name="Charmander" file="pokemon/charmander.xml" />
+	<monster name="Charmeleon" file="pokemon/charmeleon.xml" />
+	<monster name="Charizard" file="pokemon/charizard.xml" />
+	<monster name="Squirtle" file="pokemon/squirtle.xml" />
+	<monster name="Wartortle" file="pokemon/wartortle.xml" />
+	<monster name="Blastoise" file="pokemon/blastoise.xml" />
+	<monster name="Caterpie" file="pokemon/caterpie.xml" />
+	<monster name="Metapod" file="pokemon/metapod.xml" />
+	<monster name="Butterfree" file="pokemon/butterfree.xml" />
+	<monster name="Weedle" file="pokemon/weedle.xml" />
+	<monster name="Kakuna" file="pokemon/kakuna.xml" />
+	<monster name="Beedrill" file="pokemon/beedrill.xml" />
+	<monster name="Pidgey" file="pokemon/pidgey.xml" />
+	<monster name="Pidgeotto" file="pokemon/pidgeotto.xml" />
+	<monster name="Pidgeot" file="pokemon/pidgeot.xml" />
+	<monster name="Rattata" file="pokemon/rattata.xml" />
+	<monster name="Raticate" file="pokemon/raticate.xml" />
+	<monster name="Spearow" file="pokemon/spearow.xml" />
+	<monster name="Fearow" file="pokemon/fearow.xml" />
+	<monster name="Ekans" file="pokemon/ekans.xml" />
+	<monster name="Arbok" file="pokemon/arbok.xml" />
+	<monster name="Pikachu" file="pokemon/pikachu.xml" />
+	<monster name="Raichu" file="pokemon/raichu.xml" />
+	<monster name="Sandshrew" file="pokemon/sandshrew.xml" />
+	<monster name="Sandslash" file="pokemon/sandslash.xml" />
+	<monster name="Nidoran F" file="pokemon/nidoran_f.xml" />
+	<monster name="Nidorina" file="pokemon/nidorina.xml" />
+	<monster name="Nidoqueen" file="pokemon/nidoqueen.xml" />
+	<monster name="Nidoran M" file="pokemon/nidoran_m.xml" />
+	<monster name="Nidorino" file="pokemon/nidorino.xml" />
+	<monster name="Nidoking" file="pokemon/nidoking.xml" />
+	<monster name="Clefairy" file="pokemon/clefairy.xml" />
+	<monster name="Clefable" file="pokemon/clefable.xml" />
+	<monster name="Vulpix" file="pokemon/vulpix.xml" />
+	<monster name="Ninetales" file="pokemon/ninetales.xml" />
+	<monster name="Jigglypuff" file="pokemon/jigglypuff.xml" />
+	<monster name="Wigglytuff" file="pokemon/wigglytuff.xml" />
+	<monster name="Zubat" file="pokemon/zubat.xml" />
+	<monster name="Golbat" file="pokemon/golbat.xml" />
+	<monster name="Oddish" file="pokemon/oddish.xml" />
+	<monster name="Gloom" file="pokemon/gloom.xml" />
+	<monster name="Vileplume" file="pokemon/vileplume.xml" />
+	<monster name="Paras" file="pokemon/paras.xml" />
+	<monster name="Parasect" file="pokemon/parasect.xml" />
+	<monster name="Venonat" file="pokemon/venonat.xml" />
+	<monster name="Venomoth" file="pokemon/venomoth.xml" />
+	<monster name="Diglett" file="pokemon/diglett.xml" />
+	<monster name="Dugtrio" file="pokemon/dugtrio.xml" />
+	<monster name="Meowth" file="pokemon/meowth.xml" />
+	<monster name="Persian" file="pokemon/persian.xml" />
+	<monster name="Psyduck" file="pokemon/psyduck.xml" />
+	<monster name="Golduck" file="pokemon/golduck.xml" />
+	<monster name="Mankey" file="pokemon/mankey.xml" />
+	<monster name="Primeape" file="pokemon/primeape.xml" />
+	<monster name="Growlithe" file="pokemon/growlithe.xml" />
+	<monster name="Arcanine" file="pokemon/arcanine.xml" />
+	<monster name="Poliwag" file="pokemon/poliwag.xml" />
+	<monster name="Poliwhirl" file="pokemon/poliwhirl.xml" />
+	<monster name="Poliwrath" file="pokemon/poliwrath.xml" />
+	<monster name="Abra" file="pokemon/abra.xml" />
+	<monster name="Kadabra" file="pokemon/kadabra.xml" />
+	<monster name="Alakazam" file="pokemon/alakazam.xml" />
+	<monster name="Machop" file="pokemon/machop.xml" />
+	<monster name="Machoke" file="pokemon/machoke.xml" />
+	<monster name="Machamp" file="pokemon/machamp.xml" />
+	<monster name="Bellsprout" file="pokemon/bellsprout.xml" />
+	<monster name="Weepinbell" file="pokemon/weepinbell.xml" />
+	<monster name="Victreebel" file="pokemon/victreebel.xml" />
+	<monster name="Tentacool" file="pokemon/tentacool.xml" />
+	<monster name="Tentacruel" file="pokemon/tentacruel.xml" />
+	<monster name="Geodude" file="pokemon/geodude.xml" />
+	<monster name="Graveler" file="pokemon/graveler.xml" />
+	<monster name="Golem" file="pokemon/golem.xml" />
+	<monster name="Ponyta" file="pokemon/ponyta.xml" />
+	<monster name="Rapidash" file="pokemon/rapidash.xml" />
+	<monster name="Slowpoke" file="pokemon/slowpoke.xml" />
+	<monster name="Slowbro" file="pokemon/slowbro.xml" />
+	<monster name="Magnemite" file="pokemon/magnemite.xml" />
+	<monster name="Magneton" file="pokemon/magneton.xml" />
+	<monster name="Farfetch'd" file="pokemon/farfetchd.xml" />
+	<monster name="Doduo" file="pokemon/doduo.xml" />
+	<monster name="Dodrio" file="pokemon/dodrio.xml" />
+	<monster name="Seel" file="pokemon/seel.xml" />
+	<monster name="Dewgong" file="pokemon/dewgong.xml" />
+	<monster name="Grimer" file="pokemon/grimer.xml" />
+	<monster name="Muk" file="pokemon/muk.xml" />
+	<monster name="Shellder" file="pokemon/shellder.xml" />
+	<monster name="Cloyster" file="pokemon/cloyster.xml" />
+	<monster name="Gastly" file="pokemon/gastly.xml" />
+	<monster name="Haunter" file="pokemon/haunter.xml" />
+	<monster name="Gengar" file="pokemon/gengar.xml" />
+	<monster name="Onix" file="pokemon/onix.xml" />
+	<monster name="Drowzee" file="pokemon/drowzee.xml" />
+	<monster name="Hypno" file="pokemon/hypno.xml" />
+	<monster name="Krabby" file="pokemon/krabby.xml" />
+	<monster name="Kingler" file="pokemon/kingler.xml" />
+	<monster name="Voltorb" file="pokemon/voltorb.xml" />
+	<monster name="Electrode" file="pokemon/electrode.xml" />
+	<monster name="Exeggcute" file="pokemon/exeggcute.xml" />
+	<monster name="Exeggutor" file="pokemon/exeggutor.xml" />
+	<monster name="Cubone" file="pokemon/cubone.xml" />
+	<monster name="Marowak" file="pokemon/marowak.xml" />
+	<monster name="Hitmonlee" file="pokemon/hitmonlee.xml" />
+	<monster name="Hitmonchan" file="pokemon/hitmonchan.xml" />
+	<monster name="Lickitung" file="pokemon/lickitung.xml" />
+	<monster name="Koffing" file="pokemon/koffing.xml" />
+	<monster name="Weezing" file="pokemon/weezing.xml" />
+	<monster name="Rhyhorn" file="pokemon/rhyhorn.xml" />
+	<monster name="Rhydon" file="pokemon/rhydon.xml" />
+	<monster name="Chansey" file="pokemon/chansey.xml" />
+	<monster name="Tangela" file="pokemon/tangela.xml" />
+	<monster name="Kangaskhan" file="pokemon/kangaskhan.xml" />
+	<monster name="Horsea" file="pokemon/horsea.xml" />
+	<monster name="Seadra" file="pokemon/seadra.xml" />
+	<monster name="Goldeen" file="pokemon/goldeen.xml" />
+	<monster name="Seaking" file="pokemon/seaking.xml" />
+	<monster name="Staryu" file="pokemon/staryu.xml" />
+	<monster name="Starmie" file="pokemon/starmie.xml" />
+	<monster name="Mr. Mime" file="pokemon/mr_mime.xml" />
+	<monster name="Scyther" file="pokemon/scyther.xml" />
+	<monster name="Jynx" file="pokemon/jynx.xml" />
+	<monster name="Electabuzz" file="pokemon/electabuzz.xml" />
+	<monster name="Magmar" file="pokemon/magmar.xml" />
+	<monster name="Pinsir" file="pokemon/pinsir.xml" />
+	<monster name="Tauros" file="pokemon/tauros.xml" />
+	<monster name="Magikarp" file="pokemon/magikarp.xml" />
+	<monster name="Gyarados" file="pokemon/gyarados.xml" />
+	<monster name="Lapras" file="pokemon/lapras.xml" />
+	<monster name="Ditto" file="pokemon/ditto.xml" />
+	<monster name="Eevee" file="pokemon/eevee.xml" />
+	<monster name="Vaporeon" file="pokemon/vaporeon.xml" />
+	<monster name="Jolteon" file="pokemon/jolteon.xml" />
+	<monster name="Flareon" file="pokemon/flareon.xml" />
+	<monster name="Porygon" file="pokemon/porygon.xml" />
+	<monster name="Omanyte" file="pokemon/omanyte.xml" />
+	<monster name="Omastar" file="pokemon/omastar.xml" />
+	<monster name="Kabuto" file="pokemon/kabuto.xml" />
+	<monster name="Kabutops" file="pokemon/kabutops.xml" />
+	<monster name="Aerodactyl" file="pokemon/aerodactyl.xml" />
+	<monster name="Snorlax" file="pokemon/snorlax.xml" />
+	<monster name="Articuno" file="pokemon/articuno.xml" />
+	<monster name="Zapdos" file="pokemon/zapdos.xml" />
+	<monster name="Moltres" file="pokemon/moltres.xml" />
+	<monster name="Dratini" file="pokemon/dratini.xml" />
+	<monster name="Dragonair" file="pokemon/dragonair.xml" />
+	<monster name="Dragonite" file="pokemon/dragonite.xml" />
+	<monster name="Mewtwo" file="pokemon/mewtwo.xml" />
+	<monster name="Mew" file="pokemon/mew.xml" />
+	<monster name="Lugia" file="pokemon/lugia.xml" />
+	<monster name="Ho-Oh" file="pokemon/ho_oh.xml" />
+	<monster name="Celebi" file="pokemon/celebi.xml" />
+	<monster name="Rayquaza" file="pokemon/rayquaza.xml" />
+	<monster name="Jirachi" file="pokemon/jirachi.xml" />
+	<!-- /pokemon (gerado) -->
 </monsters>

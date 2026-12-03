@@ -1070,6 +1070,9 @@ class LuaScriptInterface
 
 		static int luaMonsterIsWalkingToSpawn(lua_State* L);
 		static int luaMonsterWalkToSpawn(lua_State* L);
+		static int luaMonsterIsHoldingPosition(lua_State* L);
+		static int luaMonsterSetHoldPosition(lua_State* L);
+		static int luaMonsterWalkTo(lua_State* L);
 
 		// Npc
 		static int luaNpcCreate(lua_State* L);

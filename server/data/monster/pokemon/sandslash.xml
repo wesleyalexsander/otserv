@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#28 Sandslash); aparência: Scarab -->
+<monster name="Sandslash" nameDescription="a Sandslash" race="blood" experience="316" speed="165">
+	<health now="765" max="765" />
+	<look type="83" corpse="6024" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-72" />
+		<attack name="earth" interval="2000" chance="15" range="6" target="1" min="-27" max="-54">
+			<attribute key="shootEffect" value="smallearth" />
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+	</attacks>
+	<defenses armor="18" defense="18" />
+</monster>

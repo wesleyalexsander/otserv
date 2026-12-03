@@ -1,0 +1,519 @@
+-- Domador: criaturas capturaveis com nivel, IV/EV, natureza, habilidade, golpes e evolucao.
+-- Este arquivo so tem dados (o que da para balancear sem mexer na logica); a logica fica em tamer.lua.
+--
+-- Escala de forca: a criatura domada usa o proprio monstro do Tibia como base (vida, ataques do XML,
+-- armadura e elementos). Os atributos calculados (nivel, IV, EV e natureza) viram um multiplicador
+-- sobre essa base: uma criatura no nivel de referencia (refLevel), com IV medio, sem EV e natureza
+-- neutra, tem a mesma forca do monstro selvagem. Abaixo disso e mais fraca, acima e mais forte.
+
+TAMER = {
+	opcode = 211, -- extended opcode do modulo game_tamer do client
+
+	maxLevel = 100,
+	refLevel = 50,
+	expRate = 1.0, -- multiplica a experiencia do monstro morto
+	-- experiencia total para chegar ao nivel n: floor(expCurve * n^3)
+	expCurve = 0.8,
+
+	maxIv = 31,
+	maxEv = 252, -- por atributo
+	maxEvTotal = 510,
+
+	shinyChance = 1 / 500, -- criatura rara (brilhante): so visual, como manda a tradicao
+	captureRange = 6,
+	corpseTime = 120, -- segundos em que o corpo do monstro derrotado ainda pode ser capturado
+	moveGlobalCooldown = 1000, -- ms entre dois golpes quaisquer
+	combatInterval = 500, -- ms do ciclo que manda a criatura atacar e solta os golpes automaticos
+	followSpeedBonus = 20, -- fora de combate a criatura anda na velocidade do jogador + isto
+	followTeleportDistance = 7, -- mais longe que isso (ou em outro andar), aparece do lado do jogador
+	holdMaxDistance = 20, -- parada (Stop/ordem): mais longe que isso do jogador, volta para o lado dele
+	orderRange = 10, -- distancia maxima do jogador ate o quadro de uma ordem
+	autoHealBelow = 50, -- golpe automatico de cura so com a vida abaixo desta %
+	autoStorage = 45100, -- storage do jogador: golpes automaticos ligados (1) ou nao
+	maxMoves = 4,
+
+	-- cura dentro da esfera: % da vida maxima por minuto guardada (nao revive desmaiada)
+	ballRegenPerMinute = 2,
+	thinkInterval = 2000, -- ms do ciclo que salva a vida, aplica regeneracao e confere a esfera
+	regenAbilityPercent = 3, -- habilidade Regeneracao: % da vida a cada ciclo
+
+	-- esferas vazias (empilhaveis); ao capturar, viram a esfera cheia (nao empilhavel)
+	balls = {
+		[2143] = { id = "simples", name = "Esfera Simples", bonus = 1, filled = 12508, effect = CONST_ANI_SMALLHOLY },
+		[2144] = { id = "superior", name = "Esfera Superior", bonus = 1.5, filled = 2178, effect = CONST_ANI_ENERGYBALL },
+		[5022] = { id = "suprema", name = "Esfera Suprema", bonus = 2, filled = 2192, effect = CONST_ANI_REDSTAR },
+		[12410] = { id = "absoluta", name = "Esfera Absoluta", bonus = 0, guaranteed = true, filled = 2176, effect = CONST_ANI_GREENSTAR },
+	},
+
+	-- itens usados na esfera cheia ou na criatura que esta fora
+	items = {
+		[4839] = { kind = "heal", percent = 50, name = "Tonico de Cura" },
+		[5885] = { kind = "revive", percent = 50, name = "Essencia Revigorante" },
+		[7281] = { kind = "level", name = "Cristal da Experiencia" },
+		-- vitaminas: +10 EV no atributo (respeita os limites de EV)
+		[6550] = { kind = "vitamin", stat = "hp", amount = 10, name = "Po Vital" },
+		[6547] = { kind = "vitamin", stat = "atk", amount = 10, name = "Po da Forca" },
+		[6551] = { kind = "vitamin", stat = "def", amount = 10, name = "Po da Resistencia" },
+		[6548] = { kind = "vitamin", stat = "spatk", amount = 10, name = "Po Arcano" },
+		[6549] = { kind = "vitamin", stat = "spdef", amount = 10, name = "Po da Mente" },
+		[4849] = { kind = "vitamin", stat = "speed", amount = 10, name = "Po do Vento" },
+		-- pedras de evolucao (a especie diz qual pedra usa)
+		[9941] = { kind = "stone", name = "Cristal do Foco" },
+		[9942] = { kind = "stone", name = "Cristal do Equilibrio" },
+		[9980] = { kind = "stone", name = "Cristal do Poder" },
+	},
+
+	-- precos de quem vende esferas e itens (NPC Curandeira Lia)
+	shop = {
+		{ id = 2143, price = 100 },
+		{ id = 2144, price = 400 },
+		{ id = 5022, price = 1200 },
+		{ id = 4839, price = 150 },
+		{ id = 5885, price = 600 },
+	},
+}
+
+TAMER_STATS = { "hp", "atk", "def", "spatk", "spdef", "speed" }
+TAMER_STAT_NAMES = {
+	hp = "PV", atk = "Ataque", def = "Defesa", spatk = "At. Especial", spdef = "Def. Especial", speed = "Velocidade",
+}
+
+-- tipos: cada um e um tipo de dano do Tibia (a resistencia do alvo vem do XML do monstro)
+TAMER_TYPES = {
+	normal = { name = "Normal", combat = COMBAT_PHYSICALDAMAGE, color = "#c8c4b8" },
+	fogo = { name = "Fogo", combat = COMBAT_FIREDAMAGE, color = "#ff7a3d" },
+	gelo = { name = "Gelo", combat = COMBAT_ICEDAMAGE, color = "#7fd8ff" },
+	energia = { name = "Energia", combat = COMBAT_ENERGYDAMAGE, color = "#c58bff" },
+	terra = { name = "Terra", combat = COMBAT_EARTHDAMAGE, color = "#7dcc55" },
+	sagrado = { name = "Sagrado", combat = COMBAT_HOLYDAMAGE, color = "#ffe07a" },
+	trevas = { name = "Trevas", combat = COMBAT_DEATHDAMAGE, color = "#9c7bb8" },
+}
+
+-- natureza: +10% em um atributo e -10% em outro (iguais = neutra)
+TAMER_NATURES = {
+	{ name = "Equilibrada" },
+	{ name = "Impulsiva", up = "atk", down = "def" },
+	{ name = "Bruta", up = "atk", down = "spatk" },
+	{ name = "Imprudente", up = "atk", down = "spdef" },
+	{ name = "Destemida", up = "atk", down = "speed" },
+	{ name = "Paciente", up = "def", down = "atk" },
+	{ name = "Neutra" },
+	{ name = "Firme", up = "def", down = "spatk" },
+	{ name = "Despreocupada", up = "def", down = "spdef" },
+	{ name = "Sossegada", up = "def", down = "speed" },
+	{ name = "Estudiosa", up = "spatk", down = "atk" },
+	{ name = "Sonhadora", up = "spatk", down = "def" },
+	{ name = "Tranquila" },
+	{ name = "Excentrica", up = "spatk", down = "spdef" },
+	{ name = "Meticulosa", up = "spatk", down = "speed" },
+	{ name = "Serena", up = "spdef", down = "atk" },
+	{ name = "Delicada", up = "spdef", down = "def" },
+	{ name = "Prudente", up = "spdef", down = "spatk" },
+	{ name = "Comum" },
+	{ name = "Orgulhosa", up = "spdef", down = "speed" },
+	{ name = "Agil", up = "speed", down = "atk" },
+	{ name = "Afobada", up = "speed", down = "def" },
+	{ name = "Animada", up = "speed", down = "spatk" },
+	{ name = "Inquieta", up = "speed", down = "spdef" },
+	{ name = "Estavel" },
+}
+
+-- habilidades passivas (o efeito de cada uma esta em tamer.lua, procurando pelo id)
+TAMER_ABILITIES = {
+	couro_grosso = { name = "Couro Grosso", description = "Recebe 25% menos dano físico." },
+	carapaca = { name = "Carapaça", description = "Recebe 15% menos dano de todos os tipos." },
+	corpo_igneo = { name = "Corpo Ígneo", description = "Dano de fogo recebido cura metade do valor." },
+	corpo_gelido = { name = "Corpo Gélido", description = "Dano de gelo recebido cura metade do valor." },
+	condutor = { name = "Condutor", description = "Dano de energia recebido cura metade do valor." },
+	raizes = { name = "Raízes", description = "Dano de terra recebido cura metade do valor." },
+	aura_sagrada = { name = "Aura Sagrada", description = "Recebe 40% menos dano de trevas." },
+	regeneracao = { name = "Regeneração", description = "Recupera vida aos poucos durante a batalha." },
+	sanguessuga = { name = "Sanguessuga", description = "Cura 15% do dano que causa." },
+	furia = { name = "Fúria", description = "Causa 30% mais dano com menos de 35% de vida." },
+	ferocidade = { name = "Ferocidade", description = "Causa 10% mais dano." },
+	pes_ligeiros = { name = "Pés Ligeiros", description = "Anda 20% mais rápido." },
+	olho_critico = { name = "Olho Crítico", description = "12% de chance de causar 50% a mais de dano." },
+	esquiva = { name = "Esquiva", description = "10% de chance de desviar de um ataque." },
+	espinhos = { name = "Espinhos", description = "Devolve 20% do dano corpo a corpo recebido." },
+	toxina = { name = "Toxina", description = "Ataques têm 20% de chance de envenenar." },
+}
+
+-- golpes: power = % do dano base da especie (100 = um ataque normal da especie)
+--   icon: magia do Tibia cujo icone aparece na barra de golpes do client (modules/gamelib/spells.lua)
+--   type: tipo do dano; range: distancia maxima; cooldown em ms
+--   area: raio em volta da criatura (sem area = so o alvo)
+--   shoot: efeito de distancia ate o alvo; effect: efeito no alvo
+--   heal: % da vida maxima (golpe de cura); drain: % do dano que vira cura
+--   condition: { type = "poison"|"burn"|"slow", chance = %, power = % do dano base, ticks }
+--   buff: { stat = "def"|"dmg", value = multiplicador, duration = ms }
+TAMER_MOVES = {
+	investida = { name = "Investida", icon = "Brutal Strike", type = "normal", power = 60, range = 1, cooldown = 4000, effect = CONST_ME_HITAREA },
+	mordida = { name = "Mordida", icon = "Physical Strike", type = "normal", power = 85, range = 1, cooldown = 6000, effect = CONST_ME_DRAWBLOOD },
+	garra_feroz = { name = "Garra Feroz", icon = "Front Sweep", type = "normal", power = 120, range = 1, cooldown = 9000, effect = CONST_ME_DRAWBLOOD },
+	pedrada = { name = "Pedrada", icon = "Whirlwind Throw", type = "normal", power = 80, range = 5, cooldown = 6000, shoot = CONST_ANI_LARGEROCK, effect = CONST_ME_HITAREA },
+	pancada_sismica = { name = "Pancada Sísmica", icon = "Groundshaker", type = "normal", power = 90, area = 1, cooldown = 12000, effect = CONST_ME_GROUNDSHAKER },
+	furia_selvagem = { name = "Fúria Selvagem", icon = "Fierce Berserk", type = "normal", power = 170, range = 1, cooldown = 20000, effect = CONST_ME_EXPLOSIONAREA },
+
+	brasa = { name = "Brasa", icon = "Flame Strike", type = "fogo", power = 70, range = 4, cooldown = 5000, shoot = CONST_ANI_FIRE, effect = CONST_ME_FIREAREA,
+		condition = { type = "burn", chance = 20, power = 10, ticks = 5 } },
+	sopro_de_fogo = { name = "Sopro de Fogo", icon = "Fire Wave", type = "fogo", power = 130, range = 5, cooldown = 12000, shoot = CONST_ANI_FIRE, effect = CONST_ME_FIREATTACK },
+	erupcao = { name = "Erupção", icon = "Hells Core", type = "fogo", power = 150, area = 2, cooldown = 20000, effect = CONST_ME_FIREAREA },
+
+	estilhaco_de_gelo = { name = "Estilhaço de Gelo", icon = "Ice Strike", type = "gelo", power = 70, range = 4, cooldown = 5000, shoot = CONST_ANI_SMALLICE, effect = CONST_ME_ICEATTACK },
+	sopro_glacial = { name = "Sopro Glacial", icon = "Ice Wave", type = "gelo", power = 125, range = 5, cooldown = 12000, shoot = CONST_ANI_ICE, effect = CONST_ME_GIANTICE,
+		condition = { type = "slow", chance = 30, ticks = 4 } },
+	nevasca = { name = "Nevasca", icon = "Eternal Winter", type = "gelo", power = 140, area = 2, cooldown = 18000, effect = CONST_ME_ICETORNADO },
+
+	faisca = { name = "Faísca", icon = "Energy Strike", type = "energia", power = 70, range = 4, cooldown = 5000, shoot = CONST_ANI_ENERGY, effect = CONST_ME_ENERGYHIT },
+	trovao = { name = "Trovão", icon = "Lightning", type = "energia", power = 140, range = 5, cooldown = 14000, shoot = CONST_ANI_ENERGYBALL, effect = CONST_ME_BIGCLOUDS },
+	tempestade = { name = "Tempestade", icon = "Rage of the Skies", type = "energia", power = 145, area = 2, cooldown = 20000, effect = CONST_ME_ENERGYAREA },
+
+	ferroada = { name = "Ferroada Venenosa", icon = "Envenom", type = "terra", power = 55, range = 3, cooldown = 5000, shoot = CONST_ANI_POISON, effect = CONST_ME_HITBYPOISON,
+		condition = { type = "poison", chance = 50, power = 8, ticks = 8 } },
+	teia = { name = "Teia", icon = "Paralyze", type = "terra", power = 30, range = 4, cooldown = 15000, shoot = CONST_ANI_SMALLEARTH, effect = CONST_ME_POFF,
+		condition = { type = "slow", chance = 100, ticks = 6 } },
+	pedra_afiada = { name = "Pedra Afiada", icon = "Terra Strike", type = "terra", power = 115, range = 4, cooldown = 10000, shoot = CONST_ANI_SMALLSTONE, effect = CONST_ME_STONES },
+	terremoto = { name = "Terremoto", icon = "Wrath of Nature", type = "terra", power = 140, area = 2, cooldown = 18000, effect = CONST_ME_GROUNDSHAKER },
+
+	luz_sagrada = { name = "Luz Sagrada", icon = "Divine Missile", type = "sagrado", power = 90, range = 4, cooldown = 8000, shoot = CONST_ANI_SMALLHOLY, effect = CONST_ME_HOLYDAMAGE },
+	julgamento = { name = "Julgamento", icon = "Divine Caldera", type = "sagrado", power = 170, range = 5, cooldown = 20000, shoot = CONST_ANI_HOLY, effect = CONST_ME_HOLYAREA },
+
+	toque_sombrio = { name = "Toque Sombrio", icon = "Death Strike", type = "trevas", power = 70, range = 3, cooldown = 5000, shoot = CONST_ANI_DEATH, effect = CONST_ME_MORTAREA },
+	drenar_vida = { name = "Drenar Vida", icon = "Curse", type = "trevas", power = 90, range = 3, cooldown = 10000, shoot = CONST_ANI_SUDDENDEATH, effect = CONST_ME_MAGIC_RED, drain = 50 },
+	ceifar = { name = "Ceifar", icon = "Sudden Death", type = "trevas", power = 160, area = 2, cooldown = 20000, effect = CONST_ME_MORTAREA },
+
+	recuperar = { name = "Recuperar", icon = "Intense Healing", type = "normal", heal = 30, cooldown = 25000, effect = CONST_ME_MAGIC_GREEN },
+	endurecer = { name = "Endurecer", icon = "Protector", type = "normal", buff = { stat = "def", value = 0.6, duration = 6000 }, cooldown = 25000, effect = CONST_ME_BLOCKHIT },
+	concentracao = { name = "Concentração", icon = "Blood Rage", type = "normal", buff = { stat = "dmg", value = 1.4, duration = 6000 }, cooldown = 25000, effect = CONST_ME_MAGIC_BLUE },
+}
+
+-- especies: a chave e o nome do monstro no monsters.xml (minusculo)
+--   types: 1 ou 2 tipos (golpe do mesmo tipo da +20%)
+--   base: atributos base (escala 1-255; o formato importa: quem tem mais ataque cresce mais no ataque)
+--   catchRate: 3 (dificil) a 255 (facil); wildLevel: nivel sorteado na captura
+--   abilities: uma e sorteada na captura; evYield: EV que da para quem derrota
+--   moves: { nivel, golpe }; a criatura usa os ultimos 4 que aprendeu
+--   evolutions: { to = especie, level = n } ou { to = especie, item = id da pedra }
+--   damage: dano base dos golpes (sem isso: 12% da vida do monstro)
+TAMER_SPECIES = {
+	-- ratos
+	["rat"] = {
+		types = { "normal" }, base = { hp = 30, atk = 56, def = 35, spatk = 25, spdef = 35, speed = 72 },
+		catchRate = 255, wildLevel = { 2, 6 }, abilities = { "pes_ligeiros", "furia" }, evYield = { speed = 1 },
+		moves = { { 1, "investida" }, { 5, "mordida" }, { 10, "concentracao" } },
+		evolutions = { { to = "cave rat", level = 14 } },
+	},
+	["cave rat"] = {
+		types = { "normal" }, base = { hp = 55, atk = 81, def = 60, spatk = 50, spdef = 70, speed = 97 },
+		catchRate = 127, wildLevel = { 12, 18 }, abilities = { "pes_ligeiros", "furia" }, evYield = { speed = 2 },
+		moves = { { 1, "investida" }, { 5, "mordida" }, { 10, "concentracao" }, { 18, "garra_feroz" }, { 30, "furia_selvagem" } },
+	},
+
+	-- insetos do deserto
+	["larva"] = {
+		types = { "terra" }, base = { hp = 45, atk = 40, def = 55, spatk = 30, spdef = 40, speed = 35 },
+		catchRate = 255, wildLevel = { 3, 8 }, abilities = { "carapaca", "regeneracao" }, evYield = { def = 1 },
+		moves = { { 1, "investida" }, { 4, "teia" }, { 9, "ferroada" } },
+		evolutions = { { to = "scarab", level = 20 } },
+	},
+	["scarab"] = {
+		types = { "terra" }, base = { hp = 60, atk = 75, def = 90, spatk = 45, spdef = 60, speed = 50 },
+		catchRate = 120, wildLevel = { 18, 26 }, abilities = { "carapaca", "couro_grosso" }, evYield = { def = 2 },
+		moves = { { 1, "investida" }, { 4, "teia" }, { 9, "ferroada" }, { 20, "pedra_afiada" }, { 28, "endurecer" } },
+		evolutions = { { to = "ancient scarab", level = 42 } },
+	},
+	["ancient scarab"] = {
+		types = { "terra", "trevas" }, base = { hp = 80, atk = 100, def = 125, spatk = 70, spdef = 85, speed = 45 },
+		catchRate = 45, wildLevel = { 40, 50 }, abilities = { "carapaca", "couro_grosso" }, evYield = { def = 3 },
+		moves = { { 1, "ferroada" }, { 20, "pedra_afiada" }, { 28, "endurecer" }, { 42, "terremoto" }, { 55, "ceifar" } },
+	},
+
+	-- lobos
+	["wolf"] = {
+		types = { "normal" }, base = { hp = 40, atk = 60, def = 40, spatk = 30, spdef = 35, speed = 75 },
+		catchRate = 200, wildLevel = { 4, 9 }, abilities = { "pes_ligeiros", "ferocidade" }, evYield = { atk = 1 },
+		moves = { { 1, "investida" }, { 6, "mordida" } },
+		evolutions = { { to = "war wolf", level = 18 } },
+	},
+	["war wolf"] = {
+		types = { "normal" }, base = { hp = 65, atk = 90, def = 60, spatk = 40, spdef = 55, speed = 95 },
+		catchRate = 90, wildLevel = { 16, 24 }, abilities = { "pes_ligeiros", "ferocidade" }, evYield = { atk = 2 },
+		moves = { { 1, "investida" }, { 6, "mordida" }, { 18, "garra_feroz" }, { 26, "concentracao" } },
+		evolutions = { { to = "werewolf", level = 36 } },
+	},
+	["werewolf"] = {
+		types = { "normal", "trevas" }, base = { hp = 90, atk = 120, def = 80, spatk = 60, spdef = 70, speed = 100 },
+		catchRate = 45, wildLevel = { 34, 44 }, abilities = { "furia", "regeneracao" }, evYield = { atk = 3 },
+		moves = { { 1, "mordida" }, { 18, "garra_feroz" }, { 26, "concentracao" }, { 36, "drenar_vida" }, { 48, "furia_selvagem" } },
+	},
+	["winter wolf"] = {
+		types = { "gelo" }, base = { hp = 55, atk = 70, def = 50, spatk = 65, spdef = 55, speed = 90 },
+		catchRate = 150, wildLevel = { 8, 16 }, abilities = { "corpo_gelido", "pes_ligeiros" }, evYield = { speed = 1, spatk = 1 },
+		moves = { { 1, "mordida" }, { 8, "estilhaco_de_gelo" }, { 16, "sopro_glacial" }, { 30, "nevasca" } },
+	},
+
+	-- aranhas
+	["spider"] = {
+		types = { "terra" }, base = { hp = 35, atk = 50, def = 40, spatk = 40, spdef = 40, speed = 60 },
+		catchRate = 255, wildLevel = { 2, 6 }, abilities = { "toxina", "esquiva" }, evYield = { speed = 1 },
+		moves = { { 1, "investida" }, { 4, "teia" } },
+		evolutions = { { to = "poison spider", level = 12 } },
+	},
+	["poison spider"] = {
+		types = { "terra" }, base = { hp = 50, atk = 65, def = 50, spatk = 60, spdef = 50, speed = 70 },
+		catchRate = 190, wildLevel = { 10, 16 }, abilities = { "toxina", "esquiva" }, evYield = { spatk = 1 },
+		moves = { { 1, "investida" }, { 4, "teia" }, { 12, "ferroada" } },
+		evolutions = { { to = "giant spider", level = 36 } },
+	},
+	["giant spider"] = {
+		types = { "terra" }, base = { hp = 90, atk = 105, def = 85, spatk = 90, spdef = 75, speed = 80 },
+		catchRate = 40, wildLevel = { 34, 46 }, abilities = { "toxina", "couro_grosso" }, evYield = { atk = 1, spatk = 2 },
+		moves = { { 4, "teia" }, { 12, "ferroada" }, { 36, "pedra_afiada" }, { 44, "terremoto" }, { 52, "garra_feroz" } },
+	},
+
+	-- serpentes
+	["snake"] = {
+		types = { "terra" }, base = { hp = 35, atk = 55, def = 40, spatk = 45, spdef = 45, speed = 55 },
+		catchRate = 255, wildLevel = { 2, 7 }, abilities = { "toxina", "esquiva" }, evYield = { atk = 1 },
+		moves = { { 1, "mordida" }, { 6, "ferroada" } },
+		evolutions = { { to = "cobra", level = 22 } },
+	},
+	["cobra"] = {
+		types = { "terra" }, base = { hp = 60, atk = 85, def = 60, spatk = 75, spdef = 70, speed = 85 },
+		catchRate = 90, wildLevel = { 20, 28 }, abilities = { "toxina", "esquiva" }, evYield = { atk = 2 },
+		moves = { { 1, "mordida" }, { 6, "ferroada" }, { 22, "pedra_afiada" }, { 30, "concentracao" } },
+	},
+
+	-- dragoes
+	["dragon hatchling"] = {
+		types = { "fogo" }, base = { hp = 50, atk = 64, def = 50, spatk = 60, spdef = 50, speed = 50 },
+		catchRate = 60, wildLevel = { 8, 16 }, abilities = { "corpo_igneo", "furia" }, evYield = { spatk = 1 },
+		moves = { { 1, "investida" }, { 6, "brasa" }, { 14, "mordida" } },
+		evolutions = { { to = "dragon", level = 30 } },
+	},
+	["dragon"] = {
+		types = { "fogo" }, base = { hp = 80, atk = 95, def = 85, spatk = 100, spdef = 80, speed = 70 },
+		catchRate = 30, wildLevel = { 28, 40 }, abilities = { "corpo_igneo", "furia" }, evYield = { spatk = 2 },
+		moves = { { 6, "brasa" }, { 14, "mordida" }, { 30, "sopro_de_fogo" }, { 38, "garra_feroz" }, { 46, "erupcao" } },
+		evolutions = { { to = "dragon lord", item = 9980 } },
+	},
+	["dragon lord hatchling"] = {
+		types = { "fogo" }, base = { hp = 60, atk = 74, def = 60, spatk = 75, spdef = 60, speed = 60 },
+		catchRate = 45, wildLevel = { 14, 22 }, abilities = { "corpo_igneo", "ferocidade" }, evYield = { spatk = 1 },
+		moves = { { 1, "brasa" }, { 10, "mordida" }, { 20, "sopro_de_fogo" } },
+		evolutions = { { to = "dragon lord", level = 45 } },
+	},
+	["dragon lord"] = {
+		types = { "fogo" }, base = { hp = 95, atk = 115, def = 95, spatk = 130, spdef = 95, speed = 80 },
+		catchRate = 6, wildLevel = { 45, 60 }, abilities = { "corpo_igneo", "ferocidade" }, evYield = { spatk = 3 },
+		moves = { { 14, "mordida" }, { 30, "sopro_de_fogo" }, { 38, "garra_feroz" }, { 46, "erupcao" }, { 60, "concentracao" } },
+	},
+	["frost dragon hatchling"] = {
+		types = { "gelo" }, base = { hp = 55, atk = 60, def = 55, spatk = 65, spdef = 55, speed = 50 },
+		catchRate = 45, wildLevel = { 12, 20 }, abilities = { "corpo_gelido", "carapaca" }, evYield = { spatk = 1 },
+		moves = { { 1, "investida" }, { 6, "estilhaco_de_gelo" }, { 14, "mordida" } },
+		evolutions = { { to = "frost dragon", level = 35 } },
+	},
+	["frost dragon"] = {
+		types = { "gelo" }, base = { hp = 90, atk = 100, def = 90, spatk = 115, spdef = 90, speed = 70 },
+		catchRate = 15, wildLevel = { 35, 48 }, abilities = { "corpo_gelido", "carapaca" }, evYield = { spatk = 2, def = 1 },
+		moves = { { 6, "estilhaco_de_gelo" }, { 14, "mordida" }, { 35, "sopro_glacial" }, { 42, "nevasca" }, { 50, "garra_feroz" } },
+	},
+
+	-- elementais
+	["fire elemental"] = {
+		types = { "fogo" }, base = { hp = 45, atk = 50, def = 45, spatk = 80, spdef = 55, speed = 65 },
+		catchRate = 120, wildLevel = { 12, 20 }, abilities = { "corpo_igneo" }, evYield = { spatk = 1 },
+		moves = { { 1, "brasa" }, { 15, "sopro_de_fogo" } },
+		evolutions = { { to = "blazing fire elemental", level = 30 } },
+	},
+	["blazing fire elemental"] = {
+		types = { "fogo" }, base = { hp = 65, atk = 65, def = 60, spatk = 105, spdef = 70, speed = 75 },
+		catchRate = 60, wildLevel = { 28, 38 }, abilities = { "corpo_igneo", "furia" }, evYield = { spatk = 2 },
+		moves = { { 1, "brasa" }, { 15, "sopro_de_fogo" }, { 30, "erupcao" } },
+		evolutions = { { to = "massive fire elemental", level = 50 } },
+	},
+	["massive fire elemental"] = {
+		types = { "fogo" }, base = { hp = 90, atk = 80, def = 80, spatk = 130, spdef = 90, speed = 70 },
+		catchRate = 25, wildLevel = { 48, 60 }, abilities = { "corpo_igneo", "furia" }, evYield = { spatk = 3 },
+		moves = { { 1, "brasa" }, { 15, "sopro_de_fogo" }, { 30, "erupcao" }, { 50, "concentracao" } },
+	},
+	["energy elemental"] = {
+		types = { "energia" }, base = { hp = 50, atk = 50, def = 50, spatk = 90, spdef = 60, speed = 85 },
+		catchRate = 60, wildLevel = { 25, 35 }, abilities = { "condutor", "pes_ligeiros" }, evYield = { spatk = 1, speed = 1 },
+		moves = { { 1, "faisca" }, { 20, "trovao" }, { 30, "tempestade" } },
+		evolutions = { { to = "massive energy elemental", level = 45 } },
+	},
+	["massive energy elemental"] = {
+		types = { "energia" }, base = { hp = 80, atk = 70, def = 75, spatk = 125, spdef = 85, speed = 100 },
+		catchRate = 20, wildLevel = { 45, 58 }, abilities = { "condutor", "pes_ligeiros" }, evYield = { spatk = 2, speed = 1 },
+		moves = { { 1, "faisca" }, { 20, "trovao" }, { 30, "tempestade" }, { 45, "concentracao" } },
+	},
+	["earth elemental"] = {
+		types = { "terra" }, base = { hp = 70, atk = 75, def = 95, spatk = 55, spdef = 60, speed = 35 },
+		catchRate = 60, wildLevel = { 25, 35 }, abilities = { "raizes", "carapaca" }, evYield = { def = 2 },
+		moves = { { 1, "pedrada" }, { 20, "pedra_afiada" }, { 30, "terremoto" } },
+		evolutions = { { to = "massive earth elemental", level = 45 } },
+	},
+	["massive earth elemental"] = {
+		types = { "terra" }, base = { hp = 100, atk = 100, def = 130, spatk = 70, spdef = 80, speed = 35 },
+		catchRate = 20, wildLevel = { 45, 58 }, abilities = { "raizes", "carapaca" }, evYield = { def = 3 },
+		moves = { { 1, "pedrada" }, { 20, "pedra_afiada" }, { 30, "terremoto" }, { 45, "endurecer" } },
+	},
+	["water elemental"] = {
+		types = { "gelo", "terra" }, base = { hp = 65, atk = 55, def = 60, spatk = 80, spdef = 85, speed = 55 },
+		catchRate = 60, wildLevel = { 25, 35 }, abilities = { "corpo_gelido", "regeneracao" }, evYield = { spdef = 2 },
+		moves = { { 1, "estilhaco_de_gelo" }, { 10, "ferroada" }, { 25, "recuperar" }, { 32, "nevasca" } },
+		evolutions = { { to = "massive water elemental", level = 45 } },
+	},
+	["massive water elemental"] = {
+		types = { "gelo", "terra" }, base = { hp = 95, atk = 70, def = 85, spatk = 110, spdef = 115, speed = 60 },
+		catchRate = 20, wildLevel = { 45, 58 }, abilities = { "corpo_gelido", "regeneracao" }, evYield = { spdef = 3 },
+		moves = { { 10, "ferroada" }, { 25, "recuperar" }, { 32, "nevasca" }, { 45, "sopro_glacial" } },
+	},
+
+	-- mortos-vivos
+	["skeleton"] = {
+		types = { "trevas" }, base = { hp = 40, atk = 55, def = 50, spatk = 40, spdef = 35, speed = 40 },
+		catchRate = 220, wildLevel = { 4, 10 }, abilities = { "couro_grosso", "furia" }, evYield = { def = 1 },
+		moves = { { 1, "investida" }, { 7, "toque_sombrio" } },
+		evolutions = { { to = "ghoul", level = 20 } },
+	},
+	["ghoul"] = {
+		types = { "trevas" }, base = { hp = 65, atk = 75, def = 65, spatk = 60, spdef = 55, speed = 40 },
+		catchRate = 120, wildLevel = { 18, 26 }, abilities = { "sanguessuga", "couro_grosso" }, evYield = { hp = 2 },
+		moves = { { 1, "investida" }, { 7, "toque_sombrio" }, { 20, "drenar_vida" }, { 28, "mordida" } },
+		evolutions = { { to = "demon skeleton", item = 9941 } },
+	},
+	["demon skeleton"] = {
+		types = { "trevas" }, base = { hp = 85, atk = 100, def = 90, spatk = 85, spdef = 75, speed = 55 },
+		catchRate = 45, wildLevel = { 30, 40 }, abilities = { "sanguessuga", "couro_grosso" }, evYield = { atk = 2 },
+		moves = { { 7, "toque_sombrio" }, { 20, "drenar_vida" }, { 28, "mordida" }, { 36, "ceifar" } },
+	},
+	["ghost"] = {
+		types = { "trevas" }, base = { hp = 55, atk = 50, def = 45, spatk = 95, spdef = 85, speed = 80 },
+		catchRate = 60, wildLevel = { 20, 32 }, abilities = { "esquiva", "sanguessuga" }, evYield = { spatk = 2 },
+		moves = { { 1, "toque_sombrio" }, { 15, "drenar_vida" }, { 30, "ceifar" } },
+	},
+
+	-- ciclopes
+	["cyclops"] = {
+		types = { "normal" }, base = { hp = 85, atk = 90, def = 70, spatk = 40, spdef = 50, speed = 45 },
+		catchRate = 90, wildLevel = { 18, 26 }, abilities = { "couro_grosso", "furia" }, evYield = { hp = 2 },
+		moves = { { 1, "investida" }, { 8, "pedrada" }, { 18, "pancada_sismica" } },
+		evolutions = { { to = "cyclops drone", level = 28 } },
+	},
+	["cyclops drone"] = {
+		types = { "normal" }, base = { hp = 95, atk = 100, def = 80, spatk = 45, spdef = 55, speed = 50 },
+		catchRate = 60, wildLevel = { 26, 34 }, abilities = { "couro_grosso", "furia" }, evYield = { hp = 2, atk = 1 },
+		moves = { { 8, "pedrada" }, { 18, "pancada_sismica" }, { 28, "garra_feroz" } },
+		evolutions = { { to = "cyclops smith", level = 44 } },
+	},
+	["cyclops smith"] = {
+		types = { "normal" }, base = { hp = 105, atk = 120, def = 95, spatk = 50, spdef = 65, speed = 50 },
+		catchRate = 35, wildLevel = { 40, 50 }, abilities = { "couro_grosso", "ferocidade" }, evYield = { atk = 3 },
+		moves = { { 8, "pedrada" }, { 18, "pancada_sismica" }, { 28, "garra_feroz" }, { 44, "furia_selvagem" } },
+	},
+
+	-- orcs
+	["orc"] = {
+		types = { "normal" }, base = { hp = 45, atk = 60, def = 45, spatk = 30, spdef = 35, speed = 50 },
+		catchRate = 220, wildLevel = { 4, 10 }, abilities = { "ferocidade", "furia" }, evYield = { atk = 1 },
+		moves = { { 1, "investida" }, { 8, "pedrada" } },
+		evolutions = { { to = "orc warrior", level = 15 } },
+	},
+	["orc warrior"] = {
+		types = { "normal" }, base = { hp = 60, atk = 80, def = 60, spatk = 35, spdef = 45, speed = 55 },
+		catchRate = 150, wildLevel = { 13, 20 }, abilities = { "ferocidade", "furia" }, evYield = { atk = 2 },
+		moves = { { 1, "investida" }, { 8, "pedrada" }, { 15, "garra_feroz" } },
+		evolutions = { { to = "orc berserker", level = 30 } },
+	},
+	["orc berserker"] = {
+		types = { "normal" }, base = { hp = 75, atk = 110, def = 55, spatk = 35, spdef = 45, speed = 85 },
+		catchRate = 80, wildLevel = { 28, 36 }, abilities = { "furia", "ferocidade" }, evYield = { atk = 2, speed = 1 },
+		moves = { { 8, "pedrada" }, { 15, "garra_feroz" }, { 30, "concentracao" }, { 40, "furia_selvagem" } },
+	},
+
+	-- minotauros: evolucao com dois caminhos (nivel ou pedra)
+	["minotaur"] = {
+		types = { "normal" }, base = { hp = 60, atk = 75, def = 60, spatk = 40, spdef = 45, speed = 50 },
+		catchRate = 170, wildLevel = { 10, 16 }, abilities = { "couro_grosso", "ferocidade" }, evYield = { atk = 1 },
+		moves = { { 1, "investida" }, { 6, "pedrada" }, { 14, "mordida" } },
+		evolutions = { { to = "minotaur guard", level = 25 }, { to = "minotaur mage", item = 9941 } },
+	},
+	["minotaur guard"] = {
+		types = { "normal" }, base = { hp = 85, atk = 95, def = 95, spatk = 40, spdef = 60, speed = 45 },
+		catchRate = 90, wildLevel = { 23, 32 }, abilities = { "couro_grosso", "carapaca" }, evYield = { def = 2 },
+		moves = { { 6, "pedrada" }, { 14, "mordida" }, { 25, "endurecer" }, { 32, "pancada_sismica" } },
+	},
+	["minotaur mage"] = {
+		types = { "energia" }, base = { hp = 60, atk = 45, def = 55, spatk = 100, spdef = 80, speed = 60 },
+		catchRate = 90, wildLevel = { 23, 32 }, abilities = { "condutor", "esquiva" }, evYield = { spatk = 2 },
+		moves = { { 6, "faisca" }, { 18, "recuperar" }, { 25, "trovao" }, { 34, "tempestade" } },
+	},
+
+	-- animais
+	["bear"] = {
+		types = { "normal" }, base = { hp = 75, atk = 80, def = 60, spatk = 35, spdef = 50, speed = 50 },
+		catchRate = 160, wildLevel = { 8, 14 }, abilities = { "couro_grosso", "furia" }, evYield = { hp = 1, atk = 1 },
+		moves = { { 1, "investida" }, { 6, "mordida" }, { 14, "garra_feroz" } },
+		evolutions = { { to = "polar bear", item = 9942 } },
+	},
+	["polar bear"] = {
+		types = { "normal", "gelo" }, base = { hp = 95, atk = 95, def = 75, spatk = 55, spdef = 65, speed = 55 },
+		catchRate = 110, wildLevel = { 14, 22 }, abilities = { "couro_grosso", "corpo_gelido" }, evYield = { hp = 2 },
+		moves = { { 6, "mordida" }, { 14, "garra_feroz" }, { 20, "estilhaco_de_gelo" }, { 30, "nevasca" } },
+	},
+	["tortoise"] = {
+		types = { "terra" }, base = { hp = 60, atk = 45, def = 100, spatk = 40, spdef = 60, speed = 20 },
+		catchRate = 190, wildLevel = { 5, 12 }, abilities = { "carapaca", "regeneracao" }, evYield = { def = 1 },
+		moves = { { 1, "investida" }, { 8, "endurecer" }, { 14, "pedrada" } },
+		evolutions = { { to = "thornback tortoise", level = 25 } },
+	},
+	["thornback tortoise"] = {
+		types = { "terra" }, base = { hp = 80, atk = 65, def = 130, spatk = 50, spdef = 80, speed = 25 },
+		catchRate = 90, wildLevel = { 23, 32 }, abilities = { "carapaca", "espinhos" }, evYield = { def = 2 },
+		moves = { { 8, "endurecer" }, { 14, "pedrada" }, { 25, "pedra_afiada" }, { 35, "terremoto" } },
+	},
+	["rotworm"] = {
+		types = { "terra" }, base = { hp = 55, atk = 55, def = 50, spatk = 35, spdef = 40, speed = 30 },
+		catchRate = 230, wildLevel = { 4, 10 }, abilities = { "regeneracao", "carapaca" }, evYield = { hp = 1 },
+		moves = { { 1, "investida" }, { 6, "mordida" } },
+		evolutions = { { to = "carrion worm", level = 18 } },
+	},
+	["carrion worm"] = {
+		types = { "terra" }, base = { hp = 75, atk = 70, def = 65, spatk = 45, spdef = 50, speed = 35 },
+		catchRate = 140, wildLevel = { 16, 24 }, abilities = { "regeneracao", "toxina" }, evYield = { hp = 2 },
+		moves = { { 1, "investida" }, { 6, "mordida" }, { 18, "ferroada" }, { 26, "recuperar" } },
+	},
+	["rabbit"] = {
+		types = { "normal" }, base = { hp = 30, atk = 35, def = 30, spatk = 30, spdef = 35, speed = 90 },
+		catchRate = 255, wildLevel = { 1, 4 }, abilities = { "pes_ligeiros", "esquiva" }, evYield = { speed = 1 },
+		moves = { { 1, "investida" }, { 8, "recuperar" } },
+	},
+	["penguin"] = {
+		types = { "gelo" }, base = { hp = 40, atk = 40, def = 45, spatk = 50, spdef = 50, speed = 45 },
+		catchRate = 230, wildLevel = { 2, 8 }, abilities = { "corpo_gelido", "esquiva" }, evYield = { spdef = 1 },
+		moves = { { 1, "investida" }, { 6, "estilhaco_de_gelo" } },
+	},
+	["wyvern"] = {
+		types = { "terra", "normal" }, base = { hp = 75, atk = 85, def = 70, spatk = 75, spdef = 65, speed = 80 },
+		catchRate = 50, wildLevel = { 24, 34 }, abilities = { "toxina", "pes_ligeiros" }, evYield = { speed = 2 },
+		moves = { { 1, "mordida" }, { 10, "ferroada" }, { 24, "garra_feroz" }, { 32, "terremoto" } },
+	},
+	["hydra"] = {
+		types = { "gelo", "terra" }, base = { hp = 105, atk = 95, def = 90, spatk = 110, spdef = 90, speed = 55 },
+		catchRate = 15, wildLevel = { 40, 52 }, abilities = { "regeneracao", "carapaca" }, evYield = { hp = 2, spatk = 1 },
+		moves = { { 1, "mordida" }, { 20, "ferroada" }, { 35, "sopro_glacial" }, { 42, "recuperar" }, { 50, "terremoto" } },
+	},
+	["behemoth"] = {
+		types = { "normal" }, base = { hp = 120, atk = 130, def = 100, spatk = 50, spdef = 70, speed = 55 },
+		catchRate = 10, wildLevel = { 48, 60 }, abilities = { "couro_grosso", "furia" }, evYield = { atk = 3 },
+		moves = { { 1, "pedrada" }, { 20, "pancada_sismica" }, { 35, "garra_feroz" }, { 48, "furia_selvagem" } },
+	},
+	["demon"] = {
+		types = { "fogo", "trevas" }, base = { hp = 120, atk = 130, def = 110, spatk = 140, spdef = 110, speed = 90 },
+		catchRate = 3, wildLevel = { 65, 75 }, abilities = { "corpo_igneo", "ferocidade" }, evYield = { atk = 1, spatk = 2 },
+		moves = { { 1, "brasa" }, { 30, "sopro_de_fogo" }, { 45, "drenar_vida" }, { 60, "erupcao" }, { 70, "ceifar" } },
+	},
+}

@@ -123,6 +123,13 @@ class Monster final : public Creature
 			return walkingToSpawn;
 		}
 		bool walkToSpawn();
+
+		// summon parado no lugar (Stop/ordem do Domador): nao segue o dono nem o alvo, mas ainda ataca
+		bool isHoldingPosition() const {
+			return holdPosition;
+		}
+		void setHoldPosition(bool hold);
+		bool walkTo(const Position& pos);
 		void onWalk() override;
 		void onWalkComplete() override;
 		bool getNextStep(Direction& direction, uint32_t& flags) override;
@@ -198,6 +205,7 @@ class Monster final : public Creature
 		bool isMasterInRange = false;
 		bool randomStepping = false;
 		bool walkingToSpawn = false;
+		bool holdPosition = false;
 
 		void onCreatureEnter(Creature* creature);
 		void onCreatureLeave(Creature* creature);

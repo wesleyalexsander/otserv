@@ -1,0 +1,1159 @@
+BpText < Label
+  font: gacha-body
+  color: #aab1c2
+  text-auto-resize: true
+
+BpSmall < Label
+  font: gacha-small
+  color: #8a91a3
+  text-auto-resize: true
+
+BpBold < Label
+  font: gacha-bold
+  color: #f1f3f8
+  text-auto-resize: true
+
+BpPanel < UIWidget
+  image-source: /images/game/eggbanner/panel
+  image-border: 8
+
+BpIconButton < UIButton
+  size: 30 30
+  image-source: /images/game/eggbanner/iconbutton
+  image-border: 8
+  change-cursor-image: true
+  cursor: pointer
+  $hover:
+    image-source: /images/game/eggbanner/iconbutton_hover
+
+BpCloseButton < BpIconButton
+  UIWidget
+    id: glyph
+    size: 16 16
+    anchors.centerIn: parent
+    phantom: true
+    image-source: /images/game/eggbanner/icon_close
+
+BpButton < UIButton
+  size: 88 26
+  font: gacha-bold
+  color: #ffffff
+  text-offset: 0 1
+  image-source: /images/game/battlepass/button_blue
+  change-cursor-image: true
+  cursor: pointer
+  $hover !disabled:
+    image-source: /images/game/battlepass/button_blue_hover
+  $pressed:
+    image-source: /images/game/battlepass/button_blue_down
+  $disabled:
+    image-source: /images/game/battlepass/button_disabled
+    color: #9aa0ae
+
+BpButton76 < BpButton
+  width: 76
+  image-source: /images/game/battlepass/button_blue_76
+  $hover !disabled:
+    image-source: /images/game/battlepass/button_blue_hover_76
+  $pressed:
+    image-source: /images/game/battlepass/button_blue_down_76
+  $disabled:
+    image-source: /images/game/battlepass/button_disabled_76
+    color: #9aa0ae
+
+BpButton108 < BpButton
+  width: 108
+  image-source: /images/game/battlepass/button_blue_108
+  $hover !disabled:
+    image-source: /images/game/battlepass/button_blue_hover_108
+  $pressed:
+    image-source: /images/game/battlepass/button_blue_down_108
+  $disabled:
+    image-source: /images/game/battlepass/button_disabled_108
+    color: #9aa0ae
+
+BpGoldButton < BpButton
+  color: #2a1a00
+  image-source: /images/game/battlepass/button_gold
+  $hover !disabled:
+    image-source: /images/game/battlepass/button_gold_hover
+  $pressed:
+    image-source: /images/game/battlepass/button_gold_down
+  $disabled:
+    image-source: /images/game/battlepass/button_disabled
+    color: #9aa0ae
+
+BpTimeChip < UIWidget
+  height: 26
+  image-source: /images/game/eggbanner/chip
+  image-border: 12
+
+  UIWidget
+    id: icon
+    size: 14 14
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 10
+    image-source: /images/game/battlepass/icon_clock
+    image-color: #aab1c2
+    phantom: true
+
+  Label
+    id: text
+    anchors.left: icon.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 6
+    font: gacha-small
+    color: #d5d9e3
+    text-auto-resize: true
+    phantom: true
+
+BpBar < UIWidget
+  height: 10
+  image-source: /images/game/gacha/bar_track
+  image-border: 5
+
+  UIWidget
+    id: fill
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    width: 0
+    image-source: /images/game/gacha/bar_rare
+    image-border: 5
+
+BpHScrollBar < UIScrollBar
+  orientation: horizontal
+  height: 10
+  image-source: /images/game/gacha/bar_track
+  image-border: 5
+  pixels-scroll: true
+  step: 110
+
+  UIButton
+    id: decrementButton
+    anchors.top: parent.top
+    anchors.left: parent.left
+    size: 0 0
+
+  UIButton
+    id: incrementButton
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    size: 0 0
+
+  UIButton
+    id: sliderButton
+    anchors.centerIn: parent
+    height: 10
+    image-source: /images/game/gacha/bar_rare
+    image-border: 5
+    change-cursor-image: true
+    cursor: pointer
+
+BpVScrollBar < UIScrollBar
+  orientation: vertical
+  width: 6
+  image-source: /images/game/battlepass/scroll_track
+  image-border: 3
+  pixels-scroll: true
+  step: 66
+
+  UIButton
+    id: decrementButton
+    anchors.top: parent.top
+    anchors.left: parent.left
+    size: 0 0
+
+  UIButton
+    id: incrementButton
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    size: 0 0
+
+  UIButton
+    id: sliderButton
+    anchors.centerIn: parent
+    width: 6
+    image-source: /images/game/battlepass/scroll_slider
+    image-border: 3
+    change-cursor-image: true
+    cursor: pointer
+
+BpTab < UIButton
+  height: 32
+  font: gacha-bold
+  color: #8a91a3
+  text-offset: 0 1
+  change-cursor-image: true
+  cursor: pointer
+  $hover !on:
+    color: #d5d9e3
+  $on:
+    color: #f1f3f8
+
+  UIWidget
+    id: underline
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    height: 2
+    background-color: #4aa3ff
+    visible: false
+    phantom: true
+
+BpPassCard < UIWidget
+  width: 128
+  height: 160
+  image-source: /images/game/eggbanner/panel
+  image-border: 8
+
+  UIWidget
+    id: ball
+    size: 64 64
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 10
+    phantom: true
+
+  BpBold
+    id: title
+    anchors.top: ball.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 2
+    phantom: true
+
+  UIWidget
+    id: priceRow
+    anchors.top: title.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 16
+    phantom: true
+
+    BpSmall
+      id: price
+      anchors.centerIn: parent
+      margin-left: 10
+      margin-top: 1
+      color: #ffcb05
+      phantom: true
+
+    UIWidget
+      id: coin
+      size: 16 16
+      anchors.right: price.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-right: 4
+      image-source: /images/game/battlepass/coin_small
+      phantom: true
+
+  BpButton
+    id: action
+    anchors.bottom: parent.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-bottom: 12
+
+BpRewardSlot < UIWidget
+  size: 100 136
+  image-source: /images/game/eggbanner/panel
+  image-border: 8
+  $on:
+    image-source: /images/game/battlepass/panel_selected
+
+  UIWidget
+    id: status
+    size: 14 14
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin: 8 8 0 0
+    phantom: true
+
+  UIItem
+    id: item
+    size: 32 32
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 26
+    virtual: true
+    phantom: true
+
+  UIWidget
+    id: coin
+    size: 32 32
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 26
+    image-source: /images/game/battlepass/coin
+    visible: false
+    phantom: true
+
+  BpBold
+    id: count
+    anchors.top: item.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 4
+    color: #ffcb05
+    phantom: true
+
+  Label
+    id: name
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin: 0 6 10 6
+    height: 30
+    font: gacha-small
+    color: #d5d9e3
+    text-align: center
+    text-wrap: true
+    phantom: true
+
+BpLevelColumn < UIWidget
+  width: 100
+  height: 332
+  phantom: true
+
+  BpRewardSlot
+    id: free
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+
+  UIWidget
+    id: railLeft
+    height: 8
+    anchors.left: parent.left
+    anchors.right: parent.horizontalCenter
+    anchors.top: free.bottom
+    margin-top: 26
+    margin-left: -5
+    background-color: #232838
+    phantom: true
+
+  UIWidget
+    id: railRight
+    height: 8
+    anchors.left: parent.horizontalCenter
+    anchors.right: parent.right
+    anchors.top: free.bottom
+    margin-top: 26
+    margin-right: -5
+    background-color: #232838
+    phantom: true
+
+  UIWidget
+    id: marker
+    size: 44 44
+    anchors.top: free.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 8
+    image-source: /images/game/battlepass/hex_frame
+    change-cursor-image: true
+    cursor: pointer
+    phantom: true
+
+    UIWidget
+      id: fill
+      anchors.fill: parent
+      image-source: /images/game/battlepass/hex
+      font: eggbanner-16
+      text-align: center
+      text-offset: 0 2
+      phantom: true
+
+  BpRewardSlot
+    id: premium
+    anchors.bottom: parent.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+
+BpMissionRow < UIWidget
+  height: 60
+  image-source: /images/game/eggbanner/panel
+  image-border: 8
+
+  UIWidget
+    id: tile
+    size: 36 36
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 12
+    image-source: /images/game/eggbanner/round
+    image-border: 8
+    phantom: true
+
+  UIWidget
+    id: glyph
+    size: 18 18
+    anchors.centerIn: tile
+    phantom: true
+
+  UIWidget
+    id: xp
+    height: 20
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin: 8 12 0 0
+    image-source: /images/game/eggbanner/round
+    image-border: 8
+    image-color: #4aa3ff2e
+    font: gacha-small
+    color: #4aa3ff
+    text-align: center
+    text-offset: 0 2
+    phantom: true
+
+  Label
+    id: text
+    anchors.top: parent.top
+    anchors.left: tile.right
+    anchors.right: xp.left
+    margin: 9 8 0 12
+    height: 18
+    font: gacha-bold
+    color: #f1f3f8
+    phantom: true
+
+  BpSmall
+    id: progress
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin: 0 12 7 0
+
+  BpBar
+    id: bar
+    anchors.left: text.left
+    anchors.right: progress.left
+    anchors.bottom: parent.bottom
+    margin: 0 10 10 0
+    height: 8
+
+  UIWidget
+    id: lock
+    size: 14 14
+    anchors.left: tile.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 12
+    image-source: /images/game/battlepass/icon_lock
+    image-color: #aab1c2
+    visible: false
+    phantom: true
+
+  BpBold
+    id: lockText
+    anchors.left: lock.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    margin-top: 2
+    color: #aab1c2
+    visible: false
+    phantom: true
+
+BpMissionColumn < UIWidget
+
+  UIWidget
+    id: icon
+    size: 18 18
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 4
+    phantom: true
+
+  BpBold
+    id: title
+    anchors.left: icon.right
+    anchors.verticalCenter: icon.verticalCenter
+    margin-left: 8
+
+  BpTimeChip
+    id: timer
+    anchors.right: parent.right
+    anchors.verticalCenter: icon.verticalCenter
+    visible: false
+
+  ScrollablePanel
+    id: list
+    anchors.top: icon.bottom
+    anchors.left: parent.left
+    anchors.right: scroll.left
+    anchors.bottom: parent.bottom
+    margin-top: 14
+    margin-right: 6
+    vertical-scrollbar: scroll
+    layout:
+      type: verticalBox
+      spacing: 6
+
+  BpSmall
+    id: empty
+    anchors.top: list.top
+    anchors.horizontalCenter: list.horizontalCenter
+    margin-top: 24
+
+  BpVScrollBar
+    id: scroll
+    anchors.top: icon.bottom
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    margin-top: 14
+
+BpHex < UIWidget
+  size: 44 44
+  image-source: /images/game/battlepass/hex_frame
+  phantom: true
+
+  UIWidget
+    id: fill
+    anchors.fill: parent
+    image-source: /images/game/battlepass/hex
+    image-color: #4aa3ff
+    font: eggbanner-16
+    color: #ffffff
+    text-align: center
+    text-offset: 0 2
+    phantom: true
+
+BpSecondaryButton < UIButton
+  size: 88 26
+  font: gacha-bold
+  color: #d5d9e3
+  text-offset: 0 1
+  image-source: /images/game/eggbanner/iconbutton
+  image-border: 8
+  change-cursor-image: true
+  cursor: pointer
+  $hover:
+    image-source: /images/game/eggbanner/iconbutton_hover
+
+BpTierCard < UIWidget
+  size: 194 140
+  image-source: /images/game/eggbanner/panel
+  image-border: 8
+  change-cursor-image: true
+  cursor: pointer
+  $hover !on:
+    image-source: /images/game/eggbanner/panel_hover
+  $on:
+    image-source: /images/game/battlepass/panel_selected
+
+  Label
+    id: name
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin: 12 0 0 14
+    font: eggbanner-16
+    color: #f1f3f8
+    text-auto-resize: true
+    phantom: true
+
+  UIWidget
+    id: coin
+    size: 16 16
+    anchors.top: name.bottom
+    anchors.left: name.left
+    margin-top: 4
+    image-source: /images/game/battlepass/coin_small
+    phantom: true
+
+  BpBold
+    id: price
+    anchors.left: coin.right
+    anchors.verticalCenter: coin.verticalCenter
+    margin-left: 5
+    margin-top: 1
+    color: #ffcb05
+    phantom: true
+
+  UIWidget
+    id: perks
+    anchors.top: coin.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 12 12 0 14
+    height: 60
+    phantom: true
+    layout:
+      type: verticalBox
+      spacing: 4
+
+BpPerk < UIWidget
+  height: 16
+  phantom: true
+
+  UIWidget
+    id: check
+    size: 14 14
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    image-source: /images/game/battlepass/icon_check
+    image-color: #4ec9a0
+    phantom: true
+
+  BpSmall
+    id: text
+    anchors.left: check.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 6
+    color: #d5d9e3
+    phantom: true
+
+BpInput < UITextEdit
+  height: 34
+  font: gacha-body
+  color: #f1f3f8
+  padding: 0 12
+  text-align: topLeft
+  image-source: /images/game/eggbanner/panel
+  image-border: 8
+  selection-color: #ffffff
+  selection-background-color: #4c7fe0
+  change-cursor-image: true
+  $focus:
+    image-source: /images/game/battlepass/panel_selected
+
+BpWideButton < UIButton
+  size: 360 36
+  font: eggbanner-16
+  color: #2a1a00
+  text-offset: 0 1
+  image-source: /images/game/battlepass/button_gold_wide
+  change-cursor-image: true
+  cursor: pointer
+  $hover !disabled:
+    image-source: /images/game/battlepass/button_gold_hover_wide
+  $pressed:
+    image-source: /images/game/battlepass/button_gold_down_wide
+  $disabled:
+    image-source: /images/game/battlepass/button_disabled_wide
+    color: #9aa0ae
+
+UIWindow
+  id: battlePassWindow
+  size: 920 630
+  anchors.centerIn: parent
+  image-source: /images/game/gacha/card
+  image-border: 8
+
+  UIWidget
+    id: banner
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 10 10 0 10
+    height: 150
+    image-source: /images/game/battlepass/season.png
+    phantom: true
+
+  UIWidget
+    anchors.fill: banner
+    image-source: /images/game/eggbanner/corners
+    image-border: 8
+    image-color: #161923
+    phantom: true
+
+  Label
+    id: seasonTag
+    anchors.top: banner.top
+    anchors.left: banner.left
+    margin: 20 0 0 22
+    font: gacha-bold
+    color: #4aa3ff
+    text-auto-resize: true
+
+  Label
+    id: seasonName
+    anchors.top: seasonTag.bottom
+    anchors.left: seasonTag.left
+    font: eggbanner-24
+    color: #ffffff
+    text-auto-resize: true
+
+  BpTimeChip
+    id: seasonTime
+    anchors.top: seasonName.bottom
+    anchors.left: seasonTag.left
+    margin-top: 8
+
+  BpCloseButton
+    id: closeButton
+    anchors.top: banner.top
+    anchors.right: banner.right
+    margin: 12 12 0 0
+    @onClick: modules.game_battlepass.hide()
+
+  BpBar
+    id: xpBar
+    anchors.right: banner.right
+    anchors.bottom: banner.bottom
+    margin: 0 22 28 0
+    width: 220
+
+  UIWidget
+    id: levelBadge
+    size: 44 44
+    anchors.right: xpBar.left
+    anchors.verticalCenter: xpBar.verticalCenter
+    margin-right: 12
+    margin-top: -6
+    image-source: /images/game/battlepass/hex_frame
+
+    UIWidget
+      id: fill
+      anchors.fill: parent
+      image-source: /images/game/battlepass/hex
+      image-color: #4aa3ff
+      font: eggbanner-16
+      color: #ffffff
+      text-align: center
+      text-offset: 0 2
+      phantom: true
+
+  BpBold
+    id: xpText
+    anchors.left: xpBar.left
+    anchors.bottom: xpBar.top
+    margin-bottom: 5
+
+  BpSmall
+    id: levelText
+    anchors.right: xpBar.right
+    anchors.bottom: xpBar.top
+    margin-bottom: 6
+
+  UIWidget
+    id: content
+    anchors.top: banner.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin: 0 16 0 16
+
+    BpTab
+      id: rewardsTab
+      anchors.top: parent.top
+      anchors.left: parent.left
+      margin-top: 10
+      @onClick: modules.game_battlepass.showTab('rewards')
+
+    BpTab
+      id: missionsTab
+      anchors.top: rewardsTab.top
+      anchors.left: rewardsTab.right
+      margin-left: 18
+      @onClick: modules.game_battlepass.showTab('missions')
+
+    BpInput
+      id: search
+      anchors.right: parent.right
+      anchors.verticalCenter: rewardsTab.verticalCenter
+      margin-top: -3
+      size: 240 26
+      padding-left: 32
+      visible: false
+
+    UIWidget
+      id: searchIcon
+      size: 14 14
+      anchors.left: search.left
+      anchors.verticalCenter: search.verticalCenter
+      margin-left: 11
+      image-source: /images/game/battlepass/icon_search
+      image-color: #8a91a3
+      visible: false
+      phantom: true
+
+    BpText
+      id: searchHint
+      anchors.left: search.left
+      anchors.verticalCenter: search.verticalCenter
+      margin-left: 33
+      color: #6f7689
+      visible: false
+      phantom: true
+
+    UIWidget
+      id: divider
+      anchors.top: rewardsTab.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      height: 1
+      background-color: #2c3242
+
+    UIWidget
+      id: rewards
+      anchors.top: divider.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: notice.top
+      margin-top: 24
+
+      BpPassCard
+        id: freeCard
+        anchors.top: parent.top
+        anchors.left: parent.left
+        image-source: /images/game/battlepass/card_silver
+        image-border: 0
+
+      BpPassCard
+        id: premiumCard
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-top: 196
+        image-source: /images/game/battlepass/card_gold
+        image-border: 0
+        clipping: true
+
+        UIWidget
+          id: sweep
+          anchors.fill: parent
+          visible: false
+          phantom: true
+
+        BpIconButton
+          id: gift
+          size: 26 26
+          anchors.left: action.right
+          anchors.verticalCenter: action.verticalCenter
+          margin-left: 6
+          @onClick: modules.game_battlepass.openPremium('gift')
+
+          UIWidget
+            id: glyph
+            size: 16 16
+            anchors.centerIn: parent
+            image-source: /images/game/battlepass/icon_gift
+            image-color: #ffffff
+            phantom: true
+
+      ScrollablePanel
+        id: track
+        anchors.top: parent.top
+        anchors.left: freeCard.right
+        anchors.right: parent.right
+        margin-top: 12
+        margin-left: 12
+        height: 332
+        horizontal-scrollbar: trackScroll
+        layout:
+          type: horizontalBox
+          spacing: 10
+
+      BpHScrollBar
+        id: trackScroll
+        anchors.top: track.bottom
+        anchors.left: track.left
+        anchors.right: track.right
+        margin-top: 16
+
+    UIWidget
+      id: missions
+      anchors.top: divider.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: notice.top
+      margin-top: 18
+      visible: false
+
+      BpMissionColumn
+        id: season
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.bottom: parent.bottom
+        width: 432
+
+      BpMissionColumn
+        id: daily
+        anchors.top: parent.top
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        width: 432
+
+    Label
+      id: notice
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      margin-bottom: 12
+      height: 16
+      font: gacha-small
+      color: #ff6b6b
+      text-align: center
+
+  Label
+    id: watermark
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    margin: 0 0 5 12
+    font: gacha-small
+    color: #ffffff1f
+    text: by Klauszera
+    text-auto-resize: true
+    phantom: true
+
+  UIWidget
+    id: overlay
+    anchors.fill: parent
+    margin: 1
+    image-source: /images/game/eggbanner/round
+    image-border: 8
+    image-color: #05060ab8
+    visible: false
+    @onClick: modules.game_battlepass.closeModal()
+
+    UIWidget
+      id: buyLevels
+      size: 420 366
+      anchors.centerIn: parent
+      image-source: /images/game/eggbanner/modal
+      image-border: 12
+
+      Label
+        id: title
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin: 12 0 0 18
+        font: eggbanner-16
+        color: #f1f3f8
+        text-auto-resize: true
+
+      BpSmall
+        id: subtitle
+        anchors.top: title.bottom
+        anchors.left: title.left
+
+      BpCloseButton
+        id: close
+        anchors.top: parent.top
+        anchors.right: parent.right
+        margin: 12 12 0 0
+        @onClick: modules.game_battlepass.closeModal()
+
+      UIWidget
+        id: divider
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 58
+        height: 1
+        background-color: #2c3242
+
+      UIWidget
+        id: rail
+        height: 8
+        anchors.left: from.horizontalCenter
+        anchors.right: to.horizontalCenter
+        anchors.verticalCenter: from.verticalCenter
+        background-color: #4aa3ff
+
+      BpHex
+        id: from
+        anchors.top: divider.bottom
+        anchors.right: parent.horizontalCenter
+        margin-top: 20
+        margin-right: 76
+
+      BpHex
+        id: to
+        anchors.top: divider.bottom
+        anchors.left: parent.horizontalCenter
+        margin-top: 20
+        margin-left: 76
+
+      BpSmall
+        id: fromLabel
+        anchors.top: from.bottom
+        anchors.horizontalCenter: from.horizontalCenter
+        margin-top: 8
+
+      BpSmall
+        id: toLabel
+        anchors.top: to.bottom
+        anchors.horizontalCenter: to.horizontalCenter
+        margin-top: 8
+
+      UIWidget
+        id: unlock
+        anchors.top: divider.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin: 100 18 0 18
+        height: 52
+        image-source: /images/game/eggbanner/panel
+        image-border: 8
+
+        UIWidget
+          id: freeBall
+          size: 18 18
+          anchors.top: parent.top
+          anchors.left: parent.left
+          margin: 8 0 0 12
+          image-source: /images/game/battlepass/ball_free_small
+
+        BpText
+          id: freeText
+          anchors.left: freeBall.right
+          anchors.verticalCenter: freeBall.verticalCenter
+          margin-left: 8
+
+        UIWidget
+          id: premiumBall
+          size: 18 18
+          anchors.top: freeBall.bottom
+          anchors.left: freeBall.left
+          margin-top: 2
+          image-source: /images/game/battlepass/ball_premium_small
+
+        BpText
+          id: premiumText
+          anchors.left: premiumBall.right
+          anchors.verticalCenter: premiumBall.verticalCenter
+          margin-left: 8
+
+      UIWidget
+        id: total
+        anchors.top: unlock.bottom
+        anchors.left: unlock.left
+        anchors.right: unlock.right
+        margin-top: 10
+        height: 62
+        image-source: /images/game/battlepass/panel_selected
+        image-border: 8
+
+        BpBold
+          id: label
+          anchors.top: parent.top
+          anchors.left: parent.left
+          margin: 14 0 0 14
+
+        BpSmall
+          id: math
+          anchors.top: label.bottom
+          anchors.left: label.left
+          margin-top: 2
+
+        Label
+          id: cost
+          anchors.right: parent.right
+          anchors.verticalCenter: parent.verticalCenter
+          margin-right: 14
+          margin-top: 1
+          font: eggbanner-24
+          color: #ffcb05
+          text-auto-resize: true
+
+        UIWidget
+          id: coin
+          size: 20 20
+          anchors.right: cost.left
+          anchors.verticalCenter: parent.verticalCenter
+          margin-right: 6
+          image-source: /images/game/battlepass/coin_medium
+
+      BpSmall
+        id: balance
+        anchors.top: total.bottom
+        anchors.right: total.right
+        margin-top: 6
+
+      BpWideButton
+        id: confirm
+        anchors.bottom: parent.bottom
+        anchors.horizontalCenter: parent.horizontalCenter
+        margin-bottom: 18
+        @onClick: modules.game_battlepass.confirmBuyLevels()
+
+    UIWidget
+      id: premium
+      size: 440 392
+      anchors.centerIn: parent
+      image-source: /images/game/eggbanner/modal
+      image-border: 12
+      visible: false
+
+      Label
+        id: title
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin: 12 0 0 18
+        font: eggbanner-16
+        color: #f1f3f8
+        text-auto-resize: true
+
+      BpSmall
+        id: subtitle
+        anchors.top: title.bottom
+        anchors.left: title.left
+
+      BpCloseButton
+        id: close
+        anchors.top: parent.top
+        anchors.right: parent.right
+        margin: 12 12 0 0
+        @onClick: modules.game_battlepass.closeModal()
+
+      UIWidget
+        id: divider
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 58
+        height: 1
+        background-color: #2c3242
+
+      BpTierCard
+        id: tier1
+        anchors.top: divider.bottom
+        anchors.right: parent.horizontalCenter
+        margin-top: 16
+        margin-right: 6
+        @onClick: modules.game_battlepass.selectTier(1)
+
+      BpTierCard
+        id: tier2
+        anchors.top: divider.bottom
+        anchors.left: parent.horizontalCenter
+        margin-top: 16
+        margin-left: 6
+        @onClick: modules.game_battlepass.selectTier(2)
+
+      BpText
+        id: nameLabel
+        anchors.top: tier1.bottom
+        anchors.left: tier1.left
+        margin-top: 16
+
+      BpInput
+        id: name
+        anchors.top: nameLabel.bottom
+        anchors.left: tier1.left
+        anchors.right: tier2.right
+        margin-top: 6
+
+      BpWideButton
+        id: confirm
+        anchors.bottom: parent.bottom
+        anchors.horizontalCenter: parent.horizontalCenter
+        margin-bottom: 18
+        @onClick: modules.game_battlepass.confirmPremium()
+
+      Label
+        id: cost
+        anchors.right: tier2.right
+        anchors.bottom: confirm.top
+        margin-bottom: 16
+        font: eggbanner-16
+        color: #ffcb05
+        text-auto-resize: true
+
+      UIWidget
+        id: coin
+        size: 16 16
+        anchors.right: cost.left
+        anchors.verticalCenter: cost.verticalCenter
+        margin-right: 5
+        margin-bottom: 1
+        image-source: /images/game/battlepass/coin_small
+
+      BpSmall
+        id: balance
+        anchors.left: tier1.left
+        anchors.verticalCenter: cost.verticalCenter

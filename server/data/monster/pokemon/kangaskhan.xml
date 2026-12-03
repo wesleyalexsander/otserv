@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#115 Kangaskhan); aparência: Kongra -->
+<monster name="Kangaskhan" nameDescription="a Kangaskhan" race="blood" experience="344" speed="190">
+	<health now="903" max="903" />
+	<look type="116" corpse="6043" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-72" />
+	</attacks>
+	<defenses armor="13" defense="13" />
+</monster>

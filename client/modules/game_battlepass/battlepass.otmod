@@ -1,0 +1,9 @@
+Module
+  name: game_battlepass
+  description: Battle Pass (trilha de recompensas grátis e premium, missões da temporada e semanais) com botão no menu do topo
+  author: Klauszera
+  sandboxed: true
+  scripts: [ battlepass ]
+  dependencies: [ client_topmenu ]
+  @onLoad: init()
+  @onUnload: terminate()

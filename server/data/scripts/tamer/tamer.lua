@@ -1,0 +1,337 @@
+-- Domador: eventos, itens, comandos e protocolo com o client (logica em data/scripts/lib/tamer.lua).
+--
+-- Comandos:
+--   !m1 .. !m4          usa o golpe 1..4 da criatura que esta fora (no alvo atual)
+--   !stop               a criatura fica parada no lugar (continua atacando); de novo, volta a seguir
+--   !voltar             recolhe a criatura
+--   !apelido <nome>     apelido da criatura que esta fora (vazio remove)
+--   !criaturas          lista as criaturas que voce carrega
+-- Protocolo (opcode TAMER.opcode, JSON):
+--   client -> servidor: {"action":"open"} | {"action":"release","data":{"uid":"..."}} | {"action":"recall"}
+--                       {"action":"move","data":{"slot":n}} | {"action":"rename","data":{"uid":"...","name":"..."}}
+--   servidor -> client: party, status, cooldown
+
+-- ---------------------------------------------------------------- eventos de criatura
+
+local spawnCallback = EventCallback
+
+spawnCallback.onSpawn = function(monster, position, startup, artificial)
+	monster:registerEvent("TamerHealth")
+	monster:registerEvent("TamerDeath")
+	return true
+end
+
+spawnCallback:register()
+
+local healthEvent = CreatureEvent("TamerHealth")
+
+function healthEvent.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+	return Tamer.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+end
+
+healthEvent:register()
+
+local deathEvent = CreatureEvent("TamerDeath")
+
+function deathEvent.onDeath(creature, corpse, killer, mostDamageKiller, lastHitUnjustified, mostDamageUnjustified)
+	Tamer.onDeath(creature, corpse)
+	return true
+end
+
+deathEvent:register()
+
+local loginEvent = CreatureEvent("TamerLogin")
+
+function loginEvent.onLogin(player)
+	player:registerEvent("TamerHealth")
+	player:registerEvent("TamerOpcode")
+	player:registerEvent("TamerLogout")
+	player:registerEvent("TamerPlayerDeath")
+	return true
+end
+
+loginEvent:register()
+
+local logoutEvent = CreatureEvent("TamerLogout")
+
+function logoutEvent.onLogout(player)
+	Tamer.recall(player, true)
+	return true
+end
+
+logoutEvent:register()
+
+local playerDeathEvent = CreatureEvent("TamerPlayerDeath")
+
+function playerDeathEvent.onDeath(player)
+	Tamer.recall(player, true)
+	return true
+end
+
+playerDeathEvent:register()
+
+local think = GlobalEvent("TamerThink")
+
+function think.onThink(interval)
+	Tamer.think()
+	return true
+end
+
+think:interval(TAMER.thinkInterval)
+think:register()
+
+local combat = GlobalEvent("TamerCombat")
+
+function combat.onThink(interval)
+	Tamer.combatThink()
+	return true
+end
+
+combat:interval(TAMER.combatInterval)
+combat:register()
+
+-- ---------------------------------------------------------------- esferas e itens
+
+local emptyBall = Action()
+
+-- "Usar" sem alvo (o client so mostra "Usar com" para itens multiuso do Tibia.dat) chega com target
+-- vazio: uma tabela, nao um userdata
+local function realTarget(item, target)
+	if type(target) ~= "userdata" then
+		return nil
+	end
+	return target
+end
+
+function emptyBall.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	target = realTarget(item, target) or Tamer.takePendingTarget(player) or Tamer.findCaptureTarget(player)
+	if not target then
+		Tamer.message(player, "Nenhuma criatura para capturar por perto. Derrote uma e use a esfera no corpo dela.")
+		return true
+	end
+	Tamer.throwBall(player, item, target)
+	return true
+end
+
+for id in pairs(TAMER.balls) do
+	emptyBall:id(id)
+end
+emptyBall:register()
+
+local filledBall = Action()
+
+function filledBall.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if not Tamer.isFilledBall(item) then
+		return false
+	end
+	if item:getTopParent() ~= player then
+		Tamer.message(player, "Pegue a esfera antes de usar.")
+		return true
+	end
+	Tamer.release(player, item)
+	return true
+end
+
+local filledIds = {}
+for _, ball in pairs(TAMER.balls) do
+	if not filledIds[ball.filled] then
+		filledIds[ball.filled] = true
+		filledBall:id(ball.filled)
+	end
+end
+filledBall:register()
+
+local creatureItem = Action()
+
+function creatureItem.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	target = realTarget(item, target) or Tamer.takePendingTarget(player)
+	if not target then
+		-- sem alvo: vale para a criatura que esta fora
+		local entry = Tamer.getEntry(player)
+		target = entry and Creature(entry.cid)
+	end
+	Tamer.useItem(player, item, target)
+	return true
+end
+
+for id in pairs(TAMER.items) do
+	creatureItem:id(id)
+end
+creatureItem:register()
+
+-- ---------------------------------------------------------------- descricao ao olhar
+
+local lookCallback = EventCallback
+
+lookCallback.onLook = function(player, thing, position, distance, description)
+	if thing:isItem() then
+		local data = Tamer.read(thing)
+		local corpseSpecies = Tamer.corpseSpecies(thing)
+		if corpseSpecies then
+			local best = Tamer.bestChance(0, Tamer.getSpecies(corpseSpecies))
+			description = string.format("%s\n%s derrotado: use uma esfera para capturar (%.1f%% com %s).", description,
+				Tamer.speciesName(corpseSpecies), best and best.chance or 0, best and best.name or "-")
+		elseif data then
+			local stats = Tamer.calcStats(data)
+			local nature = Tamer.getNature(data)
+			local ability = TAMER_ABILITIES[Tamer.getAbilityId(data)]
+			local status = data.hp <= 0 and "desmaiada" or string.format("%d%% de vida", math.floor(data.hp * 100 + 0.5))
+			description = string.format("%s\n%s%s, nível %d (%s). Natureza %s, habilidade %s.\nPV %d | Atq %d | Def %d | AtE %d | DfE %d | Vel %d",
+				description, data.shiny and "Brilhante! " or "", Tamer.speciesName(data.species), data.level, status, nature.name,
+				ability and ability.name or "-", stats.hp, stats.atk, stats.def, stats.spatk, stats.spdef, stats.speed)
+		elseif TAMER.balls[thing:getId()] then
+			local ball = TAMER.balls[thing:getId()]
+			description = string.format("%s\n%s: use em uma criatura selvagem para capturar%s.", description, ball.name,
+				ball.guaranteed and " (captura garantida)" or string.format(" (bônus x%.1f)", ball.bonus))
+		elseif TAMER.items[thing:getId()] then
+			local info = TAMER.items[thing:getId()]
+			local text = {
+				heal = string.format("cura %d%% da vida de uma criatura", info.percent or 0),
+				revive = string.format("reanima uma criatura desmaiada com %d%% da vida", info.percent or 0),
+				level = "sobe uma criatura de nível",
+				vitamin = info.stat and string.format("+%d EV em %s", info.amount, TAMER_STAT_NAMES[info.stat]) or "",
+				stone = "faz certas criaturas evoluírem",
+			}
+			description = string.format("%s\n%s: %s (use na esfera ou na criatura).", description, info.name, text[info.kind] or "")
+		end
+	elseif thing:isCreature() and thing:isMonster() then
+		local entry = Tamer.entryBySummon(thing:getId())
+		if entry then
+			description = string.format("%s\n%s, nível %d.", description, Tamer.speciesName(entry.data.species), entry.data.level)
+		elseif not thing:getMaster() then
+			local species = Tamer.getSpecies(thing:getName())
+			if species then
+				local best = Tamer.bestChance(thing:getHealth() / math.max(1, thing:getMaxHealth()), species)
+				description = string.format("%s\nCapturável (nível %d a %d). Chance agora: %.1f%% com %s.", description,
+					species.wildLevel[1], species.wildLevel[2], best and best.chance or 0, best and best.name or "-")
+			end
+		end
+	end
+	return description
+end
+
+lookCallback:register(1)
+
+-- ---------------------------------------------------------------- comandos
+
+local moveTalk = TalkAction("!m1", "!m2", "!m3", "!m4")
+
+function moveTalk.onSay(player, words, param)
+	Tamer.useMove(player, tonumber(words:sub(3)))
+	return false
+end
+
+moveTalk:register()
+
+local stopTalk = TalkAction("!stop")
+
+function stopTalk.onSay(player, words, param)
+	Tamer.toggleStop(player)
+	return false
+end
+
+stopTalk:register()
+
+local recallTalk = TalkAction("!voltar")
+
+function recallTalk.onSay(player, words, param)
+	if not Tamer.recall(player) then
+		Tamer.message(player, "Você não tem uma criatura fora da esfera.")
+	end
+	return false
+end
+
+recallTalk:register()
+
+local renameTalk = TalkAction("!apelido")
+
+function renameTalk.onSay(player, words, param)
+	local entry = Tamer.getEntry(player)
+	if not entry then
+		Tamer.message(player, "Solte a criatura que vai ganhar o apelido.")
+		return false
+	end
+	Tamer.rename(player, entry.data.uid, param)
+	return false
+end
+
+renameTalk:separator(" ")
+renameTalk:register()
+
+local listTalk = TalkAction("!criaturas")
+
+function listTalk.onSay(player, words, param)
+	local balls = Tamer.listBalls(player)
+	if #balls == 0 then
+		Tamer.message(player, "Você não carrega nenhuma criatura.")
+		return false
+	end
+	local entry = Tamer.getEntry(player)
+	local lines = { "Suas criaturas:" }
+	for _, ball in ipairs(balls) do
+		local data = Tamer.read(ball)
+		if data then
+			local out = entry and entry.data.uid == data.uid
+			local moves = {}
+			for i, id in ipairs(Tamer.getMoves(data)) do
+				moves[#moves + 1] = string.format("%d %s", i, TAMER_MOVES[id].name)
+			end
+			lines[#lines + 1] = string.format("- %s (%s) Nv. %d%s | golpes: %s", Tamer.displayName(data), Tamer.speciesName(data.species),
+				data.level, out and " [fora]" or (data.hp <= 0 and " [desmaiada]" or ""), table.concat(moves, ", "))
+		end
+	end
+	Tamer.message(player, table.concat(lines, "\n"))
+	return false
+end
+
+listTalk:register()
+
+-- ---------------------------------------------------------------- protocolo com o client
+
+local opcodeEvent = CreatureEvent("TamerOpcode")
+
+function opcodeEvent.onExtendedOpcode(player, opcode, buffer)
+	if opcode ~= TAMER.opcode then
+		return
+	end
+	local action = buffer:match('"action"%s*:%s*"(%w+)"')
+	local uid = buffer:match('"uid"%s*:%s*"(%d+)"')
+	if action == "open" then
+		Tamer.sendParty(player)
+	elseif action == "release" and uid then
+		local ball = Tamer.findBall(player, uid)
+		if ball then
+			Tamer.release(player, ball)
+		end
+	elseif action == "recall" then
+		Tamer.recall(player)
+	elseif action == "move" then
+		local slot = tonumber(buffer:match('"slot"%s*:%s*(%d+)'))
+		if slot then
+			Tamer.useMove(player, slot)
+		end
+	elseif action == "stop" then
+		Tamer.toggleStop(player)
+	elseif action == "order" then
+		local function number(key)
+			return tonumber(buffer:match('"' .. key .. '"%s*:%s*(%d+)'))
+		end
+		local x, y, z = number("x"), number("y"), number("z")
+		if x and y and z then
+			Tamer.order(player, Position(x, y, z))
+		end
+	elseif action == "auto" then
+		Tamer.setAuto(player, buffer:match('"on"%s*:%s*true') ~= nil)
+		Tamer.sendParty(player)
+	elseif action == "target" then
+		local function number(key)
+			return tonumber(buffer:match('"' .. key .. '"%s*:%s*(%d+)')) or 0
+		end
+		Tamer.setPendingTarget(player, { creature = number("creature"), x = number("x"), y = number("y"), z = number("z"),
+			stack = number("stack"), clientId = number("clientId") })
+	elseif action == "rename" and uid then
+		Tamer.rename(player, uid, buffer:match('"name"%s*:%s*"([^"]*)"') or "")
+	end
+end
+
+opcodeEvent:register()

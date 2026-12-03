@@ -1,9 +1,0 @@
-Module
-  name: game_gacha
-  description: Gacha (sorteio de itens) com botao no menu do topo
-  author: otserv
-  sandboxed: true
-  scripts: [ gacha ]
-  dependencies: [ client_topmenu ]
-  @onLoad: init()
-  @onUnload: terminate()
