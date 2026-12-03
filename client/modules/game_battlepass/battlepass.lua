@@ -57,14 +57,20 @@ local function elapsed()
   return math.floor((g_clock.millis() - received) / 1000)
 end
 
-local function setBar(bar, ratio)
-  ratio = math.max(0, math.min(1, ratio))
+local function fillBar(bar)
   local width = bar:getWidth()
-  if width <= 0 then
-    addEvent(function() if not bar:isDestroyed() then setBar(bar, ratio) end end)
-    return
+  local ratio = bar.ratio or 0
+  bar.fill:setWidth(ratio > 0 and width > 0 and math.min(width, math.max(8, math.floor(width * ratio))) or 0)
+end
+
+-- a largura da barra pode mudar depois (o texto do lado, como "Completa", empurra a âncora), então o
+-- preenchimento é refeito a cada mudança de tamanho, não só quando o progresso chega
+local function setBar(bar, ratio)
+  bar.ratio = math.max(0, math.min(1, ratio))
+  if not bar.onGeometryChange then
+    bar.onGeometryChange = fillBar
   end
-  bar.fill:setWidth(ratio > 0 and math.max(8, math.floor(width * ratio)) or 0)
+  fillBar(bar)
 end
 
 local function setTimeChip(chip, text)
@@ -335,7 +341,7 @@ local function setMission(row, mission, locked)
   if done then
     row.progress:setText('Completa')
     row.progress:setColor('#4ec9a0')
-    row.bar.fill:setImageSource('/images/game/gacha/bar_common')
+    row.bar.fill:setImageSource(IMAGES .. 'bar_done')
   else
     row.progress:setText(string.format('%s/%s', formatNumber(mission.progress), formatNumber(mission.target)))
     row.progress:setColor('#8a91a3')

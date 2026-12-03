@@ -39,8 +39,12 @@ local BATTLE_PASS = {
 	storageSeason = 46000,
 	storageXp = 46001,
 	storagePremium = 46002,
-	storageFreeClaimed = 46003, -- bits: nível n = 2^(n-1)
+	-- níveis coletados em bits (nível n = 2^(n-1)). A storage é int32, então cada uma guarda 30 níveis: 1-30 aqui,
+	-- 31-60 em storage...ClaimedMore + 1, 61-90 em + 2 e assim por diante
+	storageFreeClaimed = 46003,
 	storagePremiumClaimed = 46004,
+	storageFreeClaimedMore = 46300,
+	storagePremiumClaimedMore = 46310,
 	storageDay = 46005,
 	storageGiftNotice = 46006, -- tipo do passe recebido de presente enquanto estava offline (avisa no login)
 	storageSeasonMissionBase = 46100, -- + índice da missão: progresso
@@ -78,6 +82,76 @@ local BATTLE_PASS = {
 		{ free = item(5022, 3, "Esfera Suprema"), premium = item(12410, 1, "Esfera Absoluta") },
 		{ free = item(2695, 5, "Egg"), premium = pkmd(15) },
 		{ free = item(2160, 10, "Crystal Coin"), premium = item(12410, 2, "Esfera Absoluta") },
+		{ free = item(2143, 15, "Esfera Simples"), premium = item(2144, 8, "Esfera Superior") },
+		{ free = item(4839, 6, "Tônico de Cura"), premium = item(2695, 3, "Egg") },
+		{ free = item(2160, 4, "Crystal Coin"), premium = item(6550, 3, "Pó Vital") },
+		{ free = item(2144, 6, "Esfera Superior"), premium = item(7281, 2, "Cristal da Experiência") },
+		{ free = item(2695, 2, "Egg"), premium = item(5022, 3, "Esfera Suprema") },
+		{ free = item(5885, 2, "Essência Revigorante"), premium = item(6547, 3, "Pó da Força") },
+		{ free = item(2160, 5, "Crystal Coin"), premium = item(2695, 5, "Egg") },
+		{ free = item(5022, 2, "Esfera Suprema"), premium = item(9941, 1, "Cristal do Foco") },
+		{ free = item(4839, 8, "Tônico de Cura"), premium = item(7281, 3, "Cristal da Experiência") },
+		{ free = item(2695, 4, "Egg"), premium = pkmd(12) },
+		{ free = item(2143, 19, "Esfera Simples"), premium = item(2144, 10, "Esfera Superior") },
+		{ free = item(4839, 8, "Tônico de Cura"), premium = item(2695, 4, "Egg") },
+		{ free = item(2160, 5, "Crystal Coin"), premium = item(6551, 4, "Pó da Resistência") },
+		{ free = item(2144, 8, "Esfera Superior"), premium = item(7281, 2, "Cristal da Experiência") },
+		{ free = item(2695, 2, "Egg"), premium = item(5022, 4, "Esfera Suprema") },
+		{ free = item(5885, 2, "Essência Revigorante"), premium = item(6548, 4, "Pó Arcano") },
+		{ free = item(2160, 6, "Crystal Coin"), premium = item(2695, 6, "Egg") },
+		{ free = item(5022, 2, "Esfera Suprema"), premium = item(9942, 1, "Cristal do Equilíbrio") },
+		{ free = item(4839, 10, "Tônico de Cura"), premium = item(7281, 4, "Cristal da Experiência") },
+		{ free = item(12410, 1, "Esfera Absoluta"), premium = pkmd(25) },
+		{ free = item(2143, 22, "Esfera Simples"), premium = item(2144, 12, "Esfera Superior") },
+		{ free = item(4839, 9, "Tônico de Cura"), premium = item(2695, 4, "Egg") },
+		{ free = item(2160, 6, "Crystal Coin"), premium = item(6549, 4, "Pó da Mente") },
+		{ free = item(2144, 9, "Esfera Superior"), premium = item(7281, 3, "Cristal da Experiência") },
+		{ free = item(2695, 3, "Egg"), premium = item(12410, 1, "Esfera Absoluta") },
+		{ free = item(5885, 3, "Essência Revigorante"), premium = item(4849, 4, "Pó do Vento") },
+		{ free = item(2160, 8, "Crystal Coin"), premium = item(2695, 8, "Egg") },
+		{ free = item(5022, 3, "Esfera Suprema"), premium = item(9980, 1, "Cristal do Poder") },
+		{ free = item(4839, 12, "Tônico de Cura"), premium = item(7281, 4, "Cristal da Experiência") },
+		{ free = item(2695, 6, "Egg"), premium = pkmd(18) },
+		{ free = item(2143, 26, "Esfera Simples"), premium = item(2144, 14, "Esfera Superior") },
+		{ free = item(4839, 10, "Tônico de Cura"), premium = item(2695, 5, "Egg") },
+		{ free = item(2160, 7, "Crystal Coin"), premium = item(6550, 5, "Pó Vital") },
+		{ free = item(2144, 10, "Esfera Superior"), premium = item(7281, 4, "Cristal da Experiência") },
+		{ free = item(2695, 4, "Egg"), premium = item(5022, 5, "Esfera Suprema") },
+		{ free = item(5885, 4, "Essência Revigorante"), premium = item(6547, 5, "Pó da Força") },
+		{ free = item(2160, 9, "Crystal Coin"), premium = item(2695, 9, "Egg") },
+		{ free = item(5022, 4, "Esfera Suprema"), premium = item(9941, 2, "Cristal do Foco") },
+		{ free = item(4839, 14, "Tônico de Cura"), premium = item(7281, 5, "Cristal da Experiência") },
+		{ free = item(2695, 7, "Egg"), premium = pkmd(21) },
+		{ free = item(2143, 30, "Esfera Simples"), premium = item(2144, 16, "Esfera Superior") },
+		{ free = item(4839, 12, "Tônico de Cura"), premium = item(2695, 6, "Egg") },
+		{ free = item(2160, 8, "Crystal Coin"), premium = item(6551, 6, "Pó da Resistência") },
+		{ free = item(2144, 12, "Esfera Superior"), premium = item(7281, 4, "Cristal da Experiência") },
+		{ free = item(2695, 4, "Egg"), premium = item(12410, 1, "Esfera Absoluta") },
+		{ free = item(5885, 4, "Essência Revigorante"), premium = item(6548, 6, "Pó Arcano") },
+		{ free = item(2160, 10, "Crystal Coin"), premium = item(2695, 10, "Egg") },
+		{ free = item(5022, 4, "Esfera Suprema"), premium = item(9942, 2, "Cristal do Equilíbrio") },
+		{ free = item(4839, 16, "Tônico de Cura"), premium = item(7281, 6, "Cristal da Experiência") },
+		{ free = item(2695, 8, "Egg"), premium = pkmd(24) },
+		{ free = item(2143, 34, "Esfera Simples"), premium = item(2144, 18, "Esfera Superior") },
+		{ free = item(4839, 14, "Tônico de Cura"), premium = item(2695, 7, "Egg") },
+		{ free = item(2160, 9, "Crystal Coin"), premium = item(6549, 7, "Pó da Mente") },
+		{ free = item(2144, 14, "Esfera Superior"), premium = item(7281, 4, "Cristal da Experiência") },
+		{ free = item(2695, 4, "Egg"), premium = item(5022, 7, "Esfera Suprema") },
+		{ free = item(5885, 4, "Essência Revigorante"), premium = item(4849, 7, "Pó do Vento") },
+		{ free = item(2160, 11, "Crystal Coin"), premium = item(2695, 11, "Egg") },
+		{ free = item(5022, 4, "Esfera Suprema"), premium = item(9980, 2, "Cristal do Poder") },
+		{ free = item(4839, 18, "Tônico de Cura"), premium = item(7281, 7, "Cristal da Experiência") },
+		{ free = item(2695, 9, "Egg"), premium = pkmd(27) },
+		{ free = item(2143, 38, "Esfera Simples"), premium = item(2144, 20, "Esfera Superior") },
+		{ free = item(4839, 15, "Tônico de Cura"), premium = item(2695, 8, "Egg") },
+		{ free = item(2160, 10, "Crystal Coin"), premium = item(6550, 8, "Pó Vital") },
+		{ free = item(2144, 15, "Esfera Superior"), premium = item(7281, 5, "Cristal da Experiência") },
+		{ free = item(2695, 5, "Egg"), premium = item(12410, 1, "Esfera Absoluta") },
+		{ free = item(5885, 5, "Essência Revigorante"), premium = item(6547, 8, "Pó da Força") },
+		{ free = item(2160, 12, "Crystal Coin"), premium = item(2695, 12, "Egg") },
+		{ free = item(5022, 5, "Esfera Suprema"), premium = item(9941, 2, "Cristal do Foco") },
+		{ free = item(4839, 20, "Tônico de Cura"), premium = item(7281, 8, "Cristal da Experiência") },
+		{ free = item(12410, 2, "Esfera Absoluta"), premium = pkmd(50) },
 	},
 
 	-- type: "kill" | "capture" | "egg" | "donate" (donate conta kk; 1 pkmd = 35kk no Altar)
@@ -90,11 +164,11 @@ local BATTLE_PASS = {
 		{ type = "capture", target = 100, xp = 500, text = "Capture 100 Pokémon" },
 	},
 	dailyMissions = {
-		{ type = "kill", target = 30, xp = 30, text = "Derrote 30 monstros" },
-		{ type = "kill", target = 100, xp = 60, text = "Derrote 100 monstros" },
-		{ type = "capture", target = 3, xp = 60, text = "Capture 3 Pokémon" },
-		{ type = "egg", target = 3, xp = 60, text = "Abra 3 eggs no Egg Banner" },
-		{ type = "donate", target = 35, xp = 60, text = "Doe 35kk no Altar do Mew" },
+		{ type = "kill", target = 30, xp = 100, text = "Derrote 30 monstros" },
+		{ type = "kill", target = 100, xp = 200, text = "Derrote 100 monstros" },
+		{ type = "capture", target = 3, xp = 150, text = "Capture 3 Pokémon" },
+		{ type = "egg", target = 3, xp = 200, text = "Abra 3 eggs no Egg Banner" },
+		{ type = "donate", target = 35, xp = 300, text = "Doe 35kk no Altar do Mew" },
 	},
 }
 
@@ -124,9 +198,35 @@ local function getStorage(player, key)
 	return math.max(0, player:getStorageValue(key))
 end
 
--- bits de "já coletou" por nível
-local function hasBit(mask, level)
-	return math.floor(mask / 2 ^ (level - 1)) % 2 == 1
+-- bits de "já coletou" por nível, CLAIM_BITS níveis por storage
+local CLAIM_BITS = 30
+
+local function claimKey(track, level)
+	local chunk = math.floor((level - 1) / CLAIM_BITS)
+	if track == "free" then
+		return chunk == 0 and BATTLE_PASS.storageFreeClaimed or BATTLE_PASS.storageFreeClaimedMore + chunk
+	end
+	return chunk == 0 and BATTLE_PASS.storagePremiumClaimed or BATTLE_PASS.storagePremiumClaimedMore + chunk
+end
+
+local function claimKeys()
+	local keys = {}
+	for chunk = 0, math.floor((#BATTLE_PASS.levels - 1) / CLAIM_BITS) do
+		local level = chunk * CLAIM_BITS + 1
+		keys[#keys + 1] = claimKey("free", level)
+		keys[#keys + 1] = claimKey("premium", level)
+	end
+	return keys
+end
+
+local function isClaimed(player, track, level)
+	local mask = math.max(0, player:getStorageValue(claimKey(track, level)))
+	return math.floor(mask / 2 ^ ((level - 1) % CLAIM_BITS)) % 2 == 1
+end
+
+local function setClaimed(player, track, level)
+	local key = claimKey(track, level)
+	player:setStorageValue(key, math.max(0, player:getStorageValue(key)) + 2 ^ ((level - 1) % CLAIM_BITS))
 end
 
 local function getCoins(player)
@@ -147,8 +247,9 @@ end
 -- temporada nova ou dia novo zeram o que é deles
 local function refresh(player)
 	if player:getStorageValue(BATTLE_PASS.storageSeason) ~= BATTLE_PASS.season.id then
-		for _, key in ipairs({ BATTLE_PASS.storageXp, BATTLE_PASS.storagePremium, BATTLE_PASS.storageFreeClaimed,
-			BATTLE_PASS.storagePremiumClaimed }) do
+		player:setStorageValue(BATTLE_PASS.storageXp, 0)
+		player:setStorageValue(BATTLE_PASS.storagePremium, 0)
+		for _, key in ipairs(claimKeys()) do
 			player:setStorageValue(key, 0)
 		end
 		for i = 1, #BATTLE_PASS.seasonMissions do
@@ -220,13 +321,11 @@ end
 local function sendInfo(player, message)
 	refresh(player)
 	local xp = getStorage(player, BATTLE_PASS.storageXp)
-	local freeMask = getStorage(player, BATTLE_PASS.storageFreeClaimed)
-	local premiumMask = getStorage(player, BATTLE_PASS.storagePremiumClaimed)
 	local levels = {}
 	for i, level in ipairs(BATTLE_PASS.levels) do
 		levels[i] = {
 			free = rewardInfo(level.free), premium = rewardInfo(level.premium),
-			freeClaimed = hasBit(freeMask, i), premiumClaimed = hasBit(premiumMask, i),
+			freeClaimed = isClaimed(player, "free", i), premiumClaimed = isClaimed(player, "premium", i),
 		}
 	end
 	send(player, {
@@ -289,16 +388,14 @@ local function claim(player, level, track)
 	if track == "premium" and not isPremium(player) then
 		return nil, "Esta recompensa é do Passe Premium."
 	end
-	local key = track == "free" and BATTLE_PASS.storageFreeClaimed or BATTLE_PASS.storagePremiumClaimed
-	local mask = getStorage(player, key)
-	if hasBit(mask, level) then
+	if isClaimed(player, track, level) then
 		return nil, "Você já coletou esta recompensa."
 	end
 	local reward = entry[track]
 	if not deliver(player, reward) then
 		return nil, "Sem espaço para receber a recompensa."
 	end
-	player:setStorageValue(key, mask + 2 ^ (level - 1))
+	setClaimed(player, track, level)
 	return string.format("%dx %s", reward.count, reward.name)
 end
 
@@ -388,7 +485,7 @@ end
 local function giftOffline(playerId, tier)
 	if dbStorage(playerId, BATTLE_PASS.storageSeason) ~= BATTLE_PASS.season.id then
 		db.query(string.format("DELETE FROM `player_storage` WHERE `player_id` = %d AND ((`key` BETWEEN %d AND %d) OR (`key` BETWEEN %d AND %d))",
-			playerId, BATTLE_PASS.storageXp, BATTLE_PASS.storageDay, BATTLE_PASS.storageSeasonMissionBase, BATTLE_PASS.storageDailyMissionBase + 99))
+			playerId, BATTLE_PASS.storageXp, BATTLE_PASS.storageDay, BATTLE_PASS.storageSeasonMissionBase, BATTLE_PASS.storagePremiumClaimedMore + 9))
 		dbSetStorage(playerId, BATTLE_PASS.storageSeason, BATTLE_PASS.season.id)
 	end
 	local current = math.max(0, dbStorage(playerId, BATTLE_PASS.storagePremium))

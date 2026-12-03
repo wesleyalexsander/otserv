@@ -18,6 +18,8 @@
 #                    O OTCv8 repete o miolo com image-border; a barra de progresso (degradê) repetida vira faixas
 #   ball_free.png / ball_premium.png  pokébolas dos cards dos passes (Poké Ball e Premier Ball do Egg Banner)
 #   ball_free_small.png / ball_premium_small.png  as mesmas em BALL_SMALL px (modal de comprar níveis)
+#   bar_done.png     barra de progresso verde (#4ec9a0, a cor do "Completa") das missões completas: a
+#                    images/game/gacha/bar_rare com o degradê trocado para verde, mesmo formato e image-border
 #   coin.png / coin_medium.png / coin_small.png  moeda pkmd para recompensas, total do modal e chips
 #   button_blue*.png / button_gold*.png / button_disabled.png  botões no tamanho exato (BUTTON): degradê
 #                    esticado com image-border mostra um degrau; os *_wide.png são o Confirmar dos modais (BUTTON_WIDE)
@@ -247,6 +249,19 @@ def button(name, stops, size=BUTTON):
     img.save(os.path.join(OUT, name + '.png'))
 
 
+def bar_done():
+    """bar_rare (azul) recolorida para o verde do texto "Completa", mantendo o degradê e o formato."""
+    src = Image.open(os.path.join(ROOT, 'data', 'images', 'game', 'gacha', 'bar_rare.png')).convert('RGBA')
+    mid = src.getpixel((src.width // 2, src.height // 2))
+    green = (0x4e, 0xc9, 0xa0)
+    out = Image.new('RGBA', src.size)
+    for y in range(src.height):
+        for x in range(src.width):
+            r, g, b, a = src.getpixel((x, y))
+            out.putpixel((x, y), tuple(min(255, round(v * green[i] / mid[i])) for i, v in enumerate((r, g, b))) + (a,))
+    out.save(os.path.join(OUT, 'bar_done.png'))
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     season()
@@ -268,6 +283,7 @@ def main():
     save_mask('icon_gift', ICON + 2, gift)
     save_mask('icon_search', ICON, search)
     panel_selected()
+    bar_done()
     scroll_piece('scroll_track', (35, 40, 56))
     scroll_piece('scroll_slider', (74, 163, 255))
     card('card_gold')
