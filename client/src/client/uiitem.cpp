@@ -146,10 +146,15 @@ void UIItem::onStyleApply(const std::string& styleName, const OTMLNodePtr& style
 void UIItem::cacheCountText()
 {
     int count = m_item->getCountOrSubType();
-    if (!g_game.getFeature(Otc::GameCountU16) || count < 1000) {
+    // ate 4 digitos cabe no slot: mostra o numero exato (com "%.0fk", 1.500 aparecia como "2k")
+    if (!g_game.getFeature(Otc::GameCountU16) || count < 10000) {
         m_countText = std::to_string(count);
         return;
     }
 
-    m_countText = stdext::format("%.0fk", count / 1000.0);
+    // 10.000 ou mais: em milhares, com uma casa so quando nao for redondo (10k, 12.5k)
+    if (count % 1000 == 0)
+        m_countText = stdext::format("%dk", count / 1000);
+    else
+        m_countText = stdext::format("%.1fk", count / 1000.0);
 }

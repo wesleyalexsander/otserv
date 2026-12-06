@@ -1,3 +1,6 @@
+-- itens por pilha (igual ao ITEM_STACK_SIZE do servidor em C++, src/const.h)
+ITEM_STACK_SIZE = 1000
+
 CONTAINER_POSITION = 0xFFFF
 
 DAMAGELIST_EXPONENTIAL_DAMAGE = 0

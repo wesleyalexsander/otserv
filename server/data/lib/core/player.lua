@@ -177,7 +177,7 @@ function Player.canCarryMoney(self, amount)
 	if crystalCoins > 0 then
 		amount = amount - (crystalCoins * 10000)
 		while crystalCoins > 0 do
-			local count = math.min(100, crystalCoins)
+			local count = math.min(ITEM_STACK_SIZE, crystalCoins)
 			totalWeight = totalWeight + type_crystal:getWeight(count)
 			crystalCoins = crystalCoins - count
 			inventorySlots = inventorySlots + 1
@@ -190,7 +190,7 @@ function Player.canCarryMoney(self, amount)
 	if platinumCoins > 0 then
 		amount = amount - (platinumCoins * 100)
 		while platinumCoins > 0 do
-			local count = math.min(100, platinumCoins)
+			local count = math.min(ITEM_STACK_SIZE, platinumCoins)
 			totalWeight = totalWeight + type_platinum:getWeight(count)
 			platinumCoins = platinumCoins - count
 			inventorySlots = inventorySlots + 1
@@ -201,7 +201,7 @@ function Player.canCarryMoney(self, amount)
 	local type_gold = ItemType(ITEM_GOLD_COIN)
 	if amount > 0 then
 		while amount > 0 do
-			local count = math.min(100, amount)
+			local count = math.min(ITEM_STACK_SIZE, amount)
 			totalWeight = totalWeight + type_gold:getWeight(count)
 			amount = amount - count
 			inventorySlots = inventorySlots + 1

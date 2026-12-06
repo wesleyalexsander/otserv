@@ -195,6 +195,11 @@ function updateFeatures(version)
       g_game.enableFeature(GamePlayerStateU32)
       g_game.enableFeature(GameTibia12Protocol)
     end
-    
+
+    -- servidor deste projeto: pilhas de até 1.000 itens (ITEM_STACK_SIZE em server/src/const.h), então a
+    -- quantidade dos itens e a de venda no NPC vão em 2 bytes
+    g_game.enableFeature(GameCountU16)
+    g_game.enableFeature(GameDoubleShopSellAmount)
+
     modules.game_things.load()
 end

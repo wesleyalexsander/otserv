@@ -363,6 +363,16 @@ void Item::setSubType(uint16_t n)
 Attr_ReadValue Item::readAttr(AttrTypes_t attr, PropStream& propStream)
 {
 	switch (attr) {
+		case ATTR_COUNT16: {
+			uint16_t count;
+			if (!propStream.read<uint16_t>(count)) {
+				return ATTR_READ_ERROR;
+			}
+
+			setSubType(count);
+			break;
+		}
+
 		case ATTR_COUNT:
 		case ATTR_RUNE_CHARGES: {
 			uint8_t count;
@@ -724,8 +734,14 @@ void Item::serializeAttr(PropWriteStream& propWriteStream) const
 {
 	const ItemType& it = items[id];
 	if (it.stackable || it.isFluidContainer() || it.isSplash()) {
-		propWriteStream.write<uint8_t>(ATTR_COUNT);
-		propWriteStream.write<uint8_t>(getSubType());
+		uint16_t subType = getSubType();
+		if (subType > 0xFF) {
+			propWriteStream.write<uint8_t>(ATTR_COUNT16);
+			propWriteStream.write<uint16_t>(subType);
+		} else {
+			propWriteStream.write<uint8_t>(ATTR_COUNT);
+			propWriteStream.write<uint8_t>(subType);
+		}
 	}
 
 	uint16_t charges = getCharges();

@@ -7,6 +7,9 @@
 // aumentado para caber a descricao do mapa com a visao larga (Map::maxClientViewportX)
 static constexpr int32_t NETWORKMESSAGE_MAXSIZE = 65500;
 
+// itens empilháveis por pilha (era 100; a quantidade vai em 2 bytes no protocolo e no item, então dá para subir até 65.535)
+static constexpr uint16_t ITEM_STACK_SIZE = 1000;
+
 enum MagicEffectClasses : uint8_t {
 	CONST_ME_NONE,
 

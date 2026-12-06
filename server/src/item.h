@@ -95,6 +95,9 @@ enum AttrTypes_t {
 	ATTR_OPENCONTAINER = 39,
 	ATTR_PODIUMOUTFIT = 40,
 	ATTR_TIER = 41,
+
+	// pilhas acima de 255 (ATTR_COUNT guarda 1 byte; os itens antigos continuam sendo lidos por ele)
+	ATTR_COUNT16 = 42,
 };
 
 enum Attr_ReadValue {
@@ -953,7 +956,7 @@ class Item : virtual public Thing
 		uint16_t getItemCount() const {
 			return count;
 		}
-		void setItemCount(uint8_t n) {
+		void setItemCount(uint16_t n) {
 			count = n;
 		}
 
@@ -1047,7 +1050,7 @@ class Item : virtual public Thing
 
 		uint32_t referenceCounter = 0;
 
-		uint8_t count = 1; // number of stacked items
+		uint16_t count = 1; // number of stacked items
 
 		bool loadedFromMap = false;
 

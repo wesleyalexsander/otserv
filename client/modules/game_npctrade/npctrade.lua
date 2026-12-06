@@ -551,8 +551,9 @@ function formatCurrency(amount)
 end
 
 function getMaxAmount()
+  -- venda: até uma pilha do servidor (ITEM_STACK_SIZE em server/src/const.h); compra segue em 100 (1 byte)
   if getCurrentTradeType() == SELL and g_game.getFeature(GameDoubleShopSellAmount) then
-    return 10000
+    return 1000
   end
   return 100
 end
