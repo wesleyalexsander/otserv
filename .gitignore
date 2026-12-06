@@ -13,3 +13,7 @@ Tibia.spr
 
 # Repositório próprio (github.com/wesleyalexsander/otui-preview)
 client/preview/
+
+# Cache do Python (geradores em client/tools)
+__pycache__/
+*.pyc
