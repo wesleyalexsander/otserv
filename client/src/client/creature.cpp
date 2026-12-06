@@ -895,23 +895,8 @@ uint16 Creature::getStepDuration(bool ignoreDiagonal, Otc::Direction dir)
     if (g_game.getFeature(Otc::GameNewSpeedLaw))
         speed *= 2;
 
-    uint16 groundSpeed = 0;
-    Position tilePos;
-
-    if (dir == Otc::InvalidDirection)
-        tilePos = m_lastStepToPosition;
-    else
-        tilePos = getPrewalkingPosition(true).translatedToDirection(dir);
-
-    if (!tilePos.isValid())
-        tilePos = getPrewalkingPosition(true);
-
-    const TilePtr& tile = g_map.getTile(tilePos);
-    if (tile) {
-        groundSpeed = tile->getGroundSpeed();
-        if (groundSpeed == 0)
-            groundSpeed = 150;
-    }
+    // todos os pisos tem a mesma velocidade, igual ao servidor (creature.cpp getStepDuration)
+    uint16 groundSpeed = 100;
 
     int interval = 1000;
     if (groundSpeed > 0 && speed > 0)
@@ -930,9 +915,8 @@ uint16 Creature::getStepDuration(bool ignoreDiagonal, Otc::Direction dir)
     if (g_game.getClientVersion() >= 900 && !g_game.getFeature(Otc::GameNewWalking))
         interval = std::ceil((float)interval / (float)g_game.getServerBeat()) * g_game.getServerBeat();
 
-    float factor = 3;
-    if (g_game.getClientVersion() <= 810)
-        factor = 2;
+    // passo na diagonal dura o mesmo que o passo reto, igual ao servidor
+    float factor = 1;
 
     interval = std::max<int>(interval, g_game.getServerBeat());
 

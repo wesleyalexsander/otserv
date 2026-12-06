@@ -475,9 +475,6 @@ void Creature::onCreatureMove(Creature* creature, const Tile* newTile, const Pos
 			if (oldPos.z != newPos.z) {
 				//floor change extra cost
 				lastStepCost = 2;
-			} else if (Position::getDistanceX(newPos, oldPos) >= 1 && Position::getDistanceY(newPos, oldPos) >= 1) {
-				//diagonal extra cost
-				lastStepCost = 3;
 			}
 		} else {
 			stopEventWalk();
@@ -1379,11 +1376,9 @@ bool Creature::isSuppress(ConditionType_t type) const
 
 int64_t Creature::getStepDuration(Direction dir) const
 {
-	int64_t stepDuration = getStepDuration();
-	if ((dir & DIRECTION_DIAGONAL_MASK) != 0) {
-		stepDuration *= 3;
-	}
-	return stepDuration;
+	// passo na diagonal dura o mesmo que o passo reto
+	(void)dir;
+	return getStepDuration();
 }
 
 int64_t Creature::getStepDuration() const
@@ -1405,15 +1400,8 @@ int64_t Creature::getStepDuration() const
 		calculatedStepSpeed = 1;
 	}
 
-	Item* ground = tile->getGround();
-	if (ground) {
-		groundSpeed = Item::items[ground->getID()].speed;
-		if (groundSpeed == 0) {
-			groundSpeed = 150;
-		}
-	} else {
-		groundSpeed = 150;
-	}
+	// todos os pisos tem a mesma velocidade, o valor do items.otb e ignorado
+	groundSpeed = 100;
 
 	double duration = std::floor(1000 * groundSpeed / calculatedStepSpeed);
 	int64_t stepDuration = std::ceil(duration / 50) * 50;
