@@ -403,6 +403,14 @@ if NpcHandler == nil then
 					return
 				end
 
+				-- saudação no chat normal de quem o npc acha que já está atendendo: a conversa antiga se perdeu
+				-- (o client caiu e o personagem voltou a ser usado no novo login, ou fechou sem dizer bye). Sem isso
+				-- o "hi" é ignorado, porque com foco o npc só ouve a aba NPCs. Solta o foco e cumprimenta de novo.
+				if self:isFocused(cid) and msgtype ~= TALKTYPE_PRIVATE_PN and FocusModule
+						and FocusModule.messageMatcher(FOCUS_GREETWORDS, msg:lower()) then
+					self:releaseFocus(cid)
+				end
+
 				if self.keywordHandler then
 					if self:isFocused(cid) and msgtype == TALKTYPE_PRIVATE_PN or not self:isFocused(cid) then
 						local ret = self.keywordHandler:processMessage(cid, msg)

@@ -478,6 +478,9 @@ function createThingMenu(menuPosition, lookThing, useThing, creatureThing)
 
     else
       local localPosition = localPlayer:getPosition()
+      if creatureThing:isNpc() and modules.game_npcdialog then
+        menu:addOption(tr('Conversar com %s', creatureThing:getName()), function() modules.game_npcdialog.talkTo(creatureThing) end)
+      end
       if not classic and not g_app.isMobile() then shortcut = '(Alt)' else shortcut = nil end
       if creatureThing:getPosition().z == localPosition.z then
         if g_game.getAttackingCreature() ~= creatureThing then
@@ -554,6 +557,13 @@ end
 
 function processMouseAction(menuPosition, mouseButton, autoWalkPos, lookThing, useThing, creatureThing, attackCreature, marking)
   local keyboardModifiers = g_keyboard.getModifiers()
+
+  -- clique esquerdo num NPC abre a conversa (game_npcdialog); com Shift/Ctrl/Alt continua o comportamento normal
+  if not g_app.isMobile() and mouseButton == MouseLeftButton and keyboardModifiers == KeyboardNoModifier and
+     creatureThing and creatureThing:isNpc() and modules.game_npcdialog then
+    modules.game_npcdialog.talkTo(creatureThing)
+    return true
+  end
 
   if g_app.isMobile() then
     if mouseButton == MouseRightButton then

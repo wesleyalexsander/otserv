@@ -1,0 +1,156 @@
+NpcDialogText < Label
+  font: gacha-body
+  color: #d5d9e3
+  text-wrap: true
+  text-auto-resize: true
+
+NpcDialogChoice < UIWidget
+  height: 26
+  text-offset: 32 0
+  font: gacha-body
+  color: #d5d9e3
+  text-align: left
+  image-source: /images/ui/pill/pill_20
+  image-border: 9
+  image-color: #00000000
+  change-cursor-image: true
+  cursor: pointer
+  focusable: false
+  $hover:
+    image-color: #4aa3ff24
+    color: #ffffff
+
+  UIWidget
+    id: mark
+    size: 16 16
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    image-source: /images/ui/radio_off
+    image-color: #5b6478
+    phantom: true
+
+NpcDialogScrollBar < UIScrollBar
+  orientation: vertical
+  width: 6
+  image-source: /images/game/battlepass/scroll_track
+  image-border: 3
+  pixels-scroll: true
+  step: 28
+
+  UIButton
+    id: decrementButton
+    anchors.top: parent.top
+    anchors.left: parent.left
+    size: 0 0
+
+  UIButton
+    id: incrementButton
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    size: 0 0
+
+  UIButton
+    id: sliderButton
+    anchors.centerIn: parent
+    width: 6
+    image-source: /images/game/battlepass/scroll_slider
+    image-border: 3
+    change-cursor-image: true
+    cursor: pointer
+
+NpcDialog < UIWindow
+  width: 560
+  height: 150
+  image-source: /images/ui/dialog/panel
+  image-border: 10
+  padding: 14 16 14 16
+  focusable: true
+  draggable: true
+
+  UICreature
+    id: creature
+    size: 96 96
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: -6
+    phantom: true
+
+  UIWidget
+    id: closeButton
+    size: 24 24
+    anchors.top: parent.top
+    anchors.right: parent.right
+    image-source: /images/game/eggbanner/iconbutton
+    image-border: 8
+    change-cursor-image: true
+    cursor: pointer
+    @onClick: modules.game_npcdialog.close()
+    $hover:
+      image-source: /images/game/eggbanner/iconbutton_hover
+
+    UIWidget
+      size: 12 12
+      anchors.centerIn: parent
+      image-source: /images/game/eggbanner/icon_close
+      image-color: #b5bdcf
+      phantom: true
+
+  Label
+    id: name
+    anchors.top: parent.top
+    anchors.left: creature.right
+    margin-left: 12
+    margin-top: 2
+    font: eggbanner-16
+    color: #ffffff
+    text-auto-resize: true
+    phantom: true
+
+  UIWidget
+    id: speech
+    anchors.top: name.bottom
+    anchors.left: name.left
+    anchors.right: closeButton.left
+    margin-top: 6
+    margin-right: 10
+    height: 18
+    phantom: true
+
+    NpcDialogText
+      id: text
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      phantom: true
+
+  UIWidget
+    id: options
+    anchors.top: speech.bottom
+    anchors.left: name.left
+    anchors.right: parent.right
+    margin-top: 10
+    height: 0
+    image-source: /images/game/eggbanner/panel
+    image-border: 8
+    padding: 4
+    phantom: true
+
+    ScrollablePanel
+      id: list
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: scroll.left
+      anchors.bottom: parent.bottom
+      margin-right: 6
+      vertical-scrollbar: scroll
+      layout:
+        type: verticalBox
+        spacing: 2
+
+    NpcDialogScrollBar
+      id: scroll
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      anchors.right: parent.right
+      visible: false

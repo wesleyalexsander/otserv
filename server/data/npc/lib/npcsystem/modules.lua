@@ -761,6 +761,11 @@ if Modules == nil then
 				obj.callback = SHOP_TRADEREQUEST.callback or ShopModule.messageMatcher
 				handler.keywordHandler:addKeyword(obj, ShopModule.requestTrade, {module = self})
 			end
+			-- saudação padrão ganha o {trade}: o diálogo de NPC do client (game_npcdialog) lista as palavras entre
+			-- chaves como opções; quem tem message_greet próprio continua com a dele
+			if handler:getMessage(MESSAGE_GREET) == "Greetings, |PLAYERNAME|." then
+				handler:setMessage(MESSAGE_GREET, "Greetings, |PLAYERNAME|. Do you want to {trade}?")
+			end
 		end
 
 		return true

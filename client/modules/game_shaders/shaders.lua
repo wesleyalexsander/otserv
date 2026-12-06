@@ -11,6 +11,8 @@ function init()
 
   -- outfit shaders
   g_shaders.createOutfitShader("outfit_default", "/shaders/outfit_default_vertex", "/shaders/outfit_default_fragment")
+  -- sem o contorno preto da arte (retrato do NPC no game_npcdialog)
+  g_shaders.createOutfitShader("outfit_nooutline", "/shaders/outfit_default_vertex", "/shaders/outfit_nooutline_fragment")
 
   g_shaders.createOutfitShader("outfit_rainbow", "/shaders/outfit_rainbow_vertex", "/shaders/outfit_rainbow_fragment")
   g_shaders.addTexture("outfit_rainbow", "/images/shaders/rainbow.png")

@@ -37,6 +37,7 @@ Module
     - game_mew
     - game_battlepass
     - game_party
+    - game_npcdialog
     - game_itemselector
     - client_textedit
     - client_profiles

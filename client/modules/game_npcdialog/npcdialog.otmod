@@ -1,0 +1,9 @@
+Module
+  name: game_npcdialog
+  description: Conversa com NPC por clique (skin do NPC, fala com as palavras-chave destacadas e opções em botões)
+  author: Klauszera
+  sandboxed: true
+  scripts: [ npcdialog ]
+  dependencies: [ game_interface ]
+  @onLoad: init()
+  @onUnload: terminate()

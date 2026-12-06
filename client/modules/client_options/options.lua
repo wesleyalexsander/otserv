@@ -21,6 +21,7 @@ local defaultOptions = {
   showLevelsInConsole = true,
   showPrivateMessagesInConsole = true,
   showPrivateMessagesOnScreen = true,
+  npcDialogAnimation = true, -- fala do NPC aparecendo letra por letra (game_npcdialog)
   rightPanels = 1,
   leftPanels = g_app.isMobile() and 1 or 2,
   containerPanel = 8,
@@ -211,6 +212,9 @@ local PAGES = {
       { title = 'Formato', rows = {
         { type = 'check', id = 'showTimestampsInConsole', text = 'Horário de cada mensagem' },
         { type = 'check', id = 'showLevelsInConsole', text = 'Level de quem fala' },
+      { title = 'Conversa com NPC', rows = {
+        { type = 'check', id = 'npcDialogAnimation', text = 'Animar a fala dos NPCs', tooltip = 'A fala aparece letra por letra; desligado, aparece inteira na hora' },
+      }},
       }},
       { title = 'Na tela', rows = {
         { type = 'check', id = 'showPrivateMessagesOnScreen', text = 'Mensagens privadas no meio da tela' },
