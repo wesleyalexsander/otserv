@@ -1,0 +1,1115 @@
+PartyText < Label
+  font: gacha-body
+  color: #aab1c2
+  text-auto-resize: true
+
+PartySmall < Label
+  font: gacha-small
+  color: #8a91a3
+  text-auto-resize: true
+
+PartyBold < Label
+  font: gacha-bold
+  color: #f1f3f8
+  text-auto-resize: true
+
+PartyIconButton < UIButton
+  size: 30 30
+  image-source: /images/game/eggbanner/iconbutton
+  image-border: 8
+  change-cursor-image: true
+  cursor: pointer
+  $hover:
+    image-source: /images/game/eggbanner/iconbutton_hover
+
+  UIWidget
+    id: glyph
+    size: 16 16
+    anchors.centerIn: parent
+    image-color: #b5bdcf
+    phantom: true
+
+PartySmallIconButton < PartyIconButton
+  size: 24 24
+
+  UIWidget
+    id: glyph
+    size: 12 12
+    anchors.centerIn: parent
+    image-color: #b5bdcf
+    phantom: true
+
+PartyButton < ModernButton
+
+PartyGreenButton < ModernButtonGreen
+
+PartyWideButton < ModernButtonLarge
+
+PartyWideNeutral < ModernButtonLarge
+  color: #e6e9ef
+  image-color: #586074
+  $hover !disabled:
+    image-color: #6a7388
+  $pressed:
+    image-color: #4a5163
+
+PartyWideDanger < ModernButtonLarge
+  image-color: #f07064
+  $hover !disabled:
+    image-color: #ff8577
+  $pressed:
+    image-color: #d45c52
+
+PartyButton76 < ModernButton
+  width: 76
+
+PartySecondaryButton < ModernButtonNeutral
+
+PartyInput < ModernInput
+
+PartyChip < UIWidget
+  height: 26
+  image-source: /images/game/eggbanner/chip
+  image-border: 12
+
+  UIWidget
+    id: icon
+    size: 14 14
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 10
+    image-color: #aab1c2
+    phantom: true
+
+  Label
+    id: text
+    anchors.left: icon.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 6
+    margin-top: 1
+    font: gacha-small
+    color: #d5d9e3
+    text-auto-resize: true
+    phantom: true
+
+PartyButton108 < ModernButton
+  width: 108
+
+PartySwitch < UICheckBox
+  size: 30 16
+  image-source: /images/game/party/switch_off
+  change-cursor-image: true
+  cursor: pointer
+  $checked:
+    image-source: /images/game/party/switch_on
+  $disabled:
+    opacity: 0.45
+
+PartyTab < UIButton
+  height: 32
+  font: gacha-bold
+  color: #8a91a3
+  text-offset: 0 1
+  change-cursor-image: true
+  cursor: pointer
+  $hover !on:
+    color: #d5d9e3
+  $on:
+    color: #f1f3f8
+
+  UIWidget
+    id: underline
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    height: 2
+    background-color: #4aa3ff
+    visible: false
+    phantom: true
+
+PartySeparator < UIWidget
+  height: 1
+  background-color: #2a2f3a
+  phantom: true
+
+PartySectionLabel < Label
+  font: gacha-small
+  color: #6c7484
+  text-auto-resize: true
+  phantom: true
+
+PartyStatRow < UIWidget
+  height: 22
+  phantom: true
+
+  PartySmall
+    id: label
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-top: 1
+
+  PartyText
+    id: value
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    color: #e6e9ef
+
+PartySettingRow < UIWidget
+  height: 40
+
+  PartySwitch
+    id: switch
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+
+  PartyBold
+    id: title
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 3
+
+  PartySmall
+    id: hint
+    anchors.top: title.bottom
+    anchors.left: parent.left
+    anchors.right: switch.left
+    margin-top: 1
+    margin-right: 10
+    text-auto-resize: false
+
+PartyPortrait < UIWidget
+  size: 48 48
+  image-source: /images/game/eggbanner/round
+  image-color: #0d0f13
+  phantom: true
+
+  UICreature
+    id: creature
+    size: 48 48
+    anchors.centerIn: parent
+    phantom: true
+
+PartyMemberLine < UIWidget
+  height: 64
+  margin-bottom: 6
+  image-source: /images/game/eggbanner/iconbutton
+  image-border: 8
+  $hover:
+    image-source: /images/game/eggbanner/iconbutton_hover
+
+  UIWidget
+    id: highlight
+    anchors.fill: parent
+    margin: 1
+    visible: false
+    phantom: true
+
+  UIWidget
+    id: strip
+    width: 3
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    margin: 14 0 14 1
+    phantom: true
+
+  PartyPortrait
+    id: portrait
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 14
+
+  UIWidget
+    id: dot
+    size: 12 12
+    anchors.right: portrait.right
+    anchors.bottom: portrait.bottom
+    margin-right: -2
+    margin-bottom: -2
+    image-source: /images/game/party/dot
+    phantom: true
+
+  UIWidget
+    id: actions
+    width: 54
+    height: 24
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 12
+    phantom: true
+
+    PartySmallIconButton
+      id: kick
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+
+    PartySmallIconButton
+      id: promote
+      anchors.right: kick.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-right: 6
+
+  PartySmall
+    id: status
+    anchors.right: actions.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 14
+    margin-top: 1
+    phantom: true
+
+  PartyBold
+    id: name
+    anchors.top: portrait.top
+    anchors.left: portrait.right
+    margin-left: 14
+    margin-top: 6
+    phantom: true
+
+  UIWidget
+    id: crown
+    size: 14 14
+    anchors.left: name.right
+    anchors.verticalCenter: name.verticalCenter
+    margin-left: 6
+    image-source: /images/game/party/crown
+    image-color: #f2c14e
+    phantom: true
+
+  PartySmall
+    id: info
+    anchors.top: name.bottom
+    anchors.left: name.left
+    margin-top: 4
+    phantom: true
+
+PartyInviteBar < UIWidget
+  height: 56
+  margin-bottom: 6
+  image-source: /images/game/eggbanner/panel_hover
+  image-border: 8
+
+  UIWidget
+    id: badge
+    size: 36 36
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 14
+    image-source: /images/game/eggbanner/round
+    image-color: #4aa3ff26
+    phantom: true
+
+    UIWidget
+      size: 18 18
+      anchors.centerIn: parent
+      image-source: /images/game/party/icon_user_add
+      image-color: #4aa3ff
+      phantom: true
+
+  PartyButton
+    id: inviteButton
+    !text: tr('Convidar')
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 12
+
+  PartyInput
+    id: inviteInput
+    anchors.left: badge.right
+    anchors.right: inviteButton.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 14
+    margin-right: 8
+
+  UIWidget
+    id: inviteHint
+    anchors.fill: inviteInput
+    phantom: true
+
+    Label
+      id: text
+      !text: tr('Nome do personagem')
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 12
+      margin-top: 1
+      font: gacha-body
+      color: #6c7484
+      text-auto-resize: true
+      phantom: true
+
+PartyRequestLine < UIWidget
+  height: 64
+  margin-bottom: 6
+  image-source: /images/game/eggbanner/iconbutton
+  image-border: 8
+
+  UIWidget
+    id: strip
+    width: 3
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    margin: 12 0 12 1
+    background-color: #ffcb05
+    phantom: true
+
+  PartyPortrait
+    id: portrait
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 12
+
+  PartyBold
+    id: name
+    anchors.top: portrait.top
+    anchors.left: portrait.right
+    margin-left: 12
+    margin-top: 4
+    phantom: true
+
+  PartySmall
+    id: info
+    anchors.top: name.bottom
+    anchors.left: name.left
+    margin-top: 3
+    phantom: true
+
+  PartyButton76
+    id: approve
+    !text: tr('Aceitar')
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 12
+
+  PartySecondaryButton
+    id: reject
+    !text: tr('Recusar')
+    width: 76
+    anchors.right: approve.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 8
+
+  PartySmall
+    id: status
+    anchors.left: info.right
+    anchors.verticalCenter: info.verticalCenter
+    margin-left: 4
+
+  PartySmall
+    id: timer
+    anchors.left: status.right
+    anchors.verticalCenter: info.verticalCenter
+    margin-left: 4
+    color: #ffcb05
+
+PartyRecruitLine < UIWidget
+  height: 64
+  margin-bottom: 6
+  image-source: /images/game/eggbanner/iconbutton
+  image-border: 8
+  $hover:
+    image-source: /images/game/eggbanner/iconbutton_hover
+
+  UIWidget
+    id: badge
+    size: 40 40
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 12
+    image-source: /images/game/eggbanner/round
+    image-color: #4ec9a026
+    phantom: true
+
+    UIWidget
+      size: 18 18
+      anchors.centerIn: parent
+      image-source: /images/game/party/icon_users
+      image-color: #4ec9a0
+      phantom: true
+
+  PartyButton108
+    id: action
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 12
+
+  PartyGreenButton
+    id: messageButton
+    !text: tr('Mensagem')
+    anchors.right: action.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 8
+
+  PartyBold
+    id: title
+    anchors.top: badge.top
+    anchors.left: badge.right
+    margin-left: 12
+    phantom: true
+
+  PartySmall
+    id: meta
+    anchors.left: title.right
+    anchors.verticalCenter: title.verticalCenter
+    margin-left: 10
+    margin-top: 1
+    color: #6c7484
+    phantom: true
+
+  PartySmall
+    id: description
+    anchors.top: title.bottom
+    anchors.left: title.left
+    anchors.right: messageButton.left
+    margin-top: 3
+    margin-right: 12
+    text-auto-resize: false
+    phantom: true
+
+PartyHalfButton < ModernButton
+
+PartyHalfNeutral < ModernButtonNeutral
+
+PartyInviteLine < UIWidget
+  height: 92
+  margin-bottom: 8
+  image-source: /images/game/eggbanner/iconbutton
+  image-border: 8
+  padding: 10
+
+  PartySmall
+    id: timer
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 3
+    color: #ffcb05
+
+  PartyBold
+    id: title
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 2
+
+  PartySmall
+    id: subtitle
+    anchors.top: title.bottom
+    anchors.left: parent.left
+    margin-top: 4
+
+  PartyHalfButton
+    id: accept
+    !text: tr('Aceitar')
+    width: 100
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+
+  PartyHalfNeutral
+    id: decline
+    !text: tr('Recusar')
+    width: 100
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+
+PartyEmptyHint < UIWidget
+  height: 120
+  phantom: true
+
+  UIWidget
+    id: icon
+    size: 56 56
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    image-source: /images/game/eggbanner/round
+    image-color: #4aa3ff1a
+    phantom: true
+
+    UIWidget
+      size: 18 18
+      anchors.centerIn: parent
+      image-source: /images/game/party/icon_users
+      image-color: #4aa3ff
+      phantom: true
+
+  PartyText
+    id: text
+    anchors.top: icon.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 10
+
+  PartySmall
+    id: hint
+    anchors.top: text.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 2
+
+PartyPanel < UIWindow
+  size: 940 580
+  anchors.centerIn: parent
+  image-source: /images/game/gacha/card
+  image-border: 8
+
+  UIWidget
+    id: header
+    height: 56
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 10 10 0 10
+    image-source: /images/game/eggbanner/panel
+    image-border: 8
+    phantom: true
+
+  UIWidget
+    id: headerIcon
+    size: 36 36
+    anchors.left: header.left
+    anchors.verticalCenter: header.verticalCenter
+    margin-left: 12
+    image-source: /images/game/eggbanner/round
+    image-color: #4aa3ff26
+    phantom: true
+
+    UIWidget
+      size: 18 18
+      anchors.centerIn: parent
+      image-source: /images/game/party/icon_users
+      image-color: #4aa3ff
+      phantom: true
+
+  Label
+    id: windowTitle
+    !text: tr('Party')
+    anchors.left: headerIcon.right
+    anchors.verticalCenter: header.verticalCenter
+    margin-left: 12
+    font: eggbanner-16
+    color: #ffffff
+    text-auto-resize: true
+
+  PartySmall
+    !text: tr('Jogue em grupo, divida a XP e veja os membros no minimapa')
+    anchors.left: windowTitle.right
+    anchors.verticalCenter: header.verticalCenter
+    margin-left: 12
+    margin-top: 2
+
+  PartyIconButton
+    id: closeButton
+    anchors.right: header.right
+    anchors.verticalCenter: header.verticalCenter
+    margin-right: 12
+    @onClick: modules.game_party.hide()
+
+  PartyIconButton
+    id: hudButton
+    anchors.right: closeButton.left
+    anchors.verticalCenter: header.verticalCenter
+    margin-right: 8
+    @onClick: modules.game_party.toggleHud()
+
+  UIWidget
+    id: side
+    width: 260
+    anchors.top: header.bottom
+    anchors.left: parent.left
+    anchors.bottom: parent.bottom
+    margin: 10 0 10 10
+    image-source: /images/game/eggbanner/panel
+    image-border: 8
+    padding: 16
+
+    UIWidget
+      id: info
+      anchors.fill: parent
+
+      Label
+        id: name
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: editButton.left
+        margin-right: 8
+        font: eggbanner-16
+        color: #ffffff
+        text-auto-resize: false
+        height: 22
+
+      PartySmallIconButton
+        id: editButton
+        anchors.top: parent.top
+        anchors.right: parent.right
+        @onClick: modules.game_party.openEdit()
+
+      PartyText
+        id: description
+        anchors.top: name.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 6
+        text-wrap: true
+        text-auto-resize: true
+
+      PartySeparator
+        id: sep1
+        anchors.top: description.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 14
+
+      PartyStatRow
+        id: statMembers
+        anchors.top: sep1.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 10
+
+      PartyStatRow
+        id: statOnline
+        anchors.top: statMembers.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+
+      PartyStatRow
+        id: statLeader
+        anchors.top: statOnline.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+
+      PartyStatRow
+        id: statStatus
+        anchors.top: statLeader.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+
+      PartySeparator
+        id: sep2
+        anchors.top: statStatus.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 10
+
+      PartySectionLabel
+        id: settingsLabel
+        !text: tr('CONFIGURAÇÕES')
+        anchors.top: sep2.bottom
+        anchors.left: parent.left
+        margin-top: 12
+
+      PartySettingRow
+        id: sharedRow
+        anchors.top: settingsLabel.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 8
+
+      PartySettingRow
+        id: recruitRow
+        anchors.top: sharedRow.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 6
+
+      PartyWideDanger
+        id: disbandButton
+        !text: tr('Desfazer party')
+        anchors.bottom: parent.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        @onClick: modules.game_party.disbandParty()
+
+      PartyWideNeutral
+        id: leaveButton
+        !text: tr('Sair da party')
+        anchors.bottom: disbandButton.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-bottom: 8
+        @onClick: modules.game_party.leaveParty()
+
+    UIWidget
+      id: solo
+      anchors.fill: parent
+
+      UIWidget
+        id: icon
+        size: 56 56
+        anchors.top: parent.top
+        anchors.horizontalCenter: parent.horizontalCenter
+        margin-top: 6
+        image-source: /images/game/eggbanner/round
+        image-color: #4aa3ff26
+        phantom: true
+
+        UIWidget
+          size: 22 22
+          anchors.centerIn: parent
+          image-source: /images/game/party/icon_users
+          image-color: #4aa3ff
+          phantom: true
+
+      Label
+        id: title
+        !text: tr('Você está sem party')
+        anchors.top: icon.bottom
+        anchors.horizontalCenter: parent.horizontalCenter
+        margin-top: 12
+        font: eggbanner-16
+        color: #ffffff
+        text-auto-resize: true
+
+      PartySmall
+        id: text
+        !text: tr('Crie a sua party ou peça para entrar numa que está recrutando.')
+        anchors.top: title.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 6
+        text-align: center
+        text-wrap: true
+        text-auto-resize: true
+
+      PartyWideButton
+        id: createButton
+        !text: tr('Criar party')
+        anchors.top: text.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 14
+        @onClick: modules.game_party.createParty()
+
+      PartySeparator
+        id: sep
+        anchors.top: createButton.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 18
+
+      PartySectionLabel
+        id: invitesLabel
+        !text: tr('CONVITES')
+        anchors.top: sep.bottom
+        anchors.left: parent.left
+        margin-top: 12
+
+      PartySmall
+        id: noInvites
+        !text: tr('Nenhum convite no momento.')
+        anchors.top: invitesLabel.bottom
+        anchors.left: parent.left
+        margin-top: 8
+
+      UIWidget
+        id: invites
+        anchors.top: invitesLabel.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 8
+        layout:
+          type: verticalBox
+          fit-children: true
+
+  UIWidget
+    id: main
+    anchors.top: header.bottom
+    anchors.left: side.right
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin: 10 10 10 10
+    image-source: /images/game/eggbanner/panel
+    image-border: 8
+    padding: 12
+
+    UIWidget
+      id: tabs
+      height: 32
+      anchors.top: parent.top
+      anchors.left: parent.left
+      width: 330
+      layout:
+        type: horizontalBox
+        spacing: 18
+
+    PartySeparator
+      id: tabsLine
+      anchors.top: tabs.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+
+    PartyInviteBar
+      id: inviteBar
+      anchors.top: tabsLine.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 10
+
+    UIWidget
+      id: searchBar
+      height: 30
+      anchors.top: inviteBar.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+
+      PartyInput
+        id: search
+        anchors.fill: parent
+        padding-left: 34
+
+      UIWidget
+        id: searchIcon
+        size: 14 14
+        anchors.left: parent.left
+        anchors.verticalCenter: parent.verticalCenter
+        margin-left: 12
+        image-source: /images/game/battlepass/icon_search
+        image-color: #6c7484
+        phantom: true
+
+      Label
+        id: searchHint
+        !text: tr('Buscar party pelo nome, líder ou descrição')
+        anchors.left: searchIcon.right
+        anchors.verticalCenter: parent.verticalCenter
+        margin-left: 8
+        margin-top: 1
+        font: gacha-body
+        color: #6c7484
+        text-auto-resize: true
+        phantom: true
+
+    ScrollablePanel
+      id: list
+      anchors.top: searchBar.bottom
+      anchors.left: parent.left
+      anchors.right: listScroll.left
+      anchors.bottom: parent.bottom
+      margin-top: 8
+      margin-right: 6
+      vertical-scrollbar: listScroll
+      layout:
+        type: verticalBox
+
+    VerticalScrollBar
+      id: listScroll
+      anchors.top: searchBar.bottom
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      margin-top: 8
+      step: 70
+      pixels-scroll: true
+
+    PartyEmptyHint
+      id: emptyHint
+      anchors.top: tabsLine.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 60
+
+PartyHudBar < UIWidget
+  height: 3
+  background-color: #0d0f13
+  phantom: true
+
+  UIWidget
+    id: fill
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    width: 0
+    phantom: true
+
+PartyMemberRow < UIWidget
+  height: 26
+  margin-top: 4
+  phantom: false
+
+  UIWidget
+    id: dot
+    size: 12 12
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 1
+    image-source: /images/game/party/dot
+    phantom: true
+
+  UIWidget
+    id: crown
+    size: 14 14
+    anchors.top: parent.top
+    anchors.left: dot.right
+    margin-left: 4
+    image-source: /images/game/party/crown
+    image-color: #f2c14e
+    phantom: true
+
+  Label
+    id: name
+    anchors.top: parent.top
+    anchors.left: crown.right
+    anchors.right: status.left
+    margin-left: 4
+    margin-right: 4
+    font: verdana-11px-rounded
+    color: #e6e9ef
+    text-auto-resize: false
+    phantom: true
+
+  Label
+    id: status
+    anchors.top: parent.top
+    anchors.right: parent.right
+    font: verdana-11px-rounded
+    color: #96a0b0
+    text-auto-resize: true
+    phantom: true
+
+  PartyHudBar
+    id: hp
+    anchors.left: parent.left
+    anchors.right: parent.horizontalCenter
+    anchors.bottom: parent.bottom
+    margin-left: 16
+    margin-right: 2
+    margin-bottom: 3
+
+  PartyHudBar
+    id: mp
+    anchors.left: parent.horizontalCenter
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-left: 2
+    margin-bottom: 3
+
+PartyMinimapDot < UIWidget
+  size: 8 8
+  image-source: /images/game/party/dot_small
+  focusable: false
+  phantom: false
+
+PartyEditOverlay < UIWidget
+  anchors.fill: parent
+  background-color: #000000a0
+  focusable: true
+
+  UIWidget
+    id: modal
+    size: 400 238
+    anchors.centerIn: parent
+    image-source: /images/ui/dialog/panel
+    image-border: 10
+
+    Label
+      id: title
+      !text: tr('Editar party')
+      anchors.top: parent.top
+      anchors.left: parent.left
+      margin: 18 0 0 20
+      font: eggbanner-16
+      color: #f1f3f8
+      text-auto-resize: true
+
+    PartyIconButton
+      id: closeButton
+      anchors.top: parent.top
+      anchors.right: parent.right
+      margin: 12 12 0 0
+      @onClick: modules.game_party.closeEdit()
+
+    PartySmall
+      id: nameLabel
+      !text: tr('Nome')
+      anchors.top: title.bottom
+      anchors.left: title.left
+      margin-top: 18
+
+    PartySmall
+      id: nameCount
+      anchors.top: nameLabel.top
+      anchors.right: parent.right
+      margin-right: 20
+
+    PartyInput
+      id: nameInput
+      anchors.top: nameLabel.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin: 6 20 0 20
+
+    PartySmall
+      id: descLabel
+      !text: tr('Descrição')
+      anchors.top: nameInput.bottom
+      anchors.left: title.left
+      margin-top: 14
+
+    PartySmall
+      id: descCount
+      anchors.top: descLabel.top
+      anchors.right: parent.right
+      margin-right: 20
+
+    PartyInput
+      id: descInput
+      anchors.top: descLabel.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin: 6 20 0 20
+
+    PartyButton
+      id: saveButton
+      !text: tr('Salvar')
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      margin: 0 20 18 0
+      @onClick: modules.game_party.saveEdit()
+
+    PartySecondaryButton
+      id: cancelButton
+      !text: tr('Cancelar')
+      anchors.right: saveButton.left
+      anchors.bottom: parent.bottom
+      margin: 0 8 18 0
+      @onClick: modules.game_party.closeEdit()
+
+MiniWindow
+  id: partyWindow
+  !text: tr('Party')
+  height: 160
+  icon: /images/topbuttons/party
+  @onClose: modules.game_party.onMiniWindowClose()
+  &save: true
+  &autoOpen: false
+
+  MiniWindowContents
+    layout: verticalBox
+    padding-left: 5
+    padding-right: 5
+    padding-bottom: 4
+
+    Panel
+      id: summary
+      height: 22
+      margin-top: 4
+
+      Label
+        id: text
+        anchors.left: parent.left
+        anchors.right: openButton.left
+        anchors.verticalCenter: parent.verticalCenter
+        margin-right: 4
+        font: verdana-11px-rounded
+        color: #96a0b0
+        text-auto-resize: false
+
+      Button
+        id: openButton
+        !text: tr('Painel')
+        width: 52
+        height: 20
+        anchors.right: parent.right
+        anchors.verticalCenter: parent.verticalCenter
+        @onClick: modules.game_party.show()
+
+    Panel
+      id: members
+      layout:
+        type: verticalBox
+        fit-children: true

@@ -471,15 +471,9 @@ function createThingMenu(menuPosition, lookThing, useThing, creatureThing)
         menu:addOption(tr('Open Prey Dialog'), function() modules.game_prey.show() end)
       end
       
-      if creatureThing:isPartyMember() then
-        if creatureThing:isPartyLeader() then
-          if creatureThing:isPartySharedExperienceActive() then
-            menu:addOption(tr('Disable Shared Experience'), function() g_game.partyShareExperience(false) end)
-          else
-            menu:addOption(tr('Enable Shared Experience'), function() g_game.partyShareExperience(true) end)
-          end
-        end
-        menu:addOption(tr('Leave Party'), function() g_game.partyLeave() end)
+      -- a party é a do módulo game_party (a nativa fica desligada no servidor)
+      if modules.game_party then
+        modules.game_party.addCreatureMenu(menu, creatureThing)
       end
 
     else
@@ -517,27 +511,8 @@ function createThingMenu(menuPosition, lookThing, useThing, creatureThing)
           menu:addOption(tr('Ignore') .. ' ' .. creatureName, function() modules.game_console.addIgnoredPlayer(creatureName) end)
         end
 
-        local localPlayerShield = localPlayer:getShield()
-        local creatureShield = creatureThing:getShield()
-
-        if localPlayerShield == ShieldNone or localPlayerShield == ShieldWhiteBlue then
-          if creatureShield == ShieldWhiteYellow then
-            menu:addOption(tr('Join %s\'s Party', creatureThing:getName()), function() g_game.partyJoin(creatureThing:getId()) end)
-          else
-            menu:addOption(tr('Invite to Party'), function() g_game.partyInvite(creatureThing:getId()) end)
-          end
-        elseif localPlayerShield == ShieldWhiteYellow then
-          if creatureShield == ShieldWhiteBlue then
-            menu:addOption(tr('Revoke %s\'s Invitation', creatureThing:getName()), function() g_game.partyRevokeInvitation(creatureThing:getId()) end)
-          end
-        elseif localPlayerShield == ShieldYellow or localPlayerShield == ShieldYellowSharedExp or localPlayerShield == ShieldYellowNoSharedExpBlink or localPlayerShield == ShieldYellowNoSharedExp then
-          if creatureShield == ShieldWhiteBlue then
-            menu:addOption(tr('Revoke %s\'s Invitation', creatureThing:getName()), function() g_game.partyRevokeInvitation(creatureThing:getId()) end)
-          elseif creatureShield == ShieldBlue or creatureShield == ShieldBlueSharedExp or creatureShield == ShieldBlueNoSharedExpBlink or creatureShield == ShieldBlueNoSharedExp then
-            menu:addOption(tr('Pass Leadership to %s', creatureThing:getName()), function() g_game.partyPassLeadership(creatureThing:getId()) end)
-          else
-            menu:addOption(tr('Invite to Party'), function() g_game.partyInvite(creatureThing:getId()) end)
-          end
+        if modules.game_party then
+          modules.game_party.addCreatureMenu(menu, creatureThing)
         end
       end
     end

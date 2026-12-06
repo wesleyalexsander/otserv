@@ -36,6 +36,7 @@ Module
     - game_eggbanner
     - game_mew
     - game_battlepass
+    - game_party
     - game_itemselector
     - client_textedit
     - client_profiles

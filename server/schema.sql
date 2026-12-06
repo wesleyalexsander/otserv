@@ -335,6 +335,28 @@ CREATE TABLE IF NOT EXISTS `player_storage` (
   FOREIGN KEY (`player_id`) REFERENCES `players`(`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARACTER SET=utf8;
 
+CREATE TABLE IF NOT EXISTS `parties` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `leader_id` int NOT NULL,
+  `name` varchar(64) NOT NULL DEFAULT '',
+  `description` varchar(255) NOT NULL DEFAULT '',
+  `shared_exp` tinyint NOT NULL DEFAULT '1',
+  `recruiting` tinyint NOT NULL DEFAULT '0',
+  `created` bigint NOT NULL DEFAULT '0',
+  PRIMARY KEY (`id`),
+  FOREIGN KEY (`leader_id`) REFERENCES `players` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARACTER SET=utf8;
+
+CREATE TABLE IF NOT EXISTS `party_members` (
+  `player_id` int NOT NULL,
+  `party_id` int NOT NULL,
+  `color` tinyint NOT NULL DEFAULT '0',
+  `joined` bigint NOT NULL DEFAULT '0',
+  PRIMARY KEY (`player_id`),
+  FOREIGN KEY (`party_id`) REFERENCES `parties` (`id`) ON DELETE CASCADE,
+  FOREIGN KEY (`player_id`) REFERENCES `players` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARACTER SET=utf8;
+
 CREATE TABLE IF NOT EXISTS `server_config` (
   `config` varchar(50) NOT NULL,
   `value` varchar(256) NOT NULL DEFAULT '',

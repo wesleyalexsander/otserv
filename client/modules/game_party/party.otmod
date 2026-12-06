@@ -1,0 +1,9 @@
+Module
+  name: game_party
+  description: Party (painel com os membros, HUD lateral, convites, XP dividida e membros no minimapa)
+  author: Klauszera
+  sandboxed: true
+  scripts: [ party ]
+  dependencies: [ client_topmenu, client_dialogs, game_interface, game_minimap ]
+  @onLoad: init()
+  @onUnload: terminate()

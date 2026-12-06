@@ -319,6 +319,14 @@ def _(c):
     star(c, 12.6, 4.4, 2.8, 0.42)
 
 
+@icon('party')
+def _(c):
+    c.ring(5.6, 5, 2.4, W, C)
+    c.arc(5.6, 14.6, 4.6, 200, 340, W, C)
+    c.ring(11.2, 4.4, 2.1, W, C)
+    c.arc(11.4, 13.2, 4.2, 230, 340, W, C)
+
+
 @icon('zoomin')
 def _(c):
     magnifier(c)

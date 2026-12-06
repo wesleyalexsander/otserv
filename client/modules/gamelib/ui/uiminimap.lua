@@ -94,8 +94,8 @@ end
 function UIMinimap:setCrossPosition(pos)
   local cross = self.cross
   if not self.cross then
+    -- a imagem vem do estilo MinimapCross (bolinha no layout Default; a cor é a do jogador na party)
     cross = g_ui.createWidget('MinimapCross', self)
-    cross:setIcon('/images/game/minimap/cross')
     self.cross = cross
   end
 

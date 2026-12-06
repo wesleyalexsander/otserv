@@ -5,8 +5,8 @@ MinimapFlag < UIWidget
 MinimapCross < UIWidget
   focusable: false
   phantom: true
-  image: /images/game/minimap/cross
-  size: 16 16
+  image-source: /images/game/party/dot_small
+  size: 8 8
 
 MinimapFloorUpButton < Button
   size: 20 20
