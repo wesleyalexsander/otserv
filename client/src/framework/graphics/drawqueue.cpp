@@ -213,7 +213,12 @@ void::DrawQueueItemLine::draw()
 void DrawQueueConditionClip::start(DrawQueue*)
 {
     m_prevClip = g_painter->getClipRect();
-    g_painter->setClipRect(m_rect);
+    // o recorte vale em pixels do framebuffer: com o mapa em resolucao dobrada ele acompanha a escala
+    float s = DrawQueue::currentScaling;
+    if (s > 1.01f)
+        g_painter->setClipRect(Rect((int)(m_rect.left() * s), (int)(m_rect.top() * s), (int)(m_rect.width() * s), (int)(m_rect.height() * s)));
+    else
+        g_painter->setClipRect(m_rect);
 }
 
 void DrawQueueConditionClip::end(DrawQueue*)
@@ -249,9 +254,84 @@ void DrawQueueConditionMark::end(DrawQueue* queue)
     g_painter->resetShaderProgram();
 }
 
+// margem em volta dos itens do grupo: auras de shader (outfit_ultra) desenham fora da sprite (OUTFIT_SHADER_MARGIN)
+static const int SCALED_GROUP_MARGIN = 32;
+float DrawQueue::currentScaling = 1.f;
+bool DrawQueue::hdMode = false;
+
+static void setLogicalProjection(const Size& resolution)
+{
+    Matrix3 projectionMatrix = {
+        2.0f / resolution.width(),  0.0f,                      0.0f,
+        0.0f,                    -2.0f / resolution.height(),  0.0f,
+        -1.0f,                     1.0f,                      1.0f
+    };
+    g_painter->setProjectionMatrix(projectionMatrix);
+}
+
+void DrawQueue::scaleSmooth(size_t start, const PointF& anchor, float factor)
+{
+    if (factor == 1.0f || start >= m_queue.size()) return;
+    for (auto& condition : m_conditions) {
+        if (condition->m_end > start)
+            return scale(start, anchor, factor);
+    }
+    Rect bounds;
+    for (size_t i = start; i < m_queue.size(); ++i) {
+        DrawQueueItemTexturedRect* item = dynamic_cast<DrawQueueItemTexturedRect*>(m_queue[i]);
+        if (!item || !item->m_texture || dynamic_cast<DrawQueueItemScaledGroup*>(item))
+            return scale(start, anchor, factor);
+        bounds = bounds.isValid() ? bounds.united(item->m_dest) : item->m_dest;
+    }
+    bounds.expand(SCALED_GROUP_MARGIN);
+
+    int left = (int)std::floor(anchor.x + (bounds.left() - anchor.x) * factor);
+    int top = (int)std::floor(anchor.y + (bounds.top() - anchor.y) * factor);
+    int right = (int)std::ceil(anchor.x + (bounds.left() + bounds.width() - anchor.x) * factor);
+    int bottom = (int)std::ceil(anchor.y + (bounds.top() + bounds.height() - anchor.y) * factor);
+    std::vector<DrawQueueItem*> items(m_queue.begin() + start, m_queue.end());
+    m_queue.resize(start);
+    m_queue.push_back(new DrawQueueItemScaledGroup(std::move(items), bounds,
+                                                   Rect(left, top, std::max(1, right - left), std::max(1, bottom - top))));
+}
+
+void DrawQueueItemScaledGroup::draw()
+{
+    // do g_framebuffers, que o libera antes do fim do client (um FrameBufferPtr estatico seria destruido depois)
+    const FrameBufferPtr& groupFramebuffer = g_framebuffers.getScaledGroupFrameBuffer();
+    // com o mapa em resolucao dobrada o grupo tambem e desenhado em dobro (as coordenadas continuam as do mapa)
+    float s = std::max(1.f, DrawQueue::currentScaling);
+    groupFramebuffer->resize(Size((int)std::ceil(m_bounds.width() * s), (int)std::ceil(m_bounds.height() * s)));
+    groupFramebuffer->bind();
+    if (s > 1.01f)
+        setLogicalProjection(m_bounds.size());
+    g_painter->clear(Color::alpha);
+    g_painter->translate(-m_bounds.left(), -m_bounds.top());
+    for (auto& item : m_items) {
+        if (!item->cache()) {
+            g_drawCache.draw();
+            if (!item->cache())
+                item->draw();
+        }
+    }
+    g_drawCache.draw();
+    groupFramebuffer->release();
+
+    // o framebuffer guarda a cor ja multiplicada pelo alfa (desenhado sobre transparente): mistura com ONE no lugar de
+    // SRC_ALPHA, senao as bordas semitransparentes (aura, contorno) escurecem
+    m_texture = groupFramebuffer->getTexture();
+    m_src = Rect(0, 0, m_texture->getSize());
+    g_painter->resetColor();
+    g_painter->setCompositionMode(Painter::CompositionMode_Replace);
+    glBlendFuncSeparate(GL_ONE, GL_ONE_MINUS_SRC_ALPHA, GL_ONE, GL_ONE);
+    g_painter->drawTexturedRect(m_dest, m_texture, m_src);
+    g_painter->resetCompositionMode();
+}
+
 void DrawQueue::setFrameBuffer(const Rect& dest, const Size& size, const Rect& src)
 {
     m_useFrameBuffer = true;
+    m_scaling = 1.f;
     m_frameBufferSize = size;
     m_frameBufferDest = dest;
     m_frameBufferSrc = src;
@@ -263,6 +343,24 @@ void DrawQueue::setFrameBuffer(const Rect& dest, const Size& size, const Rect& s
     if (m_scaling < 0.99f) {
         m_frameBufferSize = Size(2048, 2048);
         m_frameBufferSrc = m_frameBufferSrc * m_scaling;
+    } else if (dest.width() >= size.width() * 1.5f) {
+        // mapa ampliado na tela (zoom): o framebuffer e desenhado em dobro e so reduz na tela, assim o que muda de
+        // tamanho no mapa (criatura baby, Creature::setScale) nao fica limitado a 32 px por sqm. As coordenadas
+        // continuam as mesmas: a projecao do draw() faz a escala.
+        // Modo HD: a escala acompanha a da tela (ate 4x), entao o mapa sai praticamente sem ampliacao
+        int factor = 2;
+        size_t limit = 2048u;
+        if (hdMode) {
+            factor = std::min(4, (int)std::ceil(std::min(dest.width() / (float)size.width(), dest.height() / (float)size.height()) - 0.05f));
+            limit = (size_t)std::min(4096, g_graphics.getMaxTextureSize());
+        }
+        while (factor > 1 && max_size * factor > limit)
+            --factor;
+        if (factor >= 2) {
+            m_scaling = (float)factor;
+            m_frameBufferSize = size * factor;
+            m_frameBufferSrc = Rect(src.topLeft() * factor, src.size() * factor);
+        }
     }
 }
 
@@ -447,7 +545,7 @@ void DrawQueue::draw(DrawType drawType)
     });
 
     Size originalResolution = g_painter->getResolution();
-    if (m_scaling > 0.f && m_scaling < 0.99f) {
+    if (m_scaling > 0.f && (m_scaling < 0.99f || m_scaling > 1.01f)) {
         Size resolution = originalResolution * (1.f / m_scaling);
         Matrix3 projectionMatrix = { 
             2.0f / resolution.width(),  0.0f,                      0.0f,
@@ -455,6 +553,11 @@ void DrawQueue::draw(DrawType drawType)
             -1.0f,                     1.0f,                      1.0f 
         };
         g_painter->setProjectionMatrix(projectionMatrix);
+    }
+    const bool supersampled = m_scaling > 1.01f;
+    if (supersampled) {
+        currentScaling = m_scaling;
+        g_atlas.setSpritesSmooth(false);
     }
 
     auto condition = m_conditions.begin();
@@ -491,6 +594,11 @@ void DrawQueue::draw(DrawType drawType)
     while (!activeConditions.empty()) {
         activeConditions.top()->end(this);
         activeConditions.pop();
+    }
+
+    if (supersampled) {
+        currentScaling = 1.f;
+        g_atlas.setSpritesSmooth(true);
     }
 
     g_painter->setResolution(originalResolution);

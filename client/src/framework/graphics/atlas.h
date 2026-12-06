@@ -21,6 +21,9 @@ public:
     TexturePtr get(int location) { return m_atlas[location]->getTexture(); }
     void bind();
     void release();
+    // filtro do atlas de sprites: linear por padrao; o mapa em resolucao dobrada (DrawQueue::setFrameBuffer) usa nearest,
+    // senao a borda de cada sprite pega um pouco do vizinho no atlas e aparecem frestas entre os pisos
+    void setSpritesSmooth(bool smooth);
 
     std::string getStats(); // not thread safe!
 

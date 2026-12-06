@@ -518,6 +518,8 @@ void Client::registerLuaFunctions()
     g_lua.bindClassMemberFunction<Creature>("getType", &Creature::getType);
     g_lua.bindClassMemberFunction<Creature>("getIcon", &Creature::getIcon);
     g_lua.bindClassMemberFunction<Creature>("setOutfit", &Creature::setOutfit);
+    g_lua.bindClassMemberFunction<Creature>("setScale", &Creature::setScale);
+    g_lua.bindClassMemberFunction<Creature>("getScale", &Creature::getScale);
     g_lua.bindClassMemberFunction<Creature>("getOutfit", &Creature::getOutfit);
     g_lua.bindClassMemberFunction<Creature>("setOutfitColor", &Creature::setOutfitColor);
     g_lua.bindClassMemberFunction<Creature>("getDirection", &Creature::getDirection);

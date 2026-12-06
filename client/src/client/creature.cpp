@@ -104,6 +104,9 @@ void Creature::draw(const Point& dest, bool animate, LightView* lightView)
 
     size_t drawQueueSize = g_drawQueue->size();
     m_outfit.draw(dest - jumpOffset + animationOffset, m_walking ? m_walkDirection : m_direction, m_walkAnimationPhase, true, lightView);
+    // criatura com escala: o outfit (com montaria, asas e aura) muda de tamanho em volta dos pes
+    if (m_scale != 1.0f)
+        g_drawQueue->scaleSmooth(drawQueueSize, PointF(creatureCenter.x, creatureCenter.y + sprSize / 2), m_scale);
     if (m_marked) {
         g_drawQueue->setMark(drawQueueSize, updatedMarkedColor());
     }
@@ -134,7 +137,13 @@ void Creature::drawShadow(const Point& dest)
     if (m_outfit.getCategory() != ThingCategoryCreature)
         animationOffset -= getDisplacement();
 
+    size_t drawQueueSize = g_drawQueue->size();
     m_outfit.draw(dest + animationOffset, m_walking ? m_walkDirection : m_direction, m_walkAnimationPhase, true, nullptr);
+    if (m_scale != 1.0f) {
+        const int sprSize = g_sprites.spriteSize();
+        Point feet = dest + m_walkOffset - getDisplacement() + Point(sprSize / 2, sprSize);
+        g_drawQueue->scale(drawQueueSize, PointF(feet.x, feet.y), m_scale);
+    }
 }
 
 void Creature::drawOutfit(const Rect& destRect, Otc::Direction direction, const Color& color, bool animate, bool ui, bool oldScaling)
@@ -487,7 +496,10 @@ int Creature::getWalkAnimationPhases()
 {
     if (!getAnimator())
         return getAnimationPhases();
-    return getAnimator()->getAnimationPhases() + (g_game.getFeature(Otc::GameIdleAnimations) ? 1 : 0);
+    // com GameIdleAnimations o quadro 0 e o do grupo "parado" e os de andar vem depois; uma outfit feita so com o grupo
+    // de andar (sem o parado) teria um quadro a mais que nao existe, e a sprite sumiria nele (piscando ao andar)
+    int phases = getAnimator()->getAnimationPhases() + (g_game.getFeature(Otc::GameIdleAnimations) ? 1 : 0);
+    return std::min<int>(phases, getAnimationPhases());
 }
 
 void Creature::updateWalkAnimation(uint8 totalPixelsWalked)

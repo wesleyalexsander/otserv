@@ -36,10 +36,16 @@ public:
     FrameBufferPtr createFrameBuffer(bool withDepth = false);
     const FrameBufferPtr& getTemporaryFrameBuffer() { return m_temporaryFramebuffer; }
     const FrameBufferPtr& getDrawQueueTemporaryFrameBuffer() { return m_drawQueueTemporaryFramebuffer; }
+    // sprite isolada antes do shader do outfit (DrawQueueItemOutfitWithShader)
+    const FrameBufferPtr& getOutfitIsolationFrameBuffer() { return m_outfitIsolationFramebuffer; }
+    // criatura com escala desenhada no tamanho original (DrawQueueItemScaledGroup)
+    const FrameBufferPtr& getScaledGroupFrameBuffer() { return m_scaledGroupFramebuffer; }
 
 protected:
     FrameBufferPtr m_temporaryFramebuffer;
     FrameBufferPtr m_drawQueueTemporaryFramebuffer;
+    FrameBufferPtr m_outfitIsolationFramebuffer;
+    FrameBufferPtr m_scaledGroupFramebuffer;
     std::vector<FrameBufferPtr> m_framebuffers;
 };
 

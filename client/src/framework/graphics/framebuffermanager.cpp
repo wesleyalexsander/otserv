@@ -31,6 +31,9 @@ void FrameBufferManager::init()
     m_temporaryFramebuffer->setSmooth(true);
     m_drawQueueTemporaryFramebuffer = FrameBufferPtr(new FrameBuffer());
     m_drawQueueTemporaryFramebuffer->setSmooth(true);
+    m_outfitIsolationFramebuffer = FrameBufferPtr(new FrameBuffer());
+    m_scaledGroupFramebuffer = FrameBufferPtr(new FrameBuffer());
+    m_scaledGroupFramebuffer->setSmooth(true);
 }
 
 void FrameBufferManager::terminate()
@@ -38,6 +41,8 @@ void FrameBufferManager::terminate()
     m_framebuffers.clear();
     m_temporaryFramebuffer = nullptr;
     m_drawQueueTemporaryFramebuffer = nullptr;
+    m_outfitIsolationFramebuffer = nullptr;
+    m_scaledGroupFramebuffer = nullptr;
 }
 
 FrameBufferPtr FrameBufferManager::createFrameBuffer(bool withDepth)

@@ -62,6 +62,7 @@ public:
     void scaleDown();
     void scale(float value);
     void setSmooth(bool value);
+    void setHdMode(bool value);
 
     void doMapScreenshot(std::string fileName);
 

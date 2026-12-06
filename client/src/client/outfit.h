@@ -108,6 +108,12 @@ struct DrawQueueItemOutfitWithShader : public DrawQueueItemTexturedRect {
     {
         return false;
     }
+    void scale(const PointF& anchor, float factor) override
+    {
+        DrawQueueItemTexturedRect::scale(anchor, factor);
+        m_center = Point((int)std::round(anchor.x + (m_center.x - anchor.x) * factor),
+                         (int)std::round(anchor.y + (m_center.y - anchor.y) * factor));
+    }
 
     Point m_offset;
     Point m_center;

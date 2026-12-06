@@ -70,7 +70,8 @@ local defaultOptions = {
 
   profile = 1,
 
-  antialiasing = true
+  antialiasing = true,
+  hdMode = false
 }
 
 -- o codigo-fonte e UTF-8, mas o client desenha bytes Latin-1
@@ -227,6 +228,7 @@ local PAGES = {
         { type = 'check', id = 'fullscreen', text = 'Tela cheia', tooltip = 'Ctrl+Shift+F' },
         { type = 'check', id = 'vsync', text = 'Sincronização vertical (VSync)', tooltip = 'Limita o FPS, normalmente a 60' },
         { type = 'check', id = 'antialiasing', text = 'Suavização (antialiasing)' },
+        { type = 'check', id = 'hdMode', text = 'Modo HD', tooltip = 'Desenha o mapa na resolução da tela: criaturas menores e auras ficam mais nítidas. Pesa mais na placa de vídeo' },
         { type = 'check', id = 'showFps', text = 'Mostrar FPS' },
         { type = 'check', id = 'showPing', text = 'Mostrar ping', tooltip = 'Tempo de resposta do servidor, em milissegundos' },
       }},
@@ -747,6 +749,11 @@ function setOption(key, value, force)
     end
   elseif key == "antialiasing" then
     g_app.setSmooth(value)
+  elseif key == "hdMode" then
+    -- executavel antigo (compilado antes do modo HD) nao tem a funcao
+    if g_app.setHdMode then
+      g_app.setHdMode(value)
+    end
   end
 
   -- o valor e guardado antes de atualizar o widget: o setChecked/setValue chama o setOption de

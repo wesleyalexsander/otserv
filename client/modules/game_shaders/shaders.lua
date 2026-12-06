@@ -17,6 +17,13 @@ function init()
   g_shaders.createOutfitShader("outfit_rainbow", "/shaders/outfit_rainbow_vertex", "/shaders/outfit_rainbow_fragment")
   g_shaders.addTexture("outfit_rainbow", "/images/shaders/rainbow.png")
 
+  -- auras das formas (modules/game_creatureforms): chama em volta da criatura, desenhada na margem que o client deixa
+  -- em volta da sprite; funcionam junto com a escala da criatura (baby). Todas usam o mesmo vertex
+  g_shaders.createOutfitShader("outfit_ultra", "/shaders/outfit_outline_ultra", "/shaders/outfit_ultra")
+  g_shaders.createOutfitShader("outfit_ssj", "/shaders/outfit_outline_ultra", "/shaders/outfit_ssj")
+  g_shaders.createOutfitShader("outfit_kaioken", "/shaders/outfit_outline_ultra", "/shaders/outfit_kaioken")
+  g_shaders.createOutfitShader("outfit_black", "/shaders/outfit_outline_ultra", "/shaders/outfit_black")
+
   -- you can use creature:setOutfitShader("outfit_rainbow") to set shader
 
 end

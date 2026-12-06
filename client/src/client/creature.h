@@ -49,6 +49,10 @@ public:
     virtual void draw(const Point& dest, bool animate = true, LightView* lightView = nullptr);
     // draws only the outfit, without widgets, squares, marks and jump offset (shadow stays on the ground)
     void drawShadow(const Point& dest);
+    // tamanho no mapa (1 = normal; ex.: 0.8 para pokemon baby): o outfit muda em volta dos pes
+    void setScale(float scale) { m_scale = std::max(0.1f, std::min(scale, 4.0f)); }
+    float getScale() { return m_scale; }
+
     virtual void drawOutfit(const Rect& destRect, Otc::Direction direction = Otc::InvalidDirection, const Color& color = Color::white, bool animate = false, bool ui = false, bool oldScaling = false);
 
     void drawInformation(const Point& point, bool useGray, const Rect& parentRect, int drawFlags);
@@ -218,6 +222,7 @@ protected:
     Otc::Direction m_direction;
     Otc::Direction m_walkDirection;
     Outfit m_outfit;
+    float m_scale = 1.0f;
     Light m_light;
     uint16 m_speed;
     double m_baseSpeed;

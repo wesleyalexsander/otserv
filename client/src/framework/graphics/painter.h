@@ -111,6 +111,8 @@ public:
     void setAlphaWriting(bool enable);
 
     void setResolution(const Size& resolution);
+    // resolucao que os shaders recebem (u_Resolution) no lugar da do alvo atual; Size() volta ao normal
+    void setShaderResolution(const Size& resolution) { m_shaderResolution = resolution; }
 
     void scale(float x, float y);
     void translate(float x, float y);
@@ -233,6 +235,7 @@ protected:
     Color m_color;
     Matrix4 m_matrixColor;
     Size m_resolution;
+    Size m_shaderResolution;
     Rect m_clipRect;
 #ifdef WITH_DEPTH_BUFFER
     DepthFunc m_depthFunc;

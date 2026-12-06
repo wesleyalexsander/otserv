@@ -26,6 +26,8 @@ struct DrawQueueItem {
     virtual void draw() {}
     virtual void draw(const Point& pos) {}
     virtual bool cache() { return false; }
+    // criatura com escala (ex.: pokemon baby): o item muda de tamanho em volta de anchor
+    virtual void scale(const PointF& anchor, float factor) {}
 
     TexturePtr m_texture;
     Color m_color;
@@ -38,6 +40,14 @@ struct DrawQueueItemTexturedRect : public DrawQueueItem {
     virtual ~DrawQueueItemTexturedRect() = default;
 
     virtual void draw();
+    void scale(const PointF& anchor, float factor) override
+    {
+        int left = (int)std::round(anchor.x + (m_dest.left() - anchor.x) * factor);
+        int top = (int)std::round(anchor.y + (m_dest.top() - anchor.y) * factor);
+        int right = (int)std::round(anchor.x + (m_dest.left() + m_dest.width() - anchor.x) * factor);
+        int bottom = (int)std::round(anchor.y + (m_dest.top() + m_dest.height() - anchor.y) * factor);
+        m_dest = Rect(left, top, std::max(1, right - left), std::max(1, bottom - top));
+    }
     virtual void draw(const Point& pos);
     virtual bool cache();
 
@@ -202,6 +212,26 @@ struct DrawQueueConditionMark : public DrawQueueCondition {
     Color m_color;
 };
 
+// criatura com escala (ex.: pokemon baby) desenhada com qualidade: os itens dela vao para um framebuffer no tamanho
+// original e o resultado e reduzido com filtro linear. Reduzir cada sprite direto no mapa (filtro nearest) pula linhas e
+// colunas inteiras da sprite. m_dest e o destino ja reduzido; m_texture so existe depois do draw (o DrawQueueConditionMark
+// usa os dois para pintar a marca por cima)
+struct DrawQueueItemScaledGroup : public DrawQueueItemTexturedRect {
+    DrawQueueItemScaledGroup(std::vector<DrawQueueItem*>&& items, const Rect& bounds, const Rect& dest) :
+        DrawQueueItemTexturedRect(dest, nullptr, Rect(0, 0, bounds.size()), Color::white), m_items(std::move(items)), m_bounds(bounds) {}
+    ~DrawQueueItemScaledGroup() override
+    {
+        for (auto& item : m_items)
+            delete item;
+    }
+
+    void draw() override;
+    bool cache() override { return false; }
+
+    std::vector<DrawQueueItem*> m_items;
+    Rect m_bounds;
+};
+
 class DrawQueue {
 public:
     DrawQueue() = default;
@@ -320,6 +350,22 @@ public:
         if (start == m_queue.size() || angle == 0) return;
         m_conditions.push_back(new DrawQueueConditionRotation(start, m_queue.size(), center, angle));
     }
+
+    // muda o tamanho dos itens desenhados desde start em volta de anchor (criatura com escala)
+    void scale(size_t start, const PointF& anchor, float factor)
+    {
+        if (factor == 1.0f) return;
+        for (size_t i = start; i < m_queue.size(); ++i)
+            m_queue[i]->scale(anchor, factor);
+    }
+    // igual ao scale, mas junta os itens num DrawQueueItemScaledGroup (reducao suave); se algum item ou condicao nao
+    // puder ir para o grupo, cai no scale
+    void scaleSmooth(size_t start, const PointF& anchor, float factor);
+
+    // escala do mapa que esta sendo desenhado agora (2 com o mapa em resolucao dobrada; 1 fora do draw)
+    static float currentScaling;
+    // modo HD (opcao do client): o mapa e desenhado na resolucao da tela em vez de no maximo em dobro
+    static bool hdMode;
 
     void setMark(size_t start, const Color& color)
     {

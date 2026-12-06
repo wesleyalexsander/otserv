@@ -1,0 +1,9 @@
+Module
+  name: game_creatureforms
+  description: Formas das criaturas (baby menor e ultra com aura), ligadas pelo servidor
+  author: Klauszera
+  website: https://github.com/edubart/otclient
+  sandboxed: true
+  scripts: [ creatureforms ]
+  @onLoad: init()
+  @onUnload: terminate()

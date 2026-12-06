@@ -1,0 +1,202 @@
+-- Formas das criaturas para o client (modules/game_creatureforms): baby (criatura menor) e aura (chama em volta da
+-- criatura, um dos nomes de CREATURE_FORMS.auras). As duas podem estar juntas.
+-- Protocolo: opcode estendido CREATURE_FORMS.opcode com JSON.
+--   client -> servidor: {"action":"get","data":{"cids":[n,...]}} (criaturas que apareceram na tela do jogador)
+--   servidor -> client: {"action":"forms","list":[{"cid":n,"baby":bool,"aura":"ssj"},...]} (aura "" = sem aura)
+--
+-- Outros sistemas ligam a forma com CreatureForms.set(creature, {baby = true, aura = "kaioken"}) e desligam com
+-- CreatureForms.set(creature, nil). {ultra = true}, do formato antigo, ainda vale como aura "ultra".
+-- Quem está vendo a criatura recebe na hora; quem chegar depois pergunta ao ver.
+-- A forma de um player fica salva (storage CREATURE_FORMS.storage) e volta no login.
+-- GM: /forma [baby] [ultra|ssj|kaioken|black] | ambos | normal (no alvo atual; sem alvo, no próprio personagem)
+
+local CREATURE_FORMS = {
+	opcode = 218,
+	maxCids = 50, -- criaturas por pedido
+	cooldown = 100, -- ms entre pedidos do mesmo jogador
+	range = {x = 9, y = 7}, -- quem recebe a mudança (a tela do client, com sobra)
+	auras = {
+		ultra = "Instinto Superior",
+		ssj = "Super Saiyajin",
+		kaioken = "Kaio-ken",
+		black = "Goku Black",
+	},
+	-- forma salva do player: indice da aura em auraOrder * 2 + 1 se baby (-1 = normal). Só acrescente no fim da
+	-- lista, senão as formas salvas mudam de aura
+	storage = 46400,
+	auraOrder = {"ultra", "ssj", "kaioken", "black"},
+}
+
+local forms = {} -- id da criatura -> {baby, aura}
+local lastRequest = {}
+
+CreatureForms = {}
+
+local function encodeList(list)
+	return Tamer.encode({action = "forms", list = list})
+end
+
+local function entry(cid, form)
+	return {cid = cid, baby = form and form.baby or false, aura = form and form.aura or ""}
+end
+
+function CreatureForms.get(creature)
+	return forms[creature:getId()]
+end
+
+local function encodeForm(form)
+	if not form then
+		return -1
+	end
+	local index = 0
+	for i, name in ipairs(CREATURE_FORMS.auraOrder) do
+		if name == form.aura then
+			index = i
+			break
+		end
+	end
+	return index * 2 + (form.baby and 1 or 0)
+end
+
+local function decodeForm(value)
+	if not value or value <= 0 then
+		return nil
+	end
+	local aura = CREATURE_FORMS.auraOrder[math.floor(value / 2)]
+	local baby = value % 2 == 1
+	if not baby and not aura then
+		return nil
+	end
+	return {baby = baby, aura = aura}
+end
+
+-- form: {baby = bool, aura = nome de CREATURE_FORMS.auras} ou nil para voltar ao normal
+function CreatureForms.set(creature, form)
+	local cid = creature:getId()
+	local aura = form and form.aura
+	if form and not aura and form.ultra then
+		aura = "ultra"
+	end
+	if aura and not CREATURE_FORMS.auras[aura] then
+		aura = nil
+	end
+	if form and (form.baby or aura) then
+		forms[cid] = {baby = form.baby == true, aura = aura}
+	else
+		forms[cid] = nil
+	end
+	if creature:isPlayer() then
+		creature:setStorageValue(CREATURE_FORMS.storage, encodeForm(forms[cid]))
+	end
+	local buffer = encodeList({entry(cid, forms[cid])})
+	local range = CREATURE_FORMS.range
+	for _, spectator in ipairs(Game.getSpectators(creature:getPosition(), false, true, range.x, range.x, range.y, range.y)) do
+		spectator:sendExtendedOpcode(CREATURE_FORMS.opcode, buffer)
+	end
+end
+
+-- ---------------------------------------------------------------- eventos
+
+local opcodeEvent = CreatureEvent("CreatureFormsOpcode")
+
+function opcodeEvent.onExtendedOpcode(player, opcode, buffer)
+	if opcode ~= CREATURE_FORMS.opcode then
+		return
+	end
+	local now = os.mtime()
+	local guid = player:getGuid()
+	if lastRequest[guid] and now - lastRequest[guid] < CREATURE_FORMS.cooldown then
+		return
+	end
+	lastRequest[guid] = now
+
+	-- só responde as criaturas que têm forma (o resto continua normal no client)
+	local list = {}
+	local cids = buffer:match('"cids"%s*:%s*%[([^%]]*)%]') or ""
+	local count = 0
+	for cid in cids:gmatch("%d+") do
+		count = count + 1
+		if count > CREATURE_FORMS.maxCids then
+			break
+		end
+		cid = tonumber(cid)
+		local form = forms[cid]
+		if form then
+			if Creature(cid) then
+				table.insert(list, entry(cid, form))
+			else
+				forms[cid] = nil -- a criatura já não existe
+			end
+		end
+	end
+	if #list > 0 then
+		player:sendExtendedOpcode(CREATURE_FORMS.opcode, encodeList(list))
+	end
+end
+
+opcodeEvent:register()
+
+local loginEvent = CreatureEvent("CreatureFormsLogin")
+
+function loginEvent.onLogin(player)
+	player:registerEvent("CreatureFormsOpcode")
+	-- a forma salva volta: o client de quem vê o player (e o dele) pergunta ao ver a criatura aparecer
+	forms[player:getId()] = decodeForm(player:getStorageValue(CREATURE_FORMS.storage))
+	return true
+end
+
+loginEvent:register()
+
+local logoutEvent = CreatureEvent("CreatureFormsLogout")
+
+function logoutEvent.onLogout(player)
+	lastRequest[player:getGuid()] = nil
+	forms[player:getId()] = nil
+	return true
+end
+
+logoutEvent:register()
+
+-- ---------------------------------------------------------------- comando de GM (teste)
+
+-- "/forma baby ssj" junta as duas; "ambos" e o atalho antigo para baby + ultra
+local function parseForm(param)
+	if param == "normal" then
+		return nil, true
+	end
+	if param == "ambos" then
+		return {baby = true, aura = "ultra"}, true
+	end
+	local form = {}
+	for word in param:gmatch("%S+") do
+		if word == "baby" then
+			form.baby = true
+		elseif CREATURE_FORMS.auras[word] and not form.aura then
+			form.aura = word
+		else
+			return nil, false
+		end
+	end
+	return form, form.baby or form.aura ~= nil
+end
+
+local formaTalk = TalkAction("/forma")
+
+function formaTalk.onSay(player, words, param)
+	if not player:getGroup():getAccess() then
+		return true
+	end
+	param = param:lower():gsub("^%s+", ""):gsub("%s+$", "")
+	local form, valid = parseForm(param)
+	if not valid then
+		player:sendCancelMessage("Use: /forma [baby] [ultra | ssj | kaioken | black] | ambos | normal")
+		return false
+	end
+	local target = player:getTarget() or player
+	CreatureForms.set(target, form)
+	player:sendTextMessage(MESSAGE_INFO_DESCR, string.format("%s agora: %s.", target:getName(), param))
+	return false
+end
+
+formaTalk:separator(" ")
+formaTalk:register()

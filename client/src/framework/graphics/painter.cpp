@@ -488,7 +488,7 @@ void Painter::drawCoords(CoordsBuffer& coordsBuffer, DrawMode drawMode, ColorArr
     } else {
         m_drawProgram->setMatrixColor(m_matrixColor);
     }
-    m_drawProgram->setResolution(m_resolution);
+    m_drawProgram->setResolution(m_shaderResolution.isValid() ? m_shaderResolution : m_resolution);
     m_drawProgram->updateTime();
 
     // only set texture coords arrays when needed

@@ -115,6 +115,16 @@ void Atlas::release()
     m_atlas[0]->release();
 }
 
+void Atlas::setSpritesSmooth(bool smooth)
+{
+    if (!m_atlas[0] || !m_atlas[0]->getTexture()) return;
+    glActiveTexture(GL_TEXTURE6);
+    glBindTexture(GL_TEXTURE_2D, m_atlas[0]->getTexture()->getId());
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, smooth ? GL_LINEAR : GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, smooth ? GL_LINEAR : GL_NEAREST);
+    glActiveTexture(GL_TEXTURE0);
+}
+
 Point Atlas::cacheFont(const TexturePtr& fontTexture)
 {
     fontTexture->update();

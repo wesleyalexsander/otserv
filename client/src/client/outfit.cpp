@@ -443,17 +443,59 @@ void DrawQueueItemOutfit::draw(const Point& pos)
     g_painter->resetShaderProgram();
 }
 
+// margem transparente (em pixels da sprite) em volta da sprite isolada: shaders como o outfit_ultra desenham uma aura
+// para fora da sprite
+static const int OUTFIT_SHADER_MARGIN = 28;
+
+
 void DrawQueueItemOutfitWithShader::draw()
 {
     if (!m_texture) return;
     PainterShaderProgramPtr shader = g_shaders.getShader(m_shader);
     if (!shader) return DrawQueueItemTexturedRect::draw();
-    bool useFramebuffer = m_dest.size() != m_src.size();
 
-    if (useFramebuffer) {
-        g_framebuffers.getTemporaryFrameBuffer()->resize(m_src.size());
+    // A textura do outfit e uma folha com todos os quadros lado a lado: um shader que olha em volta de cada pixel
+    // (brilho, contorno) pegaria os quadros vizinhos. Entao a sprite e copiada sozinha, com margem transparente, e a
+    // camada de cores (template, em m_src + m_offset) vai ao lado dela; o shader le dessa copia.
+    const int margin = OUTFIT_SHADER_MARGIN;
+    const Size cell = m_src.size() + Size(margin * 2, margin * 2);
+    const bool hasTemplate = m_offset != Point(0, 0); // outfit de uma camada so nao tem template
+    // framebuffer onde a sprite (e a camada de cores) e copiada sozinha antes do shader; e do g_framebuffers, que o
+    // libera antes do fim do client (um FrameBufferPtr estatico seria destruido depois, e o ~FrameBuffer quebra)
+    const FrameBufferPtr& isolationFramebuffer = g_framebuffers.getOutfitIsolationFrameBuffer();
+    isolationFramebuffer->resize(Size(hasTemplate ? cell.width() * 2 : cell.width(), cell.height()));
+    isolationFramebuffer->bind();
+    g_painter->clear(Color::alpha);
+    g_painter->resetColor();
+    g_painter->drawTexturedRect(Rect(margin, margin, m_src.size()), m_texture, m_src);
+    if (hasTemplate)
+        g_painter->drawTexturedRect(Rect(cell.width() + margin, margin, m_src.size()), m_texture,
+                                    Rect(m_src.topLeft() + m_offset, m_src.size()));
+    isolationFramebuffer->release();
+    const TexturePtr& isolated = isolationFramebuffer->getTexture();
+
+    // o shader ve a resolucao de quem esta sendo desenhado (mapa), mesmo dentro do framebuffer temporario
+    Size outerResolution = g_painter->getResolution();
+    bool scaled = m_dest.size() != m_src.size();
+    float fx = (float)m_dest.width() / std::max(1, m_src.width());
+    float fy = (float)m_dest.height() / std::max(1, m_src.height());
+    // centro da criatura dentro da celula (a sprite no tamanho original com a margem em volta)
+    Point cellCenter(margin + (int)std::round((m_center.x - m_dest.left()) / fx),
+                     margin + (int)std::round((m_center.y - m_dest.top()) / fy));
+
+    Rect drawRect;
+    Point center;
+    if (scaled) {
+        // menor/maior que o original: o shader desenha a celula no tamanho original e o resultado e reduzido
+        g_framebuffers.getTemporaryFrameBuffer()->resize(cell);
         g_framebuffers.getTemporaryFrameBuffer()->bind();
         g_painter->clear(Color::alpha);
+        g_painter->setShaderResolution(outerResolution);
+        drawRect = Rect(0, 0, cell);
+        center = cellCenter;
+    } else {
+        drawRect = Rect(m_dest.topLeft() - Point(margin, margin), cell);
+        center = drawRect.topLeft() + cellCenter;
     }
 
     Matrix4 mat4;
@@ -465,20 +507,21 @@ void DrawQueueItemOutfitWithShader::draw()
         mat4(x + 1, 4) = color.aF();
     }
     g_painter->setShaderProgram(shader);
-    g_painter->setOffset(m_offset);
+    g_painter->setOffset(Point(hasTemplate ? cell.width() : 0, 0));
     shader->setMatrixColor(mat4);
-    shader->setCenter(m_center);
+    shader->setCenter(center);
     shader->bindMultiTextures();
-    if (useFramebuffer) {
-        g_painter->drawTexturedRect(Rect(0, 0, m_src.size()), m_texture, m_src);
-    } else {
-        g_painter->drawTexturedRect(m_dest, m_texture, m_src);
-    }
+    g_painter->drawTexturedRect(drawRect, isolated, Rect(0, 0, cell));
     g_painter->resetShaderProgram();
 
-    if (useFramebuffer) {
+    if (scaled) {
+        g_painter->setShaderResolution(Size());
         g_framebuffers.getTemporaryFrameBuffer()->release();
         g_painter->resetColor();
-        g_framebuffers.getTemporaryFrameBuffer()->draw(m_dest);
+        // a celula (sprite + margem) vai para o destino com a margem na mesma proporcao
+        int mx = (int)std::round(margin * fx);
+        int my = (int)std::round(margin * fy);
+        g_framebuffers.getTemporaryFrameBuffer()->draw(Rect(m_dest.left() - mx, m_dest.top() - my,
+                                                             m_dest.width() + mx * 2, m_dest.height() + my * 2));
     }
 }
