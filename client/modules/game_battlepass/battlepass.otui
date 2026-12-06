@@ -140,34 +140,8 @@ BpHScrollBar < UIScrollBar
     change-cursor-image: true
     cursor: pointer
 
-BpVScrollBar < UIScrollBar
-  orientation: vertical
-  width: 6
-  image-source: /images/game/battlepass/scroll_track
-  image-border: 3
-  pixels-scroll: true
+BpVScrollBar < ModernVScrollBar
   step: 66
-
-  UIButton
-    id: decrementButton
-    anchors.top: parent.top
-    anchors.left: parent.left
-    size: 0 0
-
-  UIButton
-    id: incrementButton
-    anchors.bottom: parent.bottom
-    anchors.right: parent.right
-    size: 0 0
-
-  UIButton
-    id: sliderButton
-    anchors.centerIn: parent
-    width: 6
-    image-source: /images/game/battlepass/scroll_slider
-    image-border: 3
-    change-cursor-image: true
-    cursor: pointer
 
 BpTab < UIButton
   height: 32

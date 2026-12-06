@@ -1,0 +1,28 @@
+ModernVScrollBar < UIScrollBar
+  orientation: vertical
+  width: 6
+  image-source: /images/game/battlepass/scroll_track
+  image-border: 3
+  pixels-scroll: true
+  step: 28
+
+  UIButton
+    id: decrementButton
+    anchors.top: parent.top
+    anchors.left: parent.left
+    size: 0 0
+
+  UIButton
+    id: incrementButton
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    size: 0 0
+
+  UIButton
+    id: sliderButton
+    anchors.centerIn: parent
+    width: 6
+    image-source: /images/game/battlepass/scroll_slider
+    image-border: 3
+    change-cursor-image: true
+    cursor: pointer

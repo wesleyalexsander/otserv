@@ -30,35 +30,6 @@ NpcDialogChoice < UIWidget
     image-color: #5b6478
     phantom: true
 
-NpcDialogScrollBar < UIScrollBar
-  orientation: vertical
-  width: 6
-  image-source: /images/game/battlepass/scroll_track
-  image-border: 3
-  pixels-scroll: true
-  step: 28
-
-  UIButton
-    id: decrementButton
-    anchors.top: parent.top
-    anchors.left: parent.left
-    size: 0 0
-
-  UIButton
-    id: incrementButton
-    anchors.bottom: parent.bottom
-    anchors.right: parent.right
-    size: 0 0
-
-  UIButton
-    id: sliderButton
-    anchors.centerIn: parent
-    width: 6
-    image-source: /images/game/battlepass/scroll_slider
-    image-border: 3
-    change-cursor-image: true
-    cursor: pointer
-
 NpcDialog < UIWindow
   width: 560
   height: 150
@@ -148,7 +119,7 @@ NpcDialog < UIWindow
         type: verticalBox
         spacing: 2
 
-    NpcDialogScrollBar
+    ModernVScrollBar
       id: scroll
       anchors.top: parent.top
       anchors.bottom: parent.bottom

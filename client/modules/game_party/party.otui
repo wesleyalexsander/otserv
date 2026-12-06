@@ -887,14 +887,13 @@ PartyPanel < UIWindow
       layout:
         type: verticalBox
 
-    VerticalScrollBar
+    ModernVScrollBar
       id: listScroll
       anchors.top: searchBar.bottom
       anchors.right: parent.right
       anchors.bottom: parent.bottom
       margin-top: 8
       step: 70
-      pixels-scroll: true
 
     PartyEmptyHint
       id: emptyHint
