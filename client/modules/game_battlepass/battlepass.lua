@@ -57,9 +57,15 @@ local function elapsed()
   return math.floor((g_clock.millis() - received) / 1000)
 end
 
+-- o onGeometryChange também dispara quando a janela só muda de lugar (arrastar): sem largura/progresso novos,
+-- não refaz o preenchimento (com várias barras, refazer a cada passo do arrasto deixava o arrasto travando)
 local function fillBar(bar)
   local width = bar:getWidth()
   local ratio = bar.ratio or 0
+  if bar.filledWidth == width and bar.filledRatio == ratio then
+    return
+  end
+  bar.filledWidth, bar.filledRatio = width, ratio
   bar.fill:setWidth(ratio > 0 and width > 0 and math.min(width, math.max(8, math.floor(width * ratio))) or 0)
 end
 
@@ -341,11 +347,11 @@ local function setMission(row, mission, locked)
   if done then
     row.progress:setText('Completa')
     row.progress:setColor('#4ec9a0')
-    row.bar.fill:setImageSource(IMAGES .. 'bar_done')
+    row.bar.fill:setImageColor('#5ef1b5') -- verde do bar_done (barra fina global, ModernBar8)
   else
     row.progress:setText(string.format('%s/%s', formatNumber(mission.progress), formatNumber(mission.target)))
     row.progress:setColor('#8a91a3')
-    row.bar.fill:setImageSource('/images/game/gacha/bar_rare')
+    row.bar.fill:setImageColor('#4aa3ff') -- o azul dos níveis do passe
   end
   setBar(row.bar, mission.progress / mission.target)
 end
@@ -537,6 +543,18 @@ local function premiumCost(tier)
   return tier.price
 end
 
+-- níveis de bônus que o tipo daria agora (Elite+ sobre o Elite dá só a diferença)
+local function bonusFor(tier)
+  local owned = premiumMode == 'buy' and tierById(info.premiumTier) or nil
+  return tier.bonusLevels - (owned and owned.bonusLevels or 0)
+end
+
+-- comprar para si: o bônus precisa caber até o último nível (no presente quem confere é o servidor)
+local function bonusBlocked(tier)
+  local bonus = bonusFor(tier)
+  return premiumMode == 'buy' and bonus > 0 and info.level + bonus > info.maxLevel
+end
+
 local function refreshPremium()
   local m = battlePassWindow.overlay.premium
   if not info or not premiumMode then
@@ -546,13 +564,16 @@ local function refreshPremium()
     local card = m['tier' .. tier.id]
     if card then
       local locked = premiumMode == 'buy' and tier.id <= info.premiumTier
+      local blocked = not locked and bonusBlocked(tier)
       card:setOn(tier.id == selectedTier)
-      card:setOpacity(locked and 0.5 or 1)
+      card:setOpacity((locked or blocked) and 0.5 or 1)
+      card:setTooltip(blocked and string.format('Dá +%d níveis e você está no nível %d de %d', bonusFor(tier),
+        info.level, info.maxLevel) or '')
       card.name:setText(tier.name)
-      card.price:setText(locked and 'Você já tem' or (formatNumber(premiumCost(tier)) .. ' pkmd'))
-      card.price:setColor(locked and '#4ec9a0' or '#ffcb05')
-      card.coin:setVisible(not locked)
-      card.price:setMarginLeft(locked and -16 or 5)
+      card.price:setText(locked and 'Você já tem' or (blocked and 'Sem níveis' or (formatNumber(premiumCost(tier)) .. ' pkmd')))
+      card.price:setColor(locked and '#4ec9a0' or (blocked and '#ff6b6b' or '#ffcb05'))
+      card.coin:setVisible(not locked and not blocked)
+      card.price:setMarginLeft((locked or blocked) and -16 or 5)
       local perks = {info.maxLevel .. ' recompensas premium', 'Missões da temporada'}
       if tier.bonusLevels > 0 then
         perks = {'Tudo do ' .. info.tiers[1].name, string.format('+%d níveis na hora', tier.bonusLevels)}
@@ -589,7 +610,7 @@ function openPremium(mode)
   premiumMode = mode
   selectedTier = nil
   for _, tier in ipairs(info.tiers) do
-    if mode == 'gift' or tier.id > info.premiumTier then
+    if mode == 'gift' or (tier.id > info.premiumTier and not bonusBlocked(tier)) then
       selectedTier = tier.id
       break
     end
@@ -613,6 +634,10 @@ end
 
 function selectTier(id)
   if premiumMode == 'buy' and info and id <= info.premiumTier then
+    return
+  end
+  local tier = info and tierById(id)
+  if tier and bonusBlocked(tier) then
     return
   end
   selectedTier = id
@@ -660,6 +685,35 @@ end
 
 -- ---------- respostas do servidor ----------
 
+-- trechos do aviso do servidor que ganham destaque no modal: os passes (o nome mais longo primeiro, senão "Passe
+-- Elite" pegaria o começo de "Passe Elite+"), os níveis de bônus, o nível atual e o personagem do presente
+function warningHighlights(message, modal)
+  local words = {}
+  local tiers = {}
+  for _, tier in ipairs(info and info.tiers or {}) do
+    tiers[#tiers + 1] = 'Passe ' .. tier.name
+  end
+  table.sort(tiers, function(a, b) return #a > #b end)
+  for _, word in ipairs(tiers) do
+    words[#words + 1] = word
+  end
+  for _, pattern in ipairs({'%+%d+ níveis', 'nível %d+ de %d+'}) do
+    local found = message:match(pattern)
+    if found then
+      words[#words + 1] = found
+    end
+  end
+  local name = premiumMode == 'gift' and modal.name:getText():match('^%s*(.-)%s*$') or ''
+  if name ~= '' then
+    -- o servidor escreve o nome como está no banco: procura sem diferenciar maiúsculas
+    local a, b = message:lower():find(name:lower(), 1, true)
+    if a then
+      words[#words + 1] = message:sub(a, b)
+    end
+  end
+  return words
+end
+
 local function onExtendedJSONOpcode(protocol, opcode, data)
   if not battlePassWindow or type(data) ~= 'table' then
     return
@@ -686,8 +740,14 @@ local function onExtendedJSONOpcode(protocol, opcode, data)
       else
         refreshBuyLevels()
       end
-      m.balance:setText(data.message)
-      m.balance:setColor('#ff6b6b')
+      if premiumMode then
+        -- avisos do Passe Premium/presente (ex.: Elite+ sem níveis) abrem o modal padrão do client
+        modules.client_dialogs.alert({title = 'Passe Premium', text = data.message, danger = true,
+          highlight = warningHighlights(data.message, m)})
+      else
+        m.balance:setText(data.message)
+        m.balance:setColor('#ff6b6b')
+      end
     else
       setNotice(data.message)
     end
@@ -764,7 +824,7 @@ local function applyStaticTexts()
   -- texto de exemplo próprio: o placeholder do UITextEdit ignora o padding e ficava em cima da lupa
   -- a lupa e o texto de exemplo ficam fora do campo (irmãos dele): dentro, o client os posiciona a partir da área
   -- interna e o padding-left os empurrava para a direita do cursor
-  content.searchHint:setText('Buscar missão...')
+  content.searchHint:setText('Buscar missão pelo nome')
   search.onTextChange = function(widget, text)
     content.searchHint:setVisible(text == '' and widget:isVisible())
     applySearch()

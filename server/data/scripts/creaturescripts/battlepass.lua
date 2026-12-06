@@ -12,7 +12,8 @@
 --
 -- Outros sistemas somam progresso nas missões com BattlePass.addProgress(player, tipo, quantidade):
 --   "kill" (monstro derrotado, aqui mesmo), "capture" (lib/tamer.lua), "egg" (eggbanner.lua), "donate" (mew.lua, em kk)
--- GM: /bp xp <n> | /bp premium | /bp reset (no próprio personagem)
+-- GM: /bp xp <n> [nome] | /bp premium [tipo] [nome] | /bp reset [nome] (sem nome: no próprio personagem; reset
+-- também funciona com o personagem offline)
 
 local function item(id, count, name)
 	return { kind = "item", id = id, count = count or 1, name = name }
@@ -431,6 +432,17 @@ local function tierCost(current, tier)
 	return tier.price - (owned and owned.price or 0), tier.bonusLevels - (owned and owned.bonusLevels or 0)
 end
 
+-- os níveis de bônus (Elite+) precisam caber na temporada: no nível 98 de 100 o +5 passaria do fim
+local function bonusFits(xp, bonus)
+	return bonus <= 0 or 1 + math.floor(xp / BATTLE_PASS.xpPerLevel) + bonus <= maxLevel()
+end
+
+local function bonusError(tier, bonus, xp, who)
+	local basic = BATTLE_PASS.premiumTiers[1]
+	return string.format("O Passe %s dá +%d níveis e %s no nível %d de %d. Escolha o Passe %s.", tier.name, bonus,
+		who, math.min(maxLevel(), 1 + math.floor(xp / BATTLE_PASS.xpPerLevel)), maxLevel(), basic.name)
+end
+
 -- liga o passe num personagem online (o que compra ou o que ganha de presente)
 local function applyTier(target, tier, bonus)
 	target:setStorageValue(BATTLE_PASS.storagePremium, tier.id)
@@ -455,6 +467,11 @@ local function buy(player, tierId)
 		return
 	end
 	local cost, bonus = tierCost(current, tier)
+	local xp = getStorage(player, BATTLE_PASS.storageXp)
+	if not bonusFits(xp, bonus) then
+		sendError(player, bonusError(tier, bonus, xp, "você está"))
+		return
+	end
 	local coins = getCoins(player)
 	if coins < cost then
 		sendError(player, string.format("Você precisa de %d pkmd.", cost))
@@ -493,6 +510,10 @@ local function giftOffline(playerId, tier)
 		return nil
 	end
 	local cost, bonus = tierCost(current, tier)
+	local xp = math.max(0, dbStorage(playerId, BATTLE_PASS.storageXp))
+	if not bonusFits(xp, bonus) then
+		return nil, nil, { bonus = bonus, xp = xp }
+	end
 	return cost, function()
 		dbSetStorage(playerId, BATTLE_PASS.storagePremium, tier.id)
 		if bonus > 0 then
@@ -526,6 +547,11 @@ local function gift(player, tierId, name)
 		local bonus
 		cost, bonus = tierCost(current, tier)
 		targetName = target:getName()
+		local xp = getStorage(target, BATTLE_PASS.storageXp)
+		if not bonusFits(xp, bonus) then
+			sendError(player, bonusError(tier, bonus, xp, targetName .. " está"))
+			return
+		end
 		apply = function()
 			applyTier(target, tier, bonus)
 			target:sendTextMessage(MESSAGE_EVENT_ADVANCE,
@@ -541,7 +567,12 @@ local function gift(player, tierId, name)
 		local playerId = result.getNumber(resultId, "id")
 		targetName = result.getString(resultId, "name")
 		result.free(resultId)
-		cost, apply = giftOffline(playerId, tier)
+		local full
+		cost, apply, full = giftOffline(playerId, tier)
+		if full then
+			sendError(player, bonusError(tier, full.bonus, full.xp, targetName .. " está"))
+			return
+		end
 		if not cost then
 			sendError(player, string.format("%s já tem este passe.", targetName))
 			return
@@ -693,20 +724,50 @@ function gm.onSay(player, words, param)
 	if player:getGroup():getAccess() == false or player:getAccountType() < ACCOUNT_TYPE_GOD then
 		return true
 	end
-	refresh(player)
-	local cmd, value = param:match("^(%a+)%s*(%d*)$")
-	if cmd == "xp" then
-		addXp(player, tonumber(value) or BATTLE_PASS.xpPerLevel)
-	elseif cmd == "premium" then
-		player:setStorageValue(BATTLE_PASS.storagePremium, tonumber(value) or 1)
-	elseif cmd == "reset" then
-		player:setStorageValue(BATTLE_PASS.storageSeason, -1)
-		refresh(player)
-	else
-		player:sendCancelMessage("Use: /bp xp <n> | /bp premium | /bp reset")
+	-- /bp <comando> [número] [personagem]: sem nome, vale para quem digitou
+	local cmd, value, name = param:match("^(%a+)%s*(%d*)%s*(.-)%s*$")
+	if cmd ~= "xp" and cmd ~= "premium" and cmd ~= "reset" then
+		player:sendCancelMessage("Use: /bp xp <n> [nome] | /bp premium [tipo] [nome] | /bp reset [nome]")
 		return false
 	end
-	player:sendTextMessage(MESSAGE_INFO_DESCR, "Battle Pass: " .. cmd .. " ok.")
+	local target = player
+	if name and name ~= "" then
+		target = Player(name)
+		if not target then
+			-- offline: só o reset, direto no banco (o refresh do login zera o resto, porque a temporada não bate)
+			local resultId = db.storeQuery("SELECT `id`, `name` FROM `players` WHERE `name` = " .. db.escapeString(name) ..
+				" AND `deletion` = 0")
+			if not resultId then
+				player:sendCancelMessage("Personagem não encontrado.")
+				return false
+			end
+			local playerId, playerName = result.getNumber(resultId, "id"), result.getString(resultId, "name")
+			result.free(resultId)
+			if cmd ~= "reset" then
+				player:sendCancelMessage(playerName .. " está offline: com personagem offline só dá para usar o reset.")
+				return false
+			end
+			dbSetStorage(playerId, BATTLE_PASS.storageSeason, -1)
+			player:sendTextMessage(MESSAGE_INFO_DESCR, "Battle Pass de " .. playerName .. " resetado (vale no próximo login).")
+			return false
+		end
+	end
+	local other = target:getGuid() ~= player:getGuid()
+	refresh(target)
+	if cmd == "xp" then
+		addXp(target, tonumber(value) or BATTLE_PASS.xpPerLevel)
+	elseif cmd == "premium" then
+		target:setStorageValue(BATTLE_PASS.storagePremium, tonumber(value) or 1)
+	elseif cmd == "reset" then
+		target:setStorageValue(BATTLE_PASS.storageSeason, -1)
+		refresh(target)
+	end
+	if other then
+		target:sendTextMessage(MESSAGE_INFO_DESCR, "Seu Battle Pass foi alterado por um GM (" .. cmd .. ").")
+		sendInfo(target)
+	end
+	player:sendTextMessage(MESSAGE_INFO_DESCR, "Battle Pass: " .. cmd .. " ok" ..
+		(other and (" em " .. target:getName()) or "") .. ".")
 	sendInfo(player)
 	return false
 end

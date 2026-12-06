@@ -4,6 +4,6 @@ Module
   author: Klauszera
   sandboxed: true
   scripts: [ battlepass ]
-  dependencies: [ client_topmenu ]
+  dependencies: [ client_topmenu, client_dialogs ]
   @onLoad: init()
   @onUnload: terminate()

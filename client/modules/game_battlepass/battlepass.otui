@@ -108,24 +108,12 @@ BpTimeChip < UIWidget
     text-auto-resize: true
     phantom: true
 
-BpBar < UIWidget
-  height: 10
-  image-source: /images/game/gacha/bar_track
-  image-border: 5
-
-  UIWidget
-    id: fill
-    anchors.top: parent.top
-    anchors.bottom: parent.bottom
-    anchors.left: parent.left
-    width: 0
-    image-source: /images/game/gacha/bar_rare
-    image-border: 5
+BpBar < ModernBar10
 
 BpHScrollBar < UIScrollBar
   orientation: horizontal
   height: 10
-  image-source: /images/game/gacha/bar_track
+  image-source: /images/ui/bar/track_10
   image-border: 5
   pixels-scroll: true
   step: 110
@@ -146,8 +134,9 @@ BpHScrollBar < UIScrollBar
     id: sliderButton
     anchors.centerIn: parent
     height: 10
-    image-source: /images/game/gacha/bar_rare
+    image-source: /images/ui/bar/fill_10
     image-border: 5
+    image-color: #4aa3ff
     change-cursor-image: true
     cursor: pointer
 
@@ -419,13 +408,12 @@ BpMissionRow < UIWidget
     anchors.bottom: parent.bottom
     margin: 0 12 7 0
 
-  BpBar
+  ModernBar8
     id: bar
     anchors.left: text.left
     anchors.right: progress.left
     anchors.bottom: parent.bottom
     margin: 0 10 10 0
-    height: 8
 
   UIWidget
     id: lock
@@ -512,17 +500,7 @@ BpHex < UIWidget
     text-offset: 0 2
     phantom: true
 
-BpSecondaryButton < UIButton
-  size: 88 26
-  font: gacha-bold
-  color: #d5d9e3
-  text-offset: 0 1
-  image-source: /images/game/eggbanner/iconbutton
-  image-border: 8
-  change-cursor-image: true
-  cursor: pointer
-  $hover:
-    image-source: /images/game/eggbanner/iconbutton_hover
+BpSecondaryButton < ModernButtonNeutral
 
 BpTierCard < UIWidget
   size: 194 140
@@ -596,19 +574,8 @@ BpPerk < UIWidget
     color: #d5d9e3
     phantom: true
 
-BpInput < UITextEdit
+BpInput < ModernInput
   height: 34
-  font: gacha-body
-  color: #f1f3f8
-  padding: 0 12
-  text-align: topLeft
-  image-source: /images/game/eggbanner/panel
-  image-border: 8
-  selection-color: #ffffff
-  selection-background-color: #4c7fe0
-  change-cursor-image: true
-  $focus:
-    image-source: /images/game/battlepass/panel_selected
 
 BpWideButton < UIButton
   size: 360 36
@@ -743,11 +710,12 @@ UIWindow
 
     BpInput
       id: search
+      anchors.top: divider.bottom
+      anchors.left: parent.left
       anchors.right: parent.right
-      anchors.verticalCenter: rewardsTab.verticalCenter
-      margin-top: -3
-      size: 240 26
-      padding-left: 32
+      margin-top: 18
+      height: 30
+      padding-left: 34
       visible: false
 
     UIWidget
@@ -755,7 +723,7 @@ UIWindow
       size: 14 14
       anchors.left: search.left
       anchors.verticalCenter: search.verticalCenter
-      margin-left: 11
+      margin-left: 12
       image-source: /images/game/battlepass/icon_search
       image-color: #8a91a3
       visible: false
@@ -765,7 +733,7 @@ UIWindow
       id: searchHint
       anchors.left: search.left
       anchors.verticalCenter: search.verticalCenter
-      margin-left: 33
+      margin-left: 34
       color: #6f7689
       visible: false
       phantom: true
@@ -846,11 +814,11 @@ UIWindow
 
     UIWidget
       id: missions
-      anchors.top: divider.bottom
+      anchors.top: search.bottom
       anchors.left: parent.left
       anchors.right: parent.right
       anchors.bottom: notice.top
-      margin-top: 18
+      margin-top: 14
       visible: false
 
       BpMissionColumn
