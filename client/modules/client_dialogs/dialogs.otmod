@@ -1,0 +1,8 @@
+Module
+  name: client_dialogs
+  description: Modais reutilizáveis no visual moderno (confirmação com Cancelar/Confirmar, opção de ação perigosa)
+  author: Klauszera
+  sandboxed: true
+  scripts: [ dialogs ]
+  @onLoad: init()
+  @onUnload: terminate()

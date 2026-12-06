@@ -3,8 +3,8 @@
 // selo arredondado (level); a cor vem do image-color
 CharacterBadge < Label
   height: 20
-  image-source: /images/ui/pill
-  image-border: 8
+  image-source: /images/ui/pill/pill_20
+  image-border: 10
   color: #ffffff
   text-align: center
   phantom: true

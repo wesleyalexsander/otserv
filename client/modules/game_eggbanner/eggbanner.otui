@@ -50,8 +50,8 @@ EggInfoButton < EggIconButton
 // chip do cabeçalho: ícone e valor; o que ele é fica no tooltip (a largura é ajustada no Lua)
 EggChip < UIWidget
   height: 28
-  image-source: /images/game/eggbanner/chip
-  image-border: 12
+  image-source: /images/ui/pill/chip_28
+  image-border: 14
 
   UIWidget
     id: icon
@@ -101,19 +101,7 @@ EggArt < UIWidget
     image-source: /images/game/eggbanner/sweep
     phantom: true
 
-EggBar < UIWidget
-  height: 10
-  image-source: /images/game/gacha/bar_track
-  image-border: 5
-
-  UIWidget
-    id: fill
-    anchors.top: parent.top
-    anchors.bottom: parent.bottom
-    anchors.left: parent.left
-    width: 0
-    image-source: /images/game/gacha/bar_legendary
-    image-border: 5
+EggBar < ModernBar10Gold
 
 // card de banner na fileira de cima
 EggBannerCard < UIWidget
@@ -413,13 +401,12 @@ EggShopItem < UIWidget
     margin: 0 12 10 12
     height: 26
 
-  EggBar
+  ModernBar6Gold
     id: progress
     anchors.bottom: missing.top
     anchors.left: parent.left
     anchors.right: parent.right
     margin: 0 12 3 12
-    height: 6
 
   EggSmall
     id: missing

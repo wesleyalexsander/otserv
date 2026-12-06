@@ -1,0 +1,9 @@
+Tooltip < UILabel
+  font: gacha-small
+  color: #d5d9e3
+  text-align: topLeft
+  text-offset: 10 7
+  image-source: /images/ui/tooltip
+  image-border: 6
+  phantom: true
+  focusable: false

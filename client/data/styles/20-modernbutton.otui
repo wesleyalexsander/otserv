@@ -1,0 +1,48 @@
+ModernButton < UIButton
+  size: 88 26
+  font: gacha-bold
+  color: #ffffff
+  text-offset: 0 1
+  image-source: /images/ui/modern_button
+  image-border-left: 6
+  image-border-right: 6
+  image-border-top: 13
+  image-border-bottom: 13
+  image-color: #60aaff
+  change-cursor-image: true
+  cursor: pointer
+  $hover !disabled:
+    image-color: #7abcff
+  $pressed:
+    image-color: #4688dc
+  $disabled:
+    image-color: #3a3f4b
+    color: #9aa0ae
+
+ModernButtonNeutral < ModernButton
+  color: #e6e9ef
+  image-color: #586074
+  $hover !disabled:
+    image-color: #6a7388
+  $pressed:
+    image-color: #4a5163
+
+ModernButtonDanger < ModernButton
+  image-color: #f07064
+  $hover !disabled:
+    image-color: #ff8577
+  $pressed:
+    image-color: #d45c52
+
+ModernButtonGreen < ModernButton
+  image-color: #3cc896
+  $hover !disabled:
+    image-color: #56dcaa
+  $pressed:
+    image-color: #2ea67c
+
+ModernButtonLarge < ModernButton
+  height: 30
+  image-source: /images/ui/modern_button_30
+  image-border-top: 15
+  image-border-bottom: 15

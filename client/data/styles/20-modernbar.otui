@@ -1,0 +1,79 @@
+ModernBar6 < UIWidget
+  height: 6
+  image-source: /images/ui/bar/track_6
+  image-border: 3
+
+  UIWidget
+    id: fill
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    width: 0
+    image-source: /images/ui/bar/fill_6
+    image-border: 3
+    image-color: #4aa3ff
+    phantom: true
+
+ModernBar6Gold < UIWidget
+  height: 6
+  image-source: /images/ui/bar/track_6
+  image-border: 3
+
+  UIWidget
+    id: fill
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    width: 0
+    image-source: /images/ui/bar/fill_6
+    image-border: 3
+    image-color: #f9c322
+    phantom: true
+
+ModernBar8 < UIWidget
+  height: 8
+  image-source: /images/ui/bar/track_8
+  image-border: 4
+
+  UIWidget
+    id: fill
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    width: 0
+    image-source: /images/ui/bar/fill_8
+    image-border: 4
+    image-color: #4aa3ff
+    phantom: true
+
+ModernBar10 < UIWidget
+  height: 10
+  image-source: /images/ui/bar/track_10
+  image-border: 5
+
+  UIWidget
+    id: fill
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    width: 0
+    image-source: /images/ui/bar/fill_10
+    image-border: 5
+    image-color: #4aa3ff
+    phantom: true
+
+ModernBar10Gold < UIWidget
+  height: 10
+  image-source: /images/ui/bar/track_10
+  image-border: 5
+
+  UIWidget
+    id: fill
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    width: 0
+    image-source: /images/ui/bar/fill_10
+    image-border: 5
+    image-color: #f9c322
+    phantom: true

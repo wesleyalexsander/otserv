@@ -1,0 +1,13 @@
+ModernInput < UITextEdit
+  height: 30
+  font: gacha-body
+  color: #f1f3f8
+  padding: 0 12
+  text-align: topLeft
+  image-source: /images/game/eggbanner/panel
+  image-border: 8
+  selection-color: #ffffff
+  selection-background-color: #4c7fe0
+  change-cursor-image: true
+  $focus:
+    image-source: /images/ui/input_focus

@@ -15,6 +15,7 @@ Module
     - client_topmenu
     - client_background
     - client_textedit
+    - client_dialogs
     - client_options
     - client_entergame
     - client_terminal

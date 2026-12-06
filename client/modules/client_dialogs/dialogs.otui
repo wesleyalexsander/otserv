@@ -1,0 +1,94 @@
+DialogText < Label
+  font: gacha-body
+  color: #aab1c2
+  text-align: center
+  text-wrap: true
+  text-auto-resize: true
+
+DialogButton < ModernButtonLarge
+  width: 140
+
+DialogDangerButton < ModernButtonLarge
+  width: 140
+  image-color: #f07064
+  $hover !disabled:
+    image-color: #ff8577
+  $pressed:
+    image-color: #d45c52
+
+DialogSecondaryButton < ModernButtonLarge
+  width: 140
+  color: #e6e9ef
+  image-color: #586074
+  $hover !disabled:
+    image-color: #6a7388
+  $pressed:
+    image-color: #4a5163
+
+DialogConfirm < UIWidget
+  anchors.fill: parent
+  background-color: #00000099
+  focusable: true
+  phantom: false
+
+  UIWidget
+    id: window
+    width: 380
+    height: 250
+    anchors.centerIn: parent
+    image-source: /images/ui/dialog/panel
+    image-border: 10
+
+    UIWidget
+      id: accent
+      height: 3
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin: 1 24 0 24
+      phantom: true
+
+    UIWidget
+      id: badge
+      size: 64 64
+      anchors.top: parent.top
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 26
+      image-source: /images/game/eggbanner/round
+      phantom: true
+
+      UIWidget
+        id: icon
+        size: 26 26
+        anchors.centerIn: parent
+        phantom: true
+
+    Label
+      id: title
+      anchors.top: badge.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 14
+      font: eggbanner-16
+      color: #f1f3f8
+      text-auto-resize: true
+
+    DialogText
+      id: text
+      anchors.top: title.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin: 8 28 0 28
+
+    DialogSecondaryButton
+      id: cancelButton
+      anchors.bottom: parent.bottom
+      anchors.right: parent.horizontalCenter
+      margin-bottom: 24
+      margin-right: 5
+
+    DialogButton
+      id: confirmButton
+      anchors.bottom: parent.bottom
+      anchors.left: parent.horizontalCenter
+      margin-bottom: 24
+      margin-left: 5
