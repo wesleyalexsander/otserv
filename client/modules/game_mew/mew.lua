@@ -465,7 +465,7 @@ local function applyStaticTexts()
 
   local ranking = mewWindow.overlay.ranking
   ranking.header.title:setText('Ranking de doações')
-  ranking.header.subtitle:setText('Total doado por jogador, em pkmd')
+  ranking.header.subtitle:setText('Doações desta meta, em pkmd: zera quando a meta recomeça')
 
   local donate = mewWindow.overlay.donate
   donate.header.title:setText('Doar para o altar')

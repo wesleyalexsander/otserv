@@ -45,8 +45,8 @@ MewInfoButton < MewIconButton
 
 MewChip < UIWidget
   height: 32
-  image-source: /images/game/eggbanner/chip
-  image-border: 12
+  image-source: /images/ui/pill/chip_32
+  image-border: 16
 
   UIWidget
     id: icon
@@ -77,19 +77,7 @@ MewChip < UIWidget
     text-auto-resize: true
     phantom: true
 
-MewBar < UIWidget
-  height: 10
-  image-source: /images/game/gacha/bar_track
-  image-border: 5
-
-  UIWidget
-    id: fill
-    anchors.top: parent.top
-    anchors.bottom: parent.bottom
-    anchors.left: parent.left
-    width: 0
-    image-source: /images/game/gacha/bar_legendary
-    image-border: 5
+MewBar < ModernBar10Gold
 
 MewGoal < UIWidget
   height: 32
@@ -184,19 +172,8 @@ MewCurrencyOption < UIWidget
     anchors.left: name.left
     phantom: true
 
-MewInput < UITextEdit
+MewInput < ModernInput
   height: 36
-  font: gacha-body
-  color: #f1f3f8
-  padding: 0 12
-  text-align: topLeft
-  image-source: /images/game/eggbanner/panel
-  image-border: 8
-  selection-color: #ffffff
-  selection-background-color: #4c7fe0
-  change-cursor-image: true
-  $focus:
-    image-source: /images/game/mew/panel_selected
 
 MewModalHeader < UIWidget
   anchors.top: parent.top

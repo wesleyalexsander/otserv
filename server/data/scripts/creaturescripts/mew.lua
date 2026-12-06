@@ -13,7 +13,8 @@ local MEW = {
 	opcode = 213,
 	kk = 1000000, -- gold em 1 kk
 	coinsStorage = 1, -- chave da account storage com o saldo de coins da conta
-	storageDonated = 45301, -- storage do jogador: total que já doou, em kk (somando kks e pkmd convertidos)
+	storageDonated = 45301, -- storage do jogador: quanto doou na meta atual, em kk (somando kks e pkmd convertidos)
+	storageCycle = 45302, -- storage do jogador: em qual meta (ciclo) foi a doação acima; outra meta = começa do zero
 	rankingSize = 10,
 	goal = 70, -- em pkmd (coins); os kks entram convertidos
 	kkPerCoin = 35, -- quantos kks 1 pkmd vale na meta
@@ -21,7 +22,7 @@ local MEW = {
 	bonusDuration = 24 * 60 * 60,
 	cooldown = 1000, -- ms entre doações, evita spam
 	-- progresso salvo na tabela server_config (sobrevive a reinícios)
-	keys = { points = "mew_progress", completed = "mew_completed" },
+	keys = { points = "mew_progress", completed = "mew_completed", cycle = "mew_cycle" },
 }
 
 -- por dentro tudo é contado em kk (a menor unidade), para kks e pkmd somarem sem fração
@@ -62,7 +63,9 @@ local function getProgress()
 		end
 	end
 	if progress.completed > 0 and os.time() >= progress.completed + MEW.bonusDuration then
+		-- meta nova: o ranking (doações da meta) zera junto
 		progress.points, progress.completed = 0, 0
+		progress.cycle = progress.cycle + 1
 		save()
 	end
 	return progress
@@ -128,6 +131,14 @@ local function throttled(player, kind)
 	return false
 end
 
+-- quanto o jogador doou na meta atual (doação de outra meta não conta)
+local function donatedNow(player)
+	if player:getStorageValue(MEW.storageCycle) ~= getProgress().cycle then
+		return 0
+	end
+	return math.max(0, player:getStorageValue(MEW.storageDonated))
+end
+
 local function donate(player, currency, amount)
 	if (currency ~= "kks" and currency ~= "coins") or not amount or amount < 1 or amount > MEW.maxAmount then
 		return
@@ -160,7 +171,8 @@ local function donate(player, currency, amount)
 		setCoins(player, coins - amount)
 	end
 
-	player:setStorageValue(MEW.storageDonated, math.max(0, player:getStorageValue(MEW.storageDonated)) + amount * rate)
+	player:setStorageValue(MEW.storageDonated, donatedNow(player) + amount * rate)
+	player:setStorageValue(MEW.storageCycle, p.cycle)
 	-- missões "doar no Altar" do Battle Pass contam em kk (creaturescripts/battlepass.lua)
 	if BattlePass then
 		BattlePass.addProgress(player, "donate", amount * rate)
@@ -180,11 +192,15 @@ local function donate(player, currency, amount)
 	end
 end
 
--- ranking de quem mais doou (total de sempre, não só da meta atual). O banco tem o valor salvo de todos; os que
+-- ranking de quem mais doou na meta atual (zera quando a meta recomeça). O banco tem o valor salvo de todos; os que
 -- estão online podem ter doado depois do último save, então o valor deles vem da storage em memória
 local function sendRanking(player)
 	local totals = {}
-	local resultId = db.storeQuery("SELECT `p`.`id`, `p`.`name`, `s`.`value` FROM `player_storage` `s` INNER JOIN `players` `p` ON `p`.`id` = `s`.`player_id` WHERE `s`.`key` = " .. MEW.storageDonated .. " AND `s`.`value` > 0")
+	local cycle = getProgress().cycle
+	local resultId = db.storeQuery(string.format("SELECT `p`.`id`, `p`.`name`, `s`.`value` FROM `player_storage` `s` " ..
+		"INNER JOIN `players` `p` ON `p`.`id` = `s`.`player_id` " ..
+		"INNER JOIN `player_storage` `c` ON `c`.`player_id` = `s`.`player_id` AND `c`.`key` = %d AND `c`.`value` = %d " ..
+		"WHERE `s`.`key` = %d AND `s`.`value` > 0", MEW.storageCycle, cycle, MEW.storageDonated))
 	if resultId then
 		repeat
 			totals[result.getNumber(resultId, "id")] = { name = result.getString(resultId, "name"), value = result.getNumber(resultId, "value") }
@@ -192,9 +208,11 @@ local function sendRanking(player)
 		result.free(resultId)
 	end
 	for _, online in ipairs(Game.getPlayers()) do
-		local value = online:getStorageValue(MEW.storageDonated)
+		local value = donatedNow(online)
 		if value > 0 then
 			totals[online:getGuid()] = { name = online:getName(), value = value }
+		else
+			totals[online:getGuid()] = nil
 		end
 	end
 
@@ -227,7 +245,7 @@ local function sendRanking(player)
 		top = top,
 		me = {
 			position = position,
-			value = math.max(0, player:getStorageValue(MEW.storageDonated)),
+			value = donatedNow(player),
 			ahead = ahead and { name = ahead.name, value = ahead.value, position = position > 0 and position - 1 or MEW.rankingSize } or nil,
 		},
 	})
