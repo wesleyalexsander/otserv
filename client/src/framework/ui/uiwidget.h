@@ -125,6 +125,8 @@ public:
     void setParent(const UIWidgetPtr& parent);
     void setLayout(const UILayoutPtr& layout);
     bool setRect(const Rect& rect);
+    void translateChildren(const Point& delta);
+    bool isManuallyPositioned();
     void setStyle(const std::string& styleName);
     void setStyleFromNode(const OTMLNodePtr& styleNode);
     void setEnabled(bool enabled);

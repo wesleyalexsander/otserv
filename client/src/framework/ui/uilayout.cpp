@@ -41,8 +41,10 @@ void UILayout::update()
     } while(parent);
     */
 
-    if(m_updateDisabled)
+    if(m_updateDisabled) {
+        m_dirty = true;
         return;
+    }
 
     if(m_updating) {
         updateLater();
@@ -51,12 +53,14 @@ void UILayout::update()
 
     m_updating = true;
     internalUpdate();
+    m_dirty = false;
     m_parentWidget->onLayoutUpdate();
     m_updating = false;
 }
 
 void UILayout::updateLater()
 {
+    m_dirty = true;
     if(m_updateDisabled || m_updateScheduled)
         return;
 

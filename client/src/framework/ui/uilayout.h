@@ -46,6 +46,8 @@ public:
     UIWidgetPtr getParentWidget() { return m_parentWidget; }
 
     bool isUpdateDisabled() { return m_updateDisabled > 0; }
+    // true enquanto ha update pulado (layout desativado) ou pendente: as posicoes dos filhos ainda nao valem
+    bool isDirty() { return m_dirty; }
     bool isUpdating() { return m_updating; }
 
     virtual bool isUIAnchorLayout() { return false; }
@@ -60,6 +62,7 @@ protected:
     int m_updateDisabled;
     stdext::boolean<false> m_updating;
     stdext::boolean<false> m_updateScheduled;
+    stdext::boolean<true> m_dirty;
     UIWidgetPtr m_parentWidget;
 };
 

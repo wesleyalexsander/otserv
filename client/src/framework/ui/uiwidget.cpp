@@ -961,8 +961,22 @@ bool UIWidget::setRect(const Rect& rect)
 
     m_rect = rect;
 
-    // updates own layout
-    updateLayout();
+    // So mudou de lugar (arrastar uma janela): tudo o que o layout posiciona continua no mesmo lugar em relacao a
+    // este widget, entao os filhos andam a mesma distancia em vez de recalcular o layout e as ancoras de cada um.
+    // Numa janela com milhares de widgets (trilha do Battle Pass) recalcular a cada passo do arrasto derrubava o FPS.
+    // (so com o layout em dia: com update pulado ou pendente as posicoes dos filhos ainda nao foram calculadas)
+    // So vale para widget posicionado a mao (janela arrastada, setPosition): o que e posicionado por ancora ou por
+    // layout (listas, grades, rolagem) continua no update completo de sempre.
+    if(m_layout && !m_layout->isUpdateDisabled() && !m_layout->isDirty() && oldRect.isValid() &&
+       rect.size() == oldRect.size() && isManuallyPositioned()) {
+        translateChildren(rect.topLeft() - oldRect.topLeft());
+        if(UIWidgetPtr parent = getParent())
+            if(UILayoutPtr parentLayout = parent->getLayout())
+                parentLayout->updateLater();
+    } else {
+        // updates own layout
+        updateLayout();
+    }
 
     // avoid massive update events
     if(!m_updateEventScheduled) {
@@ -980,6 +994,42 @@ bool UIWidget::setRect(const Rect& rect)
         g_ui.updateHoveredWidget();
 
     return true;
+}
+
+bool UIWidget::isManuallyPositioned()
+{
+    UIWidgetPtr parent = getParent();
+    if(!parent)
+        return false;
+    UILayoutPtr parentLayout = parent->getLayout();
+    if(!parentLayout)
+        return true;
+    // num layout de caixa/grade o pai posiciona todos os filhos; num de ancoras, so os ancorados.
+    // (nao usa isAnchored(): ele consulta o layout do avo, nao o do pai)
+    if(!parentLayout->isUIAnchorLayout())
+        return false;
+    return !parentLayout->static_self_cast<UIAnchorLayout>()->hasAnchors(static_self_cast<UIWidget>());
+}
+
+void UIWidget::translateChildren(const Point& delta)
+{
+    // sem layout, os filhos ficam onde foram postos (posicao absoluta); num layout de ancoras so os ancorados
+    // acompanham o pai, igual ao que o update do layout faria
+    if(!m_layout)
+        return;
+    // o layout de ancoras e o deste widget (isAnchored() do filho olharia o do avo)
+    UIAnchorLayoutPtr anchorLayout = m_layout->isUIAnchorLayout() ? m_layout->static_self_cast<UIAnchorLayout>() : nullptr;
+    // filhos com tamanho zero (barra vazia, texto vazio, botao 0x0) tambem andam: o layout ja os posicionou
+    for(const UIWidgetPtr& child : m_children) {
+        if(anchorLayout && !anchorLayout->hasAnchors(child))
+            continue;
+        child->m_rect.translate(delta);
+        // layout do filho ainda nao calculado: calcula agora a partir do lugar novo em vez de deslocar
+        if(child->m_layout && child->m_layout->isDirty())
+            child->m_layout->update();
+        else
+            child->translateChildren(delta);
+    }
 }
 
 void UIWidget::setStyle(const std::string& styleName)
