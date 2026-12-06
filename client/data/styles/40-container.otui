@@ -3,6 +3,13 @@ PageButton < Button
   margin: 1
 
 
+ContainerItem < Item
+  image-color: #ffffff
+  background-color: #00000000
+  $hover:
+    image-color: #ffffff00
+    background-color: #ffffff1f
+
 ContainerWindow < MiniWindow
   height: 150
   &save: true

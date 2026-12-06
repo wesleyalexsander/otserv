@@ -195,7 +195,7 @@ function onContainerOpen(container, previousContainer)
 
   containerPanel:destroyChildren()
   for slot=0,container:getCapacity()-1 do
-    local itemWidget = g_ui.createWidget('Item', containerPanel)
+    local itemWidget = g_ui.createWidget('ContainerItem', containerPanel)
     itemWidget:setId('item' .. slot)
     itemWidget:setItem(container:getItem(slot))
     itemWidget:setMargin(0)
