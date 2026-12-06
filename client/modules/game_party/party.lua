@@ -299,8 +299,9 @@ end
 
 local function setLook(widget, look)
   if look and look.type and look.type > 0 then
+    -- sem fundo atrás da skin: o shader tira o contorno preto da arte, que ficava aparente no painel
     widget:setOutfit({type = look.type, head = look.head or 0, body = look.body or 0,
-      legs = look.legs or 0, feet = look.feet or 0, addons = look.addons or 0})
+      legs = look.legs or 0, feet = look.feet or 0, addons = look.addons or 0, shader = 'outfit_nooutline'})
     widget:setCenter(true)
     widget:setVisible(true)
   else

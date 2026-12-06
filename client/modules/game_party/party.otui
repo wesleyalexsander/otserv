@@ -179,8 +179,6 @@ PartySettingRow < UIWidget
 
 PartyPortrait < UIWidget
   size: 48 48
-  image-source: /images/game/eggbanner/round
-  image-color: #0d0f13
   phantom: true
 
   UICreature
