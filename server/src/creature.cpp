@@ -111,7 +111,7 @@ int32_t Creature::getWalkDelay() const
 	}
 
 	int64_t ct = OTSYS_TIME();
-	int64_t stepDuration = getStepDuration() * lastStepCost;
+	int64_t stepDuration = getStepDuration() * lastStepCost / 100;
 	return stepDuration - (ct - lastStep);
 }
 
@@ -469,12 +469,15 @@ void Creature::onCreatureMove(Creature* creature, const Tile* newTile, const Pos
 {
 	if (creature == this) {
 		lastStep = OTSYS_TIME();
-		lastStepCost = 1;
+		lastStepCost = 100;
 
 		if (!teleport) {
 			if (oldPos.z != newPos.z) {
 				//floor change extra cost
-				lastStepCost = 2;
+				lastStepCost = 200;
+			} else if (Position::getDistanceX(newPos, oldPos) >= 1 && Position::getDistanceY(newPos, oldPos) >= 1) {
+				// diagonal um pouco mais lenta que o passo reto (era 3x no original)
+				lastStepCost = DIAGONAL_STEP_PERCENT;
 			}
 		} else {
 			stopEventWalk();
@@ -1376,9 +1379,11 @@ bool Creature::isSuppress(ConditionType_t type) const
 
 int64_t Creature::getStepDuration(Direction dir) const
 {
-	// passo na diagonal dura o mesmo que o passo reto
-	(void)dir;
-	return getStepDuration();
+	int64_t stepDuration = getStepDuration();
+	if ((dir & DIRECTION_DIAGONAL_MASK) != 0) {
+		stepDuration = stepDuration * DIAGONAL_STEP_PERCENT / 100;
+	}
+	return stepDuration;
 }
 
 int64_t Creature::getStepDuration() const
@@ -1422,7 +1427,7 @@ int64_t Creature::getEventStepTicks(bool onlyDelay) const
 		if (onlyDelay && stepDuration > 0) {
 			ret = 1;
 		} else {
-			ret = stepDuration * lastStepCost;
+			ret = stepDuration * lastStepCost / 100;
 		}
 	}
 	return ret;

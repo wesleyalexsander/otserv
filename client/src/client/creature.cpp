@@ -915,8 +915,8 @@ uint16 Creature::getStepDuration(bool ignoreDiagonal, Otc::Direction dir)
     if (g_game.getClientVersion() >= 900 && !g_game.getFeature(Otc::GameNewWalking))
         interval = std::ceil((float)interval / (float)g_game.getServerBeat()) * g_game.getServerBeat();
 
-    // passo na diagonal dura o mesmo que o passo reto, igual ao servidor
-    float factor = 1;
+    // passo na diagonal dura 1,4x o passo reto, igual ao servidor (DIAGONAL_STEP_PERCENT em server/src/const.h)
+    float factor = 1.4f;
 
     interval = std::max<int>(interval, g_game.getServerBeat());
 

@@ -502,7 +502,7 @@ class Creature : virtual public Thing
 		uint32_t lastHitCreatureId = 0;
 		uint32_t blockCount = 0;
 		uint32_t blockTicks = 0;
-		uint32_t lastStepCost = 1;
+		uint32_t lastStepCost = 100; // duração do último passo em % do passo reto (diagonal 140, troca de andar 200)
 		uint32_t baseSpeed = 220;
 		int32_t varSpeed = 0;
 		int32_t health = 1000;
