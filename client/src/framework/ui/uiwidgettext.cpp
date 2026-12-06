@@ -21,6 +21,7 @@
  */
 
 #include "uiwidget.h"
+#include <framework/graphics/emojifont.h>
 #include "uitranslator.h"
 #include <framework/graphics/fontmanager.h>
 #include <framework/graphics/painter.h>
@@ -76,6 +77,8 @@ void UIWidget::parseTextStyle(const OTMLNodePtr& styleNode)
             setTextVerticalAutoResize(node->value<bool>());
         else if(node->tag() == "text-only-upper-case")
             setTextOnlyUpperCase(node->value<bool>());
+        else if(node->tag() == "text-emoji")
+            setTextEmoji(node->value<bool>());
         else if(node->tag() == "font")
             setFont(node->value());
         else if (node->tag() == "shadow")
@@ -99,6 +102,47 @@ void UIWidget::drawText(const Rect& screenCoords)
     } else {
         m_font->drawText(m_drawText, m_textCachedScreenCoords, m_textAlign, m_color, m_shadow);
     }
+
+    if (!m_emojis.empty())
+        drawEmojis(m_drawText, m_font->calculateEmojiRects(m_drawText, m_textCachedScreenCoords, m_textAlign));
+}
+
+// desenha os emojis do texto nos retangulos dos EMOJI_GLYPH (na ordem de m_emojis)
+void UIWidget::drawEmojis(const std::string& text, const std::vector<Rect>& rects)
+{
+    for (size_t i = 0; i < rects.size() && i < m_emojis.size(); ++i) {
+        if (rects[i].isValid())
+            g_emojiFont.draw(m_emojis[i], rects[i]);
+    }
+}
+
+// ":codigo:" vira EMOJI_GLYPH; um texto que ja tem EMOJI_GLYPH (o proprio m_text de volta) usa os codigos atuais
+std::string UIWidget::encodeEmojis(std::string text)
+{
+    if (!m_textEmoji) {
+        m_emojis.clear();
+        return text;
+    }
+    std::vector<std::string> codes;
+    text = g_emojiFont.encode(EmojiFont::decode(text, m_emojis), &codes);
+    m_emojis = codes;
+    return text;
+}
+
+void UIWidget::setTextEmoji(bool textEmoji)
+{
+    if (m_textEmoji == textEmoji)
+        return;
+    std::string text = getLuaText();
+    m_textEmoji = textEmoji;
+    m_emojis.clear();
+    m_text = "";
+    setText(text, true);
+}
+
+std::string UIWidget::getLuaText()
+{
+    return EmojiFont::decode(m_text, m_emojis);
 }
 
 void UIWidget::onTextChange(const std::string& text, const std::string& oldText)
@@ -119,10 +163,13 @@ void UIWidget::setText(std::string text, bool dontFireLuaCall)
     if(m_textOnlyUpperCase)
         stdext::toupper(text);
 
+    std::vector<std::string> oldEmojis = m_emojis;
+    text = encodeEmojis(text);
+
     m_textColors.clear();
     m_drawTextColors.clear();
 
-    if(m_text == text)
+    if(m_text == text && m_emojis == oldEmojis)
         return;
 
     std::string oldText = m_text;
@@ -130,7 +177,8 @@ void UIWidget::setText(std::string text, bool dontFireLuaCall)
     updateText();
 
     if(!dontFireLuaCall) {
-        onTextChange(text, oldText);
+        // o Lua ve os emojis como ":codigo:"
+        onTextChange(getLuaText(), EmojiFont::decode(oldText, oldEmojis));
     }
 }
 
@@ -140,11 +188,14 @@ void UIWidget::setColoredText(const std::vector<std::string>& texts, bool dontFi
     m_drawTextColors.clear();
 
     std::string text = "";
+    std::vector<std::string> codes;
     for(size_t i = 0, p = 0; i < texts.size() - 1; i += 2) {
         Color c(Color::white);
         stdext::cast<Color>(texts[i + 1], c);
         // cada trecho e convertido antes de contar os caracteres (a posicao das cores depende disso)
         std::string part = stdext::utf8_to_display(texts[i]);
+        if (m_textEmoji)
+            part = g_emojiFont.encode(part, &codes);
         text += part;
         for (auto& c : part) {
             if ((uint8)c >= 32)
@@ -156,6 +207,7 @@ void UIWidget::setColoredText(const std::vector<std::string>& texts, bool dontFi
     if (m_textOnlyUpperCase)
         stdext::toupper(text);
 
+    m_emojis = codes;
     std::string oldText = m_text;
     m_text = text;
     updateText();

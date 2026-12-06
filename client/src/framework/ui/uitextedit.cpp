@@ -21,6 +21,8 @@
  */
 
 #include "uitextedit.h"
+#include <framework/graphics/emojifont.h>
+#include <algorithm>
 #include "uimanager.h"
 #include "uitranslator.h"
 
@@ -94,7 +96,7 @@ void UITextEdit::drawSelf(Fw::DrawPane drawPane)
         if(glyphsMustRecache) {
             m_glyphsTextCoordsBuffer.clear();
             for (int i = 0; i < textLength; ++i) {
-                if(m_glyphsCoords[i].isValid())
+                if(m_glyphsCoords[i].isValid() && (uchar)m_drawText[i] != EMOJI_GLYPH)
                     m_glyphsTextCoordsBuffer.addRect(m_glyphsCoords[i], m_glyphsTexCoords[i]);
             }
         }
@@ -112,11 +114,29 @@ void UITextEdit::drawSelf(Fw::DrawPane drawPane)
     if(hasSelection()) {
         if(glyphsMustRecache) {
             m_glyphsSelectCoordsBuffer.clear();
-            for(int i=m_selectionStart;i<m_selectionEnd;++i)
-                m_glyphsSelectCoordsBuffer.addRect(m_glyphsCoords[i], m_glyphsTexCoords[i]);
+            m_glyphsSelectFillBuffer.clear();
+            for(int i=m_selectionStart;i<m_selectionEnd && i<textLength;++i) {
+                m_glyphsSelectFillBuffer.addRect(m_glyphsCoords[i]);
+                if((uchar)m_drawText[i] != EMOJI_GLYPH)
+                    m_glyphsSelectCoordsBuffer.addRect(m_glyphsCoords[i], m_glyphsTexCoords[i]);
+            }
         }
-        g_drawQueue->addFillCoords(m_glyphsSelectCoordsBuffer, m_selectionBackgroundColor);
+        g_drawQueue->addFillCoords(m_glyphsSelectFillBuffer, m_selectionBackgroundColor);
         g_drawQueue->addTextureCoords(m_glyphsSelectCoordsBuffer, texture, m_selectionColor);
+    }
+
+    // emojis por cima dos EMOJI_GLYPH (so os que aparecem inteiros)
+    if(!m_emojis.empty()) {
+        size_t emoji = 0;
+        int glyphHeight = m_font->getGlyphHeight();
+        for(int i = 0; i < textLength && emoji < m_emojis.size(); ++i) {
+            if((uchar)m_drawText[i] != EMOJI_GLYPH)
+                continue;
+            const Rect& rect = m_glyphsCoords[i];
+            if(rect.isValid() && rect.height() == glyphHeight && rect.width() == glyphHeight)
+                g_emojiFont.draw(m_emojis[emoji], rect);
+            ++emoji;
+        }
     }
 
     // render cursor
@@ -284,8 +304,8 @@ void UITextEdit::update(bool focusCursor)
         glyph = (uchar)text[i];
         m_glyphsCoords[i].clear();
 
-        // skip invalid glyphs
-        if(glyph < 32)
+        // skip invalid glyphs (o emoji nao tem glifo, mas tem lugar)
+        if(glyph < 32 && glyph != EMOJI_GLYPH)
             continue;
 
         // calculate initial glyph rect and texture coords
@@ -352,6 +372,16 @@ void UITextEdit::update(bool focusCursor)
         onTextAreaUpdate(m_textVirtualOffset, m_textVirtualSize, m_textTotalSize);
 }
 
+void UITextEdit::onTranslate(const Point& delta)
+{
+    for (Rect& rect : m_glyphsCoords) {
+        if (rect.isValid())
+            rect.translate(delta);
+    }
+    m_drawArea.translate(delta);
+    m_glyphsMustRecache = true;
+}
+
 void UITextEdit::setCursorPos(int pos)
 {
     if(pos < 0)
@@ -396,6 +426,28 @@ void UITextEdit::setTextVirtualOffset(const Point& offset)
     update();
 }
 
+// texto editado (com EMOJI_GLYPH ja existentes nas posicoes de codes) e a posicao do cursor nele: o texto volta para
+// ":codigo:" e o setText converte de novo, inclusive um codigo que acabou de ser digitado ou colado
+void UITextEdit::applyEdit(const std::string& text, const std::vector<std::string>& codes, int cursor)
+{
+    std::string prefix = EmojiFont::decode(text.substr(0, std::max<int>(0, cursor)), codes);
+    prefix = g_emojiFont.encode(stdext::utf8_to_display(prefix), nullptr);
+    std::string full = EmojiFont::decode(text, codes);
+    m_emojis.clear();
+    m_cursorPos = prefix.length();
+    setText(full);
+}
+
+static int countEmojis(const std::string& text, size_t start, size_t end)
+{
+    int count = 0;
+    for (size_t i = start; i < end && i < text.size(); ++i) {
+        if ((uchar)text[i] == EMOJI_GLYPH)
+            ++count;
+    }
+    return count;
+}
+
 void UITextEdit::appendText(std::string text)
 {
     if(hasSelection())
@@ -422,6 +474,13 @@ void UITextEdit::appendText(std::string text)
             }
 
             std::string tmp = m_text;
+            if(m_textEmoji) {
+                // o texto novo chega com ":codigo:", nunca com EMOJI_GLYPH
+                text.erase(std::remove(text.begin(), text.end(), (char)EMOJI_GLYPH), text.end());
+                tmp.insert(m_cursorPos, text);
+                applyEdit(tmp, m_emojis, m_cursorPos + text.length());
+                return;
+            }
             tmp.insert(m_cursorPos, text);
             m_cursorPos += text.length();
             setText(tmp);
@@ -448,6 +507,12 @@ void UITextEdit::appendCharacter(char c)
         tmp = c;
         std::string tmp2 = m_text;
         tmp2.insert(m_cursorPos, tmp);
+        if(m_textEmoji) {
+            if((uchar)c == EMOJI_GLYPH)
+                return;
+            applyEdit(tmp2, m_emojis, m_cursorPos + 1);
+            return;
+        }
         m_cursorPos++;
         setText(tmp2);
     }
@@ -457,13 +522,28 @@ void UITextEdit::removeCharacter(bool right)
 {
     std::string tmp = m_text;
     if(m_cursorPos >= 0 && tmp.length() > 0) {
+        int removed = -1;
         if((uint)m_cursorPos >= tmp.length()) {
-            tmp.erase(tmp.begin() + (--m_cursorPos));
+            removed = --m_cursorPos;
         } else {
             if(right)
-                tmp.erase(tmp.begin() + m_cursorPos);
+                removed = m_cursorPos;
             else if(m_cursorPos > 0)
-                tmp.erase(tmp.begin() + --m_cursorPos);
+                removed = --m_cursorPos;
+        }
+        if(removed < 0)
+            return;
+        // apagar um emoji tira o codigo dele da lista
+        std::vector<std::string> codes = m_emojis;
+        if(m_textEmoji && (uchar)tmp[removed] == EMOJI_GLYPH) {
+            size_t index = countEmojis(tmp, 0, removed);
+            if(index < codes.size())
+                codes.erase(codes.begin() + index);
+        }
+        tmp.erase(tmp.begin() + removed);
+        if(m_textEmoji) {
+            applyEdit(tmp, codes, m_cursorPos);
+            return;
         }
         setText(tmp);
     }
@@ -478,10 +558,22 @@ void UITextEdit::del(bool right)
 {
     if(hasSelection()) {
         std::string tmp = m_text;
+        std::vector<std::string> codes = m_emojis;
+        if(m_textEmoji) {
+            size_t first = countEmojis(tmp, 0, m_selectionStart);
+            size_t count = countEmojis(tmp, m_selectionStart, m_selectionEnd);
+            if(first < codes.size())
+                codes.erase(codes.begin() + first, codes.begin() + std::min(codes.size(), first + count));
+        }
         tmp.erase(m_selectionStart, m_selectionEnd - m_selectionStart);
 
-        setCursorPos(m_selectionStart);
+        int start = m_selectionStart;
+        setCursorPos(start);
         clearSelection();
+        if(m_textEmoji) {
+            applyEdit(tmp, codes, start);
+            return;
+        }
         setText(tmp);
     } else
         removeCharacter(right);
@@ -647,7 +739,8 @@ std::string UITextEdit::getSelection()
 {
     if(!hasSelection())
         return std::string();
-    return m_text.substr(m_selectionStart, m_selectionEnd - m_selectionStart);
+    std::string selection = m_text.substr(m_selectionStart, m_selectionEnd - m_selectionStart);
+    return EmojiFont::decode(selection, m_emojis, countEmojis(m_text, 0, m_selectionStart));
 }
 
 void UITextEdit::updateText()

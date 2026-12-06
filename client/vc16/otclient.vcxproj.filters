@@ -165,6 +165,9 @@
     <ClCompile Include="..\src\framework\graphics\bitmapfont.cpp">
       <Filter>Source Files\framework\graphics</Filter>
     </ClCompile>
+    <ClCompile Include="..\src\framework\graphics\emojifont.cpp">
+      <Filter>Source Files\framework\graphics</Filter>
+    </ClCompile>
     <ClCompile Include="..\src\framework\graphics\cachedtext.cpp">
       <Filter>Source Files\framework\graphics</Filter>
     </ClCompile>
@@ -630,6 +633,9 @@
       <Filter>Header Files\framework\graphics</Filter>
     </ClInclude>
     <ClInclude Include="..\src\framework\graphics\bitmapfont.h">
+      <Filter>Header Files\framework\graphics</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\framework\graphics\emojifont.h">
       <Filter>Header Files\framework\graphics</Filter>
     </ClInclude>
     <ClInclude Include="..\src\framework\graphics\cachedtext.h">

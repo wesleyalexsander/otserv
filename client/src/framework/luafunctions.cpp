@@ -50,6 +50,7 @@
 #include <framework/graphics/atlas.h>
 #include <framework/platform/platformwindow.h>
 #include <framework/graphics/fontmanager.h>
+#include <framework/graphics/emojifont.h>
 #include <framework/graphics/shadermanager.h>
 #include <framework/ui/ui.h>
 #include <framework/input/mouse.h>
@@ -434,6 +435,10 @@ void Application::registerLuaFunctions()
     g_lua.bindSingletonFunction("g_fonts", "fontExists", &FontManager::fontExists, &g_fonts);
     g_lua.bindSingletonFunction("g_fonts", "setDefaultFont", &FontManager::setDefaultFont, &g_fonts);
 
+    // emojis no meio do texto (codigos registrados pelo Lua, desenhados da fonte colorida)
+    g_lua.registerSingletonClass("g_emojis");
+    g_lua.bindSingletonFunction("g_emojis", "register", &EmojiFont::registerEmoji, &g_emojiFont);
+
     // Particles, for backward compability
     g_lua.registerSingletonClass("g_particles");
     g_lua.bindSingletonFunction("g_particles", "importParticle", [](const std::string& v) {});
@@ -709,7 +714,9 @@ void Application::registerLuaFunctions()
     g_lua.bindClassMemberFunction<UIWidget>("setTextVerticalAutoResize", &UIWidget::setTextVerticalAutoResize);
     g_lua.bindClassMemberFunction<UIWidget>("setTextHorizontalAutoResize", &UIWidget::setTextHorizontalAutoResize);
     g_lua.bindClassMemberFunction<UIWidget>("setFont", &UIWidget::setFont);
-    g_lua.bindClassMemberFunction<UIWidget>("getText", &UIWidget::getText);
+    g_lua.bindClassMemberFunction<UIWidget>("getText", &UIWidget::getLuaText);
+    g_lua.bindClassMemberFunction<UIWidget>("setTextEmoji", &UIWidget::setTextEmoji);
+    g_lua.bindClassMemberFunction<UIWidget>("isTextEmoji", &UIWidget::isTextEmoji);
     g_lua.bindClassMemberFunction<UIWidget>("getDrawText", &UIWidget::getDrawText);
     g_lua.bindClassMemberFunction<UIWidget>("getTextAlign", &UIWidget::getTextAlign);
     g_lua.bindClassMemberFunction<UIWidget>("getTextOffset", &UIWidget::getTextOffset);

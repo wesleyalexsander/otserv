@@ -742,8 +742,8 @@ function setOption(key, value, force)
       g_game.setMaxPreWalkingSteps(1)
     end
   elseif key == 'wsadWalking' then
-    if modules.game_console and modules.game_console.consoleToggleChat:isChecked() ~= value then
-      modules.game_console.consoleToggleChat:setChecked(value)
+    if modules.game_chat and modules.game_chat.consoleToggleChat:isChecked() ~= value then
+      modules.game_chat.consoleToggleChat:setChecked(value)
     end
   elseif key == "antialiasing" then
     g_app.setSmooth(value)

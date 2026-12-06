@@ -24,6 +24,7 @@
 #include "animatedtexture.h"
 #include "graphics.h"
 #include "image.h"
+#include "emojifont.h"
 
 #include <framework/core/resourcemanager.h>
 #include <framework/core/clock.h>
@@ -71,6 +72,20 @@ TexturePtr TextureManager::getTexture(const std::string& fileName)
     }
 
     TexturePtr texture;
+
+    // emoji desenhado da fonte colorida: "/emoji/1f600@12" (ver emojifont.h)
+    if (fileName.compare(0, 7, "/emoji/") == 0) {
+        ImagePtr image = g_emojiFont.render(fileName.substr(7));
+        if (!image) {
+            g_logger.error(stdext::format("Unable to render emoji '%s'", fileName));
+            return nullptr;
+        }
+        texture = TexturePtr(new Texture(image));
+        texture->setTime(stdext::time());
+        texture->setSmooth(true);
+        m_textures[fileName] = texture;
+        return texture;
+    }
 
     // before must resolve filename to full path
     std::string filePath = g_resources.resolvePath(fileName);

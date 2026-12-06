@@ -37,6 +37,7 @@
 #define STB_TRUETYPE_IMPLEMENTATION
 #define STBTT_STATIC
 #include "stb_truetype.h"
+#include "emojifont.h"
 
 BitmapFont::~BitmapFont()
 {
@@ -83,6 +84,9 @@ void BitmapFont::load(const OTMLNodePtr& fontNode)
 
     // new line actually has a size that will be useful in multiline algorithm
     m_glyphsSize[(uchar)'\n'] = Size(1, m_glyphHeight);
+
+    // emoji no meio do texto: glifo vazio do tamanho do emoji (desenhado por cima, ver emojifont.h)
+    m_glyphsSize[EMOJI_GLYPH] = Size(m_glyphHeight, m_glyphHeight);
 
     // read custom widths
     /*
@@ -234,6 +238,9 @@ void BitmapFont::loadTrueType(const OTMLNodePtr& fontNode)
     // new line actually has a size that will be useful in multiline algorithm
     m_glyphsSize[(uchar)'\n'] = Size(1, m_glyphHeight);
 
+    // emoji no meio do texto: glifo vazio do tamanho do emoji (desenhado por cima, ver emojifont.h)
+    m_glyphsSize[EMOJI_GLYPH] = Size(m_glyphHeight, m_glyphHeight);
+
     m_texture = TexturePtr(new Texture(image));
     setupGlyphsTextureCoords(glyphSize);
 }
@@ -331,6 +338,33 @@ void BitmapFont::calculateDrawTextCoords(CoordsBuffer& coordsBuffer, const std::
     }
 }
 
+std::vector<Rect> BitmapFont::calculateEmojiRects(const std::string& text, const Rect& screenCoords, Fw::AlignmentFlag align)
+{
+    std::vector<Rect> rects;
+    if (text.find((char)EMOJI_GLYPH) == std::string::npos || !screenCoords.isValid())
+        return rects;
+
+    Size textBoxSize;
+    const std::vector<Point>& glyphsPositions = calculateGlyphsPositions(text, align, &textBoxSize);
+    for (size_t i = 0; i < text.length(); ++i) {
+        if ((uchar)text[i] != EMOJI_GLYPH)
+            continue;
+        Rect rect(glyphsPositions[i], m_glyphsSize[EMOJI_GLYPH]);
+        if (align & Fw::AlignBottom)
+            rect.translate(0, screenCoords.height() - textBoxSize.height());
+        else if (align & Fw::AlignVerticalCenter)
+            rect.translate(0, (screenCoords.height() - textBoxSize.height()) / 2);
+        if (align & Fw::AlignRight)
+            rect.translate(screenCoords.width() - textBoxSize.width(), 0);
+        else if (align & Fw::AlignHorizontalCenter)
+            rect.translate((screenCoords.width() - textBoxSize.width()) / 2, 0);
+        rect.translate(screenCoords.topLeft());
+        // só os emojis inteiros dentro da área do texto (um pela metade ficaria fora dela)
+        rects.push_back(screenCoords.contains(rect) ? rect : Rect());
+    }
+    return rects;
+}
+
 const std::vector<Point>& BitmapFont::calculateGlyphsPositions(const std::string& text,
                                                          Fw::AlignmentFlag align,
                                                          Size *textBoxSize)
@@ -367,7 +401,7 @@ const std::vector<Point>& BitmapFont::calculateGlyphsPositions(const std::string
                 if(lines+1 > (int)lineWidths.size())
                     lineWidths.resize(lines+1);
                 lineWidths[lines] = 0;
-            } else if(glyph >= 32) {
+            } else if(glyph >= 32 || glyph == EMOJI_GLYPH) {
                 lineWidths[lines] += m_glyphsSize[glyph].width() ;
                 if((i+1 != textLength && text[i+1] != '\n')) // only add space if letter is not the last or before a \n.
                     lineWidths[lines] += m_glyphSpacing.width();
@@ -402,7 +436,7 @@ const std::vector<Point>& BitmapFont::calculateGlyphsPositions(const std::string
         glyphsPositions[i] = virtualPos;
 
         // render only if the glyph is valid
-        if(glyph >= 32 && glyph != (uchar)'\n') {
+        if((glyph >= 32 || glyph == EMOJI_GLYPH) && glyph != (uchar)'\n') {
             virtualPos.x += m_glyphsSize[glyph].width() + m_glyphSpacing.width();
         }
     }
@@ -460,7 +494,9 @@ std::string BitmapFont::wrapText(const std::string& text, int maxWidth, std::vec
             continue;
         }
 
-        if (glyph < 32) // invalid character
+        // o emoji ocupa espaço mas não tem glifo desenhado: não conta na posição das cores
+        bool emoji = glyph == EMOJI_GLYPH;
+        if (glyph < 32 && !emoji) // invalid character
             continue;
 
         wordLength += m_glyphsSize[glyph].width() + m_glyphSpacing.width();
@@ -485,7 +521,8 @@ std::string BitmapFont::wrapText(const std::string& text, int maxWidth, std::vec
             lastSeparator = i;
             lastColorSeparator = c;
         }
-        c += 1;
+        if (!emoji)
+            c += 1;
     }
 
     lineLength += wordLength;

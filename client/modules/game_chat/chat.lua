@@ -47,9 +47,9 @@ SpeakTypes = {
 }
 
 SayModes = {
-  [1] = { speakTypeDesc = 'whisper', icon = '/images/game/console/whisper' },
-  [2] = { speakTypeDesc = 'say', icon = '/images/game/console/say' },
-  [3] = { speakTypeDesc = 'yell', icon = '/images/game/console/yell' }
+  [1] = { speakTypeDesc = 'whisper', icon = '/images/game/chat/icon_whisper', tooltip = 'Sussurrar' },
+  [2] = { speakTypeDesc = 'say', icon = '/images/game/chat/icon_say', tooltip = 'Falar' },
+  [3] = { speakTypeDesc = 'yell', icon = '/images/game/chat/icon_yell', tooltip = 'Gritar' }
 }
 
 ChannelEventFormats = {
@@ -60,7 +60,7 @@ ChannelEventFormats = {
 }
 
 MAX_HISTORY = 500
-MAX_LINES = 100
+MAX_LINES = 200
 HELP_CHANNEL = 9
 
 consolePanel = nil
@@ -83,7 +83,6 @@ violationReportTab = nil
 ignoredChannels = {}
 filters = {}
 
-floatingMode = false
 
 local communicationSettings = {
   useIgnoreList = true,
@@ -112,20 +111,16 @@ function init()
     onGameEnd = offline,
   })
 
-  consolePanel = g_ui.loadUI('console', modules.game_interface.getBottomPanel())
+  registerEmojis()
+  g_ui.importStyle('chat')
+  consolePanel = g_ui.createWidget('ChatWindow', modules.game_interface.getRootPanel())
+  consolePanel:setId('chatWindow')
   consoleTextEdit = consolePanel:getChildById('consoleTextEdit')
   consoleContentPanel = consolePanel:getChildById('consoleContentPanel')
   consoleTabBar = consolePanel:getChildById('consoleTabBar')
   consoleTabBar:setContentWidget(consoleContentPanel)
   channels = {}
     
-  consolePanel.onDragEnter = onDragEnter
-  consolePanel.onDragLeave = onDragLeave
-  consolePanel.onDragMove = onDragMove
-  consoleTabBar.onDragEnter = onDragEnter
-  consoleTabBar.onDragLeave = onDragLeave
-  consoleTabBar.onDragMove = onDragMove
-  
   consolePanel.onKeyPress = function(self, keyCode, keyboardModifiers)
     if not (keyboardModifiers == KeyboardCtrlModifier and keyCode == KeyC) then return false end
 
@@ -157,7 +152,21 @@ function init()
   g_keyboard.bindKeyDown('Ctrl+H', openHelp, gameRootPanel)
 
   consoleToggleChat = consolePanel:getChildById('toggleChat')
+  setupWindow()
   load()
+  fitBottomPanel()
+
+  -- as opções carregam antes do chat (e o game_walking depois): com "Andar com W, A, S e D" ligado o chat começa
+  -- desligado (o campo some e o WASD anda); Enter liga o chat e o WASD para de andar enquanto se escreve
+  addEvent(function()
+    if consoleToggleChat and modules.client_options.getOption('wsadWalking') and not consoleToggleChat:isChecked() then
+      consoleToggleChat:setChecked(true)
+    end
+    updateToggleChat()
+  end)
+
+  -- quem ainda chama modules.game_console (bot, scripts antigos) cai aqui
+  modules.game_console = modules.game_chat
 
   if g_game.isOnline() then
     online()
@@ -195,6 +204,7 @@ end
 
 function enableChat(temporarily)
   if g_app.isMobile() then return end
+  if isChatCollapsed() then return end -- recolhido, o chat não liga
   if consoleToggleChat:isChecked() then
     return consoleToggleChat:setChecked(false)
   end
@@ -220,9 +230,9 @@ function enableChat(temporarily)
     g_keyboard.bindKeyDown("Escape", quickFunc, gameRootPanel)  
   end
 
-  modules.game_walking.disableWSAD()
+  if modules.game_walking then modules.game_walking.disableWSAD() end
 
-  consoleToggleChat:setTooltip(tr("Disable chat mode, allow to walk using ASDW"))
+  updateToggleChat()
 end
 
 function disableChat(temporarily)
@@ -238,19 +248,22 @@ function disableChat(temporarily)
   consoleTextEdit:setText("")
 
   local quickFunc = function()
-    if not g_game.isOnline() then return end
+    if not g_game.isOnline() or isChatCollapsed() then return end
     if consoleToggleChat:isChecked() then
       consoleToggleChat:setChecked(false)
     end
     enableChat(true)
   end
   
+  -- os atalhos se acumulam (connect): solta os do modo anterior antes de prender o Enter de novo
   local gameRootPanel = modules.game_interface.getRootPanel()
+  g_keyboard.unbindKeyDown("Enter", gameRootPanel)
+  g_keyboard.unbindKeyDown("Escape", gameRootPanel)
   g_keyboard.bindKeyDown("Enter", quickFunc, gameRootPanel)
 
-  modules.game_walking.enableWSAD()
+  if modules.game_walking then modules.game_walking.enableWSAD() end
 
-  consoleToggleChat:setTooltip(tr("Enable chat mode"))
+  updateToggleChat()
 end
 
 function isChatEnabled()
@@ -296,6 +309,11 @@ function terminate()
     violationWindow:destroy()
   end
 
+  destroyEmojiPicker()
+  unloadWindow()
+  teardownWindow()
+  restoreBottomPanel()
+
   consoleTabBar = nil
   consoleContentPanel = nil
   consoleToggleChat = nil
@@ -305,13 +323,16 @@ function terminate()
   consolePanel = nil
   ownPrivateName = nil
 
-  Console = nil
+  if modules.game_console == modules.game_chat then
+    modules.game_console = nil
+  end
 end
 
 function save()
   local settings = {}
   settings.messageHistory = messageHistory
   g_settings.setNode('game_console', settings)
+  saveWindow()
 end
 
 function load()
@@ -320,6 +341,7 @@ function load()
     messageHistory = settings.messageHistory or {}
   end
   loadCommunicationSettings()
+  loadWindow()
 end
 
 function onTabChange(tabBar, tab)
@@ -385,31 +407,8 @@ function clear()
   end
 end
 
+-- chamado pelo game_interface ao trocar a visão do mapa; a janela solta não muda
 function switchMode(newView)
-  if newView then
-    consolePanel:setImageColor('#ffffff88')  
-  else
-    consolePanel:setImageColor('white')  
-  end
-  --consolePanel:setDraggable(floating)
-  --consoleTabBar:setDraggable(floating)
-  --floatingMode = floating
-end
-
-function onDragEnter(widget, pos)
-  return floatingMode
-end
-
-function onDragMove(widget, pos, moved)
-  if not floatingMode then
-    return
-  end
-  -- update margin
-  return true
-end
-
-function onDragLeave(widget, pos)
-  return floatingMode
 end
 
 function clearChannel(consoleTabBar)
@@ -636,16 +635,10 @@ function addTabText(text, speaktype, tab, creatureName)
     label = g_ui.createWidget('ConsoleLabel', consoleBuffer)
   end
   label:setId('consoleLabel' .. consoleBuffer:getChildCount())
-  label:setText(text)
-  label:setColor(speaktype.color)
+  -- emojis, links de item e as {palavras} do NPC (emoji.lua)
+  local npcHighlight = speaktype.npcChat and (g_game.getCharacterName() ~= creatureName or g_game.getCharacterName() == 'Account Manager')
+  renderChatLine(label, text, speaktype.color, npcHighlight)
   consoleTabBar:blinkTab(tab)
-
-  if speaktype.npcChat and (g_game.getCharacterName() ~= creatureName or g_game.getCharacterName() == 'Account Manager') then
-    local highlightData = getNewHighlightedText(text, speaktype.color, "#1f9ffe")
-    if #highlightData > 2 then
-      label:setColoredText(highlightData)
-    end
-  end
 
   label.name = creatureName
   consoleBuffer.onMouseRelease = function(self, mousePos, mouseButton)
@@ -657,11 +650,22 @@ function addTabText(text, speaktype, tab, creatureName)
   label.onMousePress = function(self, mousePos, button)
     if button == MouseLeftButton then clearSelection(consoleBuffer) end
   end
+  -- as linhas ocupam a largura toda e são arrastáveis (seleção): arrastar uma linha move a janela, como no fundo vazio;
+  -- com Shift, arrastar seleciona o texto
   label.onDragEnter = function(self, mousePos)
     clearSelection(consoleBuffer)
+    self.movingWindow = not g_keyboard.isShiftPressed()
+    if self.movingWindow then
+      return consolePanel:onDragEnter(mousePos)
+    end
     return true
   end
   label.onDragLeave = function(self, droppedWidget, mousePos)
+    if self.movingWindow then
+      self.movingWindow = false
+      signalcall(consolePanel.onDragLeave, consolePanel, droppedWidget, mousePos)
+      return true
+    end
     local text = {}
     for selectionChild = consoleBuffer.selection.first, consoleBuffer.selection.last do
       local label = self:getParent():getChildByIndex(selectionChild)
@@ -671,6 +675,10 @@ function addTabText(text, speaktype, tab, creatureName)
     return true
   end
   label.onDragMove = function(self, mousePos, mouseMoved)
+    if self.movingWindow then
+      consolePanel:onDragMove(mousePos, mouseMoved)
+      return true
+    end
     local parent = self:getParent()
     local parentRect = parent:getPaddingRect()
     local selfIndex = parent:getChildIndex(self)
@@ -802,7 +810,7 @@ function processMessageMenu(mousePos, mouseButton, creatureName, text, label, ta
         if not g_game.getLocalPlayer():hasVip(creatureName) then
           menu:addOption(tr('Add to VIP list'), function () g_game.addVip(creatureName) end)
         end
-        if modules.game_console.getOwnPrivateTab() then
+        if getOwnPrivateTab() then
           menu:addSeparator()
           menu:addOption(tr('Invite to private chat'), function() g_game.inviteToOwnChannel(creatureName) end)
           menu:addOption(tr('Exclude from private chat'), function() g_game.excludeFromOwnChannel(creatureName) end)
@@ -843,6 +851,8 @@ function sendCurrentMessage()
   if #message == 0 then return end
   if not isChatEnabled() then return end
   consoleTextEdit:clearText()
+  closeEmojiPicker()
+  message = convertEmojiShortcuts(message)
 
   -- send message
   sendMessage(message)
@@ -1001,7 +1011,8 @@ function sayModeChange(sayMode)
 
   if sayMode > #SayModes then sayMode = 1 end
 
-  buttom:setIcon(SayModes[sayMode].icon)
+  buttom.icon:setImageSource(SayModes[sayMode].icon)
+  buttom:setTooltip(SayModes[sayMode].tooltip .. ' (clique para trocar)')
   buttom.sayMode = sayMode
 end
 
@@ -1088,6 +1099,8 @@ function onTalk(name, level, mode, message, channelId, creaturePos)
     local staticText = StaticText.create()
     -- Remove curly braces from screen message
     local staticMessage = message
+    -- link de item aparece só como "[Nome]" em cima do personagem
+    staticMessage = staticMessage:gsub('%[([^%[%]#]+)#%d+%]', '[%1]')
     if isNpcMode then
       local highlightData = getNewHighlightedText(staticMessage, speaktype.color, "#1f9ffe")
       if #highlightData > 2 then

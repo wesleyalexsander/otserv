@@ -1,0 +1,320 @@
+ChatIconButton < UIButton
+  size: 24 24
+  image-source: /images/game/eggbanner/iconbutton
+  image-border: 8
+  change-cursor-image: true
+  cursor: pointer
+  focusable: false
+  $hover !disabled:
+    image-source: /images/game/eggbanner/iconbutton_hover
+  $disabled:
+    opacity: 0.4
+
+  UIWidget
+    id: icon
+    size: 14 14
+    anchors.centerIn: parent
+    image-color: #b5bdcf
+    phantom: true
+
+ChatToggle < UICheckBox
+  size: 24 24
+  image-source: /images/game/eggbanner/iconbutton
+  image-border: 8
+  change-cursor-image: true
+  cursor: pointer
+  focusable: false
+  $hover:
+    image-source: /images/game/eggbanner/iconbutton_hover
+
+  UIWidget
+    id: icon
+    size: 14 14
+    anchors.centerIn: parent
+    image-color: #4aa3ff
+    phantom: true
+
+ChatTabBar < MoveableTabBar
+  height: 24
+
+ChatTabBarButton < UIButton
+  height: 24
+  padding: 0 12
+  font: gacha-small
+  color: #8a91a3
+  text-offset: 0 1
+  image-source: /images/game/eggbanner/panel
+  image-border: 8
+  image-color: #ffffff00
+  anchors.top: parent.top
+  anchors.left: parent.left
+  change-cursor-image: true
+  cursor: pointer
+  $hover !checked:
+    image-color: #ffffff
+    image-source: /images/game/eggbanner/panel_hover
+    color: #d5d9e3
+  $checked:
+    image-color: #ffffff
+    color: #f1f3f8
+  $on !checked:
+    color: #ffcb05
+
+ChatTabBarPanel < MoveableTabBarPanel
+  id: consoleTab
+
+  ScrollablePanel
+    id: consoleBuffer
+    anchors.fill: parent
+    margin-right: 10
+    vertical-scrollbar: consoleScrollBar
+    layout:
+      type: verticalBox
+      align-bottom: true
+    inverted-scroll: true
+    padding: 2 4 2 4
+
+  ModernVScrollBar
+    id: consoleScrollBar
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    step: 14
+
+ChatEmojiCell < UIButton
+  size: 28 28
+  image-source: /images/game/eggbanner/iconbutton
+  image-border: 8
+  image-color: #ffffff00
+  change-cursor-image: true
+  cursor: pointer
+  focusable: false
+  $hover:
+    image-color: #ffffff
+    image-source: /images/game/eggbanner/iconbutton_hover
+
+  UIWidget
+    id: image
+    size: 20 20
+    anchors.centerIn: parent
+    phantom: true
+
+ChatEmojiCategory < ChatEmojiCell
+  $on:
+    image-color: #ffffff
+    image-source: /images/game/eggbanner/iconbutton_hover
+
+ChatEmojiPicker < UIWidget
+  size: 310 318
+  image-source: /images/ui/dialog/panel
+  image-border: 10
+  padding: 10 8 10 8
+  focusable: true
+
+  UIWidget
+    id: categories
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.bottom: parent.bottom
+    width: 28
+    phantom: true
+    layout:
+      type: verticalBox
+      spacing: 4
+
+  UIWidget
+    id: divider
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.left: categories.right
+    margin-left: 6
+    width: 1
+    background-color: #2c3242
+    phantom: true
+
+  ScrollablePanel
+    id: grid
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.left: divider.right
+    anchors.right: scroll.left
+    margin-left: 6
+    margin-right: 4
+    vertical-scrollbar: scroll
+    layout:
+      type: grid
+      cell-size: 28 28
+      cell-spacing: 2
+      flow: true
+
+  ModernVScrollBar
+    id: scroll
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    step: 30
+
+ChatResizeZone < UIWidget
+  focusable: false
+  draggable: true
+  change-cursor-image: true
+  background-color: #4aa3ff00
+  $hover:
+    background-color: #4aa3ff80
+
+ChatResizeCorner < ChatResizeZone
+  $hover:
+    background-color: #4aa3ff00
+
+ChatWindow < UIWindow
+  size: 520 230
+  image-source: /images/ui/dialog/panel
+  image-border: 10
+  image-color: #ffffffee
+  focusable: true
+  draggable: true
+
+  ChatToggle
+    id: toggleChat
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 8
+    margin-left: 8
+    @onCheckChange: modules.game_chat.toggleChat()
+
+  ChatIconButton
+    id: prevChannelButton
+    anchors.top: parent.top
+    anchors.left: toggleChat.right
+    margin-top: 8
+    margin-left: 6
+
+  ChatTabBar
+    id: consoleTabBar
+    anchors.top: parent.top
+    anchors.left: prevChannelButton.right
+    anchors.right: nextChannelButton.left
+    margin-top: 8
+    margin-left: 4
+    margin-right: 4
+    tab-spacing: 2
+    movable: true
+    draggable: true
+
+  ChatIconButton
+    id: nextChannelButton
+    anchors.top: parent.top
+    anchors.right: channelsButton.left
+    margin-top: 8
+    margin-right: 6
+
+  ChatIconButton
+    id: channelsButton
+    anchors.top: parent.top
+    anchors.right: ignoreButton.left
+    margin-top: 8
+    margin-right: 4
+    @onClick: g_game.requestChannels()
+
+  ChatIconButton
+    id: ignoreButton
+    anchors.top: parent.top
+    anchors.right: clearChannelButton.left
+    margin-top: 8
+    margin-right: 4
+    @onClick: modules.game_chat.onClickIgnoreButton()
+
+  ChatIconButton
+    id: clearChannelButton
+    anchors.top: parent.top
+    anchors.right: closeChannelButton.left
+    margin-top: 8
+    margin-right: 4
+    @onClick: modules.game_chat.clearChannel(modules.game_chat.consoleTabBar)
+
+  ChatIconButton
+    id: closeChannelButton
+    anchors.top: parent.top
+    anchors.right: resetButton.left
+    margin-top: 8
+    margin-right: 4
+    enabled: false
+    @onClick: modules.game_chat.removeCurrentTab()
+
+  ChatIconButton
+    id: resetButton
+    anchors.top: parent.top
+    anchors.right: collapseButton.left
+    margin-top: 8
+    margin-right: 4
+    @onClick: modules.game_chat.resetWindow()
+
+  ChatIconButton
+    id: collapseButton
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 8
+    margin-right: 8
+    @onClick: modules.game_chat.toggleCollapse()
+
+  UIWidget
+    id: consoleContentPanel
+    anchors.top: toggleChat.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: consoleTextEdit.top
+    margin-top: 6
+    margin-left: 8
+    margin-right: 8
+    margin-bottom: 6
+    image-source: /images/game/eggbanner/panel
+    image-border: 8
+    image-color: #ffffffb0
+    padding: 2 2 2 2
+    focusable: false
+    phantom: true
+
+  ChatIconButton
+    id: sayModeButton
+    size: 30 30
+    anchors.left: parent.left
+    anchors.bottom: parent.bottom
+    margin-left: 8
+    margin-bottom: 8
+    &sayMode: 2
+    @onClick: modules.game_chat.sayModeChange()
+
+  ModernInput
+    id: consoleTextEdit
+    anchors.left: sayModeButton.right
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-left: 6
+    margin-right: 20
+    margin-bottom: 8
+    padding: 0 34 0 12
+    shift-navigation: true
+    max-length: 255
+    text-auto-submit: true
+    text-emoji: true
+
+  Label
+    id: chatHint
+    anchors.left: sayModeButton.right
+    anchors.right: parent.right
+    anchors.verticalCenter: sayModeButton.verticalCenter
+    margin-left: 18
+    margin-right: 8
+    margin-top: 1
+    font: gacha-small
+    color: #6f7689
+    text: Chat desligado: WASD anda. Enter para escrever
+    visible: false
+    phantom: true
+
+  ChatIconButton
+    id: emojiButton
+    anchors.right: consoleTextEdit.right
+    anchors.verticalCenter: consoleTextEdit.verticalCenter
+    margin-right: 3
+    @onClick: modules.game_chat.toggleEmojiPicker()

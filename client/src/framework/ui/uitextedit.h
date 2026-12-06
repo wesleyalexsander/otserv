@@ -61,6 +61,9 @@ public:
     void moveCursorHorizontally(bool right);
     void moveCursorVertically(bool up);
     void appendText(std::string text);
+    // a janela andou sem refazer o layout: as letras (coordenadas de tela guardadas no update) andam junto
+    void onTranslate(const Point& delta) override;
+    void applyEdit(const std::string& text, const std::vector<std::string>& codes, int cursor);
     void appendCharacter(char c);
     void removeCharacter(bool right);
     void blinkCursor();
@@ -144,6 +147,7 @@ private:
 
     CoordsBuffer m_glyphsTextCoordsBuffer;
     CoordsBuffer m_glyphsSelectCoordsBuffer;
+    CoordsBuffer m_glyphsSelectFillBuffer;
     bool m_glyphsMustRecache;
 
     std::string m_placeholder;

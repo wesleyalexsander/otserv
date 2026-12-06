@@ -247,7 +247,7 @@ end
 
 function doKeyCombo(keyCombo, repeated)
   if not g_game.isOnline() then return end
-  if modules.game_console and modules.game_console.isChatEnabled() and keyCombo:len() == 1 then
+  if modules.game_chat and modules.game_chat.isChatEnabled() and keyCombo:len() == 1 then
     return
   end
   if modules.game_walking then
@@ -271,9 +271,9 @@ function doKeyCombo(keyCombo, repeated)
   elseif hotKey.itemId == nil then
     if #hotKey.value == 0 then return end
     if hotKey.autoSend then
-      modules.game_console.sendMessage(hotKey.value)
+      modules.game_chat.sendMessage(hotKey.value)
     else
-      modules.game_console.setTextEditText(hotKey.value)
+      modules.game_chat.setTextEditText(hotKey.value)
     end
   elseif hotKey.useType == HOTKEY_MANAGER_USE then
     if oldClient then

@@ -512,6 +512,8 @@ protected:
     void drawText(const Rect& screenCoords);
 
     virtual void onTextChange(const std::string& text, const std::string& oldText);
+    // chamado pelo translateChildren quando o widget anda junto com o pai sem passar pelo layout
+    virtual void onTranslate(const Point& delta) {}
     virtual void onFontChange(const std::string& font);
 
     std::string m_text;
@@ -526,6 +528,12 @@ protected:
     std::vector<std::pair<int, Color>> m_textColors;
     std::vector<std::pair<int, Color>> m_drawTextColors;
     stdext::boolean<false> m_shadow;
+    // emojis no meio do texto (text-emoji): códigos na ordem dos EMOJI_GLYPH de m_text (ver emojifont.h)
+    stdext::boolean<false> m_textEmoji;
+    std::vector<std::string> m_emojis;
+
+    std::string encodeEmojis(std::string text);
+    void drawEmojis(const std::string& text, const std::vector<Rect>& rects);
 
 public:
     void resizeToText() { setSize(getTextSize()); }
@@ -542,6 +550,10 @@ public:
     void setTextOnlyUpperCase(bool textOnlyUpperCase) { m_textOnlyUpperCase = textOnlyUpperCase; setText(m_text); }
     void setFont(const std::string& fontName);
     void setShadow(bool shadow) { m_shadow = shadow; }
+    void setTextEmoji(bool textEmoji);
+    bool isTextEmoji() { return m_textEmoji; }
+    // texto para o Lua: com os emojis de volta como ":código:"
+    std::string getLuaText();
 
     std::string getText() { return m_text; }
     std::string getDrawText() { return m_drawText; }

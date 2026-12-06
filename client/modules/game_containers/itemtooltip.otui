@@ -1,0 +1,135 @@
+ItemTooltipRow < UIWidget
+  height: 16
+  phantom: true
+
+  Label
+    id: label
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    font: gacha-small
+    color: #8a91a3
+    text-auto-resize: true
+    phantom: true
+
+  Label
+    id: value
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    font: gacha-small
+    color: #f1f3f8
+    text-auto-resize: true
+    phantom: true
+
+ItemTooltipSeparator < UIWidget
+  height: 1
+  margin-top: 9
+  background-color: #ffffff14
+  phantom: true
+
+ItemTooltipText < Label
+  font: gacha-small
+  color: #aab1c2
+  text-wrap: true
+  text-vertical-auto-resize: true
+  phantom: true
+
+ItemTooltip < UIWidget
+  width: 240
+  image-source: /images/ui/tooltip
+  image-border: 6
+  padding: 10 12 10 12
+  phantom: true
+  focusable: false
+  layout:
+    type: verticalBox
+    fit-children: true
+
+  UIWidget
+    id: header
+    height: 44
+    phantom: true
+
+    UIWidget
+      id: frame
+      size: 44 44
+      anchors.left: parent.left
+      anchors.top: parent.top
+      background-color: #0b0d14
+      border-width: 1
+      border-color: #2c3242
+      phantom: true
+
+      UIItem
+        id: item
+        size: 32 32
+        anchors.centerIn: parent
+        virtual: true
+        phantom: true
+        font: verdana-11px-rounded
+        color: white
+
+    Label
+      id: name
+      anchors.left: frame.right
+      anchors.right: parent.right
+      anchors.top: parent.top
+      margin-left: 10
+      margin-top: 3
+      height: 19
+      font: gacha-bold
+      color: #ffcb05
+      phantom: true
+
+    Label
+      id: category
+      anchors.left: name.left
+      anchors.right: parent.right
+      anchors.top: name.bottom
+      margin-top: 2
+      font: gacha-small
+      color: #8a91a3
+      phantom: true
+
+  ItemTooltipSeparator
+    id: descSeparator
+
+  ItemTooltipText
+    id: desc
+    margin-top: 8
+
+  ItemTooltipSeparator
+    id: rowsSeparator
+
+  UIWidget
+    id: rows
+    margin-top: 8
+    phantom: true
+    layout:
+      type: verticalBox
+      fit-children: true
+      spacing: 2
+
+  ItemTooltipText
+    id: notes
+    margin-top: 6
+    color: #c9cfdb
+
+  ItemTooltipSeparator
+    id: pricesSeparator
+
+  UIWidget
+    id: prices
+    margin-top: 8
+    phantom: true
+    layout:
+      type: verticalBox
+      fit-children: true
+      spacing: 2
+
+  Label
+    id: gm
+    margin-top: 8
+    font: gacha-small
+    color: #ffffff40
+    text-auto-resize: true
+    phantom: true

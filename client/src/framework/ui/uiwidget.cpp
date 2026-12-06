@@ -1024,6 +1024,8 @@ void UIWidget::translateChildren(const Point& delta)
         if(anchorLayout && !anchorLayout->hasAnchors(child))
             continue;
         child->m_rect.translate(delta);
+        // quem guarda coordenadas de tela (o UITextEdit guarda a posicao de cada letra) anda junto
+        child->onTranslate(delta);
         // layout do filho ainda nao calculado: calcula agora a partir do lugar novo em vez de deslocar
         if(child->m_layout && child->m_layout->isDirty())
             child->m_layout->update();

@@ -1,0 +1,9 @@
+Module
+  name: game_chat
+  description: Chat em janela solta, com emojis e links de item (substitui o game_console)
+  author: edubart, andrefaramir, baxnie, sn4ake, BeniS, Klauszera
+  website: https://github.com/edubart/otclient
+  sandboxed: true
+  scripts: [ emoji, window, chat ]
+  @onLoad: init()
+  @onUnload: terminate()

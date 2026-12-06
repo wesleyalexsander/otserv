@@ -237,7 +237,7 @@ end
 
 -- a fala do jogador também vai para a aba NPCs do chat, igual a quando se digita lá
 local function echo(text)
-  local console = modules.game_console
+  local console = modules.game_chat
   if not console or not console.addPrivateText then
     return
   end

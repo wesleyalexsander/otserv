@@ -400,6 +400,8 @@ if(FRAMEWORK_GRAPHICS)
         ${CMAKE_CURRENT_LIST_DIR}/graphics/atlas.h
         ${CMAKE_CURRENT_LIST_DIR}/graphics/bitmapfont.cpp
         ${CMAKE_CURRENT_LIST_DIR}/graphics/bitmapfont.h
+        ${CMAKE_CURRENT_LIST_DIR}/graphics/emojifont.cpp
+        ${CMAKE_CURRENT_LIST_DIR}/graphics/emojifont.h
         ${CMAKE_CURRENT_LIST_DIR}/graphics/stb_truetype.h
         ${CMAKE_CURRENT_LIST_DIR}/graphics/cachedtext.cpp
         ${CMAKE_CURRENT_LIST_DIR}/graphics/cachedtext.h

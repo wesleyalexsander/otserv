@@ -71,4 +71,6 @@ ContainerWindow < MiniWindow
     layout:
       type: grid
       cell-size: 34 34
+      cell-spacing: 2
+      auto-spacing: true
       flow: true

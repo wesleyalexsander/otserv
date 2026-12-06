@@ -24,6 +24,7 @@
 #include "painter.h"
 #include "fontmanager.h"
 #include "bitmapfont.h"
+#include "emojifont.h"
 
 CachedText::CachedText()
 {
@@ -46,17 +47,36 @@ void CachedText::draw(const Rect& rect, const Color& color)
     } else {
         m_font->drawColoredText(m_text, m_textCachedScreenCoords, Fw::AlignCenter, m_textColors);
     }
+
+    // emojis (":codigo:" na fala) por cima dos EMOJI_GLYPH
+    if (!m_emojis.empty()) {
+        std::vector<Rect> rects = m_font->calculateEmojiRects(m_text, m_textCachedScreenCoords, Fw::AlignCenter);
+        for (size_t i = 0; i < rects.size() && i < m_emojis.size(); ++i) {
+            if (rects[i].isValid())
+                g_emojiFont.draw(m_emojis[i], rects[i]);
+        }
+    }
+}
+
+void CachedText::setText(const std::string& text)
+{
+    m_textColors.clear();
+    m_emojis.clear();
+    m_text = g_emojiFont.encode(text, &m_emojis);
+    update();
 }
 
 void CachedText::setColoredText(const std::vector<std::string>& texts)
 {
     m_text = "";
     m_textColors.clear();
+    m_emojis.clear();
     for (size_t i = 0, p = 0; i < texts.size() - 1; i += 2) {
         Color c(Color::white);
         stdext::cast<Color>(texts[i + 1], c);
-        m_text += texts[i];
-        for (auto& c : texts[i]) {
+        std::string part = g_emojiFont.encode(texts[i], &m_emojis);
+        m_text += part;
+        for (auto& c : part) {
             if ((uint8)c >= 32)
                 p += 1;
         }

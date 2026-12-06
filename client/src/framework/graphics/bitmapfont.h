@@ -51,6 +51,8 @@ public:
     void calculateDrawTextCoords(CoordsBuffer& coordsBuffer, const std::string& text, const Rect& screenCoords, Fw::AlignmentFlag align = Fw::AlignTopLeft);
 
     /// Calculate glyphs positions to use on render, also calculates textBoxSize if wanted
+    /// Screen rects of the emoji glyphs (EMOJI_GLYPH) of the text, in order (invalid when not fully visible)
+    std::vector<Rect> calculateEmojiRects(const std::string& text, const Rect& screenCoords, Fw::AlignmentFlag align);
     const std::vector<Point>& calculateGlyphsPositions(const std::string& text,
                                                        Fw::AlignmentFlag align = Fw::AlignTopLeft,
                                                        Size* textBoxSize = NULL);

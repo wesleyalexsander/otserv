@@ -36,7 +36,7 @@ public:
 
     void wrapText(int maxWidth);
     void setFont(const BitmapFontPtr& font) { m_font = font; update(); }
-    void setText(const std::string& text) { m_textColors.clear();  m_text = text; update(); }
+    void setText(const std::string& text);
     void setColoredText(const std::vector<std::string>& texts);
     void setAlign(Fw::AlignmentFlag align) { m_align = align; update(); }
 
@@ -52,6 +52,7 @@ private:
 
     std::string m_text;
     std::vector<std::pair<int, Color>> m_textColors;
+    std::vector<std::string> m_emojis; // codigos dos emojis, na ordem dos EMOJI_GLYPH de m_text
     Size m_textSize;
     stdext::boolean<true> m_textMustRecache;
     Rect m_textCachedScreenCoords;

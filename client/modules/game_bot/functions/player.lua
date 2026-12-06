@@ -60,7 +60,7 @@ context.turn = function(dir) return g_game.turn(dir) end
 -- game releated
 context.getChannels = function()
   -- return { channelId = channelName }
-  return modules.game_console.channels
+  return modules.game_chat.channels
 end
 context.getChannelId = function(name)
   for id, channel in pairs(context.getChannels()) do

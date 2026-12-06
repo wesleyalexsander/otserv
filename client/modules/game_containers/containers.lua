@@ -9,6 +9,7 @@ function init()
     onGameStart = markStart,
     onGameEnd = clean
   })
+  initItemTooltip()
 
   reloadContainers()
 end
@@ -22,6 +23,7 @@ function terminate()
     onGameStart = markStart,
     onGameEnd = clean
   })
+  terminateItemTooltip()
 end
 
 function reloadContainers()
@@ -162,9 +164,22 @@ function onContainerOpen(container, previousContainer)
     end
   end
 
-  -- this disables scrollbar auto hiding
+  -- same thin scrollbar as the Battle Pass (always visible, no auto hiding)
   local scrollbar = containerWindow:getChildById('miniwindowScrollBar')
-  scrollbar:mergeStyle({ ['$!on'] = { }})
+  if scrollbar:getStyleName() ~= 'ModernVScrollBar' then
+    local marginTop = scrollbar:getMarginTop()
+    scrollbar:destroy()
+    scrollbar = g_ui.createWidget('ModernVScrollBar', containerWindow)
+    scrollbar:setId('miniwindowScrollBar')
+    scrollbar:addAnchor(AnchorTop, 'parent', AnchorTop)
+    scrollbar:addAnchor(AnchorBottom, 'parent', AnchorBottom)
+    scrollbar:addAnchor(AnchorRight, 'parent', AnchorRight)
+    scrollbar:setMarginTop(marginTop)
+    scrollbar:setMarginRight(3)
+    scrollbar:setMarginBottom(3)
+    scrollbar:setStep(14)
+    containerPanel:setVerticalScrollBar(scrollbar)
+  end
 
   local upButton = containerWindow:getChildById('upButton')
   upButton.onClick = function()
@@ -185,6 +200,7 @@ function onContainerOpen(container, previousContainer)
     itemWidget:setItem(container:getItem(slot))
     itemWidget:setMargin(0)
     itemWidget.position = container:getSlotPosition(slot)
+    attachItemTooltip(itemWidget, container, slot)
 
     if not container:isUnlocked() then
       itemWidget:setBorderColor('red')
@@ -199,8 +215,9 @@ function onContainerOpen(container, previousContainer)
 
   local layout = containerPanel:getLayout()
   local cellSize = layout:getCellSize()
+  local cellSpacing = layout:getCellSpacing()
   containerWindow:setContentMinimumHeight(cellSize.height)
-  containerWindow:setContentMaximumHeight(cellSize.height*layout:getNumLines())
+  containerWindow:setContentMaximumHeight(cellSize.height*layout:getNumLines() + cellSpacing*(layout:getNumLines() - 1))
 
   if container:hasPages() then
     local height = containerWindow.miniwindowScrollBar:getMarginTop() + containerWindow.pagePanel:getHeight()+17
@@ -211,7 +228,7 @@ function onContainerOpen(container, previousContainer)
 
   if not previousContainer then
     local filledLines = math.max(math.ceil(container:getItemsCount() / layout:getNumColumns()), 1)
-    containerWindow:setContentHeight(filledLines*cellSize.height)
+    containerWindow:setContentHeight(filledLines*cellSize.height + cellSpacing*(filledLines - 1))
   end
 
   containerWindow:setup()
