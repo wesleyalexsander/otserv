@@ -53,6 +53,18 @@ ActionButton < UIButton
     background: #292A2A
 
   Label
+    id: countLabel
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin: 0 4 1 0
+    text-auto-resize: true
+    text-wrap: false
+    phantom: true
+    font: verdana-11px-rounded
+    color: #e7e7e7
+    visible: false
+
+  Label
     id: parameterText
     anchors.left: parent.left
     anchors.right: parent.right

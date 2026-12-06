@@ -5,6 +5,12 @@ local cachedSettings = nil
 local window = nil
 local mouseGrabberWidget = nil
 
+-- quantidade dos itens das barras: o servidor conta o inventário inteiro (mochilas fechadas também) e manda o
+-- total de cada item (server/data/scripts/creaturescripts/actionbar_counts.lua)
+local COUNTS_OPCODE = 216
+local itemCounts = {} -- [clientId] = total que o jogador tem
+local watchEvent = nil
+
 local TYPE = {
   BLANK = 0,
   TEXT = 1,
@@ -98,7 +104,74 @@ local function onGlobalMousePress(mousePos, mouseButton)
   end
 end
 
+local function countButtons(fn)
+  for _, actionbar in ipairs(actionBars) do
+    if actionbar.tabBar then
+      for _, button in ipairs(actionbar.tabBar:getChildren()) do
+        if button.countLabel then
+          fn(button)
+        end
+      end
+    end
+  end
+end
+
+-- mesmo formato da quantidade nos itens: exato até 9.999, depois em milhares
+local function formatCount(count)
+  if count < 10000 then
+    return tostring(count)
+  elseif count % 1000 == 0 then
+    return string.format('%dk', count / 1000)
+  end
+  return string.format('%.1fk', count / 1000)
+end
+
+local function updateCount(button)
+  local id = button.countItemId
+  local count = id and itemCounts[id]
+  if not count then
+    button.countLabel:setVisible(false)
+    return
+  end
+  button.countLabel:setText(formatCount(count))
+  -- a cor da quantidade nos itens da mochila; zerado em vermelho
+  button.countLabel:setColor(count > 0 and '#e7e7e7' or '#ff6b6b')
+  button.countLabel:setVisible(true)
+end
+
+-- manda ao servidor a lista dos itens que estão nas barras (espera um pouco para juntar várias mudanças)
+local function scheduleWatch()
+  removeEvent(watchEvent)
+  watchEvent = scheduleEvent(function()
+    watchEvent = nil
+    local protocolGame = g_game.getProtocolGame()
+    if not protocolGame or not g_game.getFeature(GameExtendedOpcode) then
+      return
+    end
+    local ids, seen = {}, {}
+    countButtons(function(button)
+      local id = button.countItemId
+      if id and not seen[id] then
+        seen[id] = true
+        ids[#ids + 1] = id
+      end
+    end)
+    protocolGame:sendExtendedJSONOpcode(COUNTS_OPCODE, {action = 'watch', data = {ids = ids}})
+  end, 300)
+end
+
+local function onCounts(protocol, opcode, data)
+  if type(data) ~= 'table' or data.action ~= 'counts' then
+    return
+  end
+  for _, entry in ipairs(data.items or {}) do
+    itemCounts[entry.id] = entry.count
+  end
+  countButtons(updateCount)
+end
+
 function init()
+  ProtocolGame.registerExtendedJSONOpcode(COUNTS_OPCODE, onCounts)
   connect(g_game, {
     onGameStart = online,
     onGameEnd = offline,
@@ -119,6 +192,8 @@ function init()
 end
 
 function terminate()
+  ProtocolGame.unregisterExtendedJSONOpcode(COUNTS_OPCODE)
+  removeEvent(watchEvent)
   disconnect(g_game, {
     onGameStart = online,
     onGameEnd = offline,
@@ -194,6 +269,8 @@ function offline()
 end
 
 function online()
+  -- outro personagem: as quantidades chegam de novo do servidor
+  itemCounts = {}
   settingsFile = modules.client_profiles.getSettingsFilePath("actionbar_v2.json")
   -- load settings
   load()
@@ -431,6 +508,14 @@ function setupButton(widget)
     if config.type ~= 0 and config.type ~= 3 then
       widget.item:setItemVisible(false)
     end
+  end
+
+  -- quantidade do item no canto (o total vem do servidor)
+  local showsItem = config and config.type and (config.type == 0 or config.type == 3)
+  widget.countItemId = showsItem and config.itemId and config.itemId > 100 and config.itemId or nil
+  if widget.countLabel then
+    updateCount(widget)
+    scheduleWatch()
   end
 
   -- callback
