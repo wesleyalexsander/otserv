@@ -93,12 +93,46 @@ function displayMessage(mode, text)
 
   if msgtype.screenTarget then
     local label = messagesPanel:recursiveGetChildById(msgtype.screenTarget)
+    if msgtype.screenTarget == 'statusLabel' then
+      placeStatusLabel(label)
+    end
     label:setText(text)
     label:setColor(msgtype.color)
     label:setVisible(true)
     removeEvent(label.hideEvent)
     label.hideEvent = scheduleEvent(function() label:setVisible(false) end, calculateVisibleTime(text))
   end
+end
+
+-- a mensagem de status (avisos, "/forma ..." errado, boas-vindas) fica presa em cima do chat, centralizada nele; o
+-- chat e uma janela solta (modules/game_chat), entao a posicao acompanha a janela quando ela muda. Sem chat visivel,
+-- fica no pe do mapa, no centro
+local STATUS_CHAT_GAP = 6
+local STATUS_MIN_TOP_SPACE = 40
+local followingChat = nil
+
+function placeStatusLabel(label)
+  label = label or (messagesPanel and messagesPanel:recursiveGetChildById('statusLabel'))
+  if not label then return end
+  local parent = label:getParent()
+  local mapBottom = parent:getY() + parent:getHeight()
+  local centerX = parent:getX() + parent:getWidth() / 2
+  local margin = 4
+  local chat = modules.game_chat and modules.game_chat.consolePanel
+  if chat and chat:isVisible() then
+    centerX = chat:getX() + chat:getWidth() / 2
+    margin = mapBottom - chat:getY() + STATUS_CHAT_GAP
+    -- acompanha o chat enquanto o aviso estiver na tela
+    if followingChat ~= chat then
+      followingChat = chat
+      connect(chat, {onGeometryChange = function()
+        if label:isVisible() then placeStatusLabel(label) end
+      end})
+    end
+  end
+  local left = math.floor(centerX - label:getWidth() / 2) - parent:getX()
+  label:setMarginLeft(math.max(0, math.min(left, parent:getWidth() - label:getWidth())))
+  label:setMarginBottom(math.max(4, math.min(margin, parent:getHeight() - STATUS_MIN_TOP_SPACE)))
 end
 
 function displayPrivateMessage(text)

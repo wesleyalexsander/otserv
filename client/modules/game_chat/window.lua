@@ -2,9 +2,10 @@
 -- mensagens) e redimensionar (borda de cima, da direita e o canto entre elas) com encaixe nas bordas do mapa e da
 -- tela, recolher e o painel de baixo do game_interface, que fica só com a barra de ações.
 
-local MIN_WIDTH, MIN_HEIGHT = 360, 140
 local HEADER_HEIGHT = 24
 local DEFAULT_WIDTH, DEFAULT_HEIGHT = 520, 230
+-- o chat só cresce: o tamanho padrão é o menor possível (um tamanho salvo menor volta ao padrão no clampWindow)
+local MIN_WIDTH, MIN_HEIGHT = DEFAULT_WIDTH, DEFAULT_HEIGHT
 
 local PADDING = 8 -- margem interna (a janela tem padding 0: o OTCv8 só acha filhos dentro do padding, e as bordas
                   -- de redimensionar ficam nessa faixa)

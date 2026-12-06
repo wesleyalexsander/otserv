@@ -37,4 +37,4 @@ Panel
     id: statusLabel
     anchors.bottom: parent.bottom
     anchors.left: parent.left
-    anchors.right: parent.right
+    width: 520
