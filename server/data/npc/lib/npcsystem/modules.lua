@@ -1079,7 +1079,15 @@ if Modules == nil then
 
 		local itemWindow = {}
 		for i = 1, #module.npcHandler.shopItems do
-			itemWindow[#itemWindow + 1] = module.npcHandler.shopItems[i]
+			-- -1 (não compra/não vende) vai como 0 para a janela: o servidor lê o preço sem sinal e 0 já é "sem preço"
+			local shopItem = module.npcHandler.shopItems[i]
+			itemWindow[#itemWindow + 1] = {
+				id = shopItem.id,
+				buy = math.max(0, shopItem.buy),
+				sell = math.max(0, shopItem.sell),
+				subType = shopItem.subType,
+				name = shopItem.name
+			}
 		end
 
 		if itemWindow[1] == nil then
