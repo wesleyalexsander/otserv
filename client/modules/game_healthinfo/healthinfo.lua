@@ -32,8 +32,6 @@ healthCircleFront = nil
 manaCircleFront = nil
 healthCircle = nil
 manaCircle = nil
-topHealthBar = nil
-topManaBar = nil
 
 function init()
   connect(LocalPlayer, { onHealthChange = onHealthChange,
@@ -68,10 +66,6 @@ function init()
   manaCircleFront = overlay:getChildById('manaCircleFront')
   healthCircle = overlay:getChildById('healthCircle')
   manaCircle = overlay:getChildById('manaCircle')
-  topHealthBar = overlay:getChildById('topHealthBar')
-  topManaBar = overlay:getChildById('topManaBar')
-  
-  connect(overlay, { onGeometryChange = onOverlayGeometryChange })
   
   -- load condition icons
   for k,v in pairs(Icons) do
@@ -109,7 +103,6 @@ function terminate()
                             onFreeCapacityChange = onFreeCapacityChange })
 
   disconnect(g_game, { onGameEnd = offline })
-  disconnect(overlay, { onGeometryChange = onOverlayGeometryChange })
   
   healthInfoWindow:destroy()
   if healthInfoButton then
@@ -169,10 +162,6 @@ function onHealthChange(localPlayer, health, maxHealth)
   healthBar:setTooltip(tr(healthTooltip, health, maxHealth))
   healthBar:setValue(health, 0, maxHealth)
 
-  topHealthBar:setText(comma_value(health) .. ' / ' .. comma_value(maxHealth))
-  topHealthBar:setTooltip(tr(healthTooltip, health, maxHealth))
-  topHealthBar:setValue(health, 0, maxHealth)
-
   local healthPercent = math.floor(g_game.getLocalPlayer():getHealthPercent())
   local Yhppc = math.floor(208 * (1 - (healthPercent / 100)))
   local rect = { x = 0, y = Yhppc, width = 63, height = 208 - Yhppc + 1 }
@@ -202,10 +191,6 @@ function onManaChange(localPlayer, mana, maxMana)
   manaBar:setText(comma_value(mana) .. ' / ' .. comma_value(maxMana))
   manaBar:setTooltip(tr(manaTooltip, mana, maxMana))
   manaBar:setValue(mana, 0, maxMana)
-
-  topManaBar:setText(comma_value(mana) .. ' / ' .. comma_value(maxMana))
-  topManaBar:setTooltip(tr(manaTooltip, mana, maxMana))
-  topManaBar:setValue(mana, 0, maxMana)
 
   local Ymppc = math.floor(208 * (1 - (math.floor((maxMana - (maxMana - mana)) * 100 / maxMana) / 100)))
   local rect = { x = 0, y = Ymppc, width = 63, height = 208 - Ymppc + 1 }
@@ -282,33 +267,4 @@ function setExperienceTooltip(tooltip)
   if localPlayer then
     experienceBar:setTooltip(tr(experienceTooltip, localPlayer:getLevelPercent(), localPlayer:getLevel()+1))
   end
-end
-
-function onOverlayGeometryChange() 
-  if g_app.isMobile() then
-    topHealthBar:setMarginTop(35)
-    topManaBar:setMarginTop(35)
-    local width = overlay:getWidth() 
-    local margin = width / 3 + 10
-    topHealthBar:setMarginLeft(margin)
-    topManaBar:setMarginRight(margin)    
-    return
-  end
-
-  local classic = g_settings.getBoolean("classicView")
-  local minMargin = 40
-  if classic then
-    topHealthBar:setMarginTop(15)
-    topManaBar:setMarginTop(15)
-  else
-    topHealthBar:setMarginTop(45 - overlay:getParent():getMarginTop())
-    topManaBar:setMarginTop(45 - overlay:getParent():getMarginTop())  
-    minMargin = 200
-  end
-
-  local height = overlay:getHeight()
-  local width = overlay:getWidth()
-     
-  topHealthBar:setMarginLeft(math.max(minMargin, (width - height + 50) / 2 + 2))
-  topManaBar:setMarginRight(math.max(minMargin, (width - height + 50) / 2 + 2))
 end

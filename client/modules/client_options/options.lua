@@ -43,7 +43,6 @@ local defaultOptions = {
   showHealthManaCircle = false,
   hidePlayerBars = false,
   highlightThingsUnderCursor = true,
-  topHealtManaBar = true,
   displayText = true,
   dontStretchShrink = false,
   turnDelay = 30,
@@ -56,7 +55,6 @@ local defaultOptions = {
   walkTeleportDelay = 200,
   walkCtrlTurnDelay = 150,
 
-  topBar = true,
 
   actionbar1 = true,
   actionbar2 = false,
@@ -172,8 +170,6 @@ local PAGES = {
         { type = 'inline', text = 'À direita', ids = {'actionbar7', 'actionbar8', 'actionbar9'}, mobile = false },
       }},
       { title = 'Barras de status', rows = {
-        { type = 'check', id = 'topBar', text = 'Barra de status personalizável no topo' },
-        { type = 'check', id = 'topHealtManaBar', text = 'Barras de vida e mana no topo' },
         { type = 'check', id = 'showHealthManaCircle', text = 'Círculos de vida e mana', mobile = false },
       }},
     }
@@ -212,12 +208,12 @@ local PAGES = {
       { title = 'Formato', rows = {
         { type = 'check', id = 'showTimestampsInConsole', text = 'Horário de cada mensagem' },
         { type = 'check', id = 'showLevelsInConsole', text = 'Level de quem fala' },
-      { title = 'Conversa com NPC', rows = {
-        { type = 'check', id = 'npcDialogAnimation', text = 'Animar a fala dos NPCs', tooltip = 'A fala aparece letra por letra; desligado, aparece inteira na hora' },
-      }},
       }},
       { title = 'Na tela', rows = {
         { type = 'check', id = 'showPrivateMessagesOnScreen', text = 'Mensagens privadas no meio da tela' },
+      }},
+      { title = 'Conversa com NPC', rows = {
+        { type = 'check', id = 'npcDialogAnimation', text = 'Animar a fala dos NPCs', tooltip = 'A fala aparece letra por letra; desligado, aparece inteira na hora' },
       }},
     }
   },
@@ -733,9 +729,6 @@ function setOption(key, value, force)
     gameMapPanel:setDrawHealthBarsOnTop(value)
   elseif key == 'hidePlayerBars' then
     gameMapPanel:setDrawPlayerBars(value)
-  elseif key == 'topHealtManaBar' then
-    modules.game_healthinfo.topHealthBar:setVisible(value)
-    modules.game_healthinfo.topManaBar:setVisible(value)
   elseif key == 'displayText' then
     gameMapPanel:setDrawTexts(value)
   elseif key == 'dontStretchShrink' then
@@ -770,10 +763,6 @@ function setOption(key, value, force)
     modules.game_interface.refreshViewMode()
   elseif key:find("actionbar") then
     modules.game_actionbar.show()
-  end
-
-  if key == 'topBar' then
-    modules.game_topbar.show()
   end
 end
 

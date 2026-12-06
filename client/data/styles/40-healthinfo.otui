@@ -51,20 +51,6 @@ HealthOverlay < UIWidget
   anchors.fill: parent
   phantom: true
   
-  HealthBar
-    id: topHealthBar
-    anchors.top: parent.top
-    anchors.left: parent.left
-    anchors.right: parent.horizontalCenter
-    phantom: true
-
-  ManaBar
-    id: topManaBar
-    anchors.top: parent.top
-    anchors.right: parent.right
-    anchors.left: parent.horizontalCenter
-    phantom: true
-    
   UIProgressBar
     id: healthCircle
     anchors.horizontalCenter: parent.horizontalCenter
