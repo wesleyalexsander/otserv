@@ -157,10 +157,13 @@ class QTreeLeafNode final : public QTreeNode
 class Map
 {
 	public:
-		static constexpr int32_t maxViewportX = 11; //min value: maxClientViewportX + 1
+		static constexpr int32_t maxViewportX = 17; //min value: maxClientViewportX + 1
 		static constexpr int32_t maxViewportY = 11; //min value: maxClientViewportY + 1
-		static constexpr int32_t maxClientViewportX = 8;
-		static constexpr int32_t maxClientViewportY = 6;
+		// visao larga: o client ajusta a largura ao monitor e mostra 15 tiles de altura,
+		// com 1 tile de folga em cada borda para nao aparecer faixa preta ao andar
+		// precisa bater com Map::resetAwareRange no client
+		static constexpr int32_t maxClientViewportX = 16;
+		static constexpr int32_t maxClientViewportY = 9;
 
 		uint32_t clean() const;
 

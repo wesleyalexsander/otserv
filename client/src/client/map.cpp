@@ -815,10 +815,11 @@ void Map::setAwareRange(const AwareRange& range)
 void Map::resetAwareRange()
 {
     AwareRange range;
-    range.left = 8;
-    range.top = 6;
-    range.bottom = 7;
-    range.right = 9;
+    // precisa bater com Map::maxClientViewportX/Y no servidor (map.h)
+    range.left = 16;
+    range.top = 9;
+    range.bottom = 10;
+    range.right = 17;
     setAwareRange(range);
 }
 

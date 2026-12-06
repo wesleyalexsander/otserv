@@ -968,7 +968,7 @@ function refreshViewMode()
     gameMapPanel:addAnchor(AnchorRight, 'gameRightActionPanel', AnchorLeft)
     gameMapPanel:addAnchor(AnchorBottom, 'gameBottomActionPanel', AnchorTop)
     gameMapPanel:addAnchor(AnchorTop, 'gameTopBar', AnchorBottom)
-    gameMapPanel:setKeepAspectRatio(true)
+    gameMapPanel:setKeepAspectRatio(false)
     gameMapPanel:setLimitVisibleRange(false)
     gameMapPanel:setZoom(11)
     gameMapPanel:setOn(false) -- frame
@@ -1013,6 +1013,25 @@ function limitZoom()
   limitedZoom = true
 end
 
+-- A altura em tiles fica fixa (zoom) e a largura acompanha a proporcao da area
+-- do mapa, arredondada para cima: o mapa preenche a area toda e o tile da borda
+-- fica cortado, em vez de sobrar faixa preta nas laterais. O limite deixa 1 tile
+-- de folga em cada lado do que o servidor manda (aware range); numa tela mais
+-- larga que isso o mapa corta um pouco em cima e embaixo.
+function fitMapWidth(width, height)
+  if width <= 0 or height <= 0 then return end
+  local dimension = gameMapPanel:getVisibleDimension()
+  local tilesHigh = dimension.height
+  local maxWide = g_map.getAwareRange().width - 5
+  if maxWide % 2 == 0 then maxWide = maxWide - 1 end
+  local tilesWide = math.ceil(tilesHigh * width / height)
+  if tilesWide % 2 == 0 then tilesWide = tilesWide + 1 end
+  tilesWide = math.max(3, math.min(tilesWide, maxWide))
+  if tilesWide ~= dimension.width then
+    gameMapPanel:setVisibleDimension({ width = tilesWide, height = tilesHigh })
+  end
+end
+
 function updateSize()
   if g_app.isMobile() then return end
 
@@ -1030,23 +1049,15 @@ function updateSize()
     local dheight = dimenstion.height
     local dwidth = dimenstion.width
     local tileSize = rheight / dheight
-    local maxWidth = tileSize * (awareRange.width + 1)
-    if g_game.getFeature(GameChangeMapAwareRange) and g_game.getFeature(GameNewWalking) then
-      maxWidth = tileSize * (awareRange.width - 1)
-    end
     gameMapPanel:setMarginTop(-tileSize)
     if modules.game_stats then
       modules.game_stats.ui:setMarginTop(tileSize)
     end
-    if g_settings.getBoolean("cacheMap") then
-      gameMapPanel:setMarginLeft(0)
-      gameMapPanel:setMarginRight(0)    
-    else
-      local margin = math.max(0, math.floor((rwidth - maxWidth) / 2))
-      gameMapPanel:setMarginLeft(margin)
-      gameMapPanel:setMarginRight(margin)
-    end
-      
+    -- o mapa ocupa a largura toda; o limite de tiles fica em fitMapWidth
+    gameMapPanel:setMarginLeft(0)
+    gameMapPanel:setMarginRight(0)
+    fitMapWidth(width, height)
+
     if modules.game_bot then
       for i, child in ipairs(gameMapPanel:getChildren()) do
         if child.botIcon and child.onGeometryChange then
@@ -1057,7 +1068,8 @@ function updateSize()
   else
     if modules.game_stats then
       modules.game_stats.ui:setMarginTop(0)
-    end  
+    end
+    fitMapWidth(width, height)
   end
   
     --[[
