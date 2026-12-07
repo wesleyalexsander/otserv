@@ -1,0 +1,9 @@
+Module
+  name: game_pokeaddon
+  description: Set Addon: escolhe a aparência (forma normal ou addon) da criatura do Domador pelo clique direito
+  author: Klauszera
+  sandboxed: true
+  scripts: [ pokeaddon ]
+  dependencies: [ game_interface, game_tamer ]
+  @onLoad: init()
+  @onUnload: terminate()

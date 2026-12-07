@@ -68,6 +68,13 @@ ItemTooltip < UIWidget
         font: verdana-11px-rounded
         color: white
 
+      UICreature
+        id: creature
+        size: 42 42
+        anchors.centerIn: parent
+        phantom: true
+        visible: false
+
     Label
       id: name
       anchors.left: frame.right

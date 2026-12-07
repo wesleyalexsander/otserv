@@ -1,0 +1,640 @@
+-- Domador no client: barra de golpes da criatura que está fora da esfera (servidor em
+-- server/data/scripts/lib/tamer.lua e scripts/tamer/tamer.lua). A barra aparece quando a criatura sai e some quando
+-- ela volta para a esfera.
+-- Protocolo: opcode estendido OPCODE com JSON (mensagens grandes chegam em partes e o ProtocolGame junta).
+--   servidor -> client: {"action":"party","creatures":[...],"active":uid,"auto":bool,"hold":bool}
+--                       {"action":"status",...} (vida; a barra não mostra mais, ignorado)
+--                       {"action":"cooldown","slot":n,"move":id,"ms":n}
+--   (cada criatura do party traz moves, até 13, e passives: golpes que disparam sozinhos, com trigger e chance)
+--   client -> servidor: {"action":"open"} | {"action":"move","data":{"slot":n}} | {"action":"recall"}
+--                       {"action":"stop"} | {"action":"auto","data":{"on":bool}}
+--                       {"action":"addon","data":{"index":n}} (enviado pelo game_pokeaddon)
+--                       {"action":"balllooks","data":{"items":[{cid,slot,id},...]}} -> {"action":"balllooks","list":[...]}
+--   Nas mochilas abertas, a esfera cheia (ids em filledIds, que vêm no party) aparece como o Pokémon parado: o item
+--   fica escondido e um UICreature (pokeLook) é desenhado no slot.
+-- Layout (layoutBar): os golpes que a criatura tem (slots de 28, até 13), um divisor, as passivas (slots de 28, anel
+-- dourado) e os 5 botões numa fila. Na horizontal fica tudo numa linha (botões lado a lado); na vertical, numa coluna
+-- (botões um embaixo do outro); o botão de girar alterna e a escolha fica salva (g_settings 'game_tamer', vertical). O tamanho
+-- da barra acompanha a quantidade de golpes e passivas; ela começa no topo do mapa, centralizada.
+-- Arrastando o fundo, ela muda de lugar (sempre dentro do mapa) e a posição fica salva (g_settings 'game_tamer',
+-- relativa ao canto do mapa); duplo clique no fundo volta ao lugar padrão.
+
+local OPCODE = 211
+local MAX_MOVES = 13
+local TICK = 100 -- ms entre as atualizações da recarga
+-- ícones e recarga redondos (tools/modern-ui/generate_tamer.py): a folha de magias recortada em círculo (mesmo
+-- image-clip da defaultspells) e os quadros da recarga (pizza escura que some no sentido horário)
+local ROUND_SPELLS = '/images/game/tamer/spells_round_small' -- 24px, 12 por linha (a defaultspells reduzida)
+local ICON_SIZE = 24
+local SPELL_COLUMNS = 12
+local COOLDOWN_FRAMES = 40
+local COOLDOWN_COLUMNS = 8
+local COOLDOWN_SIZE = 24
+
+local bar = nil
+local moveButtons = {}
+local cooldowns = {} -- slot -> {finish, duration}
+local tickEvent = nil
+local active = nil -- criatura que está fora (como veio no party)
+-- ordem dos golpes na barra: order[posição na barra] = slot do golpe no servidor. Arrastar um golpe sobre outro troca
+-- os dois; a ordem fica salva por criatura (g_settings 'game_tamer_order', uid -> "3,1,2,...")
+local order = {}
+local ORDER_NODE = 'game_tamer_order'
+local activeCid = 0 -- id dela no mapa (para o menu do clique direito, ver game_pokeaddon)
+local autoOn = false
+
+function send(action, data)
+  local protocolGame = g_game.getProtocolGame()
+  if not protocolGame or not g_game.getFeature(GameExtendedOpcode) then return end
+  protocolGame:sendExtendedJSONOpcode(OPCODE, {action = action, data = data or {}})
+end
+
+-- detalhes do golpe no cartão do hover (o nome e a linha "Tipo:" ficam à parte, com o tipo na cor dele). As passivas
+-- (golpes que disparam sozinhos) dizem quando disparam e a chance
+local PASSIVE_TRIGGER = {hit = 'Passiva: ao ser atingido', attack = 'Passiva: ao atacar'}
+
+local function moveDetails(move)
+  local lines = {}
+  if move.trigger then
+    table.insert(lines, PASSIVE_TRIGGER[move.trigger] or 'Passiva')
+    table.insert(lines, string.format('Chance: %d%%', move.chance or 0))
+  end
+  if move.power and move.power > 0 then table.insert(lines, 'Poder: ' .. move.power) end
+  if move.heal and move.heal > 0 then table.insert(lines, 'Cura: ' .. move.heal .. '%') end
+  if move.drain and move.drain > 0 then table.insert(lines, 'Dreno: ' .. move.drain .. '%') end
+  if move.buff and move.buff ~= '' then table.insert(lines, 'Aumenta: ' .. move.buff) end
+  -- forma do golpe (como ele acerta)
+  local shape = move.shape or ''
+  if shape == 'beam' then
+    table.insert(lines, string.format('Raio em linha · %d quadros', move.length or 0))
+  elseif shape == 'wave' then
+    table.insert(lines, string.format('Onda em cone · %d quadros', move.length or 0))
+  elseif shape == 'circle' or (shape == '' and move.area and move.area > 0) then
+    table.insert(lines, string.format('Em volta · raio %d', move.area or 1))
+  elseif shape == 'burst' then
+    table.insert(lines, string.format('Explode no alvo · raio %d · alcance %d', move.radius or 1, move.range or 0))
+  elseif shape == 'rain' then
+    table.insert(lines, string.format('Chuva no alvo · raio %d · alcance %d', move.radius or 1, move.range or 0))
+  elseif move.range and move.range > 0 then
+    table.insert(lines, move.range <= 1 and 'Corpo a corpo' or ('Alcance: ' .. move.range))
+  end
+  table.insert(lines, string.format('Recarga: %.1fs', (move.cooldown or 0) / 1000))
+  return table.concat(lines, '\n')
+end
+
+local card = nil
+local vertical = false -- barra em pé (g_settings 'game_tamer', vertical)
+
+local function hideCard()
+  if card then card:hide() end
+end
+
+-- cartão do golpe acima do slot (dentro da tela): nome, "Tipo:" com o tipo na cor dele e os detalhes
+local function showCard(button, move)
+  if not card then return end
+  card.name:setText(move.name or '')
+  card.typeLine:setColoredText({'Tipo: ', '#aab1c2', move.type or '', move.color or '#9aa5bd'})
+  card.details:setText(moveDetails(move))
+  card:show()
+  card:raise()
+  addEvent(function()
+    if not card:isVisible() then return end
+    local textHeight = math.max(card.details:getHeight(), card.details:getTextSize().height)
+    card.details:setHeight(textHeight)
+    card:setHeight(card.details:getY() - card:getY() + textHeight + 10)
+    local root = card:getParent():getRect()
+    local x, y
+    if vertical then
+      -- barra em pé: o cartão fica ao lado do golpe (à direita; sem espaço, à esquerda)
+      x = button:getX() + button:getWidth() + 8
+      if x + card:getWidth() > root.x + root.width then x = button:getX() - card:getWidth() - 8 end
+      y = button:getY() + math.floor(button:getHeight() / 2) - math.floor(card:getHeight() / 2)
+    else
+      x = button:getX() + math.floor(button:getWidth() / 2) - math.floor(card:getWidth() / 2)
+      y = button:getY() - card:getHeight() - 6
+      if y < root.y then y = button:getY() + button:getHeight() + 6 end
+    end
+    x = math.max(root.x, math.min(x, root.x + root.width - card:getWidth()))
+    y = math.max(root.y, math.min(y, root.y + root.height - card:getHeight()))
+    card:setPosition({x = x, y = y})
+  end)
+end
+
+-- ícone do golpe: o nome de uma magia do Tibia (o mesmo ícone do game_cooldown), na versão redonda
+local function setMoveIcon(widget, spellName)
+  widget:setImageSource('')
+  if not spellName or spellName == '' then return end
+  local ok, clientId = pcall(Spells.getClientId, spellName)
+  local profile = ok and clientId and Spells.getSpellProfileByName(spellName)
+  if profile and SpelllistSettings[profile] then
+    widget:setImageSource(ROUND_SPELLS)
+    widget:setImageClip(string.format('%d %d %d %d', ((clientId - 1) % SPELL_COLUMNS) * ICON_SIZE,
+      math.floor((clientId - 1) / SPELL_COLUMNS) * ICON_SIZE, ICON_SIZE, ICON_SIZE))
+  end
+end
+
+local function setCooldownFrame(button, left, duration)
+  local frame = math.max(0, math.min(COOLDOWN_FRAMES - 1, math.floor((1 - left / duration) * COOLDOWN_FRAMES)))
+  button.cooldown:setImageClip(string.format('%d %d %d %d', (frame % COOLDOWN_COLUMNS) * COOLDOWN_SIZE,
+    math.floor(frame / COOLDOWN_COLUMNS) * COOLDOWN_SIZE, COOLDOWN_SIZE, COOLDOWN_SIZE))
+  button.cooldown:show()
+end
+
+local passiveWidgets = {} -- id do golpe da passiva -> widget na barra
+local passiveCooldowns = {} -- id do golpe da passiva -> {finish, duration}
+
+local function cooldownLabel(left)
+  return left >= 10000 and tostring(math.ceil(left / 1000)) or string.format('%.1f', left / 1000)
+end
+
+local function updateCooldowns()
+  tickEvent = nil
+  local now = g_clock.millis()
+  local running = false
+  for moveId, widget in pairs(passiveWidgets) do
+    local cd = passiveCooldowns[moveId]
+    if cd and cd.finish > now then
+      setCooldownFrame(widget, cd.finish - now, cd.duration)
+      widget.cooldownText:setText(cooldownLabel(cd.finish - now))
+      running = true
+    else
+      passiveCooldowns[moveId] = nil
+      widget.cooldown:hide()
+      widget.cooldownText:setText('')
+    end
+  end
+  for position = 1, MAX_MOVES do
+    local button = moveButtons[position]
+    local slot = order[position]
+    local cd = slot and cooldowns[slot]
+    if button then
+      if cd and cd.finish > now then
+        local left = cd.finish - now
+        setCooldownFrame(button, left, cd.duration)
+        button.cooldownText:setText(cooldownLabel(left))
+        running = true
+      else
+        if slot then cooldowns[slot] = nil end
+        button.cooldown:hide()
+        button.cooldownText:setText('')
+      end
+    end
+  end
+  if running then
+    tickEvent = scheduleEvent(updateCooldowns, TICK)
+  end
+end
+
+-- ---------------------------------------------------------------- posição (arrastar)
+
+local function clampToMap(x, y)
+  local area = bar:getParent():getRect()
+  x = math.max(area.x, math.min(x, area.x + area.width - bar:getWidth()))
+  y = math.max(area.y, math.min(y, area.y + area.height - bar:getHeight()))
+  return x, y
+end
+
+-- lugar padrão: no topo do mapa, centralizada
+local function defaultPlace()
+  bar:breakAnchors()
+  bar:addAnchor(AnchorTop, 'parent', AnchorTop)
+  bar:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
+  bar:setMarginTop(8)
+end
+
+local function restorePlace()
+  local settings = g_settings.getNode('game_tamer')
+  if not settings or not settings.x then return defaultPlace() end
+  local area = bar:getParent():getRect()
+  bar:breakAnchors()
+  local x, y = clampToMap(area.x + tonumber(settings.x), area.y + tonumber(settings.y))
+  bar:setPosition({x = x, y = y})
+end
+
+local function onDragEnter(self, mousePos)
+  bar:breakAnchors()
+  bar.moveReference = {x = mousePos.x - bar:getX(), y = mousePos.y - bar:getY()}
+  return true
+end
+
+local function onDragMove(self, mousePos)
+  local ref = bar.moveReference
+  if not ref then return true end
+  local x, y = clampToMap(mousePos.x - ref.x, mousePos.y - ref.y)
+  bar:setPosition({x = x, y = y})
+  return true
+end
+
+local function onDragLeave()
+  bar.moveReference = nil
+  local area = bar:getParent():getRect()
+  g_settings.mergeNode('game_tamer', {x = bar:getX() - area.x, y = bar:getY() - area.y})
+  return true
+end
+
+local function onDoubleClick()
+  g_settings.setNode('game_tamer', {vertical = vertical})
+  defaultPlace()
+  return true
+end
+
+-- ---------------------------------------------------------------- ordem dos golpes
+
+local function defaultOrder(count)
+  local list = {}
+  for slot = 1, count do list[slot] = slot end
+  return list
+end
+
+-- ordem salva da criatura, se ainda for uma permutação dos golpes que ela tem
+local function loadOrder(uid, count)
+  local saved = g_settings.getNode(ORDER_NODE)
+  local text = saved and saved[tostring(uid)]
+  if type(text) ~= 'string' then return defaultOrder(count) end
+  local list, seen = {}, {}
+  for value in text:gmatch('%d+') do
+    local slot = tonumber(value)
+    if slot < 1 or slot > count or seen[slot] then return defaultOrder(count) end
+    seen[slot] = true
+    list[#list + 1] = slot
+  end
+  if #list ~= count then return defaultOrder(count) end
+  return list
+end
+
+local function saveOrder()
+  if not active then return end
+  local saved = g_settings.getNode(ORDER_NODE) or {}
+  local isDefault = true
+  for position, slot in ipairs(order) do
+    if position ~= slot then isDefault = false end
+  end
+  saved[tostring(active.uid)] = not isDefault and table.concat(order, ',') or nil
+  g_settings.setNode(ORDER_NODE, saved)
+end
+
+local SLOT, SPACING = 28, 4 -- golpes e passivas
+local PAD = 8 -- borda da barra
+local GAP = 10 -- espaço até o divisor
+local TOOL, TOOL_COUNT = 22, 5 -- botões numa fila (lado a lado deitada, um embaixo do outro em pé)
+local TOOLS_LONG, TOOLS_SHORT = TOOL_COUNT * TOOL + (TOOL_COUNT - 1) * SPACING, TOOL
+
+local function lineLength(count)
+  return count > 0 and count * SLOT + (count - 1) * SPACING or 0
+end
+
+local function boxLayout(panel, inColumn)
+  local layout = inColumn and UIVerticalLayout.create(panel) or UIHorizontalLayout.create(panel)
+  layout:setSpacing(SPACING)
+  panel:setLayout(layout)
+end
+
+local function anchor(widget, edge, target, targetEdge, margin)
+  widget:addAnchor(edge, target, targetEdge)
+  if edge == AnchorLeft then widget:setMarginLeft(margin or 0)
+  elseif edge == AnchorRight then widget:setMarginRight(margin or 0)
+  elseif edge == AnchorTop then widget:setMarginTop(margin or 0)
+  elseif edge == AnchorBottom then widget:setMarginBottom(margin or 0) end
+end
+
+-- golpes | divisor | passivas | botões, numa linha (horizontal) ou numa coluna (vertical)
+local function layoutBar()
+  local movesCount = active and #(active.moves or {}) or 0
+  local passivesCount = math.min(4, active and #(active.passives or {}) or 0)
+  local hasPassives = passivesCount > 0
+  local movesLen, passivesLen = math.max(SLOT, lineLength(movesCount)), lineLength(passivesCount)
+  -- as margens da outra orientação ficariam presas (e a margem desloca até as âncoras centrais): zera antes
+  for _, widget in ipairs({bar.moves, bar.divider, bar.passives, bar.tools}) do
+    widget:breakAnchors()
+    widget:setMargin(0)
+  end
+  bar.divider:setVisible(hasPassives)
+  bar.passives:setVisible(hasPassives)
+  boxLayout(bar.moves, vertical)
+  boxLayout(bar.passives, vertical)
+  boxLayout(bar.tools, vertical)
+  if vertical then
+    bar.moves:setSize({width = SLOT, height = movesLen})
+    bar.passives:setSize({width = SLOT, height = math.max(1, passivesLen)})
+    bar.divider:setSize({width = 34, height = 1})
+    bar.tools:setSize({width = TOOLS_SHORT, height = TOOLS_LONG})
+    anchor(bar.moves, AnchorTop, 'parent', AnchorTop, PAD)
+    anchor(bar.moves, AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
+    anchor(bar.divider, AnchorTop, 'moves', AnchorBottom, GAP)
+    anchor(bar.divider, AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
+    anchor(bar.passives, AnchorTop, 'divider', AnchorBottom, GAP)
+    anchor(bar.passives, AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
+    anchor(bar.tools, AnchorBottom, 'parent', AnchorBottom, PAD)
+    anchor(bar.tools, AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
+    local height = PAD + movesLen + (hasPassives and (GAP + 1 + GAP + passivesLen) or 0) + 12 + TOOLS_LONG + PAD
+    bar:setSize({width = math.max(SLOT, TOOLS_SHORT) + PAD * 2, height = height})
+  else
+    bar.moves:setSize({width = movesLen, height = SLOT})
+    bar.passives:setSize({width = math.max(1, passivesLen), height = SLOT})
+    bar.divider:setSize({width = 1, height = 34})
+    bar.tools:setSize({width = TOOLS_LONG, height = TOOLS_SHORT})
+    anchor(bar.moves, AnchorLeft, 'parent', AnchorLeft, PAD)
+    anchor(bar.moves, AnchorVerticalCenter, 'parent', AnchorVerticalCenter)
+    anchor(bar.divider, AnchorLeft, 'moves', AnchorRight, GAP)
+    anchor(bar.divider, AnchorVerticalCenter, 'parent', AnchorVerticalCenter)
+    anchor(bar.passives, AnchorLeft, 'divider', AnchorRight, GAP)
+    anchor(bar.passives, AnchorVerticalCenter, 'parent', AnchorVerticalCenter)
+    anchor(bar.tools, AnchorRight, 'parent', AnchorRight, PAD)
+    anchor(bar.tools, AnchorVerticalCenter, 'parent', AnchorVerticalCenter)
+    local width = PAD + movesLen + (hasPassives and (GAP + 1 + GAP + passivesLen) or 0) + 12 + TOOLS_LONG + PAD
+    bar:setSize({width = width, height = math.max(SLOT, TOOLS_SHORT) + PAD * 2})
+  end
+end
+
+function toggleOrientation()
+  vertical = not vertical
+  g_settings.mergeNode('game_tamer', {vertical = vertical})
+  hideCard()
+  layoutBar()
+  -- a barra muda de tamanho: se estava num lugar salvo, continua dentro do mapa
+  local settings = g_settings.getNode('game_tamer')
+  if settings and settings.x then
+    local x, y = clampToMap(bar:getX(), bar:getY())
+    bar:setPosition({x = x, y = y})
+  end
+end
+
+local function renderMoves()
+  local moves = active and active.moves or {}
+  for position = 1, MAX_MOVES do
+    local button = moveButtons[position]
+    local move = order[position] and moves[order[position]]
+    button:setVisible(move ~= nil)
+    if move then
+      setMoveIcon(button.icon, move.icon)
+      button.typeRing:show()
+      button.move = move
+      button:setEnabled(true)
+    else
+      button.icon:setImageSource('')
+      button.typeRing:hide()
+      button.move = nil
+      button:setEnabled(false)
+    end
+  end
+  layoutBar()
+  removeEvent(tickEvent)
+  updateCooldowns()
+end
+
+-- golpe arrastado (posição from) solto sobre outro (posição to): os dois trocam de lugar
+local function swapMoves(from, to)
+  if from == to or not order[from] or not order[to] then return end
+  order[from], order[to] = order[to], order[from]
+  saveOrder()
+  renderMoves()
+end
+
+function resetOrder()
+  if not active then return end
+  order = defaultOrder(#(active.moves or {}))
+  saveOrder()
+  renderMoves()
+end
+
+-- passivas na linha de cima (só o ícone; o cartão do hover explica)
+local function renderPassives(creature)
+  bar.passives:destroyChildren()
+  passiveWidgets = {}
+  for _, passive in ipairs(creature.passives or {}) do
+    if #bar.passives:getChildren() >= 4 then break end
+    local widget = g_ui.createWidget('TamerPassive', bar.passives)
+    setMoveIcon(widget.icon, passive.icon)
+    passiveWidgets[passive.id] = widget
+    widget.onHoverChange = function(self, hovered)
+      if hovered then showCard(self, passive) else hideCard() end
+    end
+  end
+end
+
+local function show(creature)
+  local sameCreature = active and active.uid == creature.uid and #order == #(creature.moves or {})
+  active = creature
+  if not sameCreature then
+    order = loadOrder(creature.uid, #(creature.moves or {}))
+  end
+  renderPassives(creature)
+  renderMoves()
+  if not bar:isVisible() then
+    bar:show()
+    restorePlace()
+  end
+end
+
+local function hide()
+  hideCard()
+  passiveCooldowns = {}
+  active = nil
+  order = {}
+  activeCid = 0
+  cooldowns = {}
+  if bar then bar:hide() end
+end
+
+local function onParty(data)
+  autoOn = data.auto == true
+  bar.tools.autoButton:setOn(autoOn)
+  bar.tools.holdButton:setOn(data.hold == true)
+  local activeUid = tostring(data.active or '')
+  if activeUid == '' then return hide() end
+  activeCid = tonumber(data.activeCid) or 0
+  for _, creature in ipairs(data.creatures or {}) do
+    if tostring(creature.uid) == activeUid then
+      return show(creature)
+    end
+  end
+  hide()
+end
+
+-- ---------------------------------------------------------------- esferas na mochila
+
+local filledIds = {}
+local ballEvents = {}
+
+local function clearBallLook(widget)
+  if widget.pokeLook then
+    widget.pokeLook:destroy()
+    widget.pokeLook = nil
+  end
+  widget:setItemVisible(true)
+  widget:setOpacity(1)
+end
+
+-- pergunta ao servidor o Pokémon das esferas do container (e limpa os slots que não têm mais esfera)
+local function requestBallLooks(container)
+  ballEvents[container:getId()] = nil
+  if not container.itemsPanel then return end
+  local first = container.getFirstIndex and container:getFirstIndex() or 0
+  local items = {}
+  for _, widget in ipairs(container.itemsPanel:getChildren()) do
+    local slot = tonumber((widget:getId() or ''):match('^item(%d+)$'))
+    local item = widget:getItem()
+    if slot and item and filledIds[item:getId()] then
+      table.insert(items, {cid = container:getId(), slot = first + slot, id = item:getId()})
+    elseif widget.pokeLook then
+      clearBallLook(widget)
+    end
+  end
+  if #items > 0 then
+    send('balllooks', {items = items})
+  end
+end
+
+local function scheduleBallLooks(container)
+  if not container or next(filledIds) == nil then return end
+  local id = container:getId()
+  if ballEvents[id] then return end
+  ballEvents[id] = scheduleEvent(function() requestBallLooks(container) end, 100)
+end
+
+local function onBallLooks(list)
+  for _, entry in ipairs(list or {}) do
+    local container = g_game.getContainer(tonumber(entry.cid))
+    if container and container.itemsPanel then
+      local first = container.getFirstIndex and container:getFirstIndex() or 0
+      local widget = container.itemsPanel:getChildById('item' .. (tonumber(entry.slot) - first))
+      local item = widget and widget:getItem()
+      if item and item:getId() == tonumber(entry.id) and tonumber(entry.lookType) and tonumber(entry.lookType) > 0 then
+        if not widget.pokeLook then
+          widget.pokeLook = g_ui.createWidget('TamerBallLook', widget)
+        end
+        widget.pokeLook:setOutfit({type = tonumber(entry.lookType)})
+        widget:setItemVisible(false)
+        widget.pokeLook:setOpacity(entry.fainted and 0.45 or 1)
+      end
+    end
+  end
+end
+
+local function refreshAllBallLooks()
+  for _, container in pairs(g_game.getContainers()) do
+    scheduleBallLooks(container)
+  end
+end
+
+local function onExtendedJSONOpcode(protocol, opcode, data)
+  if type(data) ~= 'table' or not bar then return end
+  if data.action == 'party' then
+    local hadIds = next(filledIds) ~= nil
+    filledIds = {}
+    for _, id in ipairs(data.filledIds or {}) do filledIds[tonumber(id)] = true end
+    onParty(data)
+    if not hadIds then refreshAllBallLooks() end
+  elseif data.action == 'passivecd' then
+    local ms = tonumber(data.ms) or 0
+    if data.move and ms > 0 then
+      passiveCooldowns[data.move] = {finish = g_clock.millis() + ms, duration = ms}
+      if not tickEvent then updateCooldowns() end
+    end
+  elseif data.action == 'balllooks' then
+    onBallLooks(data.list)
+  elseif data.action == 'cooldown' then
+    local slot = tonumber(data.slot)
+    local ms = tonumber(data.ms) or 0
+    if slot and ms > 0 then
+      cooldowns[slot] = {finish = g_clock.millis() + ms, duration = ms}
+      if not tickEvent then updateCooldowns() end
+    end
+  end
+end
+
+-- criatura que está fora (como veio no party: name, lookType, addons, addon...) e o id dela no mapa
+function getActive()
+  return active, activeCid
+end
+
+function useMove(position)
+  local slot = order[position]
+  if not active or not slot then return end
+  local cd = cooldowns[slot]
+  if cd and cd.finish > g_clock.millis() then return end
+  send('move', {slot = slot})
+end
+
+function recall()
+  send('recall')
+end
+
+function toggleHold()
+  send('stop')
+end
+
+function toggleAuto()
+  send('auto', {on = not autoOn})
+end
+
+local function onGameStart()
+  send('open')
+end
+
+function init()
+  bar = g_ui.loadUI('tamer', modules.game_interface.getMapPanel())
+  local settings = g_settings.getNode('game_tamer')
+  vertical = settings and (settings.vertical == true or settings.vertical == 'true') or false
+  card = g_ui.createWidget('TamerMoveCard', rootWidget)
+  bar.onDragEnter = onDragEnter
+  bar.onDragMove = onDragMove
+  bar.onDragLeave = onDragLeave
+  bar.onDoubleClick = onDoubleClick
+  for position = 1, MAX_MOVES do
+    local button = g_ui.createWidget('TamerMove', bar.moves)
+    button:setId('move' .. position)
+    button.movePosition = position
+    button.onClick = function() useMove(position) end
+    button.onHoverChange = function(self, hovered)
+      if hovered and self.move and not self.moveReference then
+        showCard(self, self.move)
+      else
+        hideCard()
+      end
+    end
+    -- arrastar um golpe e soltar sobre outro troca os dois de lugar
+    button.onDragEnter = function(self)
+      if not self:isEnabled() then return false end
+      hideCard()
+      self:setOpacity(0.5)
+      return true
+    end
+    button.onDragLeave = function(self)
+      self:setOpacity(1)
+      return true
+    end
+    button.onDrop = function(self, dragged)
+      if dragged and dragged.movePosition and dragged ~= self then
+        swapMoves(dragged.movePosition, self.movePosition)
+      end
+      return true
+    end
+    moveButtons[position] = button
+  end
+  ProtocolGame.registerExtendedJSONOpcode(OPCODE, onExtendedJSONOpcode)
+  connect(g_game, {onGameStart = onGameStart, onGameEnd = hide})
+  connect(Container, {onOpen = scheduleBallLooks, onUpdateItem = scheduleBallLooks, onAddItem = scheduleBallLooks,
+    onRemoveItem = scheduleBallLooks, onSizeChange = scheduleBallLooks})
+  if g_game.isOnline() then onGameStart() end
+end
+
+function terminate()
+  ProtocolGame.unregisterExtendedJSONOpcode(OPCODE)
+  disconnect(g_game, {onGameStart = onGameStart, onGameEnd = hide})
+  disconnect(Container, {onOpen = scheduleBallLooks, onUpdateItem = scheduleBallLooks, onAddItem = scheduleBallLooks,
+    onRemoveItem = scheduleBallLooks, onSizeChange = scheduleBallLooks})
+  for _, event in pairs(ballEvents) do removeEvent(event) end
+  ballEvents = {}
+  removeEvent(tickEvent)
+  tickEvent = nil
+  moveButtons = {}
+  if card then
+    card:destroy()
+    card = nil
+  end
+  if bar then
+    bar:destroy()
+    bar = nil
+  end
+end

@@ -1,0 +1,68 @@
+PokeAddonOption < UIButton
+  size: 64 82
+  change-cursor-image: true
+  cursor: pointer
+
+  UIWidget
+    id: frame
+    size: 56 56
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    image-source: /images/game/pokeinventory/slot
+    phantom: true
+
+    UICreature
+      id: creature
+      size: 52 52
+      anchors.centerIn: parent
+      phantom: true
+
+  Label
+    id: caption
+    anchors.top: frame.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 6
+    font: gacha-small
+    color: #9aa5bd
+    text-align: center
+    phantom: true
+
+MainWindow
+  id: pokeAddonWindow
+  !text: tr('Set Addon')
+  size: 304 200
+  @onEscape: modules.game_pokeaddon.hide()
+
+  Label
+    id: subtitle
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    font: gacha-small
+    color: #aab1c2
+    text-align: center
+    text-auto-resize: false
+    height: 16
+
+  Panel
+    id: options
+    anchors.top: subtitle.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 8
+    width: 274
+    height: 82
+    layout:
+      type: grid
+      cell-size: 64 82
+      cell-spacing: 6
+      num-columns: 4
+      flow: true
+
+  ModernButtonNeutral
+    id: closeButton
+    width: 80
+    anchors.bottom: parent.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    !text: tr('Fechar')
+    @onClick: modules.game_pokeaddon.hide()

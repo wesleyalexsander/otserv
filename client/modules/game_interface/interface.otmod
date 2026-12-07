@@ -39,6 +39,9 @@ Module
     - game_party
     - game_npcdialog
     - game_creatureforms
+    - game_pokeinventory
+    - game_tamer
+    - game_pokeaddon
     - game_itemselector
     - client_textedit
     - client_profiles

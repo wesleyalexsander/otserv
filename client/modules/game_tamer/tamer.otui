@@ -1,0 +1,197 @@
+TamerSmallText < Label
+  font: gacha-small
+  color: #9aa5bd
+  text-auto-resize: true
+
+TamerTool < UIButton
+  size: 22 22
+  image-source: /images/game/pokeinventory/tool
+  icon-color: #c9d1e2
+  change-cursor-image: true
+  cursor: pointer
+  $hover:
+    image-source: /images/game/pokeinventory/tool_hover
+    icon-color: #ffffff
+  $pressed:
+    image-source: /images/game/pokeinventory/tool_down
+  $on:
+    image-source: /images/game/pokeinventory/tool_hover
+    icon-color: #7cc4ff
+
+TamerMove < UIButton
+  size: 28 28
+  draggable: true
+  image-source: /images/game/tamer/move
+  change-cursor-image: true
+  cursor: pointer
+  $hover:
+    image-source: /images/game/tamer/move_hover
+  $pressed:
+    image-source: /images/game/tamer/move_down
+
+  UIWidget
+    id: icon
+    size: 24 24
+    anchors.centerIn: parent
+    phantom: true
+
+  UIWidget
+    id: typeRing
+    size: 28 28
+    anchors.centerIn: parent
+    image-source: /images/game/tamer/type_ring
+    image-color: #5a6378
+    phantom: true
+
+  UIWidget
+    id: cooldown
+    size: 24 24
+    anchors.centerIn: parent
+    image-source: /images/game/tamer/cooldown_small
+    image-clip: 0 0 24 24
+    visible: false
+    phantom: true
+
+  Label
+    id: cooldownText
+    anchors.centerIn: parent
+    font: verdana-11px-rounded
+    color: #ffffff
+    text-auto-resize: true
+    phantom: true
+
+TamerPassive < UIWidget
+  size: 28 28
+  image-source: /images/game/tamer/passive
+
+  UIWidget
+    id: icon
+    size: 24 24
+    anchors.centerIn: parent
+    phantom: true
+
+  UIWidget
+    id: cooldown
+    size: 24 24
+    anchors.centerIn: parent
+    image-source: /images/game/tamer/cooldown_small
+    image-clip: 0 0 24 24
+    visible: false
+    phantom: true
+
+  Label
+    id: cooldownText
+    anchors.centerIn: parent
+    font: verdana-11px-rounded
+    color: #ffffff
+    text-auto-resize: true
+    phantom: true
+
+TamerBallLook < UICreature
+  size: 32 32
+  anchors.centerIn: parent
+  phantom: true
+
+TamerMoveCard < UIWidget
+  width: 200
+  height: 80
+  image-source: /images/game/tamer/card
+  image-border: 8
+  phantom: true
+  focusable: false
+  visible: false
+
+  Label
+    id: name
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 8
+    margin-left: 10
+    font: gacha-bold
+    color: #f1f3f8
+    text-auto-resize: true
+
+  Label
+    id: typeLine
+    anchors.top: name.bottom
+    anchors.left: parent.left
+    margin-top: 2
+    margin-left: 10
+    font: gacha-small
+    color: #aab1c2
+    text-auto-resize: true
+
+  Label
+    id: details
+    anchors.top: typeLine.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 2
+    margin-left: 10
+    margin-right: 10
+    font: gacha-small
+    color: #aab1c2
+    text-wrap: true
+    text-auto-resize: true
+
+UIWidget
+  id: tamerBar
+  size: 400 50
+  anchors.top: parent.top
+  anchors.horizontalCenter: parent.horizontalCenter
+  margin-top: 8
+  image-source: /images/game/tamer/bar
+  image-border: 12
+  draggable: true
+  visible: false
+
+  Panel
+    id: moves
+    size: 34 34
+
+  UIWidget
+    id: divider
+    size: 1 40
+    background-color: #ffffff1f
+    phantom: true
+
+  Panel
+    id: passives
+    size: 34 34
+
+  Panel
+    id: tools
+    size: 126 22
+    layout:
+      type: horizontalBox
+      spacing: 4
+
+    TamerTool
+      id: holdButton
+      icon: /images/game/tamer/icon_hold
+      tooltip: Parado no lugar (de novo: volta a seguir)
+      @onClick: modules.game_tamer.toggleHold()
+
+    TamerTool
+      id: autoButton
+      icon: /images/game/tamer/icon_auto
+      tooltip: Golpes automáticos
+      @onClick: modules.game_tamer.toggleAuto()
+
+    TamerTool
+      id: resetOrderButton
+      icon: /images/game/pokeinventory/icon_refresh
+      tooltip: Voltar os golpes para a ordem padrão
+      @onClick: modules.game_tamer.resetOrder()
+
+    TamerTool
+      id: rotateButton
+      icon: /images/game/tamer/icon_rotate
+      tooltip: Barra na vertical / horizontal
+      @onClick: modules.game_tamer.toggleOrientation()
+
+    TamerTool
+      id: recallButton
+      icon: /images/game/tamer/icon_recall
+      tooltip: Recolher para a esfera
+      @onClick: modules.game_tamer.recall()

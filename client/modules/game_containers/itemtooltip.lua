@@ -89,7 +89,14 @@ local function show(info, item, ownerHovered)
   end
   isOwnerHovered = ownerHovered
 
+  -- esfera do Domador: o servidor manda o Pokémon (lookType) e a foto vira a criatura parada
+  local lookType = tonumber(info.lookType) or 0
   tooltip.header.frame.item:setItem(item)
+  tooltip.header.frame.item:setVisible(lookType <= 0)
+  tooltip.header.frame.creature:setVisible(lookType > 0)
+  if lookType > 0 then
+    tooltip.header.frame.creature:setOutfit({type = lookType})
+  end
   tooltip.header.name:setText(info.name or '')
   local category = info.category or ''
   if (info.count or 1) > 1 then
