@@ -183,6 +183,9 @@ public:
     DrawQueueItem* draw(const Rect& dest, int layer, int xPattern, int yPattern, int zPattern, int animationPhase, Color color = Color::white);
     std::shared_ptr<DrawOutfitParams> drawOutfit(const Point& dest, int maskLayer, int xPattern, int yPattern, int zPattern, int animationPhase, Color color = Color::white, LightView* lightView = nullptr);
     Rect getDrawSize(const Point& dest, int layer, int xPattern, int yPattern, int zPattern, int animationPhase);
+    // x (na tela) do centro do corpo do quadro: colunas pesadas pelo quadrado do alpha, então partes finas e compridas
+    // (lança, cauda) quase não puxam; usado para centralizar Pokémon no sqm (Creature::getSpriteCenterShift)
+    bool getDrawBodyCenterX(const Point& dest, int layer, int xPattern, int yPattern, int zPattern, int animationPhase, float& x);
     void drawWithShader(const Point& dest, int layer, int xPattern, int yPattern, int zPattern, int animationPhase, const std::string& shader, Color color = Color::white, LightView* lightView = nullptr);
     void drawWithShader(const Rect& dest, int layer, int xPattern, int yPattern, int zPattern, int animationPhase, const std::string& shader, Color color = Color::white);
 
@@ -298,6 +301,7 @@ private:
     std::vector<std::vector<Rect>> m_texturesFramesRects;
     std::vector<std::vector<Rect>> m_texturesFramesOriginRects;
     std::vector<std::vector<Point>> m_texturesFramesOffsets;
+    std::vector<std::vector<float>> m_texturesFramesBodyX;
 
     bool m_loaded = false;
     time_t m_lastUsage;

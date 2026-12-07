@@ -918,6 +918,10 @@ bool Creature::getIdleSpriteRect(Rect& rect)
     if (g_game.getFeature(Otc::GameCenteredOutfits))
         dest.x += (type->getWidth() - 1) * (g_sprites.spriteSize() / 2);
     rect = type->getDrawSize(dest, 0, xPattern, 0, 0, 0);
+    // centro do corpo (colunas pesadas pelo alpha ao quadrado): a lança do Iron Valiant ou uma cauda comprida não tiram
+    // o corpo do meio do sqm (getSpriteCenterShift); sem ele, o centro do retângulo
+    if (!type->getDrawBodyCenterX(dest, 0, xPattern, 0, 0, 0, m_idleBodyCenterX))
+        m_idleBodyCenterX = rect.left() + rect.width() / 2.0f;
     return rect.width() > 1 && rect.height() > 1;
 }
 
@@ -928,7 +932,7 @@ bool Creature::getSpriteCenterShift(Point& shift)
         return false;
     const int sprSize = g_sprites.spriteSize();
     // centro do sprite no centro do sqm e os pés (base do sprite) 2 px acima do fim do sqm
-    shift.x = (int)std::round(sprSize / 2.0f - (rect.left() + rect.width() / 2.0f));
+    shift.x = (int)std::round(sprSize / 2.0f - m_idleBodyCenterX);
     shift.y = (sprSize - 2 * g_sprites.getOffsetFactor()) - (rect.top() + rect.height());
     return true;
 }
