@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#292 Shiny Shedinja); aparência: sprite do PKMD -->
+<monster name="Shiny Shedinja" nameDescription="a Shiny Shedinja" race="blood" experience="166" speed="140">
+	<health now="286" max="286" />
+	<look type="2826" corpse="5989" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-57" />
+		<!-- Dig (ground, single) -->
+		<attack name="earth" interval="2000" chance="21" min="-19" max="-29" range="1" target="1">
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+		<!-- Shadow Claw (ghost, single) -->
+		<attack name="death" interval="2000" chance="23" min="-17" max="-26" range="1" target="1">
+			<attribute key="areaEffect" value="mortarea" />
+		</attack>
+		<!-- Metal Claw (steel, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-12" max="-18" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+		<!-- False Swipe (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-10" max="-15" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+	</attacks>
+	<defenses armor="8" defense="8" />
+</monster>

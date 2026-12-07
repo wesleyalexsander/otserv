@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#162 Furret); aparência: sprite do PKMD -->
+<monster name="Furret" nameDescription="a Furret" race="blood" experience="290" speed="190">
+	<health now="753" max="753" />
+	<look type="1357" corpse="5975" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-59" />
+		<!-- Slam (normal, single) -->
+		<attack name="physical" interval="2000" chance="21" min="-32" max="-48" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Quick Attack (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-16" max="-24" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Scratch (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-16" max="-24" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Fury Swipes (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-12" max="-18" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+	</attacks>
+	<defenses armor="11" defense="11" />
+</monster>

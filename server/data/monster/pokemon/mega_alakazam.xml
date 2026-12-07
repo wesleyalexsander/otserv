@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#65 Mega Alakazam); aparência: sprite do PKMD -->
+<monster name="Mega Alakazam" nameDescription="a Mega Alakazam" race="blood" experience="540" speed="250">
+	<health now="885" max="885" />
+	<look type="1024" corpse="6044" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-55" />
+		<!-- Future Sight (psychic, single) -->
+		<attack name="holy" interval="2000" chance="14" min="-130" max="-195" range="5" target="1">
+			<attribute key="shootEffect" value="smallholy" />
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Psychic (psychic, single) -->
+		<attack name="holy" interval="2000" chance="19" min="-96" max="-145" range="5" target="1">
+			<attribute key="shootEffect" value="smallholy" />
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Psycho Cut (psychic, single) -->
+		<attack name="holy" interval="2000" chance="23" min="-75" max="-113" range="1" target="1">
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Psybeam (psychic, beam) -->
+		<attack name="holy" interval="2000" chance="19" min="-70" max="-106" length="5" spread="0">
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+	</attacks>
+	<defenses armor="11" defense="11" />
+</monster>

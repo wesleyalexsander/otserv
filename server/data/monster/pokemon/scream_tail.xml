@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#985 Scream Tail); aparência: sprite do PKMD -->
+<monster name="Scream Tail" nameDescription="a Scream Tail" race="blood" experience="570" speed="211">
+	<health now="1029" max="1029" />
+	<look type="2277" corpse="7637" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-61" />
+		<!-- Play Rough (fairy, single) -->
+		<attack name="holy" interval="2000" chance="19" min="-50" max="-75" range="1" target="1">
+			<attribute key="areaEffect" value="holydamage" />
+		</attack>
+		<!-- Hyper Voice (normal, wave) -->
+		<attack name="physical" interval="2000" chance="14" min="-50" max="-75" length="4" spread="2">
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+		<!-- Body Slam (normal, single) -->
+		<attack name="physical" interval="2000" chance="20" min="-48" max="-72" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Psychic Fangs (psychic, single) -->
+		<attack name="holy" interval="2000" chance="20" min="-48" max="-72" range="1" target="1">
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+	</attacks>
+	<defenses armor="16" defense="16" />
+</monster>

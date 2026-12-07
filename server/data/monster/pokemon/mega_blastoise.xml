@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#9 Mega Blastoise); aparência: sprite do PKMD -->
+<monster name="Mega Blastoise" nameDescription="a Mega Blastoise" race="blood" experience="568" speed="178">
+	<health now="993" max="993" />
+	<look type="1752" corpse="6073" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-83" />
+		<!-- Skull Bash (normal, single) -->
+		<attack name="physical" interval="2000" chance="13" min="-118" max="-178" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Hydro Pump (water, beam) -->
+		<attack name="drown" interval="2000" chance="12" min="-100" max="-150" length="6" spread="0">
+			<attribute key="areaEffect" value="watersplash" />
+		</attack>
+		<!-- Aqua Tail (water, single) -->
+		<attack name="drown" interval="2000" chance="19" min="-82" max="-123" range="1" target="1">
+			<attribute key="areaEffect" value="watersplash" />
+		</attack>
+		<!-- Flash Cannon (steel, beam) -->
+		<attack name="physical" interval="2000" chance="16" min="-72" max="-109" length="5" spread="0">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+	</attacks>
+	<defenses armor="20" defense="20" />
+</monster>

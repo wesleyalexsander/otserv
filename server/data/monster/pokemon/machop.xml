@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#66 Machop); aparência: Monk -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#66 Machop); aparência: sprite do PKMD -->
 <monster name="Machop" nameDescription="a Machop" race="blood" experience="122" speed="135">
 	<health now="576" max="576" />
-	<look type="57" corpse="20371" />
+	<look type="1648" corpse="20371" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,6 +19,22 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-55" />
+		<!-- Low Sweep (fighting, single) -->
+		<attack name="physical" interval="2000" chance="25" min="-19" max="-29" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+		<!-- Knock Off (dark, single) -->
+		<attack name="death" interval="2000" chance="25" min="-19" max="-29" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+		<!-- Low Kick (fighting, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-18" max="-27" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+		<!-- Revenge (fighting, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-18" max="-27" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
 	</attacks>
 	<defenses armor="8" defense="8" />
 </monster>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#267 Beautifly); aparência: sprite do PKMD -->
+<monster name="Beautifly" nameDescription="a Beautifly" race="blood" experience="356" speed="165">
+	<health now="654" max="654" />
+	<look type="999" corpse="5989" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-55" />
+		<!-- Air Cutter (flying, wave) -->
+		<attack name="physical" interval="2000" chance="21" min="-38" max="-58" length="4" spread="2">
+			<attribute key="areaEffect" value="bigclouds" />
+		</attack>
+		<!-- Gust (flying, wave) -->
+		<attack name="physical" interval="2000" chance="30" min="-26" max="-39" length="4" spread="2">
+			<attribute key="areaEffect" value="bigclouds" />
+		</attack>
+		<!-- Absorb (grass, burst) -->
+		<attack name="earth" interval="2000" chance="30" min="-19" max="-29" range="5" radius="1" target="1">
+			<attribute key="shootEffect" value="smallearth" />
+			<attribute key="areaEffect" value="plantattack" />
+		</attack>
+		<!-- Stun Spore (grass, single) -->
+		<attack name="earth" interval="2000" chance="10" min="-14" max="-21" range="4" target="1">
+			<attribute key="shootEffect" value="smallearth" />
+			<attribute key="areaEffect" value="smallplants" />
+		</attack>
+	</attacks>
+	<defenses armor="8" defense="8" />
+</monster>

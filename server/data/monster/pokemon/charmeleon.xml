@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#5 Charmeleon); aparência: Dragonling -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#5 Charmeleon); aparência: sprite do PKMD -->
 <monster name="Charmeleon" nameDescription="a Charmeleon" race="blood" experience="284" speed="180">
 	<health now="660" max="660" />
-	<look type="505" corpse="18438" />
+	<look type="1067" corpse="18438" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,9 +19,21 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-52" />
-		<attack name="fire" interval="2000" chance="15" range="6" target="1" min="-36" max="-72">
-			<attribute key="shootEffect" value="fire" />
-			<attribute key="areaEffect" value="firearea" />
+		<!-- Flamethrower (fire, beam) -->
+		<attack name="fire" interval="2000" chance="14" min="-49" max="-74" length="5" spread="0">
+			<attribute key="areaEffect" value="fireattack" />
+		</attack>
+		<!-- Slash (normal, single) -->
+		<attack name="physical" interval="2000" chance="23" min="-38" max="-58" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Fire Fang (fire, single) -->
+		<attack name="fire" interval="2000" chance="25" min="-36" max="-54" range="1" target="1">
+			<attribute key="areaEffect" value="fireattack" />
+		</attack>
+		<!-- Dragon Breath (dragon, wave) -->
+		<attack name="energy" interval="2000" chance="21" min="-33" max="-50" length="4" spread="2">
+			<attribute key="areaEffect" value="explosionarea" />
 		</attack>
 	</attacks>
 	<defenses armor="10" defense="10" />

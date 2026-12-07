@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#188 Skiploom); aparência: sprite do PKMD -->
+<monster name="Skiploom" nameDescription="a Skiploom" race="blood" experience="238" speed="180">
+	<health now="573" max="573" />
+	<look type="2999" corpse="6062" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-40" />
+		<!-- Tackle (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-14" max="-22" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Fairy Wind (fairy, wave) -->
+		<attack name="holy" interval="2000" chance="30" min="-14" max="-22" length="4" spread="2">
+			<attribute key="areaEffect" value="holyarea" />
+		</attack>
+		<!-- Absorb (grass, burst) -->
+		<attack name="earth" interval="2000" chance="30" min="-10" max="-16" range="5" radius="1" target="1">
+			<attribute key="shootEffect" value="smallearth" />
+			<attribute key="areaEffect" value="plantattack" />
+		</attack>
+		<!-- Bullet Seed (grass, single) -->
+		<attack name="earth" interval="2000" chance="30" min="-10" max="-16" range="1" target="1">
+			<attribute key="areaEffect" value="smallplants" />
+		</attack>
+	</attacks>
+	<defenses armor="8" defense="8" />
+</monster>

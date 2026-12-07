@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#1006 Iron Valiant); aparência: sprite do PKMD -->
+<monster name="Iron Valiant" nameDescription="an Iron Valiant" race="blood" experience="590" speed="216">
+	<health now="930" max="930" />
+	<look type="1546" corpse="7637" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-94" />
+		<!-- Future Sight (psychic, single) -->
+		<attack name="holy" interval="2000" chance="14" min="-98" max="-148" range="5" target="1">
+			<attribute key="shootEffect" value="smallholy" />
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Moonblast (fairy, burst) -->
+		<attack name="holy" interval="2000" chance="13" min="-78" max="-117" range="5" radius="1" target="1">
+			<attribute key="shootEffect" value="smallholy" />
+			<attribute key="areaEffect" value="holyarea" />
+		</attack>
+		<!-- Leaf Blade (grass, single) -->
+		<attack name="earth" interval="2000" chance="19" min="-73" max="-110" range="1" target="1">
+			<attribute key="areaEffect" value="smallplants" />
+		</attack>
+		<!-- Dazzling Gleam (fairy, wave) -->
+		<attack name="holy" interval="2000" chance="16" min="-65" max="-98" length="4" spread="2">
+			<attribute key="areaEffect" value="holyarea" />
+		</attack>
+	</attacks>
+	<defenses armor="15" defense="15" />
+</monster>

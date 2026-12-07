@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#114 Shiny Tangela); aparência: sprite do PKMD -->
+<monster name="Shiny Tangela" nameDescription="a Shiny Tangela" race="blood" experience="174" speed="160">
+	<health now="717" max="717" />
+	<look type="2888" corpse="6047" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-49" />
+		<!-- Giga Drain (grass, single) -->
+		<attack name="earth" interval="2000" chance="21" min="-49" max="-74" range="4" target="1">
+			<attribute key="shootEffect" value="smallearth" />
+			<attribute key="areaEffect" value="smallplants" />
+		</attack>
+		<!-- Knock Off (dark, single) -->
+		<attack name="death" interval="2000" chance="25" min="-42" max="-64" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+		<!-- Ancient Power (rock, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-39" max="-59" range="4" target="1">
+			<attribute key="shootEffect" value="largerock" />
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+		<!-- Vine Whip (grass, single) -->
+		<attack name="earth" interval="2000" chance="30" min="-30" max="-45" range="1" target="1">
+			<attribute key="areaEffect" value="smallplants" />
+		</attack>
+	</attacks>
+	<defenses armor="19" defense="19" />
+</monster>

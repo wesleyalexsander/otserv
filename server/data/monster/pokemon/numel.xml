@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#322 Numel); aparência: sprite do PKMD -->
+<monster name="Numel" nameDescription="a Numel" race="blood" experience="122" speed="135">
+	<health now="546" max="546" />
+	<look type="2130" corpse="7621" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-45" />
+		<!-- Bulldoze (ground, circle) -->
+		<attack name="earth" interval="2000" chance="21" min="-26" max="-39" radius="2" target="0">
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+		<!-- Incinerate (fire, wave) -->
+		<attack name="fire" interval="2000" chance="21" min="-26" max="-39" length="4" spread="2">
+			<attribute key="areaEffect" value="firearea" />
+		</attack>
+		<!-- Tackle (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-17" max="-26" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Ember (fire, single) -->
+		<attack name="fire" interval="2000" chance="30" min="-17" max="-26" range="4" target="1">
+			<attribute key="shootEffect" value="fire" />
+			<attribute key="areaEffect" value="fireattack" />
+		</attack>
+	</attacks>
+	<defenses armor="7" defense="7" />
+</monster>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#715 Mega Wyveon); aparência: sprite do PKMD -->
+<monster name="Mega Wyveon" nameDescription="a Mega Wyveon" race="blood" experience="374" speed="223">
+	<health now="897" max="897" />
+	<look type="2025" corpse="6076" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-62" />
+		<!-- Dragon Pulse (dragon, beam) -->
+		<attack name="energy" interval="2000" chance="15" min="-58" max="-88" length="5" spread="0">
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Air Slash (flying, single) -->
+		<attack name="physical" interval="2000" chance="21" min="-51" max="-77" range="4" target="1">
+			<attribute key="shootEffect" value="whirlwindsword" />
+			<attribute key="areaEffect" value="smallclouds" />
+		</attack>
+		<!-- Wing Attack (flying, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-41" max="-62" range="1" target="1">
+			<attribute key="areaEffect" value="smallclouds" />
+		</attack>
+		<!-- Bite (dark, single) -->
+		<attack name="death" interval="2000" chance="27" min="-41" max="-62" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+	</attacks>
+	<defenses armor="13" defense="13" />
+</monster>

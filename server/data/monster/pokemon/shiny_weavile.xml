@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#461 Shiny Weavile); aparência: sprite do PKMD -->
+<monster name="Shiny Weavile" nameDescription="a Shiny Weavile" race="blood" experience="358" speed="225">
+	<health now="822" max="822" />
+	<look type="2955" corpse="11250" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-86" />
+		<!-- Slash (normal, single) -->
+		<attack name="physical" interval="2000" chance="23" min="-30" max="-46" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Assurance (dark, single) -->
+		<attack name="death" interval="2000" chance="27" min="-26" max="-40" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+		<!-- Fling (dark, single) -->
+		<attack name="death" interval="2000" chance="27" min="-26" max="-40" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+		<!-- Icy Wind (ice, wave) -->
+		<attack name="ice" interval="2000" chance="23" min="-24" max="-37" length="4" spread="2">
+			<attribute key="areaEffect" value="icetornado" />
+		</attack>
+	</attacks>
+	<defenses armor="11" defense="11" />
+</monster>

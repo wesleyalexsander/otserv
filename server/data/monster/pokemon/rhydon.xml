@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#112 Rhydon); aparência: Ancient Scarab -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#112 Rhydon); aparência: sprite do PKMD -->
 <monster name="Rhydon" nameDescription="a Rhydon" race="blood" experience="340" speed="140">
 	<health now="897" max="897" />
-	<look type="79" corpse="6021" />
+	<look type="2238" corpse="6021" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,9 +19,21 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-89" />
-		<attack name="earth" interval="2000" chance="15" range="6" target="1" min="-28" max="-56">
-			<attribute key="shootEffect" value="smallearth" />
+		<!-- Hammer Arm (fighting, single) -->
+		<attack name="physical" interval="2000" chance="17" min="-42" max="-64" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+		<!-- Take Down (normal, single) -->
+		<attack name="physical" interval="2000" chance="19" min="-38" max="-58" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Drill Run (ground, single) -->
+		<attack name="earth" interval="2000" chance="21" min="-34" max="-52" range="1" target="1">
 			<attribute key="areaEffect" value="stones" />
+		</attack>
+		<!-- Horn Attack (normal, single) -->
+		<attack name="physical" interval="2000" chance="25" min="-28" max="-42" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
 		</attack>
 	</attacks>
 	<defenses armor="20" defense="20" />

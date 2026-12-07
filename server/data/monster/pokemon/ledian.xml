@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#166 Ledian); aparência: sprite do PKMD -->
+<monster name="Ledian" nameDescription="a Ledian" race="blood" experience="274" speed="185">
+	<health now="633" max="633" />
+	<look type="1610" corpse="5989" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-37" />
+		<!-- Swift (normal, wave) -->
+		<attack name="physical" interval="2000" chance="21" min="-26" max="-39" length="4" spread="2">
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+		<!-- Silver Wind (bug, wave) -->
+		<attack name="earth" interval="2000" chance="21" min="-26" max="-39" length="4" spread="2">
+			<attribute key="areaEffect" value="carniphila" />
+		</attack>
+		<!-- Tackle (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-17" max="-26" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Mach Punch (fighting, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-17" max="-26" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+	</attacks>
+	<defenses armor="8" defense="8" />
+</monster>

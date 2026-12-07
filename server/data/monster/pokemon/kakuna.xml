@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#14 Kakuna); aparência: Larva -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#14 Kakuna); aparência: sprite do PKMD -->
 <monster name="Kakuna" nameDescription="a Kakuna" race="blood" experience="144" speed="135">
 	<health now="381" max="381" />
-	<look type="82" corpse="6023" />
+	<look type="1562" corpse="6023" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />

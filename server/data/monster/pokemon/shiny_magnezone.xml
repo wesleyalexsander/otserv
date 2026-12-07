@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#462 Shiny Magnezone); aparência: sprite do PKMD -->
+<monster name="Shiny Magnezone" nameDescription="a Shiny Magnezone" race="blood" experience="482" speed="160">
+	<health now="852" max="852" />
+	<look type="2620" corpse="8966" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-62" />
+		<!-- Tri Attack (normal, single) -->
+		<attack name="physical" interval="2000" chance="21" min="-67" max="-101" range="5" target="1">
+			<attribute key="shootEffect" value="largerock" />
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Flash Cannon (steel, beam) -->
+		<attack name="physical" interval="2000" chance="16" min="-67" max="-101" length="5" spread="0">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+		<!-- Discharge (electric, circle) -->
+		<attack name="energy" interval="2000" chance="16" min="-67" max="-101" radius="2" target="0">
+			<attribute key="areaEffect" value="energyarea" />
+		</attack>
+		<!-- Spark (electric, single) -->
+		<attack name="energy" interval="2000" chance="25" min="-54" max="-82" range="1" target="1">
+			<attribute key="areaEffect" value="energy" />
+		</attack>
+	</attacks>
+	<defenses armor="19" defense="19" />
+</monster>

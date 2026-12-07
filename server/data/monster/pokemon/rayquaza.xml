@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#384 Rayquaza); aparência: Ghastly Dragon -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#384 Rayquaza); aparência: sprite do PKMD -->
 <monster name="Rayquaza" nameDescription="a Rayquaza" race="blood" experience="612" speed="195">
 	<health now="2262" max="2262" />
-	<look type="351" corpse="11362" />
+	<look type="2228" corpse="11362" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,9 +19,21 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-109" />
-		<attack name="fire" interval="2000" chance="15" range="6" target="1" min="-65" max="-131">
-			<attribute key="shootEffect" value="fire" />
-			<attribute key="areaEffect" value="firearea" />
+		<!-- Dragon Ascent (flying, single) -->
+		<attack name="physical" interval="2000" chance="14" min="-120" max="-181" range="1" target="1">
+			<attribute key="areaEffect" value="smallclouds" />
+		</attack>
+		<!-- Hyper Voice (normal, wave) -->
+		<attack name="physical" interval="2000" chance="14" min="-90" max="-135" length="4" spread="2">
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+		<!-- Dragon Pulse (dragon, beam) -->
+		<attack name="energy" interval="2000" chance="15" min="-85" max="-128" length="5" spread="0">
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Crunch (dark, single) -->
+		<attack name="death" interval="2000" chance="21" min="-80" max="-121" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
 		</attack>
 	</attacks>
 	<defenses armor="15" defense="15" />

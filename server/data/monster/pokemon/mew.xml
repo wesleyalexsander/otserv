@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#151 Mew); aparência: Wisp -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#151 Mew); aparência: sprite do PKMD -->
 <monster name="Mew" nameDescription="a Mew" race="blood" experience="540" speed="200">
 	<health now="2040" max="2040" />
-	<look type="294" corpse="6324" />
+	<look type="2036" corpse="6324" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,9 +19,14 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-80" />
-		<attack name="holy" interval="2000" chance="15" range="6" target="1" min="-48" max="-96">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="holydamage" />
+		<!-- Ancient Power (rock, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-44" max="-66" range="4" target="1">
+			<attribute key="shootEffect" value="largerock" />
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+		<!-- Pound (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-29" max="-44" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
 		</attack>
 	</attacks>
 	<defenses armor="17" defense="17" />

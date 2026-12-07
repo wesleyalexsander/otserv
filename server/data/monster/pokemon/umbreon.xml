@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#197 Umbreon); aparência: sprite do PKMD -->
+<monster name="Umbreon" nameDescription="an Umbreon" race="blood" experience="368" speed="165">
+	<health now="915" max="915" />
+	<look type="3090" corpse="11250" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-59" />
+		<!-- Double-Edge (normal, single) -->
+		<attack name="physical" interval="2000" chance="14" min="-62" max="-94" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Take Down (normal, single) -->
+		<attack name="physical" interval="2000" chance="19" min="-46" max="-70" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Dark Pulse (dark, beam) -->
+		<attack name="death" interval="2000" chance="16" min="-42" max="-63" length="5" spread="0">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+		<!-- Bite (dark, single) -->
+		<attack name="death" interval="2000" chance="27" min="-31" max="-47" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+	</attacks>
+	<defenses armor="18" defense="18" />
+</monster>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#248 Tyranitar); aparência: sprite do PKMD -->
+<monster name="Tyranitar" nameDescription="a Tyranitar" race="blood" experience="540" speed="161">
+	<health now="1020" max="1020" />
+	<look type="3079" corpse="5999" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-97" />
+		<!-- Hyper Beam (normal, beam) -->
+		<attack name="physical" interval="2000" chance="8" min="-106" max="-160" length="6" spread="0">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Giga Impact (normal, single) -->
+		<attack name="physical" interval="2000" chance="11" min="-106" max="-160" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Thrash (normal, single) -->
+		<attack name="physical" interval="2000" chance="14" min="-85" max="-128" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Earthquake (ground, circle) -->
+		<attack name="earth" interval="2000" chance="12" min="-71" max="-107" radius="3" target="0">
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+	</attacks>
+	<defenses armor="18" defense="18" />
+</monster>

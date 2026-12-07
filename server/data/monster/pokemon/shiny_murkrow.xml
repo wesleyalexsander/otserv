@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#198 Shiny Murkrow); aparência: sprite do PKMD -->
+<monster name="Shiny Murkrow" nameDescription="a Shiny Murkrow" race="blood" experience="162" speed="191">
+	<health now="666" max="666" />
+	<look type="2706" corpse="7637" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-63" />
+		<!-- Wing Attack (flying, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-34" max="-52" range="1" target="1">
+			<attribute key="areaEffect" value="smallclouds" />
+		</attack>
+		<!-- Night Shade (ghost, single) -->
+		<attack name="death" interval="2000" chance="27" min="-34" max="-52" range="4" target="1">
+			<attribute key="shootEffect" value="death" />
+			<attribute key="areaEffect" value="mortarea" />
+		</attack>
+		<!-- Assurance (dark, single) -->
+		<attack name="death" interval="2000" chance="27" min="-34" max="-52" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+		<!-- Gust (flying, wave) -->
+		<attack name="physical" interval="2000" chance="30" min="-22" max="-34" length="4" spread="2">
+			<attribute key="areaEffect" value="bigclouds" />
+		</attack>
+	</attacks>
+	<defenses armor="7" defense="7" />
+</monster>

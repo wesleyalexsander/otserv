@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#579 Reuniclus); aparência: sprite do PKMD -->
+<monster name="Reuniclus" nameDescription="a Reuniclus" race="blood" experience="442" speed="130">
+	<health now="918" max="918" />
+	<look type="2235" corpse="6044" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-57" />
+		<!-- Hammer Arm (fighting, single) -->
+		<attack name="physical" interval="2000" chance="17" min="-80" max="-120" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+		<!-- Psychic (psychic, single) -->
+		<attack name="holy" interval="2000" chance="19" min="-71" max="-107" range="5" target="1">
+			<attribute key="shootEffect" value="smallholy" />
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Psyshock (psychic, beam) -->
+		<attack name="holy" interval="2000" chance="16" min="-64" max="-96" length="5" spread="0">
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Psybeam (psychic, beam) -->
+		<attack name="holy" interval="2000" chance="19" min="-52" max="-78" length="5" spread="0">
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+	</attacks>
+	<defenses armor="12" defense="12" />
+</monster>

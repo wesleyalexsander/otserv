@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#132 Ditto); aparência: Slime -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#132 Ditto); aparência: sprite do PKMD -->
 <monster name="Ditto" nameDescription="a Ditto" race="blood" experience="202" speed="148">
 	<health now="490" max="490" />
-	<look type="19" corpse="1496" />
+	<look type="1178" corpse="1496" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />

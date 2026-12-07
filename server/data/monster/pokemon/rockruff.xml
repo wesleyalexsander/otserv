@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#744 Rockruff); aparência: sprite do PKMD -->
+<monster name="Rockruff" nameDescription="a Rockruff" race="blood" experience="112" speed="160">
+	<health now="471" max="471" />
+	<look type="2249" corpse="8933" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-46" />
+		<!-- Tackle (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-10" max="-16" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+	</attacks>
+	<defenses armor="7" defense="7" />
+</monster>

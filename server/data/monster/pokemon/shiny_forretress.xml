@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#205 Shiny Forretress); aparência: sprite do PKMD -->
+<monster name="Shiny Forretress" nameDescription="a Shiny Forretress" race="blood" experience="326" speed="140">
+	<health now="783" max="783" />
+	<look type="2451" corpse="5989" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-68" />
+		<!-- Self-Destruct (normal, circle) -->
+		<attack name="physical" interval="2000" chance="8" min="-85" max="-128" radius="3" target="0">
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+		<!-- Zap Cannon (electric, beam) -->
+		<attack name="energy" interval="2000" chance="10" min="-58" max="-88" length="6" spread="0">
+			<attribute key="areaEffect" value="energy" />
+		</attack>
+		<!-- Take Down (normal, single) -->
+		<attack name="physical" interval="2000" chance="19" min="-44" max="-66" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Bug Bite (bug, single) -->
+		<attack name="earth" interval="2000" chance="27" min="-29" max="-44" range="1" target="1">
+			<attribute key="areaEffect" value="greenspark" />
+		</attack>
+	</attacks>
+	<defenses armor="23" defense="23" />
+</monster>

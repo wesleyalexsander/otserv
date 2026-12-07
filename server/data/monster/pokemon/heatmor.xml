@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#631 Heatmor); aparência: sprite do PKMD -->
+<monster name="Heatmor" nameDescription="a Heatmor" race="blood" experience="338" speed="165">
+	<health now="836" max="836" />
+	<look type="1501" corpse="13859" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-73" />
+		<!-- Fire Lash (fire, single) -->
+		<attack name="fire" interval="2000" chance="21" min="-56" max="-85" range="1" target="1">
+			<attribute key="areaEffect" value="fireattack" />
+		</attack>
+		<!-- Slash (normal, single) -->
+		<attack name="physical" interval="2000" chance="23" min="-49" max="-74" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Bug Bite (bug, single) -->
+		<attack name="earth" interval="2000" chance="27" min="-42" max="-63" range="1" target="1">
+			<attribute key="areaEffect" value="greenspark" />
+		</attack>
+		<!-- Spit Up (normal, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-42" max="-63" range="4" target="1">
+			<attribute key="shootEffect" value="largerock" />
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+	</attacks>
+	<defenses armor="11" defense="11" />
+</monster>

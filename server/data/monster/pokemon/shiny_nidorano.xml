@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#32 Shiny Nidorano); aparência: sprite do PKMD -->
+<monster name="Shiny Nidorano" nameDescription="a Shiny Nidorano" race="blood" experience="110" speed="150">
+	<health now="466" max="466" />
+	<look type="2713" corpse="1496" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-42" />
+		<!-- Peck (flying, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-10" max="-16" range="1" target="1">
+			<attribute key="areaEffect" value="smallclouds" />
+		</attack>
+		<!-- Poison Sting (poison, single) -->
+		<attack name="earth" interval="2000" chance="30" min="-9" max="-14" range="1" target="1">
+			<attribute key="areaEffect" value="greenspark" />
+		</attack>
+	</attacks>
+	<defenses armor="7" defense="7" />
+</monster>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#65 Shiny Monster Alakazam); aparência: sprite do PKMD -->
+<monster name="Shiny Monster Alakazam" nameDescription="a Shiny Monster Alakazam" race="blood" experience="450" speed="220">
+	<health now="765" max="765" />
+	<look type="2671" corpse="6044" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-50" />
+		<!-- Future Sight (psychic, single) -->
+		<attack name="holy" interval="2000" chance="14" min="-102" max="-153" range="5" target="1">
+			<attribute key="shootEffect" value="smallholy" />
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Psychic (psychic, single) -->
+		<attack name="holy" interval="2000" chance="19" min="-76" max="-114" range="5" target="1">
+			<attribute key="shootEffect" value="smallholy" />
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Psyshock (psychic, beam) -->
+		<attack name="holy" interval="2000" chance="16" min="-68" max="-102" length="5" spread="0">
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Psycho Cut (psychic, single) -->
+		<attack name="holy" interval="2000" chance="23" min="-59" max="-89" range="1" target="1">
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+	</attacks>
+	<defenses armor="8" defense="8" />
+</monster>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#979 Annihilape); aparência: sprite do PKMD -->
+<monster name="Annihilape" nameDescription="an Annihilape" race="blood" experience="536" speed="190">
+	<health now="972" max="972" />
+	<look type="949" corpse="20371" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-84" />
+		<!-- Thrash (normal, single) -->
+		<attack name="physical" interval="2000" chance="14" min="-57" max="-86" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Close Combat (fighting, single) -->
+		<attack name="physical" interval="2000" chance="14" min="-57" max="-86" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+		<!-- Cross Chop (fighting, single) -->
+		<attack name="physical" interval="2000" chance="17" min="-47" max="-71" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+		<!-- Counter (fighting, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-28" max="-43" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+	</attacks>
+	<defenses armor="13" defense="13" />
+</monster>

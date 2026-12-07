@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#133 Mega Eevee); aparência: sprite do PKMD -->
+<monster name="Mega Eevee" nameDescription="a Mega Eevee" race="blood" experience="130" speed="155">
+	<health now="555" max="555" />
+	<look type="1796" corpse="6017" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-44" />
+		<!-- Covet (normal, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-21" max="-32" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Swift (normal, wave) -->
+		<attack name="physical" interval="2000" chance="21" min="-21" max="-32" length="4" spread="2">
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+		<!-- Tackle (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-14" max="-21" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Quick Attack (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-14" max="-21" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+	</attacks>
+	<defenses armor="8" defense="8" />
+</monster>

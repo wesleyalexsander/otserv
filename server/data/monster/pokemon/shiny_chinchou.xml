@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#170 Shiny Chinchou); aparência: sprite do PKMD -->
+<monster name="Shiny Chinchou" nameDescription="a Shiny Chinchou" race="blood" experience="132" speed="167">
+	<health now="621" max="621" />
+	<look type="2348" corpse="6077" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-36" />
+		<!-- Bubble Beam (water, beam) -->
+		<attack name="drown" interval="2000" chance="19" min="-26" max="-40" length="5" spread="0">
+			<attribute key="areaEffect" value="watersplash" />
+		</attack>
+		<!-- Spark (electric, single) -->
+		<attack name="energy" interval="2000" chance="25" min="-26" max="-40" range="1" target="1">
+			<attribute key="areaEffect" value="energy" />
+		</attack>
+		<!-- Electro Ball (electric, burst) -->
+		<attack name="energy" interval="2000" chance="21" min="-24" max="-37" range="5" radius="1" target="1">
+			<attribute key="shootEffect" value="energy" />
+			<attribute key="areaEffect" value="energyarea" />
+		</attack>
+		<!-- Water Gun (water, beam) -->
+		<attack name="drown" interval="2000" chance="30" min="-16" max="-24" length="5" spread="0">
+			<attribute key="areaEffect" value="watersplash" />
+		</attack>
+	</attacks>
+	<defenses armor="6" defense="6" />
+</monster>

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#35 Clefairy); aparência: Silver Rabbit -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#35 Clefairy); aparência: sprite do PKMD -->
 <monster name="Clefairy" nameDescription="a Clefairy" race="blood" experience="226" speed="135">
 	<health now="598" max="598" />
-	<look type="262" corpse="7338" />
+	<look type="1104" corpse="7338" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,9 +19,23 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-39" />
-		<attack name="holy" interval="2000" chance="15" range="6" target="1" min="-27" max="-55">
+		<!-- Disarming Voice (fairy, wave) -->
+		<attack name="holy" interval="2000" chance="30" min="-16" max="-25" length="4" spread="2">
+			<attribute key="areaEffect" value="holyarea" />
+		</attack>
+		<!-- Pound (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-16" max="-25" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Stored Power (psychic, single) -->
+		<attack name="holy" interval="2000" chance="30" min="-12" max="-19" range="4" target="1">
 			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="holydamage" />
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Sing (normal, single) -->
+		<attack name="physical" interval="2000" chance="10" min="-9" max="-14" range="4" target="1">
+			<attribute key="shootEffect" value="largerock" />
+			<attribute key="areaEffect" value="blackspark" />
 		</attack>
 	</attacks>
 	<defenses armor="8" defense="8" />

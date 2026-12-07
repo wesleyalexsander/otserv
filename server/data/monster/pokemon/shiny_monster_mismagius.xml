@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#429 Shiny Monster Mismagius); aparência: sprite do PKMD -->
+<monster name="Shiny Monster Mismagius" nameDescription="a Shiny Monster Mismagius" race="blood" experience="346" speed="205">
+	<health now="774" max="774" />
+	<look type="2684" corpse="6019" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-55" />
+		<!-- Phantom Force (ghost, single) -->
+		<attack name="death" interval="2000" chance="19" min="-64" max="-96" range="1" target="1">
+			<attribute key="areaEffect" value="mortarea" />
+		</attack>
+		<!-- Power Gem (rock, single) -->
+		<attack name="physical" interval="2000" chance="21" min="-57" max="-86" range="5" target="1">
+			<attribute key="shootEffect" value="largerock" />
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+		<!-- Mystical Fire (fire, single) -->
+		<attack name="fire" interval="2000" chance="21" min="-53" max="-80" range="4" target="1">
+			<attribute key="shootEffect" value="fire" />
+			<attribute key="areaEffect" value="fireattack" />
+		</attack>
+		<!-- Magical Leaf (grass, single) -->
+		<attack name="earth" interval="2000" chance="27" min="-42" max="-64" range="4" target="1">
+			<attribute key="shootEffect" value="smallearth" />
+			<attribute key="areaEffect" value="smallplants" />
+		</attack>
+	</attacks>
+	<defenses armor="10" defense="10" />
+</monster>

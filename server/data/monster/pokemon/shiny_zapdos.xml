@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#145 Shiny Zapdos); aparência: sprite do PKMD -->
+<monster name="Shiny Zapdos" nameDescription="a Shiny Zapdos" race="blood" experience="522" speed="200">
+	<health now="1932" max="1932" />
+	<look type="2979" corpse="8966" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-74" />
+		<!-- Thunder (electric, single) -->
+		<attack name="energy" interval="2000" chance="15" min="-92" max="-139" range="5" target="1">
+			<attribute key="shootEffect" value="energy" />
+			<attribute key="areaEffect" value="energy" />
+		</attack>
+		<!-- Drill Peck (flying, single) -->
+		<attack name="physical" interval="2000" chance="21" min="-67" max="-101" range="1" target="1">
+			<attribute key="areaEffect" value="smallclouds" />
+		</attack>
+		<!-- Discharge (electric, circle) -->
+		<attack name="energy" interval="2000" chance="16" min="-67" max="-101" radius="2" target="0">
+			<attribute key="areaEffect" value="energyarea" />
+		</attack>
+		<!-- Pluck (flying, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-50" max="-76" range="1" target="1">
+			<attribute key="areaEffect" value="smallclouds" />
+		</attack>
+	</attacks>
+	<defenses armor="14" defense="14" />
+</monster>

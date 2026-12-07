@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#430 Shiny Honchkrow); aparência: sprite do PKMD -->
+<monster name="Shiny Honchkrow" nameDescription="a Shiny Honchkrow" race="blood" experience="354" speed="171">
+	<health now="906" max="906" />
+	<look type="2522" corpse="11250" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-88" />
+		<!-- Foul Play (dark, single) -->
+		<attack name="death" interval="2000" chance="18" min="-67" max="-101" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+		<!-- Night Slash (dark, single) -->
+		<attack name="death" interval="2000" chance="23" min="-49" max="-74" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+		<!-- Sucker Punch (dark, single) -->
+		<attack name="death" interval="2000" chance="23" min="-49" max="-74" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+		<!-- Wing Attack (flying, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-42" max="-64" range="1" target="1">
+			<attribute key="areaEffect" value="smallclouds" />
+		</attack>
+	</attacks>
+	<defenses armor="9" defense="9" />
+</monster>

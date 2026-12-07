@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#144 Shiny Articuno); aparência: sprite do PKMD -->
+<monster name="Shiny Articuno" nameDescription="a Shiny Articuno" race="blood" experience="522" speed="185">
+	<health now="1932" max="1932" />
+	<look type="963" corpse="7091" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-72" />
+		<!-- Hurricane (flying, wave) -->
+		<attack name="physical" interval="2000" chance="12" min="-77" max="-116" length="5" spread="3">
+			<attribute key="areaEffect" value="bigclouds" />
+		</attack>
+		<!-- Ice Beam (ice, beam) -->
+		<attack name="ice" interval="2000" chance="14" min="-63" max="-95" length="5" spread="0">
+			<attribute key="areaEffect" value="iceattack" />
+		</attack>
+		<!-- Freeze-Dry (ice, single) -->
+		<attack name="ice" interval="2000" chance="23" min="-49" max="-74" range="4" target="1">
+			<attribute key="shootEffect" value="smallice" />
+			<attribute key="areaEffect" value="iceattack" />
+		</attack>
+		<!-- Ancient Power (rock, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-42" max="-63" range="4" target="1">
+			<attribute key="shootEffect" value="largerock" />
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+	</attacks>
+	<defenses armor="17" defense="17" />
+</monster>

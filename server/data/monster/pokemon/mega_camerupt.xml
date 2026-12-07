@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#323 Mega Camerupt); aparência: sprite do PKMD -->
+<monster name="Mega Camerupt" nameDescription="a Mega Camerupt" race="blood" experience="392" speed="120">
+	<health now="882" max="882" />
+	<look type="1758" corpse="5973" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-88" />
+		<!-- Eruption (fire, circle) -->
+		<attack name="fire" interval="2000" chance="8" min="-138" max="-208" radius="3" target="0">
+			<attribute key="areaEffect" value="firearea" />
+		</attack>
+		<!-- Fissure (ground, single) -->
+		<attack name="earth" interval="2000" chance="11" min="-138" max="-208" range="1" target="1">
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+		<!-- Earthquake (ground, circle) -->
+		<attack name="earth" interval="2000" chance="12" min="-92" max="-139" radius="3" target="0">
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+		<!-- Earth Power (ground, single) -->
+		<attack name="earth" interval="2000" chance="19" min="-83" max="-125" range="5" target="1">
+			<attribute key="shootEffect" value="smallstone" />
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+	</attacks>
+	<defenses armor="17" defense="17" />
+</monster>

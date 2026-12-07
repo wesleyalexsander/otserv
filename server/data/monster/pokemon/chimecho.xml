@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#358 Chimecho); aparência: sprite do PKMD -->
+<monster name="Chimecho" nameDescription="a Chimecho" race="blood" experience="318" speed="165">
+	<health now="771" max="771" />
+	<look type="1070" corpse="6324" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-48" />
+		<!-- Take Down (normal, single) -->
+		<attack name="physical" interval="2000" chance="19" min="-58" max="-87" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Uproar (normal, wave) -->
+		<attack name="physical" interval="2000" chance="14" min="-58" max="-87" length="4" spread="2">
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+		<!-- Extrasensory (psychic, single) -->
+		<attack name="holy" interval="2000" chance="21" min="-51" max="-77" range="5" target="1">
+			<attribute key="shootEffect" value="smallholy" />
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Confusion (psychic, single) -->
+		<attack name="holy" interval="2000" chance="30" min="-32" max="-48" range="4" target="1">
+			<attribute key="shootEffect" value="smallholy" />
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+	</attacks>
+	<defenses armor="13" defense="13" />
+</monster>

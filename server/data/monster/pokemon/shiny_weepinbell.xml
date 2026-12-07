@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#70 Shiny Weepinbell); aparência: sprite do PKMD -->
+<monster name="Shiny Weepinbell" nameDescription="a Shiny Weepinbell" race="blood" experience="274" speed="155">
+	<health now="663" max="663" />
+	<look type="2957" corpse="6047" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-64" />
+		<!-- Vine Whip (grass, single) -->
+		<attack name="earth" interval="2000" chance="30" min="-25" max="-38" range="1" target="1">
+			<attribute key="areaEffect" value="smallplants" />
+		</attack>
+		<!-- Wrap (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-17" max="-26" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Sleep Powder (grass, single) -->
+		<attack name="earth" interval="2000" chance="10" min="-12" max="-18" range="4" target="1">
+			<attribute key="shootEffect" value="smallearth" />
+			<attribute key="areaEffect" value="smallplants" />
+		</attack>
+		<!-- Poison Powder (poison, single) -->
+		<attack name="earth" interval="2000" chance="10" min="-12" max="-18" range="4" target="1">
+			<attribute key="shootEffect" value="poison" />
+			<attribute key="areaEffect" value="greenspark" />
+		</attack>
+	</attacks>
+	<defenses armor="8" defense="8" />
+</monster>

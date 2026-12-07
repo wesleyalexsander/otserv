@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#383 Groudon); aparência: sprite do PKMD -->
+<monster name="Groudon" nameDescription="a Groudon" race="blood" experience="604" speed="190">
+	<health now="2208" max="2208" />
+	<look type="1481" corpse="6021" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-108" />
+		<!-- Fissure (ground, single) -->
+		<attack name="earth" interval="2000" chance="11" min="-114" max="-172" range="1" target="1">
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+		<!-- Precipice Blades (ground, wave) -->
+		<attack name="earth" interval="2000" chance="10" min="-92" max="-138" length="5" spread="3">
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+		<!-- Earthquake (ground, circle) -->
+		<attack name="earth" interval="2000" chance="12" min="-76" max="-115" radius="3" target="0">
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+		<!-- Hammer Arm (fighting, single) -->
+		<attack name="physical" interval="2000" chance="17" min="-76" max="-115" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+	</attacks>
+	<defenses armor="23" defense="23" />
+</monster>

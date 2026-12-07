@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#94 Mega Gengar); aparência: sprite do PKMD -->
+<monster name="Mega Gengar" nameDescription="a Mega Gengar" race="blood" experience="540" speed="230">
+	<health now="900" max="900" />
+	<look type="1828" corpse="6019" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-62" />
+		<!-- Dream Eater (psychic, single) -->
+		<attack name="holy" interval="2000" chance="17" min="-106" max="-159" range="5" target="1">
+			<attribute key="shootEffect" value="smallholy" />
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Shadow Ball (ghost, burst) -->
+		<attack name="death" interval="2000" chance="16" min="-84" max="-127" range="5" radius="1" target="1">
+			<attribute key="shootEffect" value="death" />
+			<attribute key="areaEffect" value="mortarea" />
+		</attack>
+		<!-- Dark Pulse (dark, beam) -->
+		<attack name="death" interval="2000" chance="16" min="-84" max="-127" length="5" spread="0">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+		<!-- Sucker Punch (dark, single) -->
+		<attack name="death" interval="2000" chance="23" min="-73" max="-110" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+	</attacks>
+	<defenses armor="13" defense="13" />
+</monster>

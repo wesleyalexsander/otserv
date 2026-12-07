@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#150 Mewtwo); aparência: Juggernaut -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#150 Mewtwo); aparência: sprite do PKMD -->
 <monster name="Mewtwo" nameDescription="a Mewtwo" race="blood" experience="612" speed="230">
 	<health now="2268" max="2268" />
-	<look type="244" corpse="6336" />
+	<look type="2038" corpse="6336" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,9 +19,23 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-89" />
-		<attack name="holy" interval="2000" chance="15" range="6" target="1" min="-66" max="-133">
+		<!-- Psychic (psychic, single) -->
+		<attack name="holy" interval="2000" chance="19" min="-91" max="-137" range="5" target="1">
 			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="holydamage" />
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Aura Sphere (fighting, burst) -->
+		<attack name="physical" interval="2000" chance="16" min="-81" max="-122" range="5" radius="1" target="1">
+			<attribute key="shootEffect" value="whirlwindsword" />
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+		<!-- Psycho Cut (psychic, single) -->
+		<attack name="holy" interval="2000" chance="23" min="-70" max="-106" range="1" target="1">
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Swift (normal, wave) -->
+		<attack name="physical" interval="2000" chance="21" min="-61" max="-92" length="4" spread="2">
+			<attribute key="areaEffect" value="groundshaker" />
 		</attack>
 	</attacks>
 	<defenses armor="15" defense="15" />

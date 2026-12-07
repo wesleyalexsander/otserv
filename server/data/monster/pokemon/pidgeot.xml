@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#18 Pidgeot); aparência: Seagull -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#18 Pidgeot); aparência: sprite do PKMD -->
 <monster name="Pidgeot" nameDescription="a Pidgeot" race="blood" experience="432" speed="201">
 	<health now="824" max="824" />
-	<look type="223" corpse="6076" />
+	<look type="2173" corpse="6076" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,6 +19,22 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-64" />
+		<!-- Hurricane (flying, wave) -->
+		<attack name="physical" interval="2000" chance="12" min="-59" max="-89" length="5" spread="3">
+			<attribute key="areaEffect" value="bigclouds" />
+		</attack>
+		<!-- Gust (flying, wave) -->
+		<attack name="physical" interval="2000" chance="30" min="-22" max="-33" length="4" spread="2">
+			<attribute key="areaEffect" value="bigclouds" />
+		</attack>
+		<!-- Quick Attack (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-22" max="-33" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Tackle (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-22" max="-33" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
 	</attacks>
 	<defenses armor="12" defense="12" />
 </monster>

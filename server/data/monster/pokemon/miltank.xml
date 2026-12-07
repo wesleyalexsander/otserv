@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#241 Miltank); aparência: sprite do PKMD -->
+<monster name="Miltank" nameDescription="a Miltank" race="blood" experience="344" speed="200">
+	<health now="873" max="873" />
+	<look type="2046" corpse="5971" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-64" />
+		<!-- Play Rough (fairy, single) -->
+		<attack name="holy" interval="2000" chance="19" min="-36" max="-55" range="1" target="1">
+			<attribute key="areaEffect" value="holydamage" />
+		</attack>
+		<!-- Body Slam (normal, single) -->
+		<attack name="physical" interval="2000" chance="20" min="-34" max="-52" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Zen Headbutt (psychic, single) -->
+		<attack name="holy" interval="2000" chance="21" min="-32" max="-49" range="1" target="1">
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Headbutt (normal, single) -->
+		<attack name="physical" interval="2000" chance="23" min="-28" max="-42" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+	</attacks>
+	<defenses armor="18" defense="18" />
+</monster>

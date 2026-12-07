@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#120 Shiny Staryu); aparência: sprite do PKMD -->
+<monster name="Shiny Staryu" nameDescription="a Shiny Staryu" race="blood" experience="136" speed="185">
+	<health now="498" max="498" />
+	<look type="2871" corpse="6066" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-40" />
+		<!-- Swift (normal, wave) -->
+		<attack name="physical" interval="2000" chance="21" min="-28" max="-43" length="4" spread="2">
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+		<!-- Rapid Spin (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-23" max="-35" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Tackle (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-19" max="-29" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+	</attacks>
+	<defenses armor="9" defense="9" />
+</monster>

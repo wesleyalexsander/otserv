@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#45 Shiny Vileplume); aparência: sprite do PKMD -->
+<monster name="Shiny Vileplume" nameDescription="a Shiny Vileplume" race="blood" experience="442" speed="150">
+	<health now="813" max="813" />
+	<look type="2944" corpse="6047" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-64" />
+		<!-- Petal Dance (grass, single) -->
+		<attack name="earth" interval="2000" chance="14" min="-87" max="-131" range="5" target="1">
+			<attribute key="shootEffect" value="smallearth" />
+			<attribute key="areaEffect" value="smallplants" />
+		</attack>
+		<!-- Moonblast (fairy, burst) -->
+		<attack name="holy" interval="2000" chance="13" min="-69" max="-104" range="5" radius="1" target="1">
+			<attribute key="shootEffect" value="smallholy" />
+			<attribute key="areaEffect" value="holyarea" />
+		</attack>
+		<!-- Petal Blizzard (grass, circle) -->
+		<attack name="earth" interval="2000" chance="14" min="-65" max="-98" radius="2" target="0">
+			<attribute key="areaEffect" value="plantattack" />
+		</attack>
+		<!-- Giga Drain (grass, single) -->
+		<attack name="earth" interval="2000" chance="21" min="-54" max="-82" range="4" target="1">
+			<attribute key="shootEffect" value="smallearth" />
+			<attribute key="areaEffect" value="smallplants" />
+		</attack>
+	</attacks>
+	<defenses armor="14" defense="14" />
+</monster>

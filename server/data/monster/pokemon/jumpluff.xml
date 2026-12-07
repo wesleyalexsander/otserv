@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#189 Jumpluff); aparência: sprite do PKMD -->
+<monster name="Jumpluff" nameDescription="a Jumpluff" race="blood" experience="414" speed="210">
+	<health now="777" max="777" />
+	<look type="1557" corpse="6047" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-50" />
+		<!-- Acrobatics (flying, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-25" max="-38" range="1" target="1">
+			<attribute key="areaEffect" value="smallclouds" />
+		</attack>
+		<!-- Tackle (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-18" max="-28" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Fairy Wind (fairy, wave) -->
+		<attack name="holy" interval="2000" chance="30" min="-18" max="-28" length="4" spread="2">
+			<attribute key="areaEffect" value="holyarea" />
+		</attack>
+		<!-- Mega Drain (grass, single) -->
+		<attack name="earth" interval="2000" chance="30" min="-18" max="-28" range="4" target="1">
+			<attribute key="shootEffect" value="smallearth" />
+			<attribute key="areaEffect" value="smallplants" />
+		</attack>
+	</attacks>
+	<defenses armor="12" defense="12" />
+</monster>

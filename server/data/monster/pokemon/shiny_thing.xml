@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#132 Shiny Thing); aparência: sprite do PKMD -->
+<monster name="Shiny Thing" nameDescription="a Shiny Thing" race="blood" experience="202" speed="148">
+	<health now="490" max="490" />
+	<look type="2899" corpse="1496" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-38" />
+	</attacks>
+	<defenses armor="8" defense="8" />
+</monster>

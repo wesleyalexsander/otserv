@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#245 Suicune); aparência: sprite do PKMD -->
+<monster name="Suicune" nameDescription="a Suicune" race="blood" experience="522" speed="185">
+	<health now="1992" max="1992" />
+	<look type="3033" corpse="8307" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-66" />
+		<!-- Surf (water, circle) -->
+		<attack name="drown" interval="2000" chance="14" min="-61" max="-92" radius="2" target="0">
+			<attribute key="areaEffect" value="watersplash" />
+		</attack>
+		<!-- Crunch (dark, single) -->
+		<attack name="death" interval="2000" chance="21" min="-54" max="-82" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+		<!-- Extrasensory (psychic, single) -->
+		<attack name="holy" interval="2000" chance="21" min="-54" max="-82" range="5" target="1">
+			<attribute key="shootEffect" value="smallholy" />
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Ice Fang (ice, single) -->
+		<attack name="ice" interval="2000" chance="25" min="-44" max="-67" range="1" target="1">
+			<attribute key="areaEffect" value="iceattack" />
+		</attack>
+	</attacks>
+	<defenses armor="19" defense="19" />
+</monster>

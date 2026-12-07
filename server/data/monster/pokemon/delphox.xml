@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#655 Delphox); aparência: sprite do PKMD -->
+<monster name="Delphox" nameDescription="a Delphox" race="blood" experience="480" speed="204">
+	<health now="866" max="866" />
+	<look type="1157" corpse="13859" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-61" />
+		<!-- Future Sight (psychic, single) -->
+		<attack name="holy" interval="2000" chance="14" min="-92" max="-138" range="5" target="1">
+			<attribute key="shootEffect" value="smallholy" />
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Flamethrower (fire, beam) -->
+		<attack name="fire" interval="2000" chance="14" min="-68" max="-103" length="5" spread="0">
+			<attribute key="areaEffect" value="fireattack" />
+		</attack>
+		<!-- Shadow Ball (ghost, burst) -->
+		<attack name="death" interval="2000" chance="16" min="-61" max="-92" range="5" radius="1" target="1">
+			<attribute key="shootEffect" value="death" />
+			<attribute key="areaEffect" value="mortarea" />
+		</attack>
+		<!-- Psyshock (psychic, beam) -->
+		<attack name="holy" interval="2000" chance="16" min="-61" max="-92" length="5" spread="0">
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+	</attacks>
+	<defenses armor="12" defense="12" />
+</monster>

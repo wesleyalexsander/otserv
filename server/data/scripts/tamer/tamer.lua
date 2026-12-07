@@ -1,7 +1,7 @@
 -- Domador: eventos, itens, comandos e protocolo com o client (logica em data/scripts/lib/tamer.lua).
 --
 -- Comandos:
---   !m1 .. !m4          usa o golpe 1..4 da criatura que esta fora (no alvo atual)
+--   !m1 .. !m13         usa o golpe 1..13 da criatura que esta fora (no alvo atual)
 --   !stop               a criatura fica parada no lugar (continua atacando); de novo, volta a seguir
 --   !voltar             recolhe a criatura
 --   !apelido <nome>     apelido da criatura que esta fora (vazio remove)
@@ -9,7 +9,10 @@
 -- Protocolo (opcode TAMER.opcode, JSON):
 --   client -> servidor: {"action":"open"} | {"action":"release","data":{"uid":"..."}} | {"action":"recall"}
 --                       {"action":"move","data":{"slot":n}} | {"action":"rename","data":{"uid":"...","name":"..."}}
---   servidor -> client: party, status, cooldown
+--                       {"action":"addon","data":{"index":n}} (Set Addon da criatura que está fora; 0 = forma normal)
+--                       {"action":"balllooks","data":{"items":[{"cid":n,"slot":n,"id":n},...]}} (Pokémon das esferas
+--                       nas mochilas abertas: o client desenha o Pokémon parado no lugar da esfera)
+--   servidor -> client: party, status, cooldown, passivecd (passiva disparou e entrou em recarga), balllooks
 
 -- ---------------------------------------------------------------- eventos de criatura
 
@@ -174,11 +177,10 @@ lookCallback.onLook = function(player, thing, position, distance, description)
 		elseif data then
 			local stats = Tamer.calcStats(data)
 			local nature = Tamer.getNature(data)
-			local ability = TAMER_ABILITIES[Tamer.getAbilityId(data)]
 			local status = data.hp <= 0 and "desmaiada" or string.format("%d%% de vida", math.floor(data.hp * 100 + 0.5))
-			description = string.format("%s\n%s%s, nível %d (%s). Natureza %s, habilidade %s.\nPV %d | Atq %d | Def %d | AtE %d | DfE %d | Vel %d",
+			description = string.format("%s\n%s%s, nível %d (%s). Natureza %s, passivas %s.\nPV %d | Atq %d | Def %d | AtE %d | DfE %d | Vel %d",
 				description, data.shiny and "Brilhante! " or "", Tamer.speciesName(data.species), data.level, status, nature.name,
-				ability and ability.name or "-", stats.hp, stats.atk, stats.def, stats.spatk, stats.spdef, stats.speed)
+				Tamer.abilityNames(data), stats.hp, stats.atk, stats.def, stats.spatk, stats.spdef, stats.speed)
 		elseif TAMER.balls[thing:getId()] then
 			local ball = TAMER.balls[thing:getId()]
 			description = string.format("%s\n%s: use em uma criatura selvagem para capturar%s.", description, ball.name,
@@ -214,7 +216,7 @@ lookCallback:register(1)
 
 -- ---------------------------------------------------------------- comandos
 
-local moveTalk = TalkAction("!m1", "!m2", "!m3", "!m4")
+local moveTalk = TalkAction("!m1", "!m2", "!m3", "!m4", "!m5", "!m6", "!m7", "!m8", "!m9", "!m10", "!m11", "!m12", "!m13")
 
 function moveTalk.onSay(player, words, param)
 	Tamer.useMove(player, tonumber(words:sub(3)))
@@ -329,6 +331,25 @@ function opcodeEvent.onExtendedOpcode(player, opcode, buffer)
 		end
 		Tamer.setPendingTarget(player, { creature = number("creature"), x = number("x"), y = number("y"), z = number("z"),
 			stack = number("stack"), clientId = number("clientId") })
+	elseif action == "balllooks" then
+		local items = {}
+		local list = buffer:match('"items"%s*:%s*%[(.*)%]')
+		for object in (list or ""):gmatch("%b{}") do
+			local cid = tonumber(object:match('"cid"%s*:%s*(%d+)'))
+			local slot = tonumber(object:match('"slot"%s*:%s*(%d+)'))
+			local id = tonumber(object:match('"id"%s*:%s*(%d+)'))
+			if cid and slot and id and #items < 64 then
+				items[#items + 1] = { cid = cid, slot = slot, id = id }
+			end
+		end
+		if #items > 0 then
+			Tamer.sendBallLooks(player, items)
+		end
+	elseif action == "addon" then
+		local index = tonumber(buffer:match('"index"%s*:%s*(%d+)'))
+		if index then
+			Tamer.setAddon(player, index)
+		end
 	elseif action == "rename" and uid then
 		Tamer.rename(player, uid, buffer:match('"name"%s*:%s*"([^"]*)"') or "")
 	end

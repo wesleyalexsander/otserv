@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#26 Dracula Raichu); aparência: sprite do PKMD -->
+<monster name="Dracula Raichu" nameDescription="a Dracula Raichu" race="blood" experience="436" speed="210">
+	<health now="762" max="762" />
+	<look type="1183" corpse="8966" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-69" />
+		<!-- Thunder (electric, single) -->
+		<attack name="energy" interval="2000" chance="15" min="-70" max="-105" range="5" target="1">
+			<attribute key="shootEffect" value="energy" />
+			<attribute key="areaEffect" value="energy" />
+		</attack>
+		<!-- Iron Tail (steel, single) -->
+		<attack name="physical" interval="2000" chance="17" min="-63" max="-95" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+		<!-- Thunderbolt (electric, beam) -->
+		<attack name="energy" interval="2000" chance="14" min="-56" max="-85" length="5" spread="0">
+			<attribute key="areaEffect" value="energy" />
+		</attack>
+		<!-- Discharge (electric, circle) -->
+		<attack name="energy" interval="2000" chance="16" min="-50" max="-76" radius="2" target="0">
+			<attribute key="areaEffect" value="energyarea" />
+		</attack>
+	</attacks>
+	<defenses armor="9" defense="9" />
+</monster>

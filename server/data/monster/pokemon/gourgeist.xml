@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#711 Gourgeist); aparência: sprite do PKMD -->
+<monster name="Gourgeist" nameDescription="a Gourgeist" race="blood" experience="346" speed="184">
+	<health now="788" max="788" />
+	<look type="1464" corpse="6019" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-70" />
+		<!-- Explosion (normal, circle) -->
+		<attack name="physical" interval="2000" chance="8" min="-85" max="-128" radius="3" target="0">
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+		<!-- Moonblast (fairy, burst) -->
+		<attack name="holy" interval="2000" chance="13" min="-46" max="-70" range="5" radius="1" target="1">
+			<attribute key="shootEffect" value="smallholy" />
+			<attribute key="areaEffect" value="holyarea" />
+		</attack>
+		<!-- Seed Bomb (grass, single) -->
+		<attack name="earth" interval="2000" chance="21" min="-39" max="-59" range="1" target="1">
+			<attribute key="areaEffect" value="smallplants" />
+		</attack>
+		<!-- Shadow Ball (ghost, burst) -->
+		<attack name="death" interval="2000" chance="16" min="-39" max="-59" range="5" radius="1" target="1">
+			<attribute key="shootEffect" value="death" />
+			<attribute key="areaEffect" value="mortarea" />
+		</attack>
+	</attacks>
+	<defenses armor="20" defense="20" />
+</monster>

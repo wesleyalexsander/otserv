@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#210 Shiny Granbull); aparência: sprite do PKMD -->
+<monster name="Shiny Granbull" nameDescription="a Shiny Granbull" race="blood" experience="316" speed="145">
+	<health now="810" max="810" />
+	<look type="2496" corpse="7637" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-82" />
+		<!-- Outrage (dragon, single) -->
+		<attack name="energy" interval="2000" chance="14" min="-58" max="-87" range="1" target="1">
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Headbutt (normal, single) -->
+		<attack name="physical" interval="2000" chance="23" min="-33" max="-50" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Fire Fang (fire, single) -->
+		<attack name="fire" interval="2000" chance="25" min="-31" max="-47" range="1" target="1">
+			<attribute key="areaEffect" value="fireattack" />
+		</attack>
+		<!-- Ice Fang (ice, single) -->
+		<attack name="ice" interval="2000" chance="25" min="-31" max="-47" range="1" target="1">
+			<attribute key="areaEffect" value="iceattack" />
+		</attack>
+	</attacks>
+	<defenses armor="12" defense="12" />
+</monster>

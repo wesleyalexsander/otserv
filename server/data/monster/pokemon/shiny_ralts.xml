@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#280 Shiny Ralts); aparência: sprite do PKMD -->
+<monster name="Shiny Ralts" nameDescription="a Shiny Ralts" race="blood" experience="80" speed="140">
+	<health now="322" max="322" />
+	<look type="2771" corpse="6324" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-22" />
+		<!-- Confusion (psychic, single) -->
+		<attack name="holy" interval="2000" chance="30" min="-14" max="-22" range="4" target="1">
+			<attribute key="shootEffect" value="smallholy" />
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Disarming Voice (fairy, wave) -->
+		<attack name="holy" interval="2000" chance="30" min="-12" max="-18" length="4" spread="2">
+			<attribute key="areaEffect" value="holyarea" />
+		</attack>
+		<!-- Hypnosis (psychic, single) -->
+		<attack name="holy" interval="2000" chance="10" min="-6" max="-10" range="4" target="1">
+			<attribute key="shootEffect" value="smallholy" />
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+	</attacks>
+	<defenses armor="4" defense="4" />
+</monster>

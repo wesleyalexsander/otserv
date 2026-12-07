@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#183 Shiny Marill); aparência: sprite do PKMD -->
+<monster name="Shiny Marill" nameDescription="a Shiny Marill" race="blood" experience="176" speed="140">
+	<health now="510" max="510" />
+	<look type="2627" corpse="6077" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-22" />
+		<!-- Bubble Beam (water, beam) -->
+		<attack name="drown" interval="2000" chance="19" min="-13" max="-20" length="5" spread="0">
+			<attribute key="areaEffect" value="watersplash" />
+		</attack>
+		<!-- Tackle (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-8" max="-12" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Water Gun (water, beam) -->
+		<attack name="drown" interval="2000" chance="30" min="-8" max="-12" length="5" spread="0">
+			<attribute key="areaEffect" value="watersplash" />
+		</attack>
+		<!-- Rollout (rock, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-6" max="-9" range="1" target="1">
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+	</attacks>
+	<defenses armor="8" defense="8" />
+</monster>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#334 Mega Altaria); aparência: sprite do PKMD -->
+<monster name="Mega Altaria" nameDescription="a Mega Altaria" race="blood" experience="414" speed="180">
+	<health now="933" max="933" />
+	<look type="1724" corpse="6302" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-84" />
+		<!-- Sky Attack (flying, single) -->
+		<attack name="physical" interval="2000" chance="12" min="-108" max="-163" range="1" target="1">
+			<attribute key="areaEffect" value="smallclouds" />
+		</attack>
+		<!-- Moonblast (fairy, burst) -->
+		<attack name="holy" interval="2000" chance="13" min="-73" max="-110" range="5" radius="1" target="1">
+			<attribute key="shootEffect" value="smallholy" />
+			<attribute key="areaEffect" value="holyarea" />
+		</attack>
+		<!-- Take Down (normal, single) -->
+		<attack name="physical" interval="2000" chance="19" min="-69" max="-104" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Dragon Pulse (dragon, beam) -->
+		<attack name="energy" interval="2000" chance="15" min="-66" max="-99" length="5" spread="0">
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+	</attacks>
+	<defenses armor="18" defense="18" />
+</monster>

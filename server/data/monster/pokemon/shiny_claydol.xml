@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#344 Shiny Claydol); aparência: sprite do PKMD -->
+<monster name="Shiny Claydol" nameDescription="a Shiny Claydol" race="blood" experience="350" speed="175">
+	<health now="780" max="780" />
+	<look type="2350" corpse="6024" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-60" />
+		<!-- Self-Destruct (normal, circle) -->
+		<attack name="physical" interval="2000" chance="8" min="-96" max="-144" radius="3" target="0">
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+		<!-- Hyper Beam (normal, beam) -->
+		<attack name="physical" interval="2000" chance="8" min="-82" max="-124" length="6" spread="0">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Earth Power (ground, single) -->
+		<attack name="earth" interval="2000" chance="19" min="-49" max="-74" range="5" target="1">
+			<attribute key="shootEffect" value="smallstone" />
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+		<!-- Extrasensory (psychic, single) -->
+		<attack name="holy" interval="2000" chance="21" min="-44" max="-66" range="5" target="1">
+			<attribute key="shootEffect" value="smallholy" />
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+	</attacks>
+	<defenses armor="18" defense="18" />
+</monster>

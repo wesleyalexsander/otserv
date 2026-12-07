@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#356 Dusclops); aparência: sprite do PKMD -->
+<monster name="Dusclops" nameDescription="a Dusclops" race="blood" experience="318" speed="125">
+	<health now="666" max="666" />
+	<look type="1206" corpse="6344" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-58" />
+		<!-- Ice Punch (ice, single) -->
+		<attack name="ice" interval="2000" chance="21" min="-36" max="-54" range="1" target="1">
+			<attribute key="areaEffect" value="iceattack" />
+		</attack>
+		<!-- Thunder Punch (electric, single) -->
+		<attack name="energy" interval="2000" chance="21" min="-36" max="-54" range="1" target="1">
+			<attribute key="areaEffect" value="energy" />
+		</attack>
+		<!-- Hex (ghost, single) -->
+		<attack name="death" interval="2000" chance="25" min="-31" max="-47" range="4" target="1">
+			<attribute key="shootEffect" value="death" />
+			<attribute key="areaEffect" value="mortarea" />
+		</attack>
+		<!-- Shadow Punch (ghost, single) -->
+		<attack name="death" interval="2000" chance="27" min="-28" max="-43" range="1" target="1">
+			<attribute key="areaEffect" value="mortarea" />
+		</attack>
+	</attacks>
+	<defenses armor="22" defense="22" />
+</monster>

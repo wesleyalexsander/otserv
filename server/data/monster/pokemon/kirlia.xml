@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#281 Kirlia); aparência: sprite do PKMD -->
+<monster name="Kirlia" nameDescription="a Kirlia" race="blood" experience="194" speed="150">
+	<health now="448" max="448" />
+	<look type="1572" corpse="6044" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-31" />
+		<!-- Confusion (psychic, single) -->
+		<attack name="holy" interval="2000" chance="30" min="-21" max="-32" range="4" target="1">
+			<attribute key="shootEffect" value="smallholy" />
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Disarming Voice (fairy, wave) -->
+		<attack name="holy" interval="2000" chance="30" min="-17" max="-26" length="4" spread="2">
+			<attribute key="areaEffect" value="holyarea" />
+		</attack>
+		<!-- Hypnosis (psychic, single) -->
+		<attack name="holy" interval="2000" chance="10" min="-9" max="-14" range="4" target="1">
+			<attribute key="shootEffect" value="smallholy" />
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+	</attacks>
+	<defenses armor="6" defense="6" />
+</monster>

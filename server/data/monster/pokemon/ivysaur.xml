@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#2 Ivysaur); aparência: Carniphila -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#2 Ivysaur); aparência: sprite do PKMD -->
 <monster name="Ivysaur" nameDescription="an Ivysaur" race="blood" experience="284" speed="160">
 	<health now="666" max="666" />
-	<look type="120" corpse="6047" />
+	<look type="1551" corpse="6047" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,8 +19,20 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-51" />
-		<attack name="earth" interval="2000" chance="15" range="6" target="1" min="-36" max="-72">
-			<attribute key="shootEffect" value="smallearth" />
+		<!-- Take Down (normal, single) -->
+		<attack name="physical" interval="2000" chance="19" min="-49" max="-74" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Seed Bomb (grass, single) -->
+		<attack name="earth" interval="2000" chance="21" min="-44" max="-66" range="1" target="1">
+			<attribute key="areaEffect" value="smallplants" />
+		</attack>
+		<!-- Razor Leaf (grass, wave) -->
+		<attack name="earth" interval="2000" chance="23" min="-30" max="-45" length="4" spread="2">
+			<attribute key="areaEffect" value="plantattack" />
+		</attack>
+		<!-- Vine Whip (grass, single) -->
+		<attack name="earth" interval="2000" chance="30" min="-24" max="-37" range="1" target="1">
 			<attribute key="areaEffect" value="smallplants" />
 		</attack>
 	</attacks>

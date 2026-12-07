@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#85 Dodonzo); aparência: sprite do PKMD -->
+<monster name="Dodonzo" nameDescription="a Dodonzo" race="blood" experience="330" speed="210">
+	<health now="744" max="744" />
+	<look type="1179" corpse="6057" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-78" />
+		<!-- Uproar (normal, wave) -->
+		<attack name="physical" interval="2000" chance="14" min="-44" max="-66" length="4" spread="2">
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+		<!-- Tri Attack (normal, single) -->
+		<attack name="physical" interval="2000" chance="21" min="-39" max="-59" range="5" target="1">
+			<attribute key="shootEffect" value="largerock" />
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Pluck (flying, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-29" max="-44" range="1" target="1">
+			<attribute key="areaEffect" value="smallclouds" />
+		</attack>
+		<!-- Quick Attack (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-19" max="-29" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+	</attacks>
+	<defenses armor="12" defense="12" />
+</monster>

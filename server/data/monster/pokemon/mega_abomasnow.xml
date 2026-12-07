@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#460 Mega Abomasnow); aparência: sprite do PKMD -->
+<monster name="Mega Abomasnow" nameDescription="a Mega Abomasnow" race="blood" experience="416" speed="130">
+	<health now="983" max="983" />
+	<look type="1683" corpse="7091" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-96" />
+		<!-- Sheer Cold (ice, single) -->
+		<attack name="ice" interval="2000" chance="11" min="-132" max="-198" range="5" target="1">
+			<attribute key="shootEffect" value="smallice" />
+			<attribute key="areaEffect" value="iceattack" />
+		</attack>
+		<!-- Wood Hammer (grass, single) -->
+		<attack name="earth" interval="2000" chance="14" min="-106" max="-159" range="1" target="1">
+			<attribute key="areaEffect" value="smallplants" />
+		</attack>
+		<!-- Blizzard (ice, rain) -->
+		<attack name="ice" interval="2000" chance="12" min="-96" max="-145" range="6" radius="3" target="1">
+			<attribute key="shootEffect" value="smallice" />
+			<attribute key="areaEffect" value="icetornado" />
+		</attack>
+		<!-- Ice Punch (ice, single) -->
+		<attack name="ice" interval="2000" chance="21" min="-66" max="-99" range="1" target="1">
+			<attribute key="areaEffect" value="iceattack" />
+		</attack>
+	</attacks>
+	<defenses armor="18" defense="18" />
+</monster>

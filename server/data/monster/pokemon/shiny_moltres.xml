@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#146 Shiny Moltres); aparência: sprite do PKMD -->
+<monster name="Shiny Moltres" nameDescription="a Shiny Moltres" race="blood" experience="522" speed="190">
+	<health now="1932" max="1932" />
+	<look type="2056" corpse="5973" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-79" />
+		<!-- Hurricane (flying, wave) -->
+		<attack name="physical" interval="2000" chance="12" min="-92" max="-139" length="5" spread="3">
+			<attribute key="areaEffect" value="bigclouds" />
+		</attack>
+		<!-- Heat Wave (fire, wave) -->
+		<attack name="fire" interval="2000" chance="13" min="-80" max="-120" length="4" spread="2">
+			<attribute key="areaEffect" value="firearea" />
+		</attack>
+		<!-- Air Slash (flying, single) -->
+		<attack name="physical" interval="2000" chance="21" min="-63" max="-95" range="4" target="1">
+			<attribute key="shootEffect" value="whirlwindsword" />
+			<attribute key="areaEffect" value="smallclouds" />
+		</attack>
+		<!-- Wing Attack (flying, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-50" max="-76" range="1" target="1">
+			<attribute key="areaEffect" value="smallclouds" />
+		</attack>
+	</attacks>
+	<defenses armor="15" defense="15" />
+</monster>

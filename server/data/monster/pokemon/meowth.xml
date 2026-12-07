@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#52 Meowth); aparência: Cat -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#52 Meowth); aparência: sprite do PKMD -->
 <monster name="Meowth" nameDescription="a Meowth" race="blood" experience="116" speed="190">
 	<health now="468" max="468" />
-	<look type="276" corpse="7637" />
+	<look type="2028" corpse="7637" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,6 +19,18 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-37" />
+		<!-- Fake Out (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-12" max="-19" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Scratch (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-12" max="-19" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Feint (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-9" max="-14" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
 	</attacks>
 	<defenses armor="6" defense="6" />
 </monster>

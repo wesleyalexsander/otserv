@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#57 Primeape); aparência: Kongra -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#57 Primeape); aparência: sprite do PKMD -->
 <monster name="Primeape" nameDescription="a Primeape" race="blood" experience="318" speed="195">
 	<health now="741" max="741" />
-	<look type="116" corpse="6043" />
+	<look type="2211" corpse="6043" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,6 +19,22 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-75" />
+		<!-- Thrash (normal, single) -->
+		<attack name="physical" interval="2000" chance="14" min="-58" max="-87" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Cross Chop (fighting, single) -->
+		<attack name="physical" interval="2000" chance="17" min="-48" max="-72" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+		<!-- Fling (dark, single) -->
+		<attack name="death" interval="2000" chance="27" min="-28" max="-43" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+		<!-- Low Kick (fighting, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-28" max="-43" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
 	</attacks>
 	<defenses armor="10" defense="10" />
 </monster>

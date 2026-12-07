@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#149 Mega Dragonecro); aparência: sprite do PKMD -->
+<monster name="Mega Dragonecro" nameDescription="a Mega Dragonecro" race="blood" experience="540" speed="180">
+	<health now="993" max="993" />
+	<look type="1781" corpse="5973" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-97" />
+		<!-- Outrage (dragon, single) -->
+		<attack name="energy" interval="2000" chance="14" min="-88" max="-132" range="1" target="1">
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Dragon Rush (dragon, single) -->
+		<attack name="energy" interval="2000" chance="17" min="-73" max="-110" range="1" target="1">
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Aqua Tail (water, single) -->
+		<attack name="drown" interval="2000" chance="19" min="-66" max="-99" range="1" target="1">
+			<attribute key="areaEffect" value="watersplash" />
+		</attack>
+		<!-- Extreme Speed (normal, single) -->
+		<attack name="physical" interval="2000" chance="21" min="-58" max="-88" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+	</attacks>
+	<defenses armor="16" defense="16" />
+</monster>

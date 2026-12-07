@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#813 Scorbunny Brasil); aparência: sprite do PKMD -->
+<monster name="Scorbunny Brasil" nameDescription="a Scorbunny Brasil" race="blood" experience="124" speed="169">
+	<health now="522" max="522" />
+	<look type="2275" corpse="7621" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-51" />
+		<!-- Flame Charge (fire, single) -->
+		<attack name="fire" interval="2000" chance="30" min="-16" max="-25" range="1" target="1">
+			<attribute key="areaEffect" value="fireattack" />
+		</attack>
+		<!-- Tackle (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-13" max="-20" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Ember (fire, single) -->
+		<attack name="fire" interval="2000" chance="30" min="-13" max="-20" range="4" target="1">
+			<attribute key="shootEffect" value="fire" />
+			<attribute key="areaEffect" value="fireattack" />
+		</attack>
+		<!-- Quick Attack (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-13" max="-20" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+	</attacks>
+	<defenses armor="7" defense="7" />
+</monster>

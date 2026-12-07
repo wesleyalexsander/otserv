@@ -570,7 +570,8 @@ local startupEvent = GlobalEvent("EggBannerCheck")
 
 function startupEvent.onStartup()
 	for key, species in pairs(TAMER_SPECIES) do
-		if species.dex then
+		-- formas regionais e customizados repetem o número do Pokémon base: o número fica com a espécie original
+		if species.dex and not species.variant then
 			speciesByDex[species.dex] = key
 		end
 	end

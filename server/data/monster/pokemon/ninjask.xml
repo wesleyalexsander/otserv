@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#291 Ninjask); aparência: sprite do PKMD -->
+<monster name="Ninjask" nameDescription="a Ninjask" race="blood" experience="320" speed="260">
+	<health now="730" max="730" />
+	<look type="2125" corpse="5989" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-68" />
+		<!-- Dig (ground, single) -->
+		<attack name="earth" interval="2000" chance="21" min="-34" max="-52" range="1" target="1">
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+		<!-- Aerial Ace (flying, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-26" max="-39" range="1" target="1">
+			<attribute key="areaEffect" value="smallclouds" />
+		</attack>
+		<!-- Bug Bite (bug, single) -->
+		<attack name="earth" interval="2000" chance="27" min="-26" max="-39" range="1" target="1">
+			<attribute key="areaEffect" value="greenspark" />
+		</attack>
+		<!-- Metal Claw (steel, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-21" max="-32" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+	</attacks>
+	<defenses armor="8" defense="8" />
+</monster>

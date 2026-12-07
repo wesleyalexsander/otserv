@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#477 Dementor); aparência: sprite do PKMD -->
+<monster name="Dementor" nameDescription="a Dementor" race="blood" experience="472" speed="145">
+	<health now="765" max="765" />
+	<look type="1158" corpse="6344" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-76" />
+		<!-- Shadow Ball (ghost, burst) -->
+		<attack name="death" interval="2000" chance="16" min="-42" max="-64" range="5" radius="1" target="1">
+			<attribute key="shootEffect" value="death" />
+			<attribute key="areaEffect" value="mortarea" />
+		</attack>
+		<!-- Ice Punch (ice, single) -->
+		<attack name="ice" interval="2000" chance="21" min="-40" max="-60" range="1" target="1">
+			<attribute key="areaEffect" value="iceattack" />
+		</attack>
+		<!-- Thunder Punch (electric, single) -->
+		<attack name="energy" interval="2000" chance="21" min="-40" max="-60" range="1" target="1">
+			<attribute key="areaEffect" value="energy" />
+		</attack>
+		<!-- Hex (ghost, single) -->
+		<attack name="death" interval="2000" chance="25" min="-34" max="-52" range="4" target="1">
+			<attribute key="shootEffect" value="death" />
+			<attribute key="areaEffect" value="mortarea" />
+		</attack>
+	</attacks>
+	<defenses armor="22" defense="22" />
+</monster>

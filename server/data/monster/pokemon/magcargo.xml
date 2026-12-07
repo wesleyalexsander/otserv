@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#219 Magcargo); aparência: sprite do PKMD -->
+<monster name="Magcargo" nameDescription="a Magcargo" race="blood" experience="302" speed="130">
+	<health now="696" max="696" />
+	<look type="1650" corpse="13859" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-46" />
+		<!-- Earth Power (ground, single) -->
+		<attack name="earth" interval="2000" chance="19" min="-54" max="-82" range="5" target="1">
+			<attribute key="shootEffect" value="smallstone" />
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+		<!-- Rock Slide (rock, rain) -->
+		<attack name="physical" interval="2000" chance="17" min="-46" max="-69" range="6" radius="2" target="1">
+			<attribute key="shootEffect" value="largerock" />
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+		<!-- Ancient Power (rock, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-36" max="-55" range="4" target="1">
+			<attribute key="shootEffect" value="largerock" />
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+		<!-- Incinerate (fire, wave) -->
+		<attack name="fire" interval="2000" chance="21" min="-36" max="-55" length="4" spread="2">
+			<attribute key="areaEffect" value="firearea" />
+		</attack>
+	</attacks>
+	<defenses armor="20" defense="20" />
+</monster>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#240 Magby); aparência: sprite do PKMD -->
+<monster name="Magby" nameDescription="a Magby" race="blood" experience="146" speed="183">
+	<health now="573" max="573" />
+	<look type="1649" corpse="7621" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-56" />
+		<!-- Flame Wheel (fire, single) -->
+		<attack name="fire" interval="2000" chance="27" min="-29" max="-44" range="1" target="1">
+			<attribute key="areaEffect" value="fireattack" />
+		</attack>
+		<!-- Clear Smog (poison, wave) -->
+		<attack name="earth" interval="2000" chance="25" min="-24" max="-36" length="4" spread="2">
+			<attribute key="areaEffect" value="greenbubble" />
+		</attack>
+		<!-- Ember (fire, single) -->
+		<attack name="fire" interval="2000" chance="30" min="-19" max="-29" range="4" target="1">
+			<attribute key="shootEffect" value="fire" />
+			<attribute key="areaEffect" value="fireattack" />
+		</attack>
+		<!-- Smog (poison, wave) -->
+		<attack name="earth" interval="2000" chance="30" min="-14" max="-22" length="4" spread="2">
+			<attribute key="areaEffect" value="greenbubble" />
+		</attack>
+	</attacks>
+	<defenses armor="6" defense="6" />
+</monster>

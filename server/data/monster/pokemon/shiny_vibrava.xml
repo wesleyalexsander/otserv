@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#329 Shiny Vibrava); aparência: sprite do PKMD -->
+<monster name="Shiny Vibrava" nameDescription="a Shiny Vibrava" race="blood" experience="238" speed="170">
+	<health now="558" max="558" />
+	<look type="2940" corpse="6024" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-52" />
+		<!-- Dig (ground, single) -->
+		<attack name="earth" interval="2000" chance="21" min="-30" max="-46" range="1" target="1">
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+		<!-- Bite (dark, single) -->
+		<attack name="death" interval="2000" chance="27" min="-22" max="-34" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+		<!-- Dragon Breath (dragon, wave) -->
+		<attack name="energy" interval="2000" chance="21" min="-22" max="-34" length="4" spread="2">
+			<attribute key="areaEffect" value="explosionarea" />
+		</attack>
+		<!-- Dragon Tail (dragon, single) -->
+		<attack name="energy" interval="2000" chance="27" min="-22" max="-34" range="1" target="1">
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+	</attacks>
+	<defenses armor="8" defense="8" />
+</monster>

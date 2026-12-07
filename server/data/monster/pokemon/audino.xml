@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#531 Audino); aparência: sprite do PKMD -->
+<monster name="Audino" nameDescription="an Audino" race="blood" experience="780" speed="150">
+	<health now="843" max="843" />
+	<look type="965" corpse="5971" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-52" />
+		<!-- Take Down (normal, single) -->
+		<attack name="physical" interval="2000" chance="19" min="-43" max="-65" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Zen Headbutt (psychic, single) -->
+		<attack name="holy" interval="2000" chance="21" min="-38" max="-58" range="1" target="1">
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Pound (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-19" max="-29" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Disarming Voice (fairy, wave) -->
+		<attack name="holy" interval="2000" chance="30" min="-19" max="-29" length="4" spread="2">
+			<attribute key="areaEffect" value="holyarea" />
+		</attack>
+	</attacks>
+	<defenses armor="14" defense="14" />
+</monster>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#900 Dreavor); aparência: sprite do PKMD -->
+<monster name="Dreavor" nameDescription="a Dreavor" race="blood" experience="350" speed="185">
+	<health now="810" max="810" />
+	<look type="1200" corpse="6060" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-92" />
+		<!-- X-Scissor (bug, single) -->
+		<attack name="earth" interval="2000" chance="21" min="-34" max="-52" range="1" target="1">
+			<attribute key="areaEffect" value="greenspark" />
+		</attack>
+		<!-- Rock Slide (rock, rain) -->
+		<attack name="physical" interval="2000" chance="17" min="-32" max="-49" range="6" radius="2" target="1">
+			<attribute key="shootEffect" value="largerock" />
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+		<!-- Slash (normal, single) -->
+		<attack name="physical" interval="2000" chance="23" min="-30" max="-46" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Stone Axe (rock, single) -->
+		<attack name="physical" interval="2000" chance="25" min="-28" max="-43" range="1" target="1">
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+	</attacks>
+	<defenses armor="16" defense="16" />
+</monster>

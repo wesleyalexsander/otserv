@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#229 Houndoom); aparência: sprite do PKMD -->
+<monster name="Houndoom" nameDescription="a Houndoom" race="blood" experience="350" speed="195">
+	<health now="825" max="825" />
+	<look type="1513" corpse="11250" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-70" />
+		<!-- Foul Play (dark, single) -->
+		<attack name="death" interval="2000" chance="18" min="-70" max="-105" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+		<!-- Thunder Fang (electric, single) -->
+		<attack name="energy" interval="2000" chance="25" min="-48" max="-72" range="1" target="1">
+			<attribute key="areaEffect" value="energy" />
+		</attack>
+		<!-- Fire Fang (fire, single) -->
+		<attack name="fire" interval="2000" chance="25" min="-48" max="-72" range="1" target="1">
+			<attribute key="areaEffect" value="fireattack" />
+		</attack>
+		<!-- Bite (dark, single) -->
+		<attack name="death" interval="2000" chance="27" min="-44" max="-66" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+	</attacks>
+	<defenses armor="8" defense="8" />
+</monster>

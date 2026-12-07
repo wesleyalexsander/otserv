@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#13 Shiny Weedle); aparência: sprite do PKMD -->
+<monster name="Shiny Weedle" nameDescription="a Shiny Weedle" race="blood" experience="78" speed="150">
+	<health now="354" max="354" />
+	<look type="2956" corpse="6023" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-27" />
+		<!-- Bug Bite (bug, single) -->
+		<attack name="earth" interval="2000" chance="27" min="-11" max="-17" range="1" target="1">
+			<attribute key="areaEffect" value="greenspark" />
+		</attack>
+		<!-- Poison Sting (poison, single) -->
+		<attack name="earth" interval="2000" chance="30" min="-5" max="-8" range="1" target="1">
+			<attribute key="areaEffect" value="greenspark" />
+		</attack>
+	</attacks>
+	<defenses armor="5" defense="5" />
+</monster>

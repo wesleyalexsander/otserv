@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#34 Nidoking); aparência: Bog Raider -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#34 Nidoking); aparência: sprite do PKMD -->
 <monster name="Nidoking" nameDescription="a Nidoking" race="blood" experience="454" speed="185">
 	<health now="849" max="849" />
-	<look type="299" corpse="8951" />
+	<look type="2117" corpse="8951" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,9 +19,22 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-76" />
-		<attack name="earth" interval="2000" chance="15" range="6" target="1" min="-40" max="-81">
-			<attribute key="shootEffect" value="poison" />
-			<attribute key="areaEffect" value="poison" />
+		<!-- Megahorn (bug, single) -->
+		<attack name="earth" interval="2000" chance="14" min="-74" max="-112" range="1" target="1">
+			<attribute key="areaEffect" value="greenspark" />
+		</attack>
+		<!-- Earth Power (ground, single) -->
+		<attack name="earth" interval="2000" chance="19" min="-55" max="-83" range="5" target="1">
+			<attribute key="shootEffect" value="smallstone" />
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+		<!-- Poison Jab (poison, single) -->
+		<attack name="earth" interval="2000" chance="21" min="-50" max="-75" range="1" target="1">
+			<attribute key="areaEffect" value="greenspark" />
+		</attack>
+		<!-- Horn Attack (normal, single) -->
+		<attack name="physical" interval="2000" chance="25" min="-40" max="-61" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
 		</attack>
 	</attacks>
 	<defenses armor="13" defense="13" />

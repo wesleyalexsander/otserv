@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#76 Shiny Golem); aparência: sprite do PKMD -->
+<monster name="Shiny Golem" nameDescription="a Shiny Golem" race="blood" experience="446" speed="145">
+	<health now="834" max="834" />
+	<look type="2493" corpse="6005" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-85" />
+		<!-- Self-Destruct (normal, circle) -->
+		<attack name="physical" interval="2000" chance="8" min="-84" max="-126" radius="3" target="0">
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+		<!-- Explosion (normal, circle) -->
+		<attack name="physical" interval="2000" chance="8" min="-84" max="-126" radius="3" target="0">
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+		<!-- Earthquake (ground, circle) -->
+		<attack name="earth" interval="2000" chance="12" min="-48" max="-72" radius="3" target="0">
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+		<!-- Heavy Slam (steel, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-28" max="-43" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+	</attacks>
+	<defenses armor="22" defense="22" />
+</monster>

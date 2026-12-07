@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#452 Drapion); aparência: sprite do PKMD -->
+<monster name="Drapion" nameDescription="a Drapion" race="blood" experience="350" speed="195">
+	<health now="810" max="810" />
+	<look type="1196" corpse="8951" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-70" />
+		<!-- X-Scissor (bug, single) -->
+		<attack name="earth" interval="2000" chance="21" min="-40" max="-61" range="1" target="1">
+			<attribute key="areaEffect" value="greenspark" />
+		</attack>
+		<!-- Night Slash (dark, single) -->
+		<attack name="death" interval="2000" chance="23" min="-35" max="-53" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+		<!-- Cross Poison (poison, single) -->
+		<attack name="earth" interval="2000" chance="23" min="-35" max="-53" range="1" target="1">
+			<attribute key="areaEffect" value="greenspark" />
+		</attack>
+		<!-- Fire Fang (fire, single) -->
+		<attack name="fire" interval="2000" chance="25" min="-33" max="-50" range="1" target="1">
+			<attribute key="areaEffect" value="fireattack" />
+		</attack>
+	</attacks>
+	<defenses armor="18" defense="18" />
+</monster>

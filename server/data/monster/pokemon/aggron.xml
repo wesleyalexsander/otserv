@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#306 Aggron); aparência: sprite do PKMD -->
+<monster name="Aggron" nameDescription="an Aggron" race="blood" experience="478" speed="150">
+	<health now="846" max="846" />
+	<look type="917" corpse="7282" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-82" />
+		<!-- Take Down (normal, single) -->
+		<attack name="physical" interval="2000" chance="19" min="-46" max="-70" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Iron Head (steel, single) -->
+		<attack name="physical" interval="2000" chance="21" min="-42" max="-63" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+		<!-- Rock Slide (rock, rain) -->
+		<attack name="physical" interval="2000" chance="17" min="-38" max="-58" range="6" radius="2" target="1">
+			<attribute key="shootEffect" value="largerock" />
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+		<!-- Headbutt (normal, single) -->
+		<attack name="physical" interval="2000" chance="23" min="-36" max="-54" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+	</attacks>
+	<defenses armor="30" defense="30" />
+</monster>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#217 Ursaring); aparência: sprite do PKMD -->
+<monster name="Ursaring" nameDescription="an Ursaring" race="blood" experience="350" speed="155">
+	<health now="870" max="870" />
+	<look type="3100" corpse="5975" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-90" />
+		<!-- Play Rough (fairy, single) -->
+		<attack name="holy" interval="2000" chance="19" min="-51" max="-77" range="1" target="1">
+			<attribute key="areaEffect" value="holydamage" />
+		</attack>
+		<!-- Slash (normal, single) -->
+		<attack name="physical" interval="2000" chance="23" min="-40" max="-60" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Covet (normal, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-34" max="-52" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Payback (dark, single) -->
+		<attack name="death" interval="2000" chance="30" min="-28" max="-43" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+	</attacks>
+	<defenses armor="12" defense="12" />
+</monster>

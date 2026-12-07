@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#259 Shiny Marshtomp); aparência: sprite do PKMD -->
+<monster name="Shiny Marshtomp" nameDescription="a Shiny Marshtomp" race="blood" experience="284" speed="150">
+	<health now="696" max="696" />
+	<look type="2630" corpse="6077" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-63" />
+		<!-- Take Down (normal, single) -->
+		<attack name="physical" interval="2000" chance="19" min="-41" max="-62" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Rock Slide (rock, rain) -->
+		<attack name="physical" interval="2000" chance="17" min="-34" max="-52" range="6" radius="2" target="1">
+			<attribute key="shootEffect" value="largerock" />
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+		<!-- Water Pulse (water, beam) -->
+		<attack name="drown" interval="2000" chance="21" min="-27" max="-41" length="5" spread="0">
+			<attribute key="areaEffect" value="watersplash" />
+		</attack>
+		<!-- Mud Shot (ground, single) -->
+		<attack name="earth" interval="2000" chance="30" min="-25" max="-38" range="4" target="1">
+			<attribute key="shootEffect" value="smallstone" />
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+	</attacks>
+	<defenses armor="12" defense="12" />
+</monster>

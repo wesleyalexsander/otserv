@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#445 Garchomp); aparência: sprite do PKMD -->
+<monster name="Garchomp" nameDescription="a Garchomp" race="blood" experience="540" speed="202">
+	<health now="1044" max="1044" />
+	<look type="1384" corpse="5984" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-95" />
+		<!-- Crunch (dark, single) -->
+		<attack name="death" interval="2000" chance="21" min="-51" max="-77" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+		<!-- Dragon Claw (dragon, single) -->
+		<attack name="energy" interval="2000" chance="21" min="-51" max="-77" range="1" target="1">
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Dig (ground, single) -->
+		<attack name="earth" interval="2000" chance="21" min="-51" max="-77" range="1" target="1">
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+		<!-- Slash (normal, single) -->
+		<attack name="physical" interval="2000" chance="23" min="-44" max="-67" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+	</attacks>
+	<defenses armor="16" defense="16" />
+</monster>

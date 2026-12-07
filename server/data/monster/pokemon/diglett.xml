@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#50 Diglett); aparência: Rotworm -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#50 Diglett); aparência: sprite do PKMD -->
 <monster name="Diglett" nameDescription="a Diglett" race="blood" experience="106" speed="195">
 	<health now="348" max="348" />
-	<look type="26" corpse="5967" />
+	<look type="1175" corpse="5967" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,9 +19,13 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-41" />
-		<attack name="earth" interval="2000" chance="15" range="6" target="1" min="-18" max="-37">
-			<attribute key="shootEffect" value="smallearth" />
-			<attribute key="areaEffect" value="stones" />
+		<!-- Scratch (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-11" max="-17" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Astonish (ghost, single) -->
+		<attack name="death" interval="2000" chance="30" min="-8" max="-13" range="1" target="1">
+			<attribute key="areaEffect" value="mortarea" />
 		</attack>
 	</attacks>
 	<defenses armor="4" defense="4" />

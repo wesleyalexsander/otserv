@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#823 Corviknight); aparência: sprite do PKMD -->
+<monster name="Corviknight" nameDescription="a Corviknight" race="blood" experience="496" speed="167">
+	<health now="888" max="888" />
+	<look type="1124" corpse="6057" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-68" />
+		<!-- Drill Peck (flying, single) -->
+		<attack name="physical" interval="2000" chance="21" min="-38" max="-57" range="1" target="1">
+			<attribute key="areaEffect" value="smallclouds" />
+		</attack>
+		<!-- Steel Wing (steel, single) -->
+		<attack name="physical" interval="2000" chance="23" min="-33" max="-50" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+		<!-- Pluck (flying, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-28" max="-43" range="1" target="1">
+			<attribute key="areaEffect" value="smallclouds" />
+		</attack>
+		<!-- Peck (flying, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-16" max="-25" range="1" target="1">
+			<attribute key="areaEffect" value="smallclouds" />
+		</attack>
+	</attacks>
+	<defenses armor="18" defense="18" />
+</monster>

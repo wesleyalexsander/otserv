@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#262 Shiny Mightyena); aparência: sprite do PKMD -->
+<monster name="Shiny Mightyena" nameDescription="a Shiny Mightyena" race="blood" experience="294" speed="170">
+	<health now="714" max="714" />
+	<look type="2663" corpse="11250" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-66" />
+		<!-- Crunch (dark, single) -->
+		<attack name="death" interval="2000" chance="21" min="-37" max="-56" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+		<!-- Ice Fang (ice, single) -->
+		<attack name="ice" interval="2000" chance="25" min="-30" max="-46" range="1" target="1">
+			<attribute key="areaEffect" value="iceattack" />
+		</attack>
+		<!-- Thunder Fang (electric, single) -->
+		<attack name="energy" interval="2000" chance="25" min="-30" max="-46" range="1" target="1">
+			<attribute key="areaEffect" value="energy" />
+		</attack>
+		<!-- Bite (dark, single) -->
+		<attack name="death" interval="2000" chance="27" min="-28" max="-42" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+	</attacks>
+	<defenses armor="12" defense="12" />
+</monster>

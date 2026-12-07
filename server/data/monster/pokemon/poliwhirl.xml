@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#61 Poliwhirl); aparência: Quara Hydromancer -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#61 Poliwhirl); aparência: sprite do PKMD -->
 <monster name="Poliwhirl" nameDescription="a Poliwhirl" race="blood" experience="270" speed="190">
 	<health now="657" max="657" />
-	<look type="47" corpse="6066" />
+	<look type="2197" corpse="6066" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,9 +19,22 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-52" />
-		<attack name="ice" interval="2000" chance="15" range="6" target="1" min="-26" max="-53">
-			<attribute key="shootEffect" value="smallice" />
-			<attribute key="areaEffect" value="iceattack" />
+		<!-- Bubble Beam (water, beam) -->
+		<attack name="drown" interval="2000" chance="19" min="-26" max="-40" length="5" spread="0">
+			<attribute key="areaEffect" value="watersplash" />
+		</attack>
+		<!-- Mud Shot (ground, single) -->
+		<attack name="earth" interval="2000" chance="30" min="-22" max="-33" range="4" target="1">
+			<attribute key="shootEffect" value="smallstone" />
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+		<!-- Pound (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-16" max="-24" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Water Gun (water, beam) -->
+		<attack name="drown" interval="2000" chance="30" min="-16" max="-24" length="5" spread="0">
+			<attribute key="areaEffect" value="watersplash" />
 		</attack>
 	</attacks>
 	<defenses armor="11" defense="11" />

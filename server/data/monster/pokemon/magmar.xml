@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#126 Magmar); aparência: Thornfire Wolf -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#126 Magmar); aparência: sprite do PKMD -->
 <monster name="Magmar" nameDescription="a Magmar" race="blood" experience="346" speed="193">
 	<health now="789" max="789" />
-	<look type="414" corpse="13859" />
+	<look type="1652" corpse="13859" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,9 +19,21 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-72" />
-		<attack name="fire" interval="2000" chance="15" range="6" target="1" min="-45" max="-90">
-			<attribute key="shootEffect" value="fire" />
+		<!-- Lava Plume (fire, circle) -->
+		<attack name="fire" interval="2000" chance="16" min="-55" max="-83" radius="2" target="0">
 			<attribute key="areaEffect" value="firearea" />
+		</attack>
+		<!-- Fire Punch (fire, single) -->
+		<attack name="fire" interval="2000" chance="21" min="-51" max="-77" range="1" target="1">
+			<attribute key="areaEffect" value="fireattack" />
+		</attack>
+		<!-- Flame Wheel (fire, single) -->
+		<attack name="fire" interval="2000" chance="27" min="-41" max="-62" range="1" target="1">
+			<attribute key="areaEffect" value="fireattack" />
+		</attack>
+		<!-- Low Kick (fighting, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-41" max="-62" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
 		</attack>
 	</attacks>
 	<defenses armor="10" defense="10" />

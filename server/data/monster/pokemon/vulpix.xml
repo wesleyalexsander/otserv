@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#37 Vulpix); aparência: Dragon Hatchling -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#37 Vulpix); aparência: sprite do PKMD -->
 <monster name="Vulpix" nameDescription="a Vulpix" race="blood" experience="120" speed="165">
 	<health now="473" max="473" />
-	<look type="271" corpse="7621" />
+	<look type="3116" corpse="7621" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,9 +19,14 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-35" />
-		<attack name="fire" interval="2000" chance="15" range="6" target="1" min="-24" max="-48">
+		<!-- Ember (fire, single) -->
+		<attack name="fire" interval="2000" chance="30" min="-14" max="-22" range="4" target="1">
 			<attribute key="shootEffect" value="fire" />
-			<attribute key="areaEffect" value="firearea" />
+			<attribute key="areaEffect" value="fireattack" />
+		</attack>
+		<!-- Quick Attack (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-14" max="-22" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
 		</attack>
 	</attacks>
 	<defenses armor="7" defense="7" />

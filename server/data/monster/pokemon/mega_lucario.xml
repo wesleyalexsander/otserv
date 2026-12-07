@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#448 Mega Lucario); aparência: sprite do PKMD -->
+<monster name="Mega Lucario" nameDescription="a Mega Lucario" race="blood" experience="438" speed="212">
+	<health now="960" max="960" />
+	<look type="1885" corpse="20371" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-104" />
+		<!-- Close Combat (fighting, single) -->
+		<attack name="physical" interval="2000" chance="14" min="-112" max="-168" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+		<!-- Dragon Pulse (dragon, beam) -->
+		<attack name="energy" interval="2000" chance="15" min="-80" max="-120" length="5" spread="0">
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Aura Sphere (fighting, burst) -->
+		<attack name="physical" interval="2000" chance="16" min="-74" max="-112" range="5" radius="1" target="1">
+			<attribute key="shootEffect" value="whirlwindsword" />
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+		<!-- Counter (fighting, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-56" max="-84" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+	</attacks>
+	<defenses armor="15" defense="15" />
+</monster>

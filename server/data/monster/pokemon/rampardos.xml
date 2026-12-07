@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#409 Rampardos); aparência: sprite do PKMD -->
+<monster name="Rampardos" nameDescription="a Rampardos" race="blood" experience="346" speed="158">
+	<health now="885" max="885" />
+	<look type="2222" corpse="5999" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-107" />
+		<!-- Take Down (normal, single) -->
+		<attack name="physical" interval="2000" chance="19" min="-47" max="-71" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Slam (normal, single) -->
+		<attack name="physical" interval="2000" chance="21" min="-42" max="-63" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Zen Headbutt (psychic, single) -->
+		<attack name="holy" interval="2000" chance="21" min="-42" max="-63" range="1" target="1">
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Headbutt (normal, single) -->
+		<attack name="physical" interval="2000" chance="23" min="-36" max="-55" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+	</attacks>
+	<defenses armor="10" defense="10" />
+</monster>

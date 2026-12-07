@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#160 Mega Feraligatr); aparência: sprite do PKMD -->
+<monster name="Mega Feraligatr" nameDescription="a Mega Feraligatr" race="blood" experience="120" speed="178">
+	<health now="1011" max="1011" />
+	<look type="1804" corpse="8307" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-112" />
+		<attack name="ice" interval="2000" chance="15" range="6" target="1" min="-45" max="-91">
+			<attribute key="shootEffect" value="smallice" />
+			<attribute key="areaEffect" value="iceattack" />
+		</attack>
+	</attacks>
+	<defenses armor="21" defense="21" />
+</monster>

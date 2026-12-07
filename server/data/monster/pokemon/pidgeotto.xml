@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#17 Pidgeotto); aparência: Seagull -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#17 Pidgeotto); aparência: sprite do PKMD -->
 <monster name="Pidgeotto" nameDescription="a Pidgeotto" race="blood" experience="244" speed="171">
 	<health now="608" max="608" />
-	<look type="223" corpse="6076" />
+	<look type="2174" corpse="6076" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,6 +19,18 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-47" />
+		<!-- Gust (flying, wave) -->
+		<attack name="physical" interval="2000" chance="30" min="-15" max="-23" length="4" spread="2">
+			<attribute key="areaEffect" value="bigclouds" />
+		</attack>
+		<!-- Tackle (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-15" max="-23" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Quick Attack (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-15" max="-23" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
 	</attacks>
 	<defenses armor="9" defense="9" />
 </monster>

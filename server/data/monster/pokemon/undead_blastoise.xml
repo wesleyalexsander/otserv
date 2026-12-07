@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#9 Undead Blastoise); aparência: sprite do PKMD -->
+<monster name="Undead Blastoise" nameDescription="an Undead Blastoise" race="blood" experience="478" speed="178">
+	<health now="873" max="873" />
+	<look type="976" corpse="6073" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-68" />
+		<!-- Aqua Tail (water, single) -->
+		<attack name="drown" interval="2000" chance="19" min="-56" max="-85" range="1" target="1">
+			<attribute key="areaEffect" value="watersplash" />
+		</attack>
+		<!-- Flash Cannon (steel, beam) -->
+		<attack name="physical" interval="2000" chance="16" min="-50" max="-76" length="5" spread="0">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+		<!-- Bite (dark, single) -->
+		<attack name="death" interval="2000" chance="27" min="-38" max="-57" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+		<!-- Water Pulse (water, beam) -->
+		<attack name="drown" interval="2000" chance="21" min="-38" max="-57" length="5" spread="0">
+			<attribute key="areaEffect" value="watersplash" />
+		</attack>
+	</attacks>
+	<defenses armor="17" defense="17" />
+</monster>

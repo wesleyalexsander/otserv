@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#375 Metang); aparência: sprite do PKMD -->
+<monster name="Metang" nameDescription="a Metang" race="blood" experience="294" speed="150">
+	<health now="684" max="684" />
+	<look type="2032" corpse="9801" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-58" />
+		<!-- Take Down (normal, single) -->
+		<attack name="physical" interval="2000" chance="19" min="-40" max="-60" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Zen Headbutt (psychic, single) -->
+		<attack name="holy" interval="2000" chance="21" min="-35" max="-53" range="1" target="1">
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Flash Cannon (steel, beam) -->
+		<attack name="physical" interval="2000" chance="16" min="-35" max="-53" length="5" spread="0">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+		<!-- Confusion (psychic, single) -->
+		<attack name="holy" interval="2000" chance="30" min="-22" max="-33" range="4" target="1">
+			<attribute key="shootEffect" value="smallholy" />
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+	</attacks>
+	<defenses armor="17" defense="17" />
+</monster>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#473 Mamoswine); aparência: sprite do PKMD -->
+<monster name="Mamoswine" nameDescription="a Mamoswine" race="blood" experience="478" speed="180">
+	<health now="966" max="966" />
+	<look type="1664" corpse="7091" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-92" />
+		<!-- Take Down (normal, single) -->
+		<attack name="physical" interval="2000" chance="19" min="-50" max="-76" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Ice Fang (ice, single) -->
+		<attack name="ice" interval="2000" chance="25" min="-37" max="-56" range="1" target="1">
+			<attribute key="areaEffect" value="iceattack" />
+		</attack>
+		<!-- Ancient Power (rock, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-34" max="-51" range="4" target="1">
+			<attribute key="shootEffect" value="largerock" />
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+		<!-- Icy Wind (ice, wave) -->
+		<attack name="ice" interval="2000" chance="23" min="-31" max="-47" length="4" spread="2">
+			<attribute key="areaEffect" value="icetornado" />
+		</attack>
+	</attacks>
+	<defenses armor="13" defense="13" />
+</monster>

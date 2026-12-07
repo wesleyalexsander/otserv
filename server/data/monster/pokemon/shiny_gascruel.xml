@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#73 Shiny Gascruel); aparência: sprite do PKMD -->
+<monster name="Shiny Gascruel" nameDescription="a Shiny Gascruel" race="blood" experience="360" speed="200">
+	<health now="858" max="858" />
+	<look type="2469" corpse="6344" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-61" />
+		<!-- Poison Jab (poison, single) -->
+		<attack name="earth" interval="2000" chance="21" min="-48" max="-73" range="1" target="1">
+			<attribute key="areaEffect" value="greenspark" />
+		</attack>
+		<!-- Bubble Beam (water, beam) -->
+		<attack name="drown" interval="2000" chance="19" min="-39" max="-59" length="5" spread="0">
+			<attribute key="areaEffect" value="watersplash" />
+		</attack>
+		<!-- Hex (ghost, single) -->
+		<attack name="death" interval="2000" chance="25" min="-39" max="-59" range="4" target="1">
+			<attribute key="shootEffect" value="death" />
+			<attribute key="areaEffect" value="mortarea" />
+		</attack>
+		<!-- Water Pulse (water, beam) -->
+		<attack name="drown" interval="2000" chance="21" min="-36" max="-55" length="5" spread="0">
+			<attribute key="areaEffect" value="watersplash" />
+		</attack>
+	</attacks>
+	<defenses armor="11" defense="11" />
+</monster>

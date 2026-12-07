@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#994 Iron Moth); aparência: sprite do PKMD -->
+<monster name="Iron Moth" nameDescription="an Iron Moth" race="blood" experience="570" speed="210">
+	<health now="924" max="924" />
+	<look type="1541" corpse="13859" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-64" />
+		<!-- Sludge Wave (poison, circle) -->
+		<attack name="earth" interval="2000" chance="13" min="-86" max="-129" radius="2" target="0">
+			<attribute key="areaEffect" value="greenbubble" />
+		</attack>
+		<!-- Take Down (normal, single) -->
+		<attack name="physical" interval="2000" chance="19" min="-81" max="-122" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Lunge (bug, single) -->
+		<attack name="earth" interval="2000" chance="21" min="-72" max="-109" range="1" target="1">
+			<attribute key="areaEffect" value="greenspark" />
+		</attack>
+		<!-- Discharge (electric, circle) -->
+		<attack name="energy" interval="2000" chance="16" min="-72" max="-109" radius="2" target="0">
+			<attribute key="areaEffect" value="energyarea" />
+		</attack>
+	</attacks>
+	<defenses armor="10" defense="10" />
+</monster>

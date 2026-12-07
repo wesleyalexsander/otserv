@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#313 Shiny Volbeat); aparência: sprite do PKMD -->
+<monster name="Shiny Volbeat" nameDescription="a Shiny Volbeat" race="blood" experience="302" speed="185">
+	<health now="711" max="711" />
+	<look type="2946" corpse="6023" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-58" />
+		<!-- Zen Headbutt (psychic, single) -->
+		<attack name="holy" interval="2000" chance="21" min="-33" max="-50" range="1" target="1">
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Struggle Bug (bug, wave) -->
+		<attack name="earth" interval="2000" chance="25" min="-20" max="-31" length="4" spread="2">
+			<attribute key="areaEffect" value="carniphila" />
+		</attack>
+		<!-- Tackle (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-16" max="-25" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Quick Attack (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-16" max="-25" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+	</attacks>
+	<defenses armor="12" defense="12" />
+</monster>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#984 Great Tusk); aparência: sprite do PKMD -->
+<monster name="Great Tusk" nameDescription="a Great Tusk" race="blood" experience="570" speed="187">
+	<health now="1029" max="1029" />
+	<look type="1470" corpse="6021" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-94" />
+		<!-- Giga Impact (normal, single) -->
+		<attack name="physical" interval="2000" chance="11" min="-76" max="-114" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Earthquake (ground, circle) -->
+		<attack name="earth" interval="2000" chance="12" min="-50" max="-76" radius="3" target="0">
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+		<!-- Brick Break (fighting, single) -->
+		<attack name="physical" interval="2000" chance="21" min="-38" max="-57" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+		<!-- Stomping Tantrum (ground, single) -->
+		<attack name="earth" interval="2000" chance="21" min="-38" max="-57" range="1" target="1">
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+	</attacks>
+	<defenses armor="22" defense="22" />
+</monster>

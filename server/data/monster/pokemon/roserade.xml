@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#407 Roserade); aparência: sprite do PKMD -->
+<monster name="Roserade" nameDescription="a Roserade" race="blood" experience="464" speed="190">
+	<health now="798" max="798" />
+	<look type="2251" corpse="6047" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-61" />
+		<!-- Petal Dance (grass, single) -->
+		<attack name="earth" interval="2000" chance="14" min="-97" max="-146" range="5" target="1">
+			<attribute key="shootEffect" value="smallearth" />
+			<attribute key="areaEffect" value="smallplants" />
+		</attack>
+		<!-- Petal Blizzard (grass, circle) -->
+		<attack name="earth" interval="2000" chance="14" min="-72" max="-109" radius="2" target="0">
+			<attribute key="areaEffect" value="plantattack" />
+		</attack>
+		<!-- Giga Drain (grass, single) -->
+		<attack name="earth" interval="2000" chance="21" min="-60" max="-91" range="4" target="1">
+			<attribute key="shootEffect" value="smallearth" />
+			<attribute key="areaEffect" value="smallplants" />
+		</attack>
+		<!-- Magical Leaf (grass, single) -->
+		<attack name="earth" interval="2000" chance="27" min="-48" max="-73" range="4" target="1">
+			<attribute key="shootEffect" value="smallearth" />
+			<attribute key="areaEffect" value="smallplants" />
+		</attack>
+	</attacks>
+	<defenses armor="11" defense="11" />
+</monster>

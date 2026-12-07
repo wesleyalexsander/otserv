@@ -6,7 +6,6 @@
 --   brilhante           criatura rara
 --   iv=<0-31>           o mesmo IV em todos os atributos
 --   natureza=<nome>     ex.: natureza=Bruta (veja TAMER_NATURES)
---   habilidade=<nome>   ex.: habilidade=furia ou habilidade=2 (posicao na lista da especie)
 --   apelido=<nome>      so letras e espacos, ate 16
 --   esfera=<tipo>       simples, superior, suprema ou absoluta (padrao: suprema)
 --   para=<jogador>      entrega para outro jogador online
@@ -115,21 +114,6 @@ function talk.onSay(player, words, param)
 		end
 		data.nature = index
 	end
-	if options.habilidade then
-		local slot = tonumber(options.habilidade)
-		if not slot then
-			for index, id in ipairs(species.abilities) do
-				if id == options.habilidade:lower() then
-					slot = index
-				end
-			end
-		end
-		if not slot or not species.abilities[slot] then
-			player:sendTextMessage(MESSAGE_INFO_DESCR, "Habilidade inválida. Essa espécie tem: " .. table.concat(species.abilities, ", "))
-			return false
-		end
-		data.abilitySlot = slot
-	end
 	if options.apelido then
 		local nick = trim(options.apelido)
 		if #nick > 16 or not nick:match("^[%a][%a ]*$") then
@@ -152,11 +136,10 @@ function talk.onSay(player, words, param)
 	Tamer.sendParty(receiver)
 
 	local stats = Tamer.calcStats(data)
-	local ability = TAMER_ABILITIES[Tamer.getAbilityId(data)]
 	player:sendTextMessage(MESSAGE_INFO_DESCR, string.format(
-		"Criada: %s%s nível %d para %s. Natureza %s, habilidade %s.\nPV %d | Atq %d | Def %d | AtE %d | DfE %d | Vel %d",
+		"Criada: %s%s nível %d para %s. Natureza %s, passivas %s.\nPV %d | Atq %d | Def %d | AtE %d | DfE %d | Vel %d",
 		Tamer.displayName(data), data.shiny and " (brilhante)" or "", data.level, receiver:getName(), Tamer.getNature(data).name,
-		ability and ability.name or "-", stats.hp, stats.atk, stats.def, stats.spatk, stats.spdef, stats.speed))
+		Tamer.abilityNames(data), stats.hp, stats.atk, stats.def, stats.spatk, stats.spdef, stats.speed))
 	return false
 end
 

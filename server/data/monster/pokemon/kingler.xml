@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#99 Kingler); aparência: Crab -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#99 Kingler); aparência: sprite do PKMD -->
 <monster name="Kingler" nameDescription="a Kingler" race="blood" experience="332" speed="175">
 	<health now="735" max="735" />
-	<look type="112" corpse="6039" />
+	<look type="1571" corpse="6039" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,9 +19,21 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-89" />
-		<attack name="ice" interval="2000" chance="15" range="6" target="1" min="-29" max="-58">
-			<attribute key="shootEffect" value="smallice" />
-			<attribute key="areaEffect" value="iceattack" />
+		<!-- Hammer Arm (fighting, single) -->
+		<attack name="physical" interval="2000" chance="17" min="-44" max="-67" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+		<!-- Bubble Beam (water, beam) -->
+		<attack name="drown" interval="2000" chance="19" min="-29" max="-44" length="5" spread="0">
+			<attribute key="areaEffect" value="watersplash" />
+		</attack>
+		<!-- Stomp (normal, single) -->
+		<attack name="physical" interval="2000" chance="25" min="-29" max="-44" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Flail (normal, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-26" max="-40" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
 		</attack>
 	</attacks>
 	<defenses armor="19" defense="19" />

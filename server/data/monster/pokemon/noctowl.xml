@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#164 Noctowl); aparência: sprite do PKMD -->
+<monster name="Noctowl" nameDescription="a Noctowl" race="blood" experience="316" speed="170">
+	<health now="842" max="842" />
+	<look type="2126" corpse="6057" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-48" />
+		<!-- Sky Attack (flying, single) -->
+		<attack name="physical" interval="2000" chance="12" min="-84" max="-127" range="1" target="1">
+			<attribute key="areaEffect" value="smallclouds" />
+		</attack>
+		<!-- Take Down (normal, single) -->
+		<attack name="physical" interval="2000" chance="19" min="-54" max="-81" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Extrasensory (psychic, single) -->
+		<attack name="holy" interval="2000" chance="21" min="-48" max="-73" range="5" target="1">
+			<attribute key="shootEffect" value="smallholy" />
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Air Slash (flying, single) -->
+		<attack name="physical" interval="2000" chance="21" min="-45" max="-68" range="4" target="1">
+			<attribute key="shootEffect" value="whirlwindsword" />
+			<attribute key="areaEffect" value="smallclouds" />
+		</attack>
+	</attacks>
+	<defenses armor="8" defense="8" />
+</monster>

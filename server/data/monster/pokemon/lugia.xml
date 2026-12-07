@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#249 Lugia); aparência: Frost Dragon -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#249 Lugia); aparência: sprite do PKMD -->
 <monster name="Lugia" nameDescription="a Lugia" race="blood" experience="612" speed="210">
 	<health now="2268" max="2268" />
-	<look type="248" corpse="7091" />
+	<look type="1627" corpse="7091" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,9 +19,25 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-79" />
-		<attack name="holy" interval="2000" chance="15" range="6" target="1" min="-47" max="-95">
+		<!-- Aeroblast (flying, burst) -->
+		<attack name="physical" interval="2000" chance="12" min="-72" max="-109" range="5" radius="2" target="1">
+			<attribute key="shootEffect" value="whirlwindsword" />
+			<attribute key="areaEffect" value="bigclouds" />
+		</attack>
+		<!-- Extrasensory (psychic, single) -->
+		<attack name="holy" interval="2000" chance="21" min="-58" max="-87" range="5" target="1">
 			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="holydamage" />
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Ancient Power (rock, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-44" max="-66" range="4" target="1">
+			<attribute key="shootEffect" value="largerock" />
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+		<!-- Weather Ball (normal, burst) -->
+		<attack name="physical" interval="2000" chance="25" min="-36" max="-54" range="5" radius="1" target="1">
+			<attribute key="shootEffect" value="largerock" />
+			<attribute key="areaEffect" value="groundshaker" />
 		</attack>
 	</attacks>
 	<defenses armor="22" defense="22" />

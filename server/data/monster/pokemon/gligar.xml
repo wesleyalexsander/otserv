@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#207 Gligar); aparência: sprite do PKMD -->
+<monster name="Gligar" nameDescription="a Gligar" race="blood" experience="172" speed="185">
+	<health now="711" max="711" />
+	<look type="1422" corpse="6024" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-59" />
+		<!-- Slash (normal, single) -->
+		<attack name="physical" interval="2000" chance="23" min="-25" max="-38" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- U-turn (bug, single) -->
+		<attack name="earth" interval="2000" chance="23" min="-25" max="-38" range="1" target="1">
+			<attribute key="areaEffect" value="greenspark" />
+		</attack>
+		<!-- Knock Off (dark, single) -->
+		<attack name="death" interval="2000" chance="25" min="-23" max="-35" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+		<!-- Acrobatics (flying, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-20" max="-30" range="1" target="1">
+			<attribute key="areaEffect" value="smallclouds" />
+		</attack>
+	</attacks>
+	<defenses armor="18" defense="18" />
+</monster>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#137 Shiny Porygon); aparência: sprite do PKMD -->
+<monster name="Shiny Porygon" nameDescription="a Shiny Porygon" race="blood" experience="158" speed="140">
+	<health now="669" max="669" />
+	<look type="2759" corpse="5971" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-50" />
+		<!-- Psybeam (psychic, beam) -->
+		<attack name="holy" interval="2000" chance="19" min="-37" max="-56" length="5" spread="0">
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Tackle (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-22" max="-34" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Thunder Shock (electric, beam) -->
+		<attack name="energy" interval="2000" chance="30" min="-22" max="-34" length="5" spread="0">
+			<attribute key="areaEffect" value="energy" />
+		</attack>
+	</attacks>
+	<defenses armor="12" defense="12" />
+</monster>

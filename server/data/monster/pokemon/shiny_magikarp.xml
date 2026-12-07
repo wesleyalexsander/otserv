@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#129 Shiny Magikarp); aparência: sprite do PKMD -->
+<monster name="Shiny Magikarp" nameDescription="a Shiny Magikarp" race="blood" experience="80" speed="180">
+	<health now="300" max="300" />
+	<look type="2612" corpse="6066" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-15" />
+		<!-- Tackle (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-6" max="-10" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+	</attacks>
+	<defenses armor="9" defense="9" />
+</monster>

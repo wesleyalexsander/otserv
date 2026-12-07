@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#104 Shiny Cubone); aparência: sprite do PKMD -->
+<monster name="Shiny Cubone" nameDescription="a Shiny Cubone" race="blood" experience="128" speed="135">
+	<health now="534" max="534" />
+	<look type="2373" corpse="5967" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-41" />
+		<!-- Headbutt (normal, single) -->
+		<attack name="physical" interval="2000" chance="23" min="-22" max="-34" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Retaliate (normal, single) -->
+		<attack name="physical" interval="2000" chance="23" min="-22" max="-34" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Fling (dark, single) -->
+		<attack name="death" interval="2000" chance="27" min="-20" max="-30" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+		<!-- False Swipe (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-13" max="-20" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+	</attacks>
+	<defenses armor="16" defense="16" />
+</monster>

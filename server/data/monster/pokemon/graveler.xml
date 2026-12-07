@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#75 Graveler); aparência: Stone Golem -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#75 Graveler); aparência: sprite do PKMD -->
 <monster name="Graveler" nameDescription="a Graveler" race="blood" experience="274" speed="135">
 	<health now="633" max="633" />
-	<look type="67" corpse="6005" />
+	<look type="1469" corpse="6005" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,9 +19,21 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-67" />
-		<attack name="earth" interval="2000" chance="15" range="6" target="1" min="-25" max="-50">
-			<attribute key="shootEffect" value="largerock" />
+		<!-- Bulldoze (ground, circle) -->
+		<attack name="earth" interval="2000" chance="21" min="-22" max="-34" radius="2" target="0">
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+		<!-- Rock Throw (rock, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-18" max="-28" range="1" target="1">
 			<attribute key="areaEffect" value="stones" />
+		</attack>
+		<!-- Smack Down (rock, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-18" max="-28" range="1" target="1">
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+		<!-- Tackle (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-15" max="-23" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
 		</attack>
 	</attacks>
 	<defenses armor="19" defense="19" />

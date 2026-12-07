@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#86 Seel); aparência: Quara Hydromancer -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#86 Seel); aparência: sprite do PKMD -->
 <monster name="Seel" nameDescription="a Seel" race="blood" experience="130" speed="145">
 	<health now="585" max="585" />
-	<look type="47" corpse="6066" />
+	<look type="2285" corpse="6066" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,8 +19,16 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-39" />
-		<attack name="ice" interval="2000" chance="15" range="6" target="1" min="-23" max="-46">
-			<attribute key="shootEffect" value="smallice" />
+		<!-- Headbutt (normal, single) -->
+		<attack name="physical" interval="2000" chance="23" min="-24" max="-37" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Icy Wind (ice, wave) -->
+		<attack name="ice" interval="2000" chance="23" min="-19" max="-29" length="4" spread="2">
+			<attribute key="areaEffect" value="icetornado" />
+		</attack>
+		<!-- Ice Shard (ice, single) -->
+		<attack name="ice" interval="2000" chance="30" min="-14" max="-21" range="1" target="1">
 			<attribute key="areaEffect" value="iceattack" />
 		</attack>
 	</attacks>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#339 Shiny Barboach); aparência: sprite do PKMD -->
+<monster name="Shiny Barboach" nameDescription="a Shiny Barboach" race="blood" experience="116" speed="160">
+	<health now="496" max="496" />
+	<look type="2320" corpse="6077" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-38" />
+		<!-- Snore (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-17" max="-26" range="4" target="1">
+			<attribute key="shootEffect" value="largerock" />
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Water Gun (water, beam) -->
+		<attack name="drown" interval="2000" chance="30" min="-14" max="-21" length="5" spread="0">
+			<attribute key="areaEffect" value="watersplash" />
+		</attack>
+		<!-- Mud-Slap (ground, single) -->
+		<attack name="earth" interval="2000" chance="30" min="-10" max="-16" range="4" target="1">
+			<attribute key="shootEffect" value="smallstone" />
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+	</attacks>
+	<defenses armor="7" defense="7" />
+</monster>

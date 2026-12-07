@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#338 Solrock); aparência: sprite do PKMD -->
+<monster name="Solrock" nameDescription="a Solrock" race="blood" experience="322" speed="170">
+	<health now="822" max="822" />
+	<look type="3016" corpse="6005" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-70" />
+		<!-- Flare Blitz (fire, single) -->
+		<attack name="fire" interval="2000" chance="14" min="-56" max="-84" range="1" target="1">
+			<attribute key="areaEffect" value="fireattack" />
+		</attack>
+		<!-- Psychic (psychic, single) -->
+		<attack name="holy" interval="2000" chance="19" min="-42" max="-63" range="5" target="1">
+			<attribute key="shootEffect" value="smallholy" />
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Zen Headbutt (psychic, single) -->
+		<attack name="holy" interval="2000" chance="21" min="-37" max="-56" range="1" target="1">
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Rock Slide (rock, rain) -->
+		<attack name="physical" interval="2000" chance="17" min="-34" max="-52" range="6" radius="2" target="1">
+			<attribute key="shootEffect" value="largerock" />
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+	</attacks>
+	<defenses armor="14" defense="14" />
+</monster>

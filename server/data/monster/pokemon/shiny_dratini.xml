@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#147 Shiny Dratini); aparência: sprite do PKMD -->
+<monster name="Shiny Dratini" nameDescription="a Shiny Dratini" race="blood" experience="120" speed="150">
+	<health now="483" max="483" />
+	<look type="2398" corpse="2817" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-47" />
+		<!-- Dragon Tail (dragon, single) -->
+		<attack name="energy" interval="2000" chance="27" min="-22" max="-33" range="1" target="1">
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Twister (dragon, wave) -->
+		<attack name="energy" interval="2000" chance="30" min="-14" max="-22" length="4" spread="2">
+			<attribute key="areaEffect" value="explosionarea" />
+		</attack>
+		<!-- Wrap (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-11" max="-17" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Thunder Wave (electric, single) -->
+		<attack name="energy" interval="2000" chance="10" min="-8" max="-12" range="4" target="1">
+			<attribute key="shootEffect" value="energy" />
+			<attribute key="areaEffect" value="energy" />
+		</attack>
+	</attacks>
+	<defenses armor="8" defense="8" />
+</monster>

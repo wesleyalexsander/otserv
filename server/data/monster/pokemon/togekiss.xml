@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#468 Togekiss); aparência: sprite do PKMD -->
+<monster name="Togekiss" nameDescription="a Togekiss" race="blood" experience="490" speed="180">
+	<health now="909" max="909" />
+	<look type="3056" corpse="7637" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-52" />
+		<!-- Last Resort (normal, single) -->
+		<attack name="physical" interval="2000" chance="12" min="-112" max="-169" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Sky Attack (flying, single) -->
+		<attack name="physical" interval="2000" chance="12" min="-112" max="-169" range="1" target="1">
+			<attribute key="areaEffect" value="smallclouds" />
+		</attack>
+		<!-- Double-Edge (normal, single) -->
+		<attack name="physical" interval="2000" chance="14" min="-96" max="-145" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Aura Sphere (fighting, burst) -->
+		<attack name="physical" interval="2000" chance="16" min="-64" max="-97" range="5" radius="1" target="1">
+			<attribute key="shootEffect" value="whirlwindsword" />
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+	</attacks>
+	<defenses armor="16" defense="16" />
+</monster>

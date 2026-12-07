@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#110 Shiny Weezing); aparência: sprite do PKMD -->
+<monster name="Shiny Weezing" nameDescription="a Shiny Weezing" race="blood" experience="344" speed="160">
+	<health now="783" max="783" />
+	<look type="2958" corpse="8951" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-70" />
+		<!-- Self-Destruct (normal, circle) -->
+		<attack name="physical" interval="2000" chance="8" min="-106" max="-160" radius="3" target="0">
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+		<!-- Belch (poison, single) -->
+		<attack name="earth" interval="2000" chance="14" min="-73" max="-110" range="5" target="1">
+			<attribute key="shootEffect" value="poison" />
+			<attribute key="areaEffect" value="greenspark" />
+		</attack>
+		<!-- Heat Wave (fire, wave) -->
+		<attack name="fire" interval="2000" chance="13" min="-58" max="-87" length="4" spread="2">
+			<attribute key="areaEffect" value="firearea" />
+		</attack>
+		<!-- Sludge Bomb (poison, burst) -->
+		<attack name="earth" interval="2000" chance="14" min="-54" max="-82" range="5" radius="1" target="1">
+			<attribute key="shootEffect" value="poison" />
+			<attribute key="areaEffect" value="greenbubble" />
+		</attack>
+	</attacks>
+	<defenses armor="20" defense="20" />
+</monster>

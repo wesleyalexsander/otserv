@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#531 Mega Audino); aparência: sprite do PKMD -->
+<monster name="Mega Audino" nameDescription="a Mega Audino" race="blood" experience="850" speed="150">
+	<health now="963" max="963" />
+	<look type="1732" corpse="5971" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-57" />
+		<!-- Last Resort (normal, single) -->
+		<attack name="physical" interval="2000" chance="12" min="-86" max="-130" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Hyper Voice (normal, wave) -->
+		<attack name="physical" interval="2000" chance="14" min="-55" max="-83" length="4" spread="2">
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+		<!-- Take Down (normal, single) -->
+		<attack name="physical" interval="2000" chance="19" min="-55" max="-83" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Secret Power (normal, single) -->
+		<attack name="physical" interval="2000" chance="23" min="-43" max="-65" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+	</attacks>
+	<defenses armor="21" defense="21" />
+</monster>

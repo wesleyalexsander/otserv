@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#514 Simisear); aparência: sprite do PKMD -->
+<monster name="Simisear" nameDescription="a Simisear" race="blood" experience="348" speed="201">
+	<health now="823" max="823" />
+	<look type="2991" corpse="13859" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-74" />
+		<!-- Flame Burst (fire, single) -->
+		<attack name="fire" interval="2000" chance="23" min="-47" max="-71" range="4" target="1">
+			<attribute key="shootEffect" value="fire" />
+			<attribute key="areaEffect" value="fireattack" />
+		</attack>
+		<!-- Fury Swipes (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-20" max="-31" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Lick (ghost, single) -->
+		<attack name="death" interval="2000" chance="30" min="-20" max="-31" range="1" target="1">
+			<attribute key="areaEffect" value="mortarea" />
+		</attack>
+	</attacks>
+	<defenses armor="10" defense="10" />
+</monster>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#141 Demon Kabutops); aparência: sprite do PKMD -->
+<monster name="Demon Kabutops" nameDescription="a Demon Kabutops" race="blood" experience="346" speed="180">
+	<health now="774" max="774" />
+	<look type="1163" corpse="6005" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-82" />
+		<!-- Night Slash (dark, single) -->
+		<attack name="death" interval="2000" chance="23" min="-36" max="-55" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+		<!-- Slash (normal, single) -->
+		<attack name="physical" interval="2000" chance="23" min="-36" max="-55" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Brine (water, single) -->
+		<attack name="drown" interval="2000" chance="25" min="-34" max="-52" range="4" target="1">
+			<attribute key="shootEffect" value="smallice" />
+			<attribute key="areaEffect" value="watersplash" />
+		</attack>
+		<!-- Ancient Power (rock, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-32" max="-48" range="4" target="1">
+			<attribute key="shootEffect" value="largerock" />
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+	</attacks>
+	<defenses armor="18" defense="18" />
+</monster>

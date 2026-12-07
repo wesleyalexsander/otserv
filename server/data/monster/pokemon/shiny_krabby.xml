@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#98 Shiny Krabby); aparência: sprite do PKMD -->
+<monster name="Shiny Krabby" nameDescription="a Shiny Krabby" race="blood" experience="130" speed="150">
+	<health now="480" max="480" />
+	<look type="2566" corpse="6039" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-69" />
+		<!-- Bubble Beam (water, beam) -->
+		<attack name="drown" interval="2000" chance="19" min="-17" max="-26" length="5" spread="0">
+			<attribute key="areaEffect" value="watersplash" />
+		</attack>
+		<!-- Mud Shot (ground, single) -->
+		<attack name="earth" interval="2000" chance="30" min="-14" max="-21" range="4" target="1">
+			<attribute key="shootEffect" value="smallstone" />
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+		<!-- Metal Claw (steel, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-12" max="-19" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+		<!-- Water Gun (water, beam) -->
+		<attack name="drown" interval="2000" chance="30" min="-10" max="-16" length="5" spread="0">
+			<attribute key="areaEffect" value="watersplash" />
+		</attack>
+	</attacks>
+	<defenses armor="15" defense="15" />
+</monster>

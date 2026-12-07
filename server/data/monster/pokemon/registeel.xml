@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#379 Registeel); aparência: sprite do PKMD -->
+<monster name="Registeel" nameDescription="a Registeel" race="blood" experience="522" speed="150">
+	<health now="1872" max="1872" />
+	<look type="2232" corpse="7282" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-66" />
+		<!-- Superpower (fighting, single) -->
+		<attack name="physical" interval="2000" chance="14" min="-73" max="-110" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+		<!-- Hammer Arm (fighting, single) -->
+		<attack name="physical" interval="2000" chance="17" min="-61" max="-92" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+		<!-- Flash Cannon (steel, beam) -->
+		<attack name="physical" interval="2000" chance="16" min="-49" max="-74" length="5" spread="0">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+		<!-- Iron Head (steel, single) -->
+		<attack name="physical" interval="2000" chance="21" min="-49" max="-74" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+	</attacks>
+	<defenses armor="25" defense="25" />
+</monster>

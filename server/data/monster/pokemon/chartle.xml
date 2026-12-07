@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#4 Chartle); aparência: sprite do PKMD -->
+<monster name="Chartle" nameDescription="a Chartle" race="blood" experience="124" speed="165">
+	<health now="488" max="488" />
+	<look type="1068" corpse="7621" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-41" />
+		<!-- Slash (normal, single) -->
+		<attack name="physical" interval="2000" chance="23" min="-29" max="-44" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Fire Fang (fire, single) -->
+		<attack name="fire" interval="2000" chance="25" min="-27" max="-41" range="1" target="1">
+			<attribute key="areaEffect" value="fireattack" />
+		</attack>
+		<!-- Dragon Breath (dragon, wave) -->
+		<attack name="energy" interval="2000" chance="21" min="-25" max="-38" length="4" spread="2">
+			<attribute key="areaEffect" value="explosionarea" />
+		</attack>
+		<!-- Scratch (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-16" max="-25" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+	</attacks>
+	<defenses armor="7" defense="7" />
+</monster>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#317 Shiny Swalot); aparência: sprite do PKMD -->
+<monster name="Shiny Swalot" nameDescription="a Shiny Swalot" race="blood" experience="326" speed="155">
+	<health now="860" max="860" />
+	<look type="2879" corpse="6532" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-60" />
+		<!-- Gunk Shot (poison, single) -->
+		<attack name="earth" interval="2000" chance="14" min="-66" max="-99" range="1" target="1">
+			<attribute key="areaEffect" value="greenspark" />
+		</attack>
+		<!-- Body Slam (normal, single) -->
+		<attack name="physical" interval="2000" chance="20" min="-47" max="-71" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Sludge (poison, burst) -->
+		<attack name="earth" interval="2000" chance="19" min="-36" max="-54" range="5" radius="1" target="1">
+			<attribute key="shootEffect" value="poison" />
+			<attribute key="areaEffect" value="greenbubble" />
+		</attack>
+		<!-- Spit Up (normal, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-33" max="-50" range="4" target="1">
+			<attribute key="shootEffect" value="largerock" />
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+	</attacks>
+	<defenses armor="14" defense="14" />
+</monster>

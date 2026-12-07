@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#228 Houndour); aparência: sprite do PKMD -->
+<monster name="Houndour" nameDescription="a Houndour" race="blood" experience="132" speed="165">
+	<health now="531" max="531" />
+	<look type="1514" corpse="7637" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-46" />
+		<!-- Bite (dark, single) -->
+		<attack name="death" interval="2000" chance="27" min="-31" max="-47" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+		<!-- Incinerate (fire, wave) -->
+		<attack name="fire" interval="2000" chance="21" min="-31" max="-47" length="4" spread="2">
+			<attribute key="areaEffect" value="firearea" />
+		</attack>
+		<!-- Ember (fire, single) -->
+		<attack name="fire" interval="2000" chance="30" min="-20" max="-31" range="4" target="1">
+			<attribute key="shootEffect" value="fire" />
+			<attribute key="areaEffect" value="fireattack" />
+		</attack>
+		<!-- Smog (poison, wave) -->
+		<attack name="earth" interval="2000" chance="30" min="-16" max="-24" length="4" spread="2">
+			<attribute key="areaEffect" value="greenbubble" />
+		</attack>
+	</attacks>
+	<defenses armor="5" defense="5" />
+</monster>

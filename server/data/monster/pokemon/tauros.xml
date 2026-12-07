@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#128 Tauros); aparência: Mammoth -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#128 Tauros); aparência: sprite do PKMD -->
 <monster name="Tauros" nameDescription="a Tauros" race="blood" experience="344" speed="210">
 	<health now="813" max="813" />
-	<look type="199" corpse="6074" />
+	<look type="3049" corpse="6074" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,6 +19,22 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-74" />
+		<!-- Raging Bull (normal, single) -->
+		<attack name="physical" interval="2000" chance="19" min="-36" max="-55" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Zen Headbutt (psychic, single) -->
+		<attack name="holy" interval="2000" chance="21" min="-32" max="-49" range="1" target="1">
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Horn Attack (normal, single) -->
+		<attack name="physical" interval="2000" chance="25" min="-26" max="-40" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Assurance (dark, single) -->
+		<attack name="death" interval="2000" chance="27" min="-24" max="-37" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
 	</attacks>
 	<defenses armor="16" defense="16" />
 </monster>

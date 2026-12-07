@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#289 Shiny Six Seven); aparência: sprite do PKMD -->
+<monster name="Shiny Six Seven" nameDescription="a Shiny Six Seven" race="blood" experience="504" speed="200">
+	<health now="1254" max="1254" />
+	<look type="2838" corpse="5975" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-114" />
+		<!-- Mega Kick (normal, single) -->
+		<attack name="physical" interval="2000" chance="14" min="-89" max="-134" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Throat Chop (dark, single) -->
+		<attack name="death" interval="2000" chance="21" min="-59" max="-89" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+		<!-- Sucker Punch (dark, single) -->
+		<attack name="death" interval="2000" chance="23" min="-52" max="-78" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+		<!-- Covet (normal, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-44" max="-67" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+	</attacks>
+	<defenses armor="17" defense="17" />
+</monster>

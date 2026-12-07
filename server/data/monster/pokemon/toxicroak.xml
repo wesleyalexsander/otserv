@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#454 Toxicroak); aparência: sprite do PKMD -->
+<monster name="Toxicroak" nameDescription="a Toxicroak" race="blood" experience="344" speed="185">
+	<health now="837" max="837" />
+	<look type="3072" corpse="8951" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-78" />
+		<!-- Poison Jab (poison, single) -->
+		<attack name="earth" interval="2000" chance="21" min="-50" max="-75" range="1" target="1">
+			<attribute key="areaEffect" value="greenspark" />
+		</attack>
+		<!-- Sucker Punch (dark, single) -->
+		<attack name="death" interval="2000" chance="23" min="-43" max="-65" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+		<!-- Venoshock (poison, beam) -->
+		<attack name="earth" interval="2000" chance="19" min="-40" max="-61" length="5" spread="0">
+			<attribute key="areaEffect" value="greenspark" />
+		</attack>
+		<!-- Low Kick (fighting, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-37" max="-56" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+	</attacks>
+	<defenses armor="11" defense="11" />
+</monster>

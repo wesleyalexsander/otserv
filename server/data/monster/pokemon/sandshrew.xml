@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#27 Sandshrew); aparência: Rotworm -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#27 Sandshrew); aparência: sprite do PKMD -->
 <monster name="Sandshrew" nameDescription="a Sandshrew" race="blood" experience="120" speed="140">
 	<health now="510" max="510" />
-	<look type="26" corpse="5967" />
+	<look type="2261" corpse="5967" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,9 +19,21 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-52" />
-		<attack name="earth" interval="2000" chance="15" range="6" target="1" min="-15" max="-30">
-			<attribute key="shootEffect" value="smallearth" />
-			<attribute key="areaEffect" value="stones" />
+		<!-- Bulldoze (ground, circle) -->
+		<attack name="earth" interval="2000" chance="21" min="-14" max="-21" radius="2" target="0">
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+		<!-- Rapid Spin (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-11" max="-17" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Scratch (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-9" max="-14" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Fury Cutter (bug, single) -->
+		<attack name="earth" interval="2000" chance="30" min="-9" max="-14" range="1" target="1">
+			<attribute key="areaEffect" value="greenspark" />
 		</attack>
 	</attacks>
 	<defenses armor="14" defense="14" />

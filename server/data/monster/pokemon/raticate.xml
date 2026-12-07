@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#20 Raticate); aparência: Cave Rat -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#20 Raticate); aparência: sprite do PKMD -->
 <monster name="Raticate" nameDescription="a Raticate" race="blood" experience="290" speed="197">
 	<health now="661" max="661" />
-	<look type="56" corpse="5964" />
+	<look type="2226" corpse="5964" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,6 +19,22 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-61" />
+		<!-- Hyper Fang (normal, single) -->
+		<attack name="physical" interval="2000" chance="21" min="-34" max="-51" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Crunch (dark, single) -->
+		<attack name="death" interval="2000" chance="21" min="-34" max="-51" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+		<!-- Sucker Punch (dark, single) -->
+		<attack name="death" interval="2000" chance="23" min="-29" max="-44" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+		<!-- Bite (dark, single) -->
+		<attack name="death" interval="2000" chance="27" min="-25" max="-38" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
 	</attacks>
 	<defenses armor="10" defense="10" />
 </monster>

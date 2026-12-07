@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#299 Nosepass); aparência: sprite do PKMD -->
+<monster name="Nosepass" nameDescription="a Nosepass" race="blood" experience="150" speed="130">
+	<health now="540" max="540" />
+	<look type="2129" corpse="6005" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-41" />
+		<!-- Spark (electric, single) -->
+		<attack name="energy" interval="2000" chance="25" min="-25" max="-38" range="1" target="1">
+			<attribute key="areaEffect" value="energy" />
+		</attack>
+		<!-- Rock Throw (rock, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-18" max="-28" range="1" target="1">
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+		<!-- Tackle (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-15" max="-23" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Thunder Wave (electric, single) -->
+		<attack name="energy" interval="2000" chance="10" min="-8" max="-12" range="4" target="1">
+			<attribute key="shootEffect" value="energy" />
+			<attribute key="areaEffect" value="energy" />
+		</attack>
+	</attacks>
+	<defenses armor="22" defense="22" />
+</monster>

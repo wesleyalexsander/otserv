@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#675 Pangoro); aparência: sprite do PKMD -->
+<monster name="Pangoro" nameDescription="a Pangoro" race="blood" experience="346" speed="158">
+	<health now="879" max="879" />
+	<look type="2156" corpse="5969" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-87" />
+		<!-- Body Slam (normal, single) -->
+		<attack name="physical" interval="2000" chance="20" min="-46" max="-70" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Crunch (dark, single) -->
+		<attack name="death" interval="2000" chance="21" min="-43" max="-65" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+		<!-- Night Slash (dark, single) -->
+		<attack name="death" interval="2000" chance="23" min="-38" max="-57" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+		<!-- Slash (normal, single) -->
+		<attack name="physical" interval="2000" chance="23" min="-38" max="-57" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+	</attacks>
+	<defenses armor="13" defense="13" />
+</monster>

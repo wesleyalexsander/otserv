@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#76 Golem); aparência: Stone Golem -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#76 Golem); aparência: sprite do PKMD -->
 <monster name="Golem" nameDescription="a Golem" race="blood" experience="446" speed="145">
 	<health now="834" max="834" />
-	<look type="67" corpse="6005" />
+	<look type="1460" corpse="6005" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,9 +19,21 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-85" />
-		<attack name="earth" interval="2000" chance="15" range="6" target="1" min="-31" max="-63">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="stones" />
+		<!-- Self-Destruct (normal, circle) -->
+		<attack name="physical" interval="2000" chance="8" min="-84" max="-126" radius="3" target="0">
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+		<!-- Explosion (normal, circle) -->
+		<attack name="physical" interval="2000" chance="8" min="-84" max="-126" radius="3" target="0">
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+		<!-- Earthquake (ground, circle) -->
+		<attack name="earth" interval="2000" chance="12" min="-48" max="-72" radius="3" target="0">
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+		<!-- Heavy Slam (steel, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-28" max="-43" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
 		</attack>
 	</attacks>
 	<defenses armor="22" defense="22" />

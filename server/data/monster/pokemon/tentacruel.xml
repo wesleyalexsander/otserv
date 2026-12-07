@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#73 Tentacruel); aparência: Sea Serpent -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#73 Tentacruel); aparência: sprite do PKMD -->
 <monster name="Tentacruel" nameDescription="a Tentacruel" race="blood" experience="360" speed="200">
 	<health now="858" max="858" />
-	<look type="275" corpse="8307" />
+	<look type="3052" corpse="8307" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,9 +19,22 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-61" />
-		<attack name="ice" interval="2000" chance="15" range="6" target="1" min="-39" max="-79">
-			<attribute key="shootEffect" value="smallice" />
-			<attribute key="areaEffect" value="iceattack" />
+		<!-- Poison Jab (poison, single) -->
+		<attack name="earth" interval="2000" chance="21" min="-48" max="-73" range="1" target="1">
+			<attribute key="areaEffect" value="greenspark" />
+		</attack>
+		<!-- Bubble Beam (water, beam) -->
+		<attack name="drown" interval="2000" chance="19" min="-39" max="-59" length="5" spread="0">
+			<attribute key="areaEffect" value="watersplash" />
+		</attack>
+		<!-- Hex (ghost, single) -->
+		<attack name="death" interval="2000" chance="25" min="-39" max="-59" range="4" target="1">
+			<attribute key="shootEffect" value="death" />
+			<attribute key="areaEffect" value="mortarea" />
+		</attack>
+		<!-- Water Pulse (water, beam) -->
+		<attack name="drown" interval="2000" chance="21" min="-36" max="-55" length="5" spread="0">
+			<attribute key="areaEffect" value="watersplash" />
 		</attack>
 	</attacks>
 	<defenses armor="11" defense="11" />

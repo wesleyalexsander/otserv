@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#122 Mr. Mime); aparência: Merlkin -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#122 Mr. Mime); aparência: sprite do PKMD -->
 <monster name="Mr. Mime" nameDescription="a Mr. Mime" race="blood" experience="322" speed="190">
 	<health now="672" max="672" />
-	<look type="117" corpse="6044" />
+	<look type="2105" corpse="6044" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,9 +19,18 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-46" />
-		<attack name="holy" interval="2000" chance="15" range="6" target="1" min="-44" max="-88">
+		<!-- Psybeam (psychic, beam) -->
+		<attack name="holy" interval="2000" chance="19" min="-44" max="-66" length="5" spread="0">
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Confusion (psychic, single) -->
+		<attack name="holy" interval="2000" chance="30" min="-33" max="-50" range="4" target="1">
 			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="holydamage" />
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Pound (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-26" max="-40" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
 		</attack>
 	</attacks>
 	<defenses armor="11" defense="11" />

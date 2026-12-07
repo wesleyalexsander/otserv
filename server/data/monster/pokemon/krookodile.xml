@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#553 Krookodile); aparência: sprite do PKMD -->
+<monster name="Krookodile" nameDescription="a Krookodile" race="blood" experience="468" speed="192">
+	<health now="908" max="908" />
+	<look type="1595" corpse="6024" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-84" />
+		<!-- Earthquake (ground, circle) -->
+		<attack name="earth" interval="2000" chance="12" min="-53" max="-80" radius="3" target="0">
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+		<!-- Foul Play (dark, single) -->
+		<attack name="death" interval="2000" chance="18" min="-50" max="-76" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+		<!-- Dig (ground, single) -->
+		<attack name="earth" interval="2000" chance="21" min="-42" max="-64" range="1" target="1">
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+		<!-- Crunch (dark, single) -->
+		<attack name="death" interval="2000" chance="21" min="-42" max="-64" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+	</attacks>
+	<defenses armor="13" defense="13" />
+</monster>

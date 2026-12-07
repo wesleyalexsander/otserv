@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#81 Shiny Magnemite); aparência: sprite do PKMD -->
+<monster name="Shiny Magnemite" nameDescription="a Shiny Magnemite" race="blood" experience="130" speed="145">
+	<health now="465" max="465" />
+	<look type="2618" corpse="7338" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-34" />
+		<!-- Spark (electric, single) -->
+		<attack name="energy" interval="2000" chance="25" min="-38" max="-57" range="1" target="1">
+			<attribute key="areaEffect" value="energy" />
+		</attack>
+		<!-- Electro Ball (electric, burst) -->
+		<attack name="energy" interval="2000" chance="21" min="-34" max="-52" range="5" radius="1" target="1">
+			<attribute key="shootEffect" value="energy" />
+			<attribute key="areaEffect" value="energyarea" />
+		</attack>
+		<!-- Gyro Ball (steel, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-34" max="-52" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+		<!-- Tackle (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-23" max="-35" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+	</attacks>
+	<defenses armor="12" defense="12" />
+</monster>

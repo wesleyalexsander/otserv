@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#134 Vaporeon); aparência: Quara Hydromancer -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#134 Vaporeon); aparência: sprite do PKMD -->
 <monster name="Vaporeon" nameDescription="a Vaporeon" race="blood" experience="368" speed="165">
 	<health now="1020" max="1020" />
-	<look type="47" corpse="6066" />
+	<look type="3101" corpse="6066" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,9 +19,21 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-59" />
-		<attack name="ice" interval="2000" chance="15" range="6" target="1" min="-49" max="-98">
-			<attribute key="shootEffect" value="smallice" />
+		<!-- Take Down (normal, single) -->
+		<attack name="physical" interval="2000" chance="19" min="-67" max="-101" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Muddy Water (water, wave) -->
+		<attack name="drown" interval="2000" chance="14" min="-67" max="-101" length="4" spread="2">
+			<attribute key="areaEffect" value="watersplash" />
+		</attack>
+		<!-- Aurora Beam (ice, beam) -->
+		<attack name="ice" interval="2000" chance="19" min="-49" max="-74" length="5" spread="0">
 			<attribute key="areaEffect" value="iceattack" />
+		</attack>
+		<!-- Bite (dark, single) -->
+		<attack name="death" interval="2000" chance="27" min="-45" max="-68" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
 		</attack>
 	</attacks>
 	<defenses armor="10" defense="10" />

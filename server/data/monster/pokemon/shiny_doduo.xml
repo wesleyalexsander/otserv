@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#84 Shiny Doduo); aparência: sprite do PKMD -->
+<monster name="Shiny Doduo" nameDescription="a Shiny Doduo" race="blood" experience="124" speed="175">
+	<health now="477" max="477" />
+	<look type="2388" corpse="6042" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-58" />
+		<!-- Pluck (flying, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-18" max="-28" range="1" target="1">
+			<attribute key="areaEffect" value="smallclouds" />
+		</attack>
+		<!-- Quick Attack (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-12" max="-18" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Peck (flying, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-10" max="-16" range="1" target="1">
+			<attribute key="areaEffect" value="smallclouds" />
+		</attack>
+		<!-- Double Hit (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-10" max="-16" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+	</attacks>
+	<defenses armor="8" defense="8" />
+</monster>

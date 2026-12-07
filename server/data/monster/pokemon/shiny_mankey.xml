@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#56 Shiny Mankey); aparência: sprite do PKMD -->
+<monster name="Shiny Mankey" nameDescription="a Shiny Mankey" race="blood" experience="122" speed="170">
+	<health now="486" max="486" />
+	<look type="2624" corpse="6045" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-55" />
+		<!-- Covet (normal, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-18" max="-27" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Low Kick (fighting, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-18" max="-27" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+		<!-- Seismic Toss (fighting, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-18" max="-27" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+		<!-- Scratch (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-12" max="-18" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+	</attacks>
+	<defenses armor="6" defense="6" />
+</monster>

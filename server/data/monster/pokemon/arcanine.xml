@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#59 Arcanine); aparência: Hellhound -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#59 Arcanine); aparência: sprite do PKMD -->
 <monster name="Arcanine" nameDescription="an Arcanine" race="blood" experience="388" speed="195">
 	<health now="936" max="936" />
-	<look type="240" corpse="6332" />
+	<look type="955" corpse="6332" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,9 +19,21 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-83" />
-		<attack name="fire" interval="2000" chance="15" range="6" target="1" min="-46" max="-93">
-			<attribute key="shootEffect" value="fire" />
-			<attribute key="areaEffect" value="firearea" />
+		<!-- Flare Blitz (fire, single) -->
+		<attack name="fire" interval="2000" chance="14" min="-85" max="-128" range="1" target="1">
+			<attribute key="areaEffect" value="fireattack" />
+		</attack>
+		<!-- Play Rough (fairy, single) -->
+		<attack name="holy" interval="2000" chance="19" min="-64" max="-96" range="1" target="1">
+			<attribute key="areaEffect" value="holydamage" />
+		</attack>
+		<!-- Take Down (normal, single) -->
+		<attack name="physical" interval="2000" chance="19" min="-64" max="-96" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Flamethrower (fire, beam) -->
+		<attack name="fire" interval="2000" chance="14" min="-64" max="-96" length="5" spread="0">
+			<attribute key="areaEffect" value="fireattack" />
 		</attack>
 	</attacks>
 	<defenses armor="13" defense="13" />

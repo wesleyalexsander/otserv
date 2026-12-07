@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#308 Shiny Medicham); aparência: sprite do PKMD -->
+<monster name="Shiny Medicham" nameDescription="a Shiny Medicham" race="blood" experience="288" speed="180">
+	<health now="672" max="672" />
+	<look type="2634" corpse="20371" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-50" />
+		<!-- High Jump Kick (fighting, single) -->
+		<attack name="physical" interval="2000" chance="13" min="-61" max="-92" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+		<!-- Zen Headbutt (psychic, single) -->
+		<attack name="holy" interval="2000" chance="21" min="-37" max="-56" range="1" target="1">
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Fire Punch (fire, single) -->
+		<attack name="fire" interval="2000" chance="21" min="-34" max="-52" range="1" target="1">
+			<attribute key="areaEffect" value="fireattack" />
+		</attack>
+		<!-- Thunder Punch (electric, single) -->
+		<attack name="energy" interval="2000" chance="21" min="-34" max="-52" range="1" target="1">
+			<attribute key="areaEffect" value="energy" />
+		</attack>
+	</attacks>
+	<defenses armor="12" defense="12" />
+</monster>

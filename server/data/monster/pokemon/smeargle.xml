@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#235 Smeargle); aparência: sprite do PKMD -->
+<monster name="Smeargle" nameDescription="a Smeargle" race="blood" experience="176" speed="175">
+	<health now="465" max="465" />
+	<look type="3010" corpse="5971" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-22" />
+	</attacks>
+	<defenses armor="6" defense="6" />
+</monster>

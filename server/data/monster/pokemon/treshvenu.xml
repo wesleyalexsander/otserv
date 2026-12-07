@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#3 Treshvenu); aparência: sprite do PKMD -->
+<monster name="Treshvenu" nameDescription="a Treshvenu" race="blood" experience="472" speed="180">
+	<health now="870" max="870" />
+	<look type="3076" corpse="9867" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-67" />
+		<!-- Petal Dance (grass, single) -->
+		<attack name="earth" interval="2000" chance="14" min="-84" max="-127" range="5" target="1">
+			<attribute key="shootEffect" value="smallearth" />
+			<attribute key="areaEffect" value="smallplants" />
+		</attack>
+		<!-- Petal Blizzard (grass, circle) -->
+		<attack name="earth" interval="2000" chance="14" min="-63" max="-95" radius="2" target="0">
+			<attribute key="areaEffect" value="plantattack" />
+		</attack>
+		<!-- Take Down (normal, single) -->
+		<attack name="physical" interval="2000" chance="19" min="-63" max="-95" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Seed Bomb (grass, single) -->
+		<attack name="earth" interval="2000" chance="21" min="-56" max="-85" range="1" target="1">
+			<attribute key="areaEffect" value="smallplants" />
+		</attack>
+	</attacks>
+	<defenses armor="14" defense="14" />
+</monster>

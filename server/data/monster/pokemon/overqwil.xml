@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#904 Overqwil); aparência: sprite do PKMD -->
+<monster name="Overqwil" nameDescription="an Overqwil" race="blood" experience="358" speed="185">
+	<health now="867" max="867" />
+	<look type="2145" corpse="6340" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-83" />
+		<!-- Brine (water, single) -->
+		<attack name="drown" interval="2000" chance="25" min="-34" max="-52" range="4" target="1">
+			<attribute key="shootEffect" value="smallice" />
+			<attribute key="areaEffect" value="watersplash" />
+		</attack>
+		<!-- Bite (dark, single) -->
+		<attack name="death" interval="2000" chance="27" min="-32" max="-48" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+		<!-- Barb Barrage (poison, rain) -->
+		<attack name="earth" interval="2000" chance="21" min="-32" max="-48" range="6" radius="2" target="1">
+			<attribute key="shootEffect" value="poison" />
+			<attribute key="areaEffect" value="greenbubble" />
+		</attack>
+		<!-- Spit Up (normal, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-32" max="-48" range="4" target="1">
+			<attribute key="shootEffect" value="largerock" />
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+	</attacks>
+	<defenses armor="16" defense="16" />
+</monster>

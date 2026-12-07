@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#111 Rhyhorn); aparência: Scarab -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#111 Rhyhorn); aparência: sprite do PKMD -->
 <monster name="Rhyhorn" nameDescription="a Rhyhorn" race="blood" experience="138" speed="125">
 	<health now="654" max="654" />
-	<look type="83" corpse="6024" />
+	<look type="2239" corpse="6024" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,9 +19,21 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-60" />
-		<attack name="earth" interval="2000" chance="15" range="6" target="1" min="-19" max="-39">
-			<attribute key="shootEffect" value="smallearth" />
+		<!-- Horn Attack (normal, single) -->
+		<attack name="physical" interval="2000" chance="25" min="-19" max="-29" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Bulldoze (ground, circle) -->
+		<attack name="earth" interval="2000" chance="21" min="-18" max="-27" radius="2" target="0">
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+		<!-- Smack Down (rock, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-14" max="-22" range="1" target="1">
 			<attribute key="areaEffect" value="stones" />
+		</attack>
+		<!-- Tackle (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-12" max="-18" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
 		</attack>
 	</attacks>
 	<defenses armor="16" defense="16" />

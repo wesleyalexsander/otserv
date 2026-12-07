@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#89 Muk); aparência: Bog Raider -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#89 Muk); aparência: sprite do PKMD -->
 <monster name="Muk" nameDescription="a Muk" race="blood" experience="350" speed="150">
 	<health now="915" max="915" />
-	<look type="299" corpse="8951" />
+	<look type="2107" corpse="8951" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,9 +19,23 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-78" />
-		<attack name="earth" interval="2000" chance="15" range="6" target="1" min="-34" max="-69">
+		<!-- Gunk Shot (poison, single) -->
+		<attack name="earth" interval="2000" chance="14" min="-63" max="-95" range="1" target="1">
+			<attribute key="areaEffect" value="greenspark" />
+		</attack>
+		<!-- Sludge Wave (poison, circle) -->
+		<attack name="earth" interval="2000" chance="13" min="-50" max="-75" radius="2" target="0">
+			<attribute key="areaEffect" value="greenbubble" />
+		</attack>
+		<!-- Sludge Bomb (poison, burst) -->
+		<attack name="earth" interval="2000" chance="14" min="-47" max="-71" range="5" radius="1" target="1">
 			<attribute key="shootEffect" value="poison" />
-			<attribute key="areaEffect" value="poison" />
+			<attribute key="areaEffect" value="greenbubble" />
+		</attack>
+		<!-- Sludge (poison, burst) -->
+		<attack name="earth" interval="2000" chance="19" min="-34" max="-52" range="5" radius="1" target="1">
+			<attribute key="shootEffect" value="poison" />
+			<attribute key="areaEffect" value="greenbubble" />
 		</attack>
 	</attacks>
 	<defenses armor="12" defense="12" />

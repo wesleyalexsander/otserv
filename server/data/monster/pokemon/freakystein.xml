@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#623 Freakystein); aparência: sprite do PKMD -->
+<monster name="Freakystein" nameDescription="a Freakystein" race="blood" experience="338" speed="155">
+	<health now="847" max="847" />
+	<look type="1347" corpse="6021" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-86" />
+		<!-- Mega Punch (normal, single) -->
+		<attack name="physical" interval="2000" chance="21" min="-38" max="-57" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Shadow Ball (ghost, burst) -->
+		<attack name="death" interval="2000" chance="16" min="-38" max="-57" range="5" radius="1" target="1">
+			<attribute key="shootEffect" value="death" />
+			<attribute key="areaEffect" value="mortarea" />
+		</attack>
+		<!-- Stomping Tantrum (ground, single) -->
+		<attack name="earth" interval="2000" chance="21" min="-35" max="-53" range="1" target="1">
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+		<!-- Shadow Punch (ghost, single) -->
+		<attack name="death" interval="2000" chance="27" min="-28" max="-43" range="1" target="1">
+			<attribute key="areaEffect" value="mortarea" />
+		</attack>
+	</attacks>
+	<defenses armor="13" defense="13" />
+</monster>

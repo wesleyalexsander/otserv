@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#107 Elder Hitmonchan); aparência: sprite do PKMD -->
+<monster name="Elder Hitmonchan" nameDescription="an Elder Hitmonchan" race="blood" experience="318" speed="176">
+	<health now="696" max="696" />
+	<look type="1231" corpse="20371" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-75" />
+		<!-- Mega Punch (normal, single) -->
+		<attack name="physical" interval="2000" chance="21" min="-29" max="-44" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Drain Punch (fighting, single) -->
+		<attack name="physical" interval="2000" chance="21" min="-27" max="-41" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+		<!-- Fire Punch (fire, single) -->
+		<attack name="fire" interval="2000" chance="21" min="-27" max="-41" range="1" target="1">
+			<attribute key="areaEffect" value="fireattack" />
+		</attack>
+		<!-- Ice Punch (ice, single) -->
+		<attack name="ice" interval="2000" chance="21" min="-27" max="-41" range="1" target="1">
+			<attribute key="areaEffect" value="iceattack" />
+		</attack>
+	</attacks>
+	<defenses armor="13" defense="13" />
+</monster>

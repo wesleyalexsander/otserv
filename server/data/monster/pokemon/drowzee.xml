@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#96 Drowzee); aparência: Merlkin -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#96 Drowzee); aparência: sprite do PKMD -->
 <monster name="Drowzee" nameDescription="a Drowzee" race="blood" experience="132" speed="142">
 	<health now="574" max="574" />
-	<look type="117" corpse="6044" />
+	<look type="1203" corpse="6044" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,9 +19,23 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-40" />
-		<attack name="holy" interval="2000" chance="15" range="6" target="1" min="-22" max="-45">
+		<!-- Headbutt (normal, single) -->
+		<attack name="physical" interval="2000" chance="23" min="-24" max="-36" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Confusion (psychic, single) -->
+		<attack name="holy" interval="2000" chance="30" min="-17" max="-26" range="4" target="1">
 			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="holydamage" />
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Pound (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-14" max="-21" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Hypnosis (psychic, single) -->
+		<attack name="holy" interval="2000" chance="10" min="-7" max="-11" range="4" target="1">
+			<attribute key="shootEffect" value="smallholy" />
+			<attribute key="areaEffect" value="purpleenergy" />
 		</attack>
 	</attacks>
 	<defenses armor="8" defense="8" />

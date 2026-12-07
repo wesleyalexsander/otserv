@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#315 Shiny Roselia); aparência: sprite do PKMD -->
+<monster name="Shiny Roselia" nameDescription="a Shiny Roselia" race="blood" experience="280" speed="165">
+	<health now="630" max="630" />
+	<look type="2787" corpse="6062" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-50" />
+		<!-- Giga Drain (grass, single) -->
+		<attack name="earth" interval="2000" chance="21" min="-48" max="-72" range="4" target="1">
+			<attribute key="shootEffect" value="smallearth" />
+			<attribute key="areaEffect" value="smallplants" />
+		</attack>
+		<!-- Magical Leaf (grass, single) -->
+		<attack name="earth" interval="2000" chance="27" min="-38" max="-58" range="4" target="1">
+			<attribute key="shootEffect" value="smallearth" />
+			<attribute key="areaEffect" value="smallplants" />
+		</attack>
+		<!-- Mega Drain (grass, single) -->
+		<attack name="earth" interval="2000" chance="30" min="-26" max="-39" range="4" target="1">
+			<attribute key="shootEffect" value="smallearth" />
+			<attribute key="areaEffect" value="smallplants" />
+		</attack>
+		<!-- Absorb (grass, burst) -->
+		<attack name="earth" interval="2000" chance="30" min="-19" max="-29" range="5" radius="1" target="1">
+			<attribute key="shootEffect" value="smallearth" />
+			<attribute key="areaEffect" value="plantattack" />
+		</attack>
+	</attacks>
+	<defenses armor="8" defense="8" />
+</monster>

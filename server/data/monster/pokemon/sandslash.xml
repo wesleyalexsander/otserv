@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#28 Sandslash); aparência: Scarab -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#28 Sandslash); aparência: sprite do PKMD -->
 <monster name="Sandslash" nameDescription="a Sandslash" race="blood" experience="316" speed="165">
 	<health now="765" max="765" />
-	<look type="83" corpse="6024" />
+	<look type="2262" corpse="6024" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,9 +19,21 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-72" />
-		<attack name="earth" interval="2000" chance="15" range="6" target="1" min="-27" max="-54">
-			<attribute key="shootEffect" value="smallearth" />
-			<attribute key="areaEffect" value="stones" />
+		<!-- Crush Claw (normal, single) -->
+		<attack name="physical" interval="2000" chance="21" min="-30" max="-46" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Bulldoze (ground, circle) -->
+		<attack name="earth" interval="2000" chance="21" min="-24" max="-37" radius="2" target="0">
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+		<!-- Swift (normal, wave) -->
+		<attack name="physical" interval="2000" chance="21" min="-24" max="-37" length="4" spread="2">
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+		<!-- Rapid Spin (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-20" max="-31" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
 		</attack>
 	</attacks>
 	<defenses armor="18" defense="18" />

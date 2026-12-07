@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#71 Shiny Victreebel); aparência: sprite do PKMD -->
+<monster name="Shiny Victreebel" nameDescription="a Shiny Victreebel" race="blood" experience="442" speed="170">
+	<health now="828" max="828" />
+	<look type="2941" corpse="9867" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-77" />
+		<!-- Leaf Storm (grass, rain) -->
+		<attack name="earth" interval="2000" chance="10" min="-89" max="-134" range="6" radius="3" target="1">
+			<attribute key="shootEffect" value="smallearth" />
+			<attribute key="areaEffect" value="plantattack" />
+		</attack>
+		<!-- Leaf Blade (grass, single) -->
+		<attack name="earth" interval="2000" chance="19" min="-61" max="-92" range="1" target="1">
+			<attribute key="areaEffect" value="smallplants" />
+		</attack>
+		<!-- Razor Leaf (grass, wave) -->
+		<attack name="earth" interval="2000" chance="23" min="-37" max="-56" length="4" spread="2">
+			<attribute key="areaEffect" value="plantattack" />
+		</attack>
+		<!-- Vine Whip (grass, single) -->
+		<attack name="earth" interval="2000" chance="30" min="-30" max="-46" range="1" target="1">
+			<attribute key="areaEffect" value="smallplants" />
+		</attack>
+	</attacks>
+	<defenses armor="11" defense="11" />
+</monster>

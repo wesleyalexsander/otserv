@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#90 Shiny Shellder); aparência: sprite do PKMD -->
+<monster name="Shiny Shellder" nameDescription="a Shiny Shellder" race="blood" experience="122" speed="140">
+	<health now="456" max="456" />
+	<look type="2828" corpse="6077" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-48" />
+		<!-- Tackle (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-14" max="-21" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Water Gun (water, beam) -->
+		<attack name="drown" interval="2000" chance="30" min="-14" max="-21" length="5" spread="0">
+			<attribute key="areaEffect" value="watersplash" />
+		</attack>
+		<!-- Ice Shard (ice, single) -->
+		<attack name="ice" interval="2000" chance="30" min="-14" max="-21" range="1" target="1">
+			<attribute key="areaEffect" value="iceattack" />
+		</attack>
+		<!-- Whirlpool (water, wave) -->
+		<attack name="drown" interval="2000" chance="30" min="-12" max="-18" length="4" spread="2">
+			<attribute key="areaEffect" value="watersplash" />
+		</attack>
+	</attacks>
+	<defenses armor="17" defense="17" />
+</monster>

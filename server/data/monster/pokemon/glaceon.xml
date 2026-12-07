@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#471 Glaceon); aparência: sprite do PKMD -->
+<monster name="Glaceon" nameDescription="a Glaceon" race="blood" experience="368" speed="165">
+	<health now="825" max="825" />
+	<look type="1410" corpse="5997" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-56" />
+		<!-- Double-Edge (normal, single) -->
+		<attack name="physical" interval="2000" chance="14" min="-101" max="-152" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Take Down (normal, single) -->
+		<attack name="physical" interval="2000" chance="19" min="-75" max="-113" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Freeze-Dry (ice, single) -->
+		<attack name="ice" interval="2000" chance="23" min="-58" max="-88" range="4" target="1">
+			<attribute key="shootEffect" value="smallice" />
+			<attribute key="areaEffect" value="iceattack" />
+		</attack>
+		<!-- Ice Fang (ice, single) -->
+		<attack name="ice" interval="2000" chance="25" min="-54" max="-82" range="1" target="1">
+			<attribute key="areaEffect" value="iceattack" />
+		</attack>
+	</attacks>
+	<defenses armor="18" defense="18" />
+</monster>

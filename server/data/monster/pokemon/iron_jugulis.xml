@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#993 Iron Jugulis); aparência: sprite do PKMD -->
+<monster name="Iron Jugulis" nameDescription="an Iron Jugulis" race="blood" experience="570" speed="208">
+	<health now="966" max="966" />
+	<look type="1540" corpse="11250" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-68" />
+		<!-- Hyper Voice (normal, wave) -->
+		<attack name="physical" interval="2000" chance="14" min="-73" max="-110" length="4" spread="2">
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+		<!-- Tri Attack (normal, single) -->
+		<attack name="physical" interval="2000" chance="21" min="-65" max="-98" range="5" target="1">
+			<attribute key="shootEffect" value="largerock" />
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Crunch (dark, single) -->
+		<attack name="death" interval="2000" chance="21" min="-65" max="-98" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+		<!-- Air Slash (flying, single) -->
+		<attack name="physical" interval="2000" chance="21" min="-61" max="-92" range="4" target="1">
+			<attribute key="shootEffect" value="whirlwindsword" />
+			<attribute key="areaEffect" value="smallclouds" />
+		</attack>
+	</attacks>
+	<defenses armor="14" defense="14" />
+</monster>

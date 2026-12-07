@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#91 Gold Cloyster); aparência: sprite do PKMD -->
+<monster name="Gold Cloyster" nameDescription="a Gold Cloyster" race="blood" experience="368" speed="170">
+	<health now="780" max="780" />
+	<look type="1439" corpse="6066" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-74" />
+		<!-- Hydro Pump (water, beam) -->
+		<attack name="drown" interval="2000" chance="12" min="-68" max="-103" length="6" spread="0">
+			<attribute key="areaEffect" value="watersplash" />
+		</attack>
+		<!-- Ice Beam (ice, beam) -->
+		<attack name="ice" interval="2000" chance="14" min="-56" max="-84" length="5" spread="0">
+			<attribute key="areaEffect" value="iceattack" />
+		</attack>
+		<!-- Icicle Crash (ice, single) -->
+		<attack name="ice" interval="2000" chance="20" min="-53" max="-80" range="1" target="1">
+			<attribute key="areaEffect" value="iceattack" />
+		</attack>
+		<!-- Razor Shell (water, single) -->
+		<attack name="drown" interval="2000" chance="21" min="-47" max="-71" range="1" target="1">
+			<attribute key="areaEffect" value="watersplash" />
+		</attack>
+	</attacks>
+	<defenses armor="30" defense="30" />
+</monster>

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#40 Wigglytuff); aparência: Dog -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#40 Wigglytuff); aparência: sprite do PKMD -->
 <monster name="Wigglytuff" nameDescription="a Wigglytuff" race="blood" experience="392" speed="145">
 	<health now="942" max="942" />
-	<look type="32" corpse="5971" />
+	<look type="3128" corpse="5971" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,9 +19,21 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-57" />
-		<attack name="holy" interval="2000" chance="15" range="6" target="1" min="-38" max="-77">
-			<attribute key="shootEffect" value="smallholy" />
+		<!-- Double-Edge (normal, single) -->
+		<attack name="physical" interval="2000" chance="14" min="-70" max="-106" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Hyper Voice (normal, wave) -->
+		<attack name="physical" interval="2000" chance="14" min="-52" max="-79" length="4" spread="2">
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+		<!-- Play Rough (fairy, single) -->
+		<attack name="holy" interval="2000" chance="19" min="-52" max="-79" range="1" target="1">
 			<attribute key="areaEffect" value="holydamage" />
+		</attack>
+		<!-- Body Slam (normal, single) -->
+		<attack name="physical" interval="2000" chance="20" min="-50" max="-75" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
 		</attack>
 	</attacks>
 	<defenses armor="8" defense="8" />

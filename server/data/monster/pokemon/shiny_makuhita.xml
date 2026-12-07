@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#296 Shiny Makuhita); aparência: sprite do PKMD -->
+<monster name="Shiny Makuhita" nameDescription="a Shiny Makuhita" race="blood" experience="94" speed="125">
+	<health now="500" max="500" />
+	<look type="2622" corpse="20371" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-42" />
+		<!-- Tackle (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-8" max="-12" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Fake Out (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-8" max="-12" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Arm Thrust (fighting, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-6" max="-9" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+	</attacks>
+	<defenses armor="5" defense="5" />
+</monster>

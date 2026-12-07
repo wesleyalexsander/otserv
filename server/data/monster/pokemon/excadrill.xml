@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#530 Excadrill); aparência: sprite do PKMD -->
+<monster name="Excadrill" nameDescription="an Excadrill" race="blood" experience="356" speed="188">
+	<health now="940" max="940" />
+	<look type="1321" corpse="5967" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-93" />
+		<!-- Horn Drill (normal, single) -->
+		<attack name="physical" interval="2000" chance="11" min="-68" max="-103" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Dig (ground, single) -->
+		<attack name="earth" interval="2000" chance="21" min="-36" max="-55" range="1" target="1">
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+		<!-- Crush Claw (normal, single) -->
+		<attack name="physical" interval="2000" chance="21" min="-34" max="-52" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Rock Slide (rock, rain) -->
+		<attack name="physical" interval="2000" chance="17" min="-34" max="-52" range="6" radius="2" target="1">
+			<attribute key="shootEffect" value="largerock" />
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+	</attacks>
+	<defenses armor="10" defense="10" />
+</monster>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#6 Mega Charizard Y); aparência: sprite do PKMD -->
+<monster name="Mega Charizard Y" nameDescription="a Mega Charizard Y" race="blood" experience="570" speed="200">
+	<health now="995" max="995" />
+	<look type="1768" corpse="5973" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-84" />
+		<!-- Heat Wave (fire, wave) -->
+		<attack name="fire" interval="2000" chance="13" min="-96" max="-145" length="4" spread="2">
+			<attribute key="areaEffect" value="firearea" />
+		</attack>
+		<!-- Flamethrower (fire, beam) -->
+		<attack name="fire" interval="2000" chance="14" min="-91" max="-137" length="5" spread="0">
+			<attribute key="areaEffect" value="fireattack" />
+		</attack>
+		<!-- Dragon Claw (dragon, single) -->
+		<attack name="energy" interval="2000" chance="21" min="-81" max="-122" range="1" target="1">
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Air Slash (flying, single) -->
+		<attack name="physical" interval="2000" chance="21" min="-76" max="-114" range="4" target="1">
+			<attribute key="shootEffect" value="whirlwindsword" />
+			<attribute key="areaEffect" value="smallclouds" />
+		</attack>
+	</attacks>
+	<defenses armor="13" defense="13" />
+</monster>

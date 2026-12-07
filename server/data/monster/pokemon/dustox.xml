@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#269 Dustox); aparência: sprite do PKMD -->
+<monster name="Dustox" nameDescription="a Dustox" race="blood" experience="346" speed="165">
+	<health now="642" max="642" />
+	<look type="1212" corpse="5989" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-44" />
+		<!-- Venoshock (poison, beam) -->
+		<attack name="earth" interval="2000" chance="19" min="-26" max="-40" length="5" spread="0">
+			<attribute key="areaEffect" value="greenspark" />
+		</attack>
+		<!-- Confusion (psychic, single) -->
+		<attack name="holy" interval="2000" chance="30" min="-20" max="-30" range="4" target="1">
+			<attribute key="shootEffect" value="smallholy" />
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Gust (flying, wave) -->
+		<attack name="physical" interval="2000" chance="30" min="-16" max="-24" length="4" spread="2">
+			<attribute key="areaEffect" value="bigclouds" />
+		</attack>
+		<!-- Poison Powder (poison, single) -->
+		<attack name="earth" interval="2000" chance="10" min="-8" max="-13" range="4" target="1">
+			<attribute key="shootEffect" value="poison" />
+			<attribute key="areaEffect" value="greenspark" />
+		</attack>
+	</attacks>
+	<defenses armor="12" defense="12" />
+</monster>

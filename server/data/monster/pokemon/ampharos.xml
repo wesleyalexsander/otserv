@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#181 Ampharos); aparência: sprite do PKMD -->
+<monster name="Ampharos" nameDescription="an Ampharos" race="blood" experience="460" speed="155">
+	<health now="882" max="882" />
+	<look type="947" corpse="8966" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-63" />
+		<!-- Zap Cannon (electric, beam) -->
+		<attack name="energy" interval="2000" chance="10" min="-92" max="-138" length="6" spread="0">
+			<attribute key="areaEffect" value="energy" />
+		</attack>
+		<!-- Take Down (normal, single) -->
+		<attack name="physical" interval="2000" chance="19" min="-68" max="-103" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Dragon Pulse (dragon, beam) -->
+		<attack name="energy" interval="2000" chance="15" min="-65" max="-98" length="5" spread="0">
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Power Gem (rock, single) -->
+		<attack name="physical" interval="2000" chance="21" min="-61" max="-92" range="5" target="1">
+			<attribute key="shootEffect" value="largerock" />
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+	</attacks>
+	<defenses armor="14" defense="14" />
+</monster>

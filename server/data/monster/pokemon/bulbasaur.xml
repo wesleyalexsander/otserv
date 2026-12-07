@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#1 Bulbasaur); aparência: Spit Nettle -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#1 Bulbasaur); aparência: sprite do PKMD -->
 <monster name="Bulbasaur" nameDescription="a Bulbasaur" race="blood" experience="128" speed="145">
 	<health now="517" max="517" />
-	<look type="221" corpse="6062" />
+	<look type="1030" corpse="6062" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,9 +19,21 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-40" />
-		<attack name="earth" interval="2000" chance="15" range="6" target="1" min="-29" max="-58">
-			<attribute key="shootEffect" value="smallearth" />
+		<!-- Seed Bomb (grass, single) -->
+		<attack name="earth" interval="2000" chance="21" min="-35" max="-53" range="1" target="1">
 			<attribute key="areaEffect" value="smallplants" />
+		</attack>
+		<!-- Razor Leaf (grass, wave) -->
+		<attack name="earth" interval="2000" chance="23" min="-24" max="-37" length="4" spread="2">
+			<attribute key="areaEffect" value="plantattack" />
+		</attack>
+		<!-- Vine Whip (grass, single) -->
+		<attack name="earth" interval="2000" chance="30" min="-20" max="-30" range="1" target="1">
+			<attribute key="areaEffect" value="smallplants" />
+		</attack>
+		<!-- Tackle (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-18" max="-27" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
 		</attack>
 	</attacks>
 	<defenses armor="8" defense="8" />

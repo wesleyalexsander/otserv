@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#211 Qwilfish); aparência: sprite do PKMD -->
+<monster name="Qwilfish" nameDescription="a Qwilfish" race="blood" experience="176" speed="185">
+	<health now="723" max="723" />
+	<look type="2218" corpse="6077" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-70" />
+		<!-- Poison Jab (poison, single) -->
+		<attack name="earth" interval="2000" chance="21" min="-36" max="-54" range="1" target="1">
+			<attribute key="areaEffect" value="greenspark" />
+		</attack>
+		<!-- Brine (water, single) -->
+		<attack name="drown" interval="2000" chance="25" min="-29" max="-44" range="4" target="1">
+			<attribute key="shootEffect" value="smallice" />
+			<attribute key="areaEffect" value="watersplash" />
+		</attack>
+		<!-- Fell Stinger (bug, single) -->
+		<attack name="earth" interval="2000" chance="30" min="-22" max="-34" range="1" target="1">
+			<attribute key="areaEffect" value="greenspark" />
+		</attack>
+		<!-- Tackle (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-18" max="-27" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+	</attacks>
+	<defenses armor="14" defense="14" />
+</monster>

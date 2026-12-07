@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#12 Shiny Butterfree); aparência: sprite do PKMD -->
+<monster name="Shiny Butterfree" nameDescription="a Shiny Butterfree" race="blood" experience="356" speed="170">
+	<health now="654" max="654" />
+	<look type="2332" corpse="5989" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-42" />
+		<!-- Psybeam (psychic, beam) -->
+		<attack name="holy" interval="2000" chance="19" min="-38" max="-58" length="5" spread="0">
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Bug Bite (bug, single) -->
+		<attack name="earth" interval="2000" chance="27" min="-36" max="-54" range="1" target="1">
+			<attribute key="areaEffect" value="greenspark" />
+		</attack>
+		<!-- Confusion (psychic, single) -->
+		<attack name="holy" interval="2000" chance="30" min="-29" max="-44" range="4" target="1">
+			<attribute key="shootEffect" value="smallholy" />
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Gust (flying, wave) -->
+		<attack name="physical" interval="2000" chance="30" min="-24" max="-36" length="4" spread="2">
+			<attribute key="areaEffect" value="bigclouds" />
+		</attack>
+	</attacks>
+	<defenses armor="8" defense="8" />
+</monster>

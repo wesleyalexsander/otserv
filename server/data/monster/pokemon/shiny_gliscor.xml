@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#472 Shiny Gliscor); aparência: sprite do PKMD -->
+<monster name="Shiny Gliscor" nameDescription="a Shiny Gliscor" race="blood" experience="358" speed="195">
+	<health now="837" max="837" />
+	<look type="2485" corpse="6021" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-73" />
+		<!-- Crabhammer (water, single) -->
+		<attack name="drown" interval="2000" chance="17" min="-44" max="-67" range="1" target="1">
+			<attribute key="areaEffect" value="watersplash" />
+		</attack>
+		<!-- Poison Jab (poison, single) -->
+		<attack name="earth" interval="2000" chance="21" min="-35" max="-53" range="1" target="1">
+			<attribute key="areaEffect" value="greenspark" />
+		</attack>
+		<!-- X-Scissor (bug, single) -->
+		<attack name="earth" interval="2000" chance="21" min="-35" max="-53" range="1" target="1">
+			<attribute key="areaEffect" value="greenspark" />
+		</attack>
+		<!-- Night Slash (dark, single) -->
+		<attack name="death" interval="2000" chance="23" min="-30" max="-46" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+	</attacks>
+	<defenses armor="21" defense="21" />
+</monster>

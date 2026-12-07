@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#332 Shiny Cacturne); aparência: sprite do PKMD -->
+<monster name="Shiny Cacturne" nameDescription="a Shiny Cacturne" race="blood" experience="332" speed="155">
+	<health now="780" max="780" />
+	<look type="2334" corpse="6047" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-81" />
+		<!-- Payback (dark, single) -->
+		<attack name="death" interval="2000" chance="30" min="-37" max="-56" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+		<!-- Absorb (grass, burst) -->
+		<attack name="earth" interval="2000" chance="30" min="-22" max="-34" range="5" radius="1" target="1">
+			<attribute key="shootEffect" value="smallearth" />
+			<attribute key="areaEffect" value="plantattack" />
+		</attack>
+		<!-- Poison Sting (poison, single) -->
+		<attack name="earth" interval="2000" chance="30" min="-22" max="-34" range="1" target="1">
+			<attribute key="areaEffect" value="greenspark" />
+		</attack>
+		<!-- Bullet Seed (grass, single) -->
+		<attack name="earth" interval="2000" chance="30" min="-22" max="-34" range="1" target="1">
+			<attribute key="areaEffect" value="smallplants" />
+		</attack>
+	</attacks>
+	<defenses armor="10" defense="10" />
+</monster>

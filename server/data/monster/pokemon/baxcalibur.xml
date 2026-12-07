@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#998 Baxcalibur); aparência: sprite do PKMD -->
+<monster name="Baxcalibur" nameDescription="a Baxcalibur" race="blood" experience="600" speed="187">
+	<health now="1065" max="1065" />
+	<look type="991" corpse="5984" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-102" />
+		<!-- Take Down (normal, single) -->
+		<attack name="physical" interval="2000" chance="19" min="-55" max="-83" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Ice Beam (ice, beam) -->
+		<attack name="ice" interval="2000" chance="14" min="-55" max="-83" length="5" spread="0">
+			<attribute key="areaEffect" value="iceattack" />
+		</attack>
+		<!-- Dragon Claw (dragon, single) -->
+		<attack name="energy" interval="2000" chance="21" min="-50" max="-75" range="1" target="1">
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Crunch (dark, single) -->
+		<attack name="death" interval="2000" chance="21" min="-50" max="-75" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+	</attacks>
+	<defenses armor="15" defense="15" />
+</monster>

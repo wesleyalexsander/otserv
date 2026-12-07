@@ -7,8 +7,11 @@
 -- Outros sistemas ligam a forma com CreatureForms.set(creature, {baby = true, aura = "kaioken"}) e desligam com
 -- CreatureForms.set(creature, nil). {ultra = true}, do formato antigo, ainda vale como aura "ultra".
 -- Quem está vendo a criatura recebe na hora; quem chegar depois pergunta ao ver.
--- A forma de um player fica salva (storage CREATURE_FORMS.storage) e volta no login.
--- GM: /forma [baby] [ultra|ssj|kaioken|black] | ambos | normal (no alvo atual; sem alvo, no próprio personagem)
+-- A forma de um player fica salva (storage CREATURE_FORMS.storage) e volta no login; a da criatura do Domador fica na
+-- esfera (campo form do Tamer) e volta quando ela sai.
+-- GM: /forma [baby] [ultra|ssj|kaioken|black] | ambos | normal [eu|pokemon]
+--   vale para o alvo atual; sem alvo, para a criatura do Domador que está fora e, sem ela, para o próprio personagem.
+--   "eu" ou "pokemon" no fim escolhem direto.
 
 local CREATURE_FORMS = {
 	opcode = 218,
@@ -70,6 +73,9 @@ local function decodeForm(value)
 	return {baby = baby, aura = aura}
 end
 
+CreatureForms.encode = encodeForm
+CreatureForms.decode = decodeForm
+
 -- form: {baby = bool, aura = nome de CREATURE_FORMS.auras} ou nil para voltar ao normal
 function CreatureForms.set(creature, form)
 	local cid = creature:getId()
@@ -87,6 +93,14 @@ function CreatureForms.set(creature, form)
 	end
 	if creature:isPlayer() then
 		creature:setStorageValue(CREATURE_FORMS.storage, encodeForm(forms[cid]))
+	elseif Tamer and Tamer.entryBySummon then
+		-- criatura do Domador: a forma vai para a esfera
+		local tamerEntry = Tamer.entryBySummon(cid)
+		local master = creature:getMaster()
+		if tamerEntry and master and master:isPlayer() then
+			tamerEntry.data.form = math.max(0, encodeForm(forms[cid]))
+			Tamer.save(master, tamerEntry)
+		end
 	end
 	local buffer = encodeList({entry(cid, forms[cid])})
 	local range = CREATURE_FORMS.range
@@ -187,12 +201,28 @@ function formaTalk.onSay(player, words, param)
 		return true
 	end
 	param = param:lower():gsub("^%s+", ""):gsub("%s+$", "")
+	local who = param:match("%s(eu)$") or param:match("%s(pokemon)$")
+	if who then
+		param = param:gsub("%s+" .. who .. "$", "")
+	end
 	local form, valid = parseForm(param)
 	if not valid then
-		player:sendCancelMessage("Use: /forma [baby] [ultra | ssj | kaioken | black] | ambos | normal")
+		player:sendCancelMessage("Use: /forma [baby] [ultra | ssj | kaioken | black] | ambos | normal [eu | pokemon]")
 		return false
 	end
-	local target = player:getTarget() or player
+	local summon = player:getSummons()[1]
+	local target
+	if who == "eu" then
+		target = player
+	elseif who == "pokemon" then
+		target = summon
+		if not target then
+			player:sendCancelMessage("Você não tem uma criatura fora da esfera.")
+			return false
+		end
+	else
+		target = player:getTarget() or summon or player
+	end
 	CreatureForms.set(target, form)
 	player:sendTextMessage(MESSAGE_INFO_DESCR, string.format("%s agora: %s.", target:getName(), param))
 	return false

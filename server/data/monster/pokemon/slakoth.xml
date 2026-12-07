@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#287 Slakoth); aparência: sprite do PKMD -->
+<monster name="Slakoth" nameDescription="a Slakoth" race="blood" experience="112" speed="130">
+	<health now="516" max="516" />
+	<look type="3004" corpse="5971" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-44" />
+		<!-- Scratch (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-11" max="-17" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Yawn (normal, single) -->
+		<attack name="physical" interval="2000" chance="10" min="-6" max="-10" range="4" target="1">
+			<attribute key="shootEffect" value="largerock" />
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+	</attacks>
+	<defenses armor="10" defense="10" />
+</monster>

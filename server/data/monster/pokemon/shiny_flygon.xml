@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#330 Shiny Flygon); aparência: sprite do PKMD -->
+<monster name="Shiny Flygon" nameDescription="a Shiny Flygon" race="blood" experience="468" speed="200">
+	<health now="864" max="864" />
+	<look type="2449" corpse="6021" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-76" />
+		<!-- Earthquake (ground, circle) -->
+		<attack name="earth" interval="2000" chance="12" min="-60" max="-91" radius="3" target="0">
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+		<!-- Bug Buzz (bug, single) -->
+		<attack name="earth" interval="2000" chance="19" min="-54" max="-81" range="5" target="1">
+			<attribute key="shootEffect" value="poison" />
+			<attribute key="areaEffect" value="greenspark" />
+		</attack>
+		<!-- Earth Power (ground, single) -->
+		<attack name="earth" interval="2000" chance="19" min="-54" max="-81" range="5" target="1">
+			<attribute key="shootEffect" value="smallstone" />
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+		<!-- Dragon Claw (dragon, single) -->
+		<attack name="energy" interval="2000" chance="21" min="-48" max="-73" range="1" target="1">
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+	</attacks>
+	<defenses armor="13" defense="13" />
+</monster>

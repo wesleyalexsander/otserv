@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#152 Chikorita); aparência: sprite do PKMD -->
+<monster name="Chikorita" nameDescription="a Chikorita" race="blood" experience="128" speed="145">
+	<health now="517" max="517" />
+	<look type="1069" corpse="6047" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-40" />
+		<!-- Magical Leaf (grass, single) -->
+		<attack name="earth" interval="2000" chance="27" min="-22" max="-33" range="4" target="1">
+			<attribute key="shootEffect" value="smallearth" />
+			<attribute key="areaEffect" value="smallplants" />
+		</attack>
+		<!-- Razor Leaf (grass, wave) -->
+		<attack name="earth" interval="2000" chance="23" min="-20" max="-30" length="4" spread="2">
+			<attribute key="areaEffect" value="plantattack" />
+		</attack>
+		<!-- Tackle (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-14" max="-22" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Poison Powder (poison, single) -->
+		<attack name="earth" interval="2000" chance="10" min="-8" max="-12" range="4" target="1">
+			<attribute key="shootEffect" value="poison" />
+			<attribute key="areaEffect" value="greenspark" />
+		</attack>
+	</attacks>
+	<defenses armor="11" defense="11" />
+</monster>

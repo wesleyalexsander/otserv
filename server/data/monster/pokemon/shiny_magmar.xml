@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#126 Shiny Magmar); aparência: sprite do PKMD -->
+<monster name="Shiny Magmar" nameDescription="a Shiny Magmar" race="blood" experience="346" speed="193">
+	<health now="789" max="789" />
+	<look type="2615" corpse="13859" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-72" />
+		<!-- Lava Plume (fire, circle) -->
+		<attack name="fire" interval="2000" chance="16" min="-55" max="-83" radius="2" target="0">
+			<attribute key="areaEffect" value="firearea" />
+		</attack>
+		<!-- Fire Punch (fire, single) -->
+		<attack name="fire" interval="2000" chance="21" min="-51" max="-77" range="1" target="1">
+			<attribute key="areaEffect" value="fireattack" />
+		</attack>
+		<!-- Flame Wheel (fire, single) -->
+		<attack name="fire" interval="2000" chance="27" min="-41" max="-62" range="1" target="1">
+			<attribute key="areaEffect" value="fireattack" />
+		</attack>
+		<!-- Low Kick (fighting, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-41" max="-62" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+	</attacks>
+	<defenses armor="10" defense="10" />
+</monster>

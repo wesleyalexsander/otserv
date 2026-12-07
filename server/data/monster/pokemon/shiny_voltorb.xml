@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#100 Shiny Voltorb); aparência: sprite do PKMD -->
+<monster name="Shiny Voltorb" nameDescription="a Shiny Voltorb" race="blood" experience="132" speed="200">
+	<health now="516" max="516" />
+	<look type="2949" corpse="7338" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-32" />
+		<!-- Spark (electric, single) -->
+		<attack name="energy" interval="2000" chance="25" min="-26" max="-40" range="1" target="1">
+			<attribute key="areaEffect" value="energy" />
+		</attack>
+		<!-- Swift (normal, wave) -->
+		<attack name="physical" interval="2000" chance="21" min="-24" max="-37" length="4" spread="2">
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+		<!-- Charge Beam (electric, beam) -->
+		<attack name="energy" interval="2000" chance="25" min="-20" max="-30" length="5" spread="0">
+			<attribute key="areaEffect" value="energy" />
+		</attack>
+		<!-- Tackle (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-16" max="-24" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+	</attacks>
+	<defenses armor="8" defense="8" />
+</monster>

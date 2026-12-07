@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#306 Mega Aggron); aparência: sprite do PKMD -->
+<monster name="Mega Aggron" nameDescription="a Mega Aggron" race="blood" experience="568" speed="150">
+	<health now="966" max="966" />
+	<look type="1695" corpse="7282" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-102" />
+		<!-- Double-Edge (normal, single) -->
+		<attack name="physical" interval="2000" chance="14" min="-68" max="-102" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Iron Tail (steel, single) -->
+		<attack name="physical" interval="2000" chance="17" min="-56" max="-85" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+		<!-- Take Down (normal, single) -->
+		<attack name="physical" interval="2000" chance="19" min="-50" max="-76" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Iron Head (steel, single) -->
+		<attack name="physical" interval="2000" chance="21" min="-45" max="-68" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+	</attacks>
+	<defenses armor="38" defense="38" />
+</monster>

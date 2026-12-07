@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#604 Eelektross); aparência: sprite do PKMD -->
+<monster name="Eelektross" nameDescription="an Eelektross" race="blood" experience="464" speed="150">
+	<health now="873" max="873" />
+	<look type="1222" corpse="8966" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-83" />
+		<!-- Thrash (normal, single) -->
+		<attack name="physical" interval="2000" chance="14" min="-86" max="-130" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Zap Cannon (electric, beam) -->
+		<attack name="energy" interval="2000" chance="10" min="-86" max="-130" length="6" spread="0">
+			<attribute key="areaEffect" value="energy" />
+		</attack>
+		<!-- Wild Charge (electric, single) -->
+		<attack name="energy" interval="2000" chance="19" min="-64" max="-97" range="1" target="1">
+			<attribute key="areaEffect" value="energy" />
+		</attack>
+		<!-- Crunch (dark, single) -->
+		<attack name="death" interval="2000" chance="21" min="-57" max="-86" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+	</attacks>
+	<defenses armor="13" defense="13" />
+</monster>

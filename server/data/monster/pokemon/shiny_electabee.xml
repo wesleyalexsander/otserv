@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#125 Shiny Electabee); aparência: sprite do PKMD -->
+<monster name="Shiny Electabee" nameDescription="a Shiny Electabee" race="blood" experience="344" speed="205">
+	<health now="783" max="783" />
+	<look type="2416" corpse="8966" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-66" />
+		<!-- Discharge (electric, circle) -->
+		<attack name="energy" interval="2000" chance="16" min="-52" max="-79" radius="2" target="0">
+			<attribute key="areaEffect" value="energyarea" />
+		</attack>
+		<!-- Thunder Punch (electric, single) -->
+		<attack name="energy" interval="2000" chance="21" min="-49" max="-74" range="1" target="1">
+			<attribute key="areaEffect" value="energy" />
+		</attack>
+		<!-- Swift (normal, wave) -->
+		<attack name="physical" interval="2000" chance="21" min="-39" max="-59" length="4" spread="2">
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+		<!-- Shock Wave (electric, beam) -->
+		<attack name="energy" interval="2000" chance="21" min="-39" max="-59" length="5" spread="0">
+			<attribute key="areaEffect" value="energy" />
+		</attack>
+	</attacks>
+	<defenses armor="10" defense="10" />
+</monster>

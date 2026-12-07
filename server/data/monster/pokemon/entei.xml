@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#244 Entei); aparência: sprite do PKMD -->
+<monster name="Entei" nameDescription="an Entei" race="blood" experience="522" speed="200">
+	<health now="2082" max="2082" />
+	<look type="1318" corpse="5973" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-86" />
+		<!-- Crunch (dark, single) -->
+		<attack name="death" interval="2000" chance="21" min="-54" max="-82" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+		<!-- Extrasensory (psychic, single) -->
+		<attack name="holy" interval="2000" chance="21" min="-54" max="-82" range="5" target="1">
+			<attribute key="shootEffect" value="smallholy" />
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Lava Plume (fire, circle) -->
+		<attack name="fire" interval="2000" chance="16" min="-54" max="-82" radius="2" target="0">
+			<attribute key="areaEffect" value="firearea" />
+		</attack>
+		<!-- Stomp (normal, single) -->
+		<attack name="physical" interval="2000" chance="25" min="-44" max="-67" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+	</attacks>
+	<defenses armor="14" defense="14" />
+</monster>

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#129 Magikarp); aparência: Quara Hydromancer -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#129 Magikarp); aparência: sprite do PKMD -->
 <monster name="Magikarp" nameDescription="a Magikarp" race="blood" experience="80" speed="180">
 	<health now="300" max="300" />
-	<look type="47" corpse="6066" />
+	<look type="1651" corpse="6066" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,9 +19,9 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-15" />
-		<attack name="ice" interval="2000" chance="15" range="6" target="1" min="-10" max="-21">
-			<attribute key="shootEffect" value="smallice" />
-			<attribute key="areaEffect" value="iceattack" />
+		<!-- Tackle (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-6" max="-10" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
 		</attack>
 	</attacks>
 	<defenses armor="9" defense="9" />

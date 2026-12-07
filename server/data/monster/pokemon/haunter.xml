@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#93 Haunter); aparência: Phantasm -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#93 Haunter); aparência: sprite do PKMD -->
 <monster name="Haunter" nameDescription="a Haunter" race="blood" experience="284" speed="195">
 	<health now="621" max="621" />
-	<look type="241" corpse="6344" />
+	<look type="1491" corpse="6344" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,9 +19,23 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-45" />
-		<attack name="death" interval="2000" chance="15" range="6" target="1" min="-46" max="-93">
+		<!-- Hex (ghost, single) -->
+		<attack name="death" interval="2000" chance="25" min="-46" max="-70" range="4" target="1">
 			<attribute key="shootEffect" value="death" />
 			<attribute key="areaEffect" value="mortarea" />
+		</attack>
+		<!-- Shadow Punch (ghost, single) -->
+		<attack name="death" interval="2000" chance="27" min="-42" max="-64" range="1" target="1">
+			<attribute key="areaEffect" value="mortarea" />
+		</attack>
+		<!-- Night Shade (ghost, single) -->
+		<attack name="death" interval="2000" chance="27" min="-42" max="-64" range="4" target="1">
+			<attribute key="shootEffect" value="death" />
+			<attribute key="areaEffect" value="mortarea" />
+		</attack>
+		<!-- Payback (dark, single) -->
+		<attack name="death" interval="2000" chance="30" min="-35" max="-53" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
 		</attack>
 	</attacks>
 	<defenses armor="8" defense="8" />

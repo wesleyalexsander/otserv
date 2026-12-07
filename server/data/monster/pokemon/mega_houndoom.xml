@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#229 Mega Houndoom); aparência: sprite do PKMD -->
+<monster name="Mega Houndoom" nameDescription="a Mega Houndoom" race="blood" experience="420" speed="215">
+	<health now="945" max="945" />
+	<look type="1859" corpse="6340" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-75" />
+		<!-- Inferno (fire, single) -->
+		<attack name="fire" interval="2000" chance="17" min="-92" max="-138" range="5" target="1">
+			<attribute key="shootEffect" value="fire" />
+			<attribute key="areaEffect" value="fireattack" />
+		</attack>
+		<!-- Foul Play (dark, single) -->
+		<attack name="death" interval="2000" chance="18" min="-87" max="-131" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+		<!-- Flamethrower (fire, beam) -->
+		<attack name="fire" interval="2000" chance="14" min="-82" max="-124" length="5" spread="0">
+			<attribute key="areaEffect" value="fireattack" />
+		</attack>
+		<!-- Crunch (dark, single) -->
+		<attack name="death" interval="2000" chance="21" min="-73" max="-110" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+	</attacks>
+	<defenses armor="15" defense="15" />
+</monster>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#660 Golden Diggersby); aparência: sprite do PKMD -->
+<monster name="Golden Diggersby" nameDescription="a Golden Diggersby" race="blood" experience="296" speed="178">
+	<health now="763" max="763" />
+	<look type="1445" corpse="5971" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-49" />
+		<!-- Dig (ground, single) -->
+		<attack name="earth" interval="2000" chance="21" min="-34" max="-51" range="1" target="1">
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+		<!-- Flail (normal, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-25" max="-38" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Bulldoze (ground, circle) -->
+		<attack name="earth" interval="2000" chance="21" min="-25" max="-38" radius="2" target="0">
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+		<!-- Mud Shot (ground, single) -->
+		<attack name="earth" interval="2000" chance="30" min="-23" max="-35" range="4" target="1">
+			<attribute key="shootEffect" value="smallstone" />
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+	</attacks>
+	<defenses armor="13" defense="13" />
+</monster>

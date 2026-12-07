@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#154 Shiny Meganium); aparência: sprite do PKMD -->
+<monster name="Shiny Meganium" nameDescription="a Shiny Meganium" race="blood" experience="472" speed="180">
+	<health now="870" max="870" />
+	<look type="2654" corpse="9867" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-67" />
+		<!-- Petal Dance (grass, single) -->
+		<attack name="earth" interval="2000" chance="14" min="-74" max="-112" range="5" target="1">
+			<attribute key="shootEffect" value="smallearth" />
+			<attribute key="areaEffect" value="smallplants" />
+		</attack>
+		<!-- Petal Blizzard (grass, circle) -->
+		<attack name="earth" interval="2000" chance="14" min="-55" max="-83" radius="2" target="0">
+			<attribute key="areaEffect" value="plantattack" />
+		</attack>
+		<!-- Magical Leaf (grass, single) -->
+		<attack name="earth" interval="2000" chance="27" min="-37" max="-56" range="4" target="1">
+			<attribute key="shootEffect" value="smallearth" />
+			<attribute key="areaEffect" value="smallplants" />
+		</attack>
+		<!-- Razor Leaf (grass, wave) -->
+		<attack name="earth" interval="2000" chance="23" min="-34" max="-51" length="4" spread="2">
+			<attribute key="areaEffect" value="plantattack" />
+		</attack>
+	</attacks>
+	<defenses armor="17" defense="17" />
+</monster>

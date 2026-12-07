@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#121 Starmie); aparência: Quara Hydromancer -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#121 Starmie); aparência: sprite do PKMD -->
 <monster name="Starmie" nameDescription="a Starmie" race="blood" experience="364" speed="215">
 	<health now="804" max="804" />
-	<look type="47" corpse="6066" />
+	<look type="3028" corpse="6066" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,9 +19,23 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-64" />
-		<attack name="ice" interval="2000" chance="15" range="6" target="1" min="-45" max="-91">
-			<attribute key="shootEffect" value="smallice" />
-			<attribute key="areaEffect" value="iceattack" />
+		<!-- Hydro Pump (water, beam) -->
+		<attack name="drown" interval="2000" chance="12" min="-76" max="-115" length="6" spread="0">
+			<attribute key="areaEffect" value="watersplash" />
+		</attack>
+		<!-- Psychic (psychic, single) -->
+		<attack name="holy" interval="2000" chance="19" min="-62" max="-94" range="5" target="1">
+			<attribute key="shootEffect" value="smallholy" />
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Surf (water, circle) -->
+		<attack name="drown" interval="2000" chance="14" min="-62" max="-94" radius="2" target="0">
+			<attribute key="areaEffect" value="watersplash" />
+		</attack>
+		<!-- Power Gem (rock, single) -->
+		<attack name="physical" interval="2000" chance="21" min="-56" max="-84" range="5" target="1">
+			<attribute key="shootEffect" value="largerock" />
+			<attribute key="areaEffect" value="stones" />
 		</attack>
 	</attacks>
 	<defenses armor="14" defense="14" />

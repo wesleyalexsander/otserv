@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#992 Iron Hands); aparência: sprite do PKMD -->
+<monster name="Iron Hands" nameDescription="an Iron Hands" race="blood" experience="570" speed="150">
+	<health now="1146" max="1146" />
+	<look type="1538" corpse="5969" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-98" />
+		<!-- Wild Charge (electric, single) -->
+		<attack name="energy" interval="2000" chance="19" min="-44" max="-66" range="1" target="1">
+			<attribute key="areaEffect" value="energy" />
+		</attack>
+		<!-- Slam (normal, single) -->
+		<attack name="physical" interval="2000" chance="21" min="-39" max="-59" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Thunder Punch (electric, single) -->
+		<attack name="energy" interval="2000" chance="21" min="-36" max="-55" range="1" target="1">
+			<attribute key="areaEffect" value="energy" />
+		</attack>
+		<!-- Force Palm (fighting, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-29" max="-44" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+	</attacks>
+	<defenses armor="18" defense="18" />
+</monster>

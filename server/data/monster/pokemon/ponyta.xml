@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#77 Ponyta); aparência: Horse -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#77 Ponyta); aparência: sprite do PKMD -->
 <monster name="Ponyta" nameDescription="a Ponyta" race="blood" experience="164" speed="190">
 	<health now="642" max="642" />
-	<look type="435" corpse="0" />
+	<look type="2199" corpse="0" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,9 +19,21 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-63" />
-		<attack name="fire" interval="2000" chance="15" range="6" target="1" min="-32" max="-64">
-			<attribute key="shootEffect" value="fire" />
-			<attribute key="areaEffect" value="firearea" />
+		<!-- Stomp (normal, single) -->
+		<attack name="physical" interval="2000" chance="25" min="-32" max="-48" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Flame Wheel (fire, single) -->
+		<attack name="fire" interval="2000" chance="27" min="-29" max="-44" range="1" target="1">
+			<attribute key="areaEffect" value="fireattack" />
+		</attack>
+		<!-- Flame Charge (fire, single) -->
+		<attack name="fire" interval="2000" chance="30" min="-24" max="-36" range="1" target="1">
+			<attribute key="areaEffect" value="fireattack" />
+		</attack>
+		<!-- Tackle (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-19" max="-29" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
 		</attack>
 	</attacks>
 	<defenses armor="9" defense="9" />

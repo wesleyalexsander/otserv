@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#250 Ho-Oh); aparência: Dragon Lord -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#250 Ho-Oh); aparência: sprite do PKMD -->
 <monster name="Ho-Oh" nameDescription="a Ho-Oh" race="blood" experience="612" speed="190">
 	<health now="2268" max="2268" />
-	<look type="39" corpse="5984" />
+	<look type="1508" corpse="5984" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,9 +19,24 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-99" />
-		<attack name="fire" interval="2000" chance="15" range="6" target="1" min="-53" max="-107">
-			<attribute key="shootEffect" value="fire" />
-			<attribute key="areaEffect" value="firearea" />
+		<!-- Sacred Fire (fire, single) -->
+		<attack name="fire" interval="2000" chance="17" min="-82" max="-123" range="1" target="1">
+			<attribute key="areaEffect" value="fireattack" />
+		</attack>
+		<!-- Extrasensory (psychic, single) -->
+		<attack name="holy" interval="2000" chance="21" min="-65" max="-98" range="5" target="1">
+			<attribute key="shootEffect" value="smallholy" />
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Ancient Power (rock, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-49" max="-74" range="4" target="1">
+			<attribute key="shootEffect" value="largerock" />
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+		<!-- Weather Ball (normal, burst) -->
+		<attack name="physical" interval="2000" chance="25" min="-40" max="-61" range="5" radius="1" target="1">
+			<attribute key="shootEffect" value="largerock" />
+			<attribute key="areaEffect" value="groundshaker" />
 		</attack>
 	</attacks>
 	<defenses armor="15" defense="15" />

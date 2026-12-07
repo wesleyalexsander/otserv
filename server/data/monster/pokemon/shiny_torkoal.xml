@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#324 Shiny Torkoal); aparência: sprite do PKMD -->
+<monster name="Shiny Torkoal" nameDescription="a Shiny Torkoal" race="blood" experience="330" speed="120">
+	<health now="774" max="774" />
+	<look type="2905" corpse="7621" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-66" />
+		<!-- Body Slam (normal, single) -->
+		<attack name="physical" interval="2000" chance="20" min="-51" max="-77" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Lava Plume (fire, circle) -->
+		<attack name="fire" interval="2000" chance="16" min="-48" max="-73" radius="2" target="0">
+			<attribute key="areaEffect" value="firearea" />
+		</attack>
+		<!-- Flame Wheel (fire, single) -->
+		<attack name="fire" interval="2000" chance="27" min="-36" max="-55" range="1" target="1">
+			<attribute key="areaEffect" value="fireattack" />
+		</attack>
+		<!-- Rapid Spin (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-30" max="-45" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+	</attacks>
+	<defenses armor="23" defense="23" />
+</monster>

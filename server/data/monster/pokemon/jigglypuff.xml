@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#39 Jigglypuff); aparência: Rabbit -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#39 Jigglypuff); aparência: sprite do PKMD -->
 <monster name="Jigglypuff" nameDescription="a Jigglypuff" race="blood" experience="190" speed="120">
 	<health now="669" max="669" />
-	<look type="74" corpse="6017" />
+	<look type="1554" corpse="6017" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,9 +19,22 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-36" />
-		<attack name="holy" interval="2000" chance="15" range="6" target="1" min="-21" max="-43">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="holydamage" />
+		<!-- Covet (normal, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-20" max="-30" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Disarming Voice (fairy, wave) -->
+		<attack name="holy" interval="2000" chance="30" min="-13" max="-20" length="4" spread="2">
+			<attribute key="areaEffect" value="holyarea" />
+		</attack>
+		<!-- Echoed Voice (normal, wave) -->
+		<attack name="physical" interval="2000" chance="30" min="-13" max="-20" length="4" spread="2">
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+		<!-- Sing (normal, single) -->
+		<attack name="physical" interval="2000" chance="10" min="-7" max="-11" range="4" target="1">
+			<attribute key="shootEffect" value="largerock" />
+			<attribute key="areaEffect" value="blackspark" />
 		</attack>
 	</attacks>
 	<defenses armor="3" defense="3" />

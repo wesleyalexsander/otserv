@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#224 Octillery); aparência: sprite do PKMD -->
+<monster name="Octillery" nameDescription="an Octillery" race="blood" experience="336" speed="145">
+	<health now="801" max="801" />
+	<look type="2138" corpse="6066" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-76" />
+		<!-- Gunk Shot (poison, single) -->
+		<attack name="earth" interval="2000" chance="14" min="-84" max="-127" range="1" target="1">
+			<attribute key="areaEffect" value="greenspark" />
+		</attack>
+		<!-- Hydro Pump (water, beam) -->
+		<attack name="drown" interval="2000" chance="12" min="-77" max="-116" length="6" spread="0">
+			<attribute key="areaEffect" value="watersplash" />
+		</attack>
+		<!-- Ice Beam (ice, beam) -->
+		<attack name="ice" interval="2000" chance="14" min="-63" max="-95" length="5" spread="0">
+			<attribute key="areaEffect" value="iceattack" />
+		</attack>
+		<!-- Octazooka (water, single) -->
+		<attack name="drown" interval="2000" chance="25" min="-46" max="-69" range="4" target="1">
+			<attribute key="shootEffect" value="smallice" />
+			<attribute key="areaEffect" value="watersplash" />
+		</attack>
+	</attacks>
+	<defenses armor="12" defense="12" />
+</monster>

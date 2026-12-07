@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#182 Shiny Bellossom); aparência: sprite do PKMD -->
+<monster name="Shiny Bellossom" nameDescription="a Shiny Bellossom" race="blood" experience="442" speed="150">
+	<health now="813" max="813" />
+	<look type="2325" corpse="6062" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-64" />
+		<!-- Petal Dance (grass, single) -->
+		<attack name="earth" interval="2000" chance="14" min="-76" max="-115" range="5" target="1">
+			<attribute key="shootEffect" value="smallearth" />
+			<attribute key="areaEffect" value="smallplants" />
+		</attack>
+		<!-- Moonblast (fairy, burst) -->
+		<attack name="holy" interval="2000" chance="13" min="-60" max="-90" range="5" radius="1" target="1">
+			<attribute key="shootEffect" value="smallholy" />
+			<attribute key="areaEffect" value="holyarea" />
+		</attack>
+		<!-- Petal Blizzard (grass, circle) -->
+		<attack name="earth" interval="2000" chance="14" min="-56" max="-85" radius="2" target="0">
+			<attribute key="areaEffect" value="plantattack" />
+		</attack>
+		<!-- Acid (poison, wave) -->
+		<attack name="earth" interval="2000" chance="30" min="-25" max="-38" length="4" spread="2">
+			<attribute key="areaEffect" value="greenbubble" />
+		</attack>
+	</attacks>
+	<defenses armor="16" defense="16" />
+</monster>

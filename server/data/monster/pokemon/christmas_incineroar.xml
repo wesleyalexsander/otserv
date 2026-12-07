@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#727 Christmas Incineroar); aparência: sprite do PKMD -->
+<monster name="Christmas Incineroar" nameDescription="a Christmas Incineroar" race="blood" experience="478" speed="160">
+	<health now="921" max="921" />
+	<look type="1084" corpse="5973" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-84" />
+		<!-- Cross Chop (fighting, single) -->
+		<attack name="physical" interval="2000" chance="17" min="-61" max="-92" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+		<!-- Flamethrower (fire, beam) -->
+		<attack name="fire" interval="2000" chance="14" min="-54" max="-82" length="5" spread="0">
+			<attribute key="areaEffect" value="fireattack" />
+		</attack>
+		<!-- Darkest Lariat (dark, single) -->
+		<attack name="death" interval="2000" chance="20" min="-52" max="-78" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+		<!-- Fire Fang (fire, single) -->
+		<attack name="fire" interval="2000" chance="25" min="-40" max="-60" range="1" target="1">
+			<attribute key="areaEffect" value="fireattack" />
+		</attack>
+	</attacks>
+	<defenses armor="15" defense="15" />
+</monster>

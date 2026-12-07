@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#36 Clefable); aparência: Cat -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#36 Clefable); aparência: sprite do PKMD -->
 <monster name="Clefable" nameDescription="a Clefable" race="blood" experience="434" speed="160">
 	<health now="865" max="865" />
-	<look type="276" corpse="7637" />
+	<look type="1102" corpse="7637" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,9 +19,15 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-59" />
-		<attack name="holy" interval="2000" chance="15" range="6" target="1" min="-43" max="-86">
+		<!-- Moonblast (fairy, burst) -->
+		<attack name="holy" interval="2000" chance="13" min="-62" max="-94" range="5" radius="1" target="1">
 			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="holydamage" />
+			<attribute key="areaEffect" value="holyarea" />
+		</attack>
+		<!-- Meteor Mash (steel, rain) -->
+		<attack name="physical" interval="2000" chance="14" min="-59" max="-89" range="6" radius="2" target="1">
+			<attribute key="shootEffect" value="spear" />
+			<attribute key="areaEffect" value="stones" />
 		</attack>
 	</attacks>
 	<defenses armor="12" defense="12" />

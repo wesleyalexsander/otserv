@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#369 Shiny Relicanth); aparência: sprite do PKMD -->
+<monster name="Shiny Relicanth" nameDescription="a Shiny Relicanth" race="blood" experience="340" speed="155">
+	<health now="882" max="882" />
+	<look type="2776" corpse="6066" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-69" />
+		<!-- Hydro Pump (water, beam) -->
+		<attack name="drown" interval="2000" chance="12" min="-47" max="-71" length="6" spread="0">
+			<attribute key="areaEffect" value="watersplash" />
+		</attack>
+		<!-- Take Down (normal, single) -->
+		<attack name="physical" interval="2000" chance="19" min="-38" max="-58" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Aqua Tail (water, single) -->
+		<attack name="drown" interval="2000" chance="19" min="-38" max="-58" range="1" target="1">
+			<attribute key="areaEffect" value="watersplash" />
+		</attack>
+		<!-- Dive (water, single) -->
+		<attack name="drown" interval="2000" chance="21" min="-34" max="-52" range="1" target="1">
+			<attribute key="areaEffect" value="watersplash" />
+		</attack>
+	</attacks>
+	<defenses armor="22" defense="22" />
+</monster>

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#63 Abra); aparência: Merlkin -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#63 Abra); aparência: sprite do PKMD -->
 <monster name="Abra" nameDescription="an Abra" race="blood" experience="124" speed="190">
 	<health now="447" max="447" />
-	<look type="117" corpse="6044" />
+	<look type="906" corpse="6044" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />

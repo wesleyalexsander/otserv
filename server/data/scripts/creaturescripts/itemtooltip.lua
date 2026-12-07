@@ -169,14 +169,25 @@ local function details(item, itemType)
 	if data then
 		local stats = Tamer.calcStats(data)
 		local nature = Tamer.getNature(data)
-		local ability = TAMER_ABILITIES[Tamer.getAbilityId(data)]
 		row("Espécie", (data.shiny and "Brilhante " or "") .. Tamer.speciesName(data.species))
 		row("Nível", data.level)
 		row("Vida", data.hp <= 0 and "Desmaiada" or string.format("%d%%", math.floor(data.hp * 100 + 0.5)))
 		row("Natureza", nature.name)
-		row("Habilidade", ability and ability.name or "-")
 		notes[#notes + 1] = string.format("PV %d · Atq %d · Def %d · AtE %d · DfE %d · Vel %d",
 			stats.hp, stats.atk, stats.def, stats.spatk, stats.spdef, stats.speed)
+		-- listas longas vão nas notas (quebram linha); nas linhas "rótulo: valor" passariam da caixa
+		notes[#notes + 1] = "Habilidades: " .. Tamer.abilityNames(data)
+		local species = Tamer.getSpecies(data.species)
+		local passives = {}
+		for _, passive in ipairs(species and species.passives or {}) do
+			local move = TAMER_MOVES[passive.move]
+			if move then
+				passives[#passives + 1] = move.name
+			end
+		end
+		if #passives > 0 then
+			notes[#notes + 1] = "Passivas: " .. table.concat(passives, ", ")
+		end
 	elseif TAMER and TAMER.balls[item:getId()] then
 		local ball = TAMER.balls[item:getId()]
 		row("Captura", ball.guaranteed and "Garantida" or string.format("Bônus x%.1f", ball.bonus):gsub("%.", ","))
@@ -261,6 +272,13 @@ local function buildInfo(player, item)
 		rows = rows,
 		notes = notes,
 	}
+	-- esfera cheia: a foto do tooltip é o Pokémon parado (com o addon escolhido), como na mochila
+	local data = TAMER and Tamer.read(item)
+	if data then
+		local mtype = MonsterType(data.species)
+		local outfit = mtype and mtype:outfit() or {}
+		info.lookType = Tamer.addonLook(data) or outfit.lookType or 0
+	end
 	if not prices then
 		loadPrices()
 	end

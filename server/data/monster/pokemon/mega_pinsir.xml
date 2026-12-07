@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#127 Mega Pinsir); aparência: sprite do PKMD -->
+<monster name="Mega Pinsir" nameDescription="a Mega Pinsir" race="blood" experience="420" speed="205">
+	<health now="915" max="915" />
+	<look type="1933" corpse="6060" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-108" />
+		<!-- Guillotine (normal, single) -->
+		<attack name="physical" interval="2000" chance="11" min="-86" max="-129" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Thrash (normal, single) -->
+		<attack name="physical" interval="2000" chance="14" min="-69" max="-104" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Superpower (fighting, single) -->
+		<attack name="physical" interval="2000" chance="14" min="-69" max="-104" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+		<!-- X-Scissor (bug, single) -->
+		<attack name="earth" interval="2000" chance="21" min="-46" max="-69" range="1" target="1">
+			<attribute key="areaEffect" value="greenspark" />
+		</attack>
+	</attacks>
+	<defenses armor="20" defense="20" />
+</monster>

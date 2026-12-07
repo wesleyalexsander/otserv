@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#44 Shiny Gloom); aparência: sprite do PKMD -->
+<monster name="Shiny Gloom" nameDescription="a Shiny Gloom" race="blood" experience="276" speed="140">
+	<health now="654" max="654" />
+	<look type="2487" corpse="6047" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-52" />
+		<!-- Giga Drain (grass, single) -->
+		<attack name="earth" interval="2000" chance="21" min="-42" max="-64" range="4" target="1">
+			<attribute key="shootEffect" value="smallearth" />
+			<attribute key="areaEffect" value="smallplants" />
+		</attack>
+		<!-- Acid (poison, wave) -->
+		<attack name="earth" interval="2000" chance="30" min="-22" max="-34" length="4" spread="2">
+			<attribute key="areaEffect" value="greenbubble" />
+		</attack>
+		<!-- Mega Drain (grass, single) -->
+		<attack name="earth" interval="2000" chance="30" min="-22" max="-34" range="4" target="1">
+			<attribute key="shootEffect" value="smallearth" />
+			<attribute key="areaEffect" value="smallplants" />
+		</attack>
+		<!-- Absorb (grass, burst) -->
+		<attack name="earth" interval="2000" chance="30" min="-17" max="-26" range="5" radius="1" target="1">
+			<attribute key="shootEffect" value="smallearth" />
+			<attribute key="areaEffect" value="plantattack" />
+		</attack>
+	</attacks>
+	<defenses armor="12" defense="12" />
+</monster>

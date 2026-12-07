@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#274 Shiny Nuzleaf); aparência: sprite do PKMD -->
+<monster name="Shiny Nuzleaf" nameDescription="a Shiny Nuzleaf" race="blood" experience="238" speed="160">
+	<health now="618" max="618" />
+	<look type="2726" corpse="6047" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-52" />
+		<!-- Air Cutter (flying, wave) -->
+		<attack name="physical" interval="2000" chance="21" min="-26" max="-39" length="4" spread="2">
+			<attribute key="areaEffect" value="bigclouds" />
+		</attack>
+		<!-- Razor Leaf (grass, wave) -->
+		<attack name="earth" interval="2000" chance="23" min="-23" max="-35" length="4" spread="2">
+			<attribute key="areaEffect" value="plantattack" />
+		</attack>
+		<!-- Tackle (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-17" max="-26" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Mega Drain (grass, single) -->
+		<attack name="earth" interval="2000" chance="30" min="-17" max="-26" range="4" target="1">
+			<attribute key="shootEffect" value="smallearth" />
+			<attribute key="areaEffect" value="smallplants" />
+		</attack>
+	</attacks>
+	<defenses armor="7" defense="7" />
+</monster>

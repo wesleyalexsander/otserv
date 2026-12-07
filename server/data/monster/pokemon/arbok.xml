@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#24 Arbok); aparência: Cobra -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#24 Arbok); aparência: sprite do PKMD -->
 <monster name="Arbok" nameDescription="an Arbok" race="blood" experience="314" speed="180">
 	<health now="718" max="718" />
-	<look type="81" corpse="3007" />
+	<look type="954" corpse="3007" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,9 +19,22 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-70" />
-		<attack name="earth" interval="2000" chance="15" range="6" target="1" min="-33" max="-66">
-			<attribute key="shootEffect" value="poison" />
-			<attribute key="areaEffect" value="poison" />
+		<!-- Crunch (dark, single) -->
+		<attack name="death" interval="2000" chance="21" min="-40" max="-61" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+		<!-- Thunder Fang (electric, single) -->
+		<attack name="energy" interval="2000" chance="25" min="-33" max="-50" range="1" target="1">
+			<attribute key="areaEffect" value="energy" />
+		</attack>
+		<!-- Bite (dark, single) -->
+		<attack name="death" interval="2000" chance="27" min="-30" max="-46" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+		<!-- Spit Up (normal, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-30" max="-46" range="4" target="1">
+			<attribute key="shootEffect" value="largerock" />
+			<attribute key="areaEffect" value="blackspark" />
 		</attack>
 	</attacks>
 	<defenses armor="12" defense="12" />

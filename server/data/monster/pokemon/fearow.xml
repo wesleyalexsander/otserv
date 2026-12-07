@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#22 Fearow); aparência: Terror Bird -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#22 Fearow); aparência: sprite do PKMD -->
 <monster name="Fearow" nameDescription="a Fearow" race="blood" experience="310" speed="200">
 	<health now="725" max="725" />
-	<look type="218" corpse="6057" />
+	<look type="1329" corpse="6057" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,6 +19,22 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-67" />
+		<!-- Drill Run (ground, single) -->
+		<attack name="earth" interval="2000" chance="21" min="-38" max="-58" range="1" target="1">
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+		<!-- Pluck (flying, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-28" max="-43" range="1" target="1">
+			<attribute key="areaEffect" value="smallclouds" />
+		</attack>
+		<!-- Aerial Ace (flying, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-28" max="-43" range="1" target="1">
+			<attribute key="areaEffect" value="smallclouds" />
+		</attack>
+		<!-- Assurance (dark, single) -->
+		<attack name="death" interval="2000" chance="27" min="-28" max="-43" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
 	</attacks>
 	<defenses armor="11" defense="11" />
 </monster>

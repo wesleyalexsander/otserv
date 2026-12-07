@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#563 Cofagrigus); aparência: sprite do PKMD -->
+<monster name="Cofagrigus" nameDescription="a Cofagrigus" race="blood" experience="338" speed="130">
+	<health now="754" max="754" />
+	<look type="1109" corpse="6344" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-49" />
+		<!-- Shadow Ball (ghost, burst) -->
+		<attack name="death" interval="2000" chance="16" min="-52" max="-79" range="5" radius="1" target="1">
+			<attribute key="shootEffect" value="death" />
+			<attribute key="areaEffect" value="mortarea" />
+		</attack>
+		<!-- Shadow Claw (ghost, single) -->
+		<attack name="death" interval="2000" chance="23" min="-46" max="-69" range="1" target="1">
+			<attribute key="areaEffect" value="mortarea" />
+		</attack>
+		<!-- Hex (ghost, single) -->
+		<attack name="death" interval="2000" chance="25" min="-42" max="-64" range="4" target="1">
+			<attribute key="shootEffect" value="death" />
+			<attribute key="areaEffect" value="mortarea" />
+		</attack>
+		<!-- Night Shade (ghost, single) -->
+		<attack name="death" interval="2000" chance="27" min="-39" max="-59" range="4" target="1">
+			<attribute key="shootEffect" value="death" />
+			<attribute key="areaEffect" value="mortarea" />
+		</attack>
+	</attacks>
+	<defenses armor="24" defense="24" />
+</monster>

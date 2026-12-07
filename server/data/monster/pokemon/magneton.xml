@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#82 Magneton); aparência: Energy Elemental -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#82 Magneton); aparência: sprite do PKMD -->
 <monster name="Magneton" nameDescription="a Magneton" race="blood" experience="326" speed="170">
 	<health now="708" max="708" />
-	<look type="293" corpse="8966" />
+	<look type="1658" corpse="8966" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,9 +19,23 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-53" />
-		<attack name="energy" interval="2000" chance="15" range="6" target="1" min="-50" max="-100">
+		<!-- Tri Attack (normal, single) -->
+		<attack name="physical" interval="2000" chance="21" min="-61" max="-92" range="5" target="1">
+			<attribute key="shootEffect" value="largerock" />
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Spark (electric, single) -->
+		<attack name="energy" interval="2000" chance="25" min="-50" max="-75" range="1" target="1">
+			<attribute key="areaEffect" value="energy" />
+		</attack>
+		<!-- Electro Ball (electric, burst) -->
+		<attack name="energy" interval="2000" chance="21" min="-46" max="-69" range="5" radius="1" target="1">
 			<attribute key="shootEffect" value="energy" />
 			<attribute key="areaEffect" value="energyarea" />
+		</attack>
+		<!-- Gyro Ball (steel, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-46" max="-69" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
 		</attack>
 	</attacks>
 	<defenses armor="16" defense="16" />

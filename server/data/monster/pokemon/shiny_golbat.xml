@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#42 Shiny Golbat); aparência: sprite do PKMD -->
+<monster name="Shiny Golbat" nameDescription="a Shiny Golbat" race="blood" experience="318" speed="190">
+	<health now="771" max="771" />
+	<look type="2488" corpse="6053" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-63" />
+		<!-- Air Cutter (flying, wave) -->
+		<attack name="physical" interval="2000" chance="21" min="-30" max="-46" length="4" spread="2">
+			<attribute key="areaEffect" value="bigclouds" />
+		</attack>
+		<!-- Poison Fang (poison, single) -->
+		<attack name="earth" interval="2000" chance="30" min="-25" max="-38" range="1" target="1">
+			<attribute key="areaEffect" value="greenspark" />
+		</attack>
+		<!-- Absorb (grass, burst) -->
+		<attack name="earth" interval="2000" chance="30" min="-15" max="-23" range="5" radius="1" target="1">
+			<attribute key="shootEffect" value="smallearth" />
+			<attribute key="areaEffect" value="plantattack" />
+		</attack>
+		<!-- Astonish (ghost, single) -->
+		<attack name="death" interval="2000" chance="30" min="-15" max="-23" range="1" target="1">
+			<attribute key="areaEffect" value="mortarea" />
+		</attack>
+	</attacks>
+	<defenses armor="12" defense="12" />
+</monster>

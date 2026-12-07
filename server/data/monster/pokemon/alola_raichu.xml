@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#26 Alola Raichu); aparência: sprite do PKMD -->
+<monster name="Alola Raichu" nameDescription="an Alola Raichu" race="blood" experience="486" speed="210">
+	<health now="762" max="762" />
+	<look type="938" corpse="7338" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-67" />
+		<!-- Thunder (electric, single) -->
+		<attack name="energy" interval="2000" chance="15" min="-72" max="-108" range="5" target="1">
+			<attribute key="shootEffect" value="energy" />
+			<attribute key="areaEffect" value="energy" />
+		</attack>
+		<!-- Iron Tail (steel, single) -->
+		<attack name="physical" interval="2000" chance="17" min="-66" max="-99" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+		<!-- Psychic (psychic, single) -->
+		<attack name="holy" interval="2000" chance="19" min="-59" max="-89" range="5" target="1">
+			<attribute key="shootEffect" value="smallholy" />
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Thunderbolt (electric, beam) -->
+		<attack name="energy" interval="2000" chance="14" min="-59" max="-89" length="5" spread="0">
+			<attribute key="areaEffect" value="energy" />
+		</attack>
+	</attacks>
+	<defenses armor="8" defense="8" />
+</monster>

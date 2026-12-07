@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#601 Klinklang); aparência: sprite do PKMD -->
+<monster name="Klinklang" nameDescription="a Klinklang" race="blood" experience="468" speed="190">
+	<health now="804" max="804" />
+	<look type="1583" corpse="9801" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-76" />
+		<!-- Discharge (electric, circle) -->
+		<attack name="energy" interval="2000" chance="16" min="-44" max="-67" radius="2" target="0">
+			<attribute key="areaEffect" value="energyarea" />
+		</attack>
+		<!-- Vise Grip (normal, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-30" max="-46" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Charge Beam (electric, beam) -->
+		<attack name="energy" interval="2000" chance="25" min="-28" max="-42" length="5" spread="0">
+			<attribute key="areaEffect" value="energy" />
+		</attack>
+		<!-- Gear Grind (steel, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-28" max="-42" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+	</attacks>
+	<defenses armor="19" defense="19" />
+</monster>

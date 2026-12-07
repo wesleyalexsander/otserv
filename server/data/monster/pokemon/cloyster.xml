@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#91 Cloyster); aparência: Quara Hydromancer -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#91 Cloyster); aparência: sprite do PKMD -->
 <monster name="Cloyster" nameDescription="a Cloyster" race="blood" experience="368" speed="170">
 	<health now="780" max="780" />
-	<look type="47" corpse="6066" />
+	<look type="1108" corpse="6066" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,9 +19,21 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-74" />
-		<attack name="ice" interval="2000" chance="15" range="6" target="1" min="-41" max="-82">
-			<attribute key="shootEffect" value="smallice" />
+		<!-- Hydro Pump (water, beam) -->
+		<attack name="drown" interval="2000" chance="12" min="-68" max="-103" length="6" spread="0">
+			<attribute key="areaEffect" value="watersplash" />
+		</attack>
+		<!-- Ice Beam (ice, beam) -->
+		<attack name="ice" interval="2000" chance="14" min="-56" max="-84" length="5" spread="0">
 			<attribute key="areaEffect" value="iceattack" />
+		</attack>
+		<!-- Icicle Crash (ice, single) -->
+		<attack name="ice" interval="2000" chance="20" min="-53" max="-80" range="1" target="1">
+			<attribute key="areaEffect" value="iceattack" />
+		</attack>
+		<!-- Razor Shell (water, single) -->
+		<attack name="drown" interval="2000" chance="21" min="-47" max="-71" range="1" target="1">
+			<attribute key="areaEffect" value="watersplash" />
 		</attack>
 	</attacks>
 	<defenses armor="30" defense="30" />

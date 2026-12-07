@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#118 Goldeen); aparência: Toad -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#118 Goldeen); aparência: sprite do PKMD -->
 <monster name="Goldeen" nameDescription="a Goldeen" race="blood" experience="128" speed="163">
 	<health now="519" max="519" />
-	<look type="222" corpse="6077" />
+	<look type="1444" corpse="6077" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,9 +19,22 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-50" />
-		<attack name="ice" interval="2000" chance="15" range="6" target="1" min="-20" max="-40">
-			<attribute key="shootEffect" value="smallice" />
-			<attribute key="areaEffect" value="iceattack" />
+		<!-- Horn Attack (normal, single) -->
+		<attack name="physical" interval="2000" chance="25" min="-20" max="-30" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Water Pulse (water, beam) -->
+		<attack name="drown" interval="2000" chance="21" min="-18" max="-28" length="5" spread="0">
+			<attribute key="areaEffect" value="watersplash" />
+		</attack>
+		<!-- Peck (flying, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-10" max="-16" range="1" target="1">
+			<attribute key="areaEffect" value="smallclouds" />
+		</attack>
+		<!-- Supersonic (normal, single) -->
+		<attack name="physical" interval="2000" chance="10" min="-6" max="-10" range="4" target="1">
+			<attribute key="shootEffect" value="largerock" />
+			<attribute key="areaEffect" value="blackspark" />
 		</attack>
 	</attacks>
 	<defenses armor="10" defense="10" />

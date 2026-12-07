@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#92 Gastly); aparência: Banshee -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#92 Gastly); aparência: sprite do PKMD -->
 <monster name="Gastly" nameDescription="a Gastly" race="blood" experience="124" speed="180">
 	<health now="462" max="462" />
-	<look type="78" corpse="6019" />
+	<look type="1393" corpse="6019" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,9 +19,23 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-33" />
-		<attack name="death" interval="2000" chance="15" range="6" target="1" min="-39" max="-79">
+		<!-- Payback (dark, single) -->
+		<attack name="death" interval="2000" chance="30" min="-30" max="-45" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+		<!-- Lick (ghost, single) -->
+		<attack name="death" interval="2000" chance="30" min="-18" max="-28" range="1" target="1">
+			<attribute key="areaEffect" value="mortarea" />
+		</attack>
+		<!-- Confuse Ray (ghost, single) -->
+		<attack name="death" interval="2000" chance="10" min="-13" max="-20" range="4" target="1">
 			<attribute key="shootEffect" value="death" />
 			<attribute key="areaEffect" value="mortarea" />
+		</attack>
+		<!-- Hypnosis (psychic, single) -->
+		<attack name="holy" interval="2000" chance="10" min="-13" max="-20" range="4" target="1">
+			<attribute key="shootEffect" value="smallholy" />
+			<attribute key="areaEffect" value="purpleenergy" />
 		</attack>
 	</attacks>
 	<defenses armor="5" defense="5" />

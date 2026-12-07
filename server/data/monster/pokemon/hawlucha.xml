@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#701 Hawlucha); aparência: sprite do PKMD -->
+<monster name="Hawlucha" nameDescription="a Hawlucha" race="blood" experience="350" speed="218">
+	<health now="834" max="834" />
+	<look type="1492" corpse="20371" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-71" />
+		<!-- Flying Press (fighting, single) -->
+		<attack name="physical" interval="2000" chance="17" min="-56" max="-85" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+		<!-- Bounce (flying, single) -->
+		<attack name="physical" interval="2000" chance="20" min="-48" max="-73" range="1" target="1">
+			<attribute key="areaEffect" value="smallclouds" />
+		</attack>
+		<!-- Brick Break (fighting, single) -->
+		<attack name="physical" interval="2000" chance="21" min="-42" max="-64" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+		<!-- Wing Attack (flying, single) -->
+		<attack name="physical" interval="2000" chance="27" min="-34" max="-51" range="1" target="1">
+			<attribute key="areaEffect" value="smallclouds" />
+		</attack>
+	</attacks>
+	<defenses armor="12" defense="12" />
+</monster>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#476 Monster Probopass); aparência: sprite do PKMD -->
+<monster name="Monster Probopass" nameDescription="a Monster Probopass" race="blood" experience="368" speed="140">
+	<health now="810" max="810" />
+	<look type="2085" corpse="6005" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-54" />
+		<!-- Zap Cannon (electric, beam) -->
+		<attack name="energy" interval="2000" chance="10" min="-70" max="-105" length="6" spread="0">
+			<attribute key="areaEffect" value="energy" />
+		</attack>
+		<!-- Stone Edge (rock, rain) -->
+		<attack name="physical" interval="2000" chance="12" min="-58" max="-87" range="6" radius="3" target="1">
+			<attribute key="shootEffect" value="largerock" />
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+		<!-- Earth Power (ground, single) -->
+		<attack name="earth" interval="2000" chance="19" min="-52" max="-78" range="5" target="1">
+			<attribute key="shootEffect" value="smallstone" />
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+		<!-- Tri Attack (normal, single) -->
+		<attack name="physical" interval="2000" chance="21" min="-46" max="-70" range="5" target="1">
+			<attribute key="shootEffect" value="largerock" />
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+	</attacks>
+	<defenses armor="24" defense="24" />
+</monster>

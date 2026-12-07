@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#177 Natu); aparência: sprite do PKMD -->
+<monster name="Natu" nameDescription="a Natu" race="blood" experience="128" speed="170">
+	<health now="504" max="504" />
+	<look type="2113" corpse="6324" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="3" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-41" />
+		<!-- Night Shade (ghost, single) -->
+		<attack name="death" interval="2000" chance="27" min="-28" max="-42" range="4" target="1">
+			<attribute key="shootEffect" value="death" />
+			<attribute key="areaEffect" value="mortarea" />
+		</attack>
+		<!-- Peck (flying, single) -->
+		<attack name="physical" interval="2000" chance="30" min="-16" max="-24" range="1" target="1">
+			<attribute key="areaEffect" value="smallclouds" />
+		</attack>
+		<!-- Stored Power (psychic, single) -->
+		<attack name="holy" interval="2000" chance="30" min="-14" max="-21" range="4" target="1">
+			<attribute key="shootEffect" value="smallholy" />
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Confuse Ray (ghost, single) -->
+		<attack name="death" interval="2000" chance="10" min="-10" max="-15" range="4" target="1">
+			<attribute key="shootEffect" value="death" />
+			<attribute key="areaEffect" value="mortarea" />
+		</attack>
+	</attacks>
+	<defenses armor="8" defense="8" />
+</monster>

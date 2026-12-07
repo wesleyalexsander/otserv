@@ -10,7 +10,9 @@ Tamer.bySummon = Tamer.bySummon or {} -- [summonId] = playerId
 Tamer.capturing = Tamer.capturing or {} -- [monsterId] = true enquanto a esfera balanca
 
 local PREFIX = "t_"
-local FIELDS_NUMBER = { "level", "exp", "hp", "nature", "abilitySlot", "recall" }
+-- form: forma da criatura fora da esfera (baby e aura, creaturescripts/creatureforms.lua; 0 = normal)
+-- addon: aparência escolhida no Set Addon (posição em TAMER_LOOKS[espécie]; 0 = forma normal)
+local FIELDS_NUMBER = { "level", "exp", "hp", "nature", "abilitySlot", "recall", "form", "addon" }
 local FIELDS_STRING = { "uid", "species", "nick", "ball", "ot" }
 
 -- ---------------------------------------------------------------- utilidades
@@ -107,14 +109,34 @@ function Tamer.getNature(data)
 	return TAMER_NATURES[data.nature] or TAMER_NATURES[1]
 end
 
-function Tamer.getAbilityId(data)
+-- passivas: todas as habilidades da espécie valem ao mesmo tempo (2 nos Pokémon, até 4 nos customizados) e não
+-- ocupam os slots de golpe. abilitySlot ficou só por compatibilidade com as esferas antigas.
+function Tamer.getAbilities(data)
 	local species = Tamer.getSpecies(data.species)
-	local list = species and species.abilities or {}
-	return list[clamp(data.abilitySlot or 1, 1, math.max(1, #list))]
+	return species and species.abilities or {}
+end
+
+-- primeira passiva (para quem só mostra uma)
+function Tamer.getAbilityId(data)
+	return Tamer.getAbilities(data)[1]
 end
 
 function Tamer.hasAbility(data, id)
-	return Tamer.getAbilityId(data) == id
+	for _, ability in ipairs(Tamer.getAbilities(data)) do
+		if ability == id then
+			return true
+		end
+	end
+	return false
+end
+
+-- nomes das passivas separados por vírgula ("Fúria, Carapaça")
+function Tamer.abilityNames(data)
+	local names = {}
+	for _, id in ipairs(Tamer.getAbilities(data)) do
+		names[#names + 1] = TAMER_ABILITIES[id] and TAMER_ABILITIES[id].name or id
+	end
+	return #names > 0 and table.concat(names, ", ") or "-"
 end
 
 local function statFormula(base, iv, ev, level, natureMult, isHp)
@@ -170,6 +192,36 @@ function Tamer.getMoves(data)
 	end
 	return moves
 end
+
+-- tipos de uma criatura para a efetividade: a criatura domada pela espécie dela; o monstro selvagem pela espécie de
+-- mesmo nome (TAMER_SPECIES); jogador e monstro sem espécie não têm tipo (efetividade 1)
+function Tamer.creatureTypes(creature)
+	local entry = Tamer.entryBySummon(creature:getId())
+	local species = entry and Tamer.getSpecies(entry.data.species)
+	if not species and creature:isMonster() then
+		species = TAMER_SPECIES[creature:getName():lower()]
+	end
+	return species and species.types or nil
+end
+
+function Tamer.effectiveness(moveType, types)
+	local chart = TAMER_TYPE_CHART[moveType]
+	if not chart or not types then
+		return 1
+	end
+	local mult = 1
+	for _, t in ipairs(types) do
+		mult = mult * (chart[t] or 1)
+	end
+	return mult
+end
+
+local EFFECTIVENESS_TEXT = {
+	{ 0, "Não teve efeito." },
+	{ 0.99, "Não é muito efetivo..." },
+	{ 1.01, nil },
+	{ 100, "É super efetivo!" },
+}
 
 function Tamer.isStab(speciesName, moveType)
 	local species = Tamer.getSpecies(speciesName)
@@ -476,7 +528,57 @@ local function spawnSummon(player, data, position, ratio)
 	Tamer.active[player:getId()] = entry
 	Tamer.bySummon[summon:getId()] = player:getId()
 	applyStats(summon, entry, ratio)
+	-- addon e forma guardados na esfera voltam quando a criatura sai
+	local addonLook = Tamer.addonLook(data)
+	if addonLook then
+		local outfit = summon:getOutfit()
+		outfit.lookType = addonLook
+		summon:setOutfit(outfit)
+	end
+	if CreatureForms and (data.form or 0) > 0 then
+		CreatureForms.set(summon, CreatureForms.decode(data.form))
+	end
 	return summon, entry
+end
+
+-- ---------------------------------------------------------------- addon (aparência)
+
+-- aparências da espécie: {forma normal, addon 1, ...} (data/scripts/lib/tamer_looks.lua)
+function Tamer.addonLooks(data)
+	return TAMER_LOOKS and TAMER_LOOKS[data.species] or {}
+end
+
+-- looktype do addon escolhido (nil na forma normal ou se o addon não existir mais)
+function Tamer.addonLook(data)
+	local index = data.addon or 0
+	if index <= 0 then
+		return nil
+	end
+	return Tamer.addonLooks(data)[index + 1]
+end
+
+-- Set Addon: troca a aparência da criatura que está fora (index 0 = forma normal) e guarda na esfera
+function Tamer.setAddon(player, index)
+	local entry = Tamer.getEntry(player)
+	local summon = entry and Creature(entry.cid)
+	if not summon then
+		Tamer.message(player, "Coloque a criatura para fora da esfera para trocar o addon.")
+		return false
+	end
+	local looks = Tamer.addonLooks(entry.data)
+	local look = looks[index + 1]
+	if index < 0 or not look then
+		Tamer.message(player, "Essa criatura não tem esse addon.")
+		return false
+	end
+	entry.data.addon = index
+	local outfit = summon:getOutfit()
+	outfit.lookType = look
+	summon:setOutfit(outfit)
+	summon:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
+	Tamer.save(player, entry)
+	Tamer.sendParty(player)
+	return true
 end
 
 function Tamer.release(player, ball)
@@ -489,8 +591,10 @@ function Tamer.release(player, ball)
 		if entry.data.uid == data.uid then
 			return Tamer.recall(player)
 		end
-		Tamer.message(player, string.format("Recolha %s antes de soltar outra criatura.", Tamer.displayName(entry.data)))
-		return false
+		-- outra criatura fora: troca (recolhe a que está fora e solta esta), se esta não estiver desmaiada
+		if data.hp > 0 then
+			Tamer.recall(player)
+		end
 	end
 	if data.hp <= 0 then
 		Tamer.message(player, string.format("%s está desmaiada. Use uma %s ou visite a curandeira.",
@@ -941,6 +1045,150 @@ local function moveTarget(player, summon)
 end
 
 -- auto: golpe disparado pelo modo automatico (sem mensagens; so usa quando faz sentido)
+-- ---------------------------------------------------------------- forma dos golpes
+-- move.shape (tamer_moves_pokemon.lua): single (só o alvo), beam (raio em linha, length), wave (cone, length/spread),
+-- circle (em volta, area), burst (projétil que explode no alvo, radius), rain (chuva em volta do alvo, radius).
+-- Golpes sem shape: area = circle, senão single.
+
+local DIRECTION_STEP = {
+	[DIRECTION_NORTH] = { 0, -1 }, [DIRECTION_EAST] = { 1, 0 }, [DIRECTION_SOUTH] = { 0, 1 }, [DIRECTION_WEST] = { -1, 0 },
+	[DIRECTION_NORTHEAST] = { 1, -1 }, [DIRECTION_SOUTHEAST] = { 1, 1 }, [DIRECTION_SOUTHWEST] = { -1, 1 },
+	[DIRECTION_NORTHWEST] = { -1, -1 },
+}
+
+-- direção (8 lados) para o alvo; sem alvo, para onde a criatura está virada
+local function aimStep(summon, target)
+	local pos = summon:getPosition()
+	if target then
+		local tp = target:getPosition()
+		local dx, dy = tp.x - pos.x, tp.y - pos.y
+		local sx = dx > 0 and 1 or (dx < 0 and -1 or 0)
+		local sy = dy > 0 and 1 or (dy < 0 and -1 or 0)
+		if math.abs(dx) > math.abs(dy) * 2 then
+			sy = 0
+		elseif math.abs(dy) > math.abs(dx) * 2 then
+			sx = 0
+		end
+		if sx ~= 0 or sy ~= 0 then
+			return sx, sy
+		end
+	end
+	local step = DIRECTION_STEP[summon:getDirection()] or { 0, 1 }
+	return step[1], step[2]
+end
+
+local function moveShape(move)
+	return move.shape or (move.area and "circle") or "single"
+end
+
+-- quadros atingidos pela forma (o da própria criatura nunca entra)
+local function shapeTiles(move, summon, target)
+	local pos = summon:getPosition()
+	local shape = moveShape(move)
+	local tiles = {}
+	local function add(x, y)
+		if x ~= pos.x or y ~= pos.y then
+			tiles[#tiles + 1] = Position(x, y, pos.z)
+		end
+	end
+	if shape == "circle" then
+		local r = move.area or 1
+		for dx = -r, r do
+			for dy = -r, r do
+				if dx * dx + dy * dy <= r * r + r then
+					add(pos.x + dx, pos.y + dy)
+				end
+			end
+		end
+	elseif shape == "beam" or shape == "wave" then
+		local sx, sy = aimStep(summon, target)
+		local px, py = -sy, sx
+		for i = 1, move.length or 4 do
+			local width = shape == "wave" and math.min(move.spread or 2, math.floor((i + 1) / 2)) or 0
+			for k = -width, width do
+				add(pos.x + sx * i + px * k, pos.y + sy * i + py * k)
+			end
+		end
+	elseif (shape == "burst" or shape == "rain") and target then
+		local c = target:getPosition()
+		local r = move.radius or 1
+		for dx = -r, r do
+			for dy = -r, r do
+				if dx * dx + dy * dy <= r * r + r and (shape == "burst" or (dx == 0 and dy == 0) or math.random(100) <= 55) then
+					tiles[#tiles + 1] = Position(c.x + dx, c.y + dy, c.z)
+				end
+			end
+		end
+	end
+	return tiles
+end
+
+-- executa o dano do golpe pela forma dele (golpe da barra e passiva). Devolve ok e o motivo quando não deu.
+local function executeMove(summon, player, entry, move, target, maxDamage, minDamage, damageBase, auto)
+	local pos = summon:getPosition()
+	local typeInfo = TAMER_TYPES[move.type] or TAMER_TYPES.normal
+	local shape = moveShape(move)
+	if shape == "single" or shape == "burst" or shape == "rain" then
+		if not target then
+			return false, "Escolha um alvo para o golpe."
+		end
+		local tp = target:getPosition()
+		local range = shape == "single" and (move.range or 1) or (move.range or 5)
+		if tp.z ~= pos.z or pos:getDistance(tp) > range or not pos:isSightClear(tp) then
+			return false, string.format("O alvo está longe demais para %s.", move.name)
+		end
+		if Tile(tp):hasFlag(TILESTATE_PROTECTIONZONE) then
+			return false, "O alvo está em zona de proteção."
+		end
+	end
+
+	local victims = {}
+	if shape == "single" then
+		victims[1] = target
+		if move.shoot then
+			pos:sendDistanceEffect(target:getPosition(), move.shoot)
+		end
+	else
+		local tiles = shapeTiles(move, summon, target)
+		local seen = {}
+		for _, tilePos in ipairs(tiles) do
+			local tile = Tile(tilePos)
+			if tile and pos:isSightClear(tilePos) then
+				for _, creature in ipairs(tile:getCreatures() or {}) do
+					if not seen[creature:getId()] and isAreaTarget(summon, player, creature, target) then
+						seen[creature:getId()] = true
+						victims[#victims + 1] = creature
+					end
+				end
+			end
+		end
+		if auto and #victims == 0 then
+			return false
+		end
+		if shape == "burst" and move.shoot then
+			pos:sendDistanceEffect(target:getPosition(), move.shoot)
+		end
+		for _, tilePos in ipairs(tiles) do
+			local tile = Tile(tilePos)
+			if tile and tile:getGround() and not tile:hasProperty(CONST_PROP_BLOCKPROJECTILE) then
+				if shape == "rain" and move.shoot then
+					Position(tilePos.x - 3, tilePos.y - 4, tilePos.z):sendDistanceEffect(tilePos, move.shoot)
+				end
+				tilePos:sendMagicEffect(move.effect or CONST_ME_HITAREA)
+			end
+		end
+	end
+
+	entry.pendingDrain = move.drain
+	for _, creature in ipairs(victims) do
+		doTargetCombat(summon, creature, typeInfo.combat, -maxDamage, -minDamage,
+			shape == "single" and (move.effect or CONST_ME_NONE) or CONST_ME_NONE, ORIGIN_SPELL)
+		applyCondition(summon, creature, move.condition, damageBase)
+	end
+	entry.pendingDrain = nil
+	return true
+end
+
 function Tamer.useMove(player, slot, auto)
 	local entry = Tamer.getEntry(player)
 	local summon = entry and Creature(entry.cid)
@@ -995,55 +1243,20 @@ function Tamer.useMove(player, slot, auto)
 		entry.buffs[move.buff.stat] = { value = move.buff.value, untilTime = now + move.buff.duration }
 		pos:sendMagicEffect(move.effect or CONST_ME_MAGIC_BLUE)
 	else
-		local stab = Tamer.isStab(data.species, move.type) and 1.2 or 1
+		local stab = Tamer.isStab(data.species, move.type) and 1.5 or 1
+		entry.pendingMoveType = move.type
+		entry.effectivenessShown = false
 		local maxDamage = math.max(1, math.floor(damageBase * move.power / 100 * stab))
 		local minDamage = math.max(1, math.floor(maxDamage * 0.85))
 
-		if move.area then
-			local r = move.area
-			local victims = {}
-			for _, creature in ipairs(Game.getSpectators(pos, false, false, r, r, r, r)) do
-				if isAreaTarget(summon, player, creature, target) and pos:isSightClear(creature:getPosition()) then
-					victims[#victims + 1] = creature
-				end
-			end
-			if auto and #victims == 0 then
-				return false
-			end
-			for dx = -r, r do
-				for dy = -r, r do
-					if dx ~= 0 or dy ~= 0 then
-						Position(pos.x + dx, pos.y + dy, pos.z):sendMagicEffect(move.effect)
-					end
-				end
-			end
-			entry.pendingDrain = move.drain
-			for _, creature in ipairs(victims) do
-				doTargetCombat(summon, creature, typeInfo.combat, -maxDamage, -minDamage, CONST_ME_NONE, ORIGIN_SPELL)
-				applyCondition(summon, creature, move.condition, damageBase)
-			end
-			entry.pendingDrain = nil
-		else
-			if not target then
-				return fail("Escolha um alvo para o golpe.", true)
-			end
-			local targetPos = target:getPosition()
-			if targetPos.z ~= pos.z or pos:getDistance(targetPos) > (move.range or 1) or not pos:isSightClear(targetPos) then
-				return fail(string.format("O alvo está longe demais para %s.", move.name), true)
-			end
-			if Tile(targetPos):hasFlag(TILESTATE_PROTECTIONZONE) then
-				return fail("O alvo está em zona de proteção.", true)
-			end
-			if move.shoot then
-				pos:sendDistanceEffect(targetPos, move.shoot)
-			end
-			entry.pendingDrain = move.drain
-			doTargetCombat(summon, target, typeInfo.combat, -maxDamage, -minDamage, move.effect or CONST_ME_NONE, ORIGIN_SPELL)
-			entry.pendingDrain = nil
-			applyCondition(summon, target, move.condition, damageBase)
+		local ok, reason = executeMove(summon, player, entry, move, target, maxDamage, minDamage, damageBase, auto)
+		if not ok then
+			entry.pendingMoveType = nil
+			return fail(reason, true)
 		end
 	end
 
+	entry.pendingMoveType = nil
 	summon:say(Tamer.ascii(move.name):upper() .. "!", TALKTYPE_MONSTER_SAY)
 	entry.lastMove = now
 	entry.cooldowns[moveId] = now + move.cooldown
@@ -1053,6 +1266,68 @@ end
 
 -- ---------------------------------------------------------------- combate (ciclo rapido)
 
+
+-- ---------------------------------------------------------------- passivas (golpes que disparam sozinhos)
+-- species.passives = { { move = id, trigger = "hit"|"attack", chance = % }, ... }: "hit" dispara quando a criatura
+-- domada é atingida (em área em volta dela ou no agressor), "attack" quando ela causa dano (golpe extra no alvo).
+-- Causam TAMER.passivePower do dano normal, com STAB e efetividade; uma passiva não dispara outra (entry.inPassive).
+
+local function castPassive(summonId, otherId, moveId)
+	local summon = Creature(summonId)
+	local entry = summon and Tamer.entryBySummon(summonId)
+	local player = summon and summon:getMaster()
+	local move = TAMER_MOVES[moveId]
+	if not entry or not player or not move or not move.power then
+		return
+	end
+	local pos = summon:getPosition()
+	if Tile(pos):hasFlag(TILESTATE_PROTECTIONZONE) then
+		return
+	end
+	local other = otherId and Creature(otherId)
+	local data = entry.data
+	local typeInfo = TAMER_TYPES[move.type] or TAMER_TYPES.normal
+	local damageBase = Tamer.damageBase(data.species)
+	local stab = Tamer.isStab(data.species, move.type) and 1.5 or 1
+	local maxDamage = math.max(1, math.floor(damageBase * move.power / 100 * stab * TAMER.passivePower))
+	local minDamage = math.max(1, math.floor(maxDamage * 0.85))
+
+	entry.inPassive = true
+	entry.pendingMoveType = move.type
+	entry.effectivenessShown = false
+	local ok = executeMove(summon, player, entry, move, other, maxDamage, minDamage, damageBase, true)
+	if not ok then
+		entry.pendingMoveType = nil
+		entry.inPassive = false
+		return
+	end
+	entry.pendingMoveType = nil
+	entry.inPassive = false
+	summon:say(Tamer.ascii(move.name):upper() .. "!", TALKTYPE_MONSTER_SAY)
+end
+
+-- sorteia as passivas do gatilho (no máximo uma por evento); o disparo vai para depois do dano atual
+function Tamer.triggerPassives(entry, summon, trigger, other)
+	local species = Tamer.getSpecies(entry.data.species)
+	if not species or not species.passives or entry.inPassive then
+		return
+	end
+	local now = os.mtime()
+	entry.passiveReady = entry.passiveReady or {}
+	for _, passive in ipairs(species.passives) do
+		if passive.trigger == trigger and (entry.passiveReady[passive.move] or 0) <= now
+				and math.random(100) <= (passive.chance or 15) then
+			entry.passiveReady[passive.move] = now + TAMER.passiveCooldown
+			addEvent(castPassive, 100, summon:getId(), other and other:getId() or nil, passive.move)
+			-- o client mostra a passiva entrando em recarga
+			local owner = summon:getMaster()
+			if owner and owner:isPlayer() then
+				Tamer.send(owner, { action = "passivecd", move = passive.move, ms = TAMER.passiveCooldown })
+			end
+			return
+		end
+	end
+end
 
 function Tamer.setAuto(player, enabled)
 	player:setStorageValue(TAMER.autoStorage, enabled and 1 or 0)
@@ -1123,16 +1398,40 @@ function Tamer.onHealthChange(creature, attacker, primaryDamage, primaryType, se
 	local attackerEntry = attacker and Tamer.entryBySummon(attacker:getId())
 	if attackerEntry then
 		local data = attackerEntry.data
+		-- efetividade do tipo do golpe contra os tipos de quem recebe (o aviso vai para o dono, uma vez por golpe)
+		if attackerEntry.pendingMoveType then
+			local effect = Tamer.effectiveness(attackerEntry.pendingMoveType, Tamer.creatureTypes(creature))
+			if effect ~= 1 and not attackerEntry.effectivenessShown then
+				attackerEntry.effectivenessShown = true
+				local owner = attacker:getMaster()
+				for _, entry in ipairs(EFFECTIVENESS_TEXT) do
+					if effect <= entry[1] then
+						if owner and owner:isPlayer() and entry[2] then
+							owner:sendTextMessage(MESSAGE_STATUS_SMALL, entry[2])
+						end
+						break
+					end
+				end
+			end
+			if effect == 0 then
+				creature:getPosition():sendMagicEffect(CONST_ME_POFF)
+				return 0, primaryType, 0, secondaryType
+			end
+			mult = mult * effect
+		end
 		mult = mult * (physical and attackerEntry.mult.atk or attackerEntry.mult.spatk) * buffValue(attackerEntry, "dmg")
-		local ability = Tamer.getAbilityId(data)
-		if ability == "ferocidade" then
+		-- passivas de ataque (todas as da espécie, somam)
+		if Tamer.hasAbility(data, "ferocidade") then
 			mult = mult * 1.1
-		elseif ability == "furia" and attacker:getHealth() < attacker:getMaxHealth() * 0.35 then
+		end
+		if Tamer.hasAbility(data, "furia") and attacker:getHealth() < attacker:getMaxHealth() * 0.35 then
 			mult = mult * 1.3
-		elseif ability == "olho_critico" and math.random(100) <= 12 then
+		end
+		if Tamer.hasAbility(data, "olho_critico") and math.random(100) <= 12 then
 			mult = mult * 1.5
 			creature:getPosition():sendMagicEffect(CONST_ME_CRAPS)
-		elseif ability == "toxina" and (physical or primaryType == COMBAT_EARTHDAMAGE) and math.random(100) <= 20
+		end
+		if Tamer.hasAbility(data, "toxina") and (physical or primaryType == COMBAT_EARTHDAMAGE) and math.random(100) <= 20
 				and not creature:getCondition(CONDITION_POISON) then
 			applyCondition(attacker, creature, { type = "poison", chance = 100, power = 6, ticks = 6 }, Tamer.damageBase(data.species))
 		end
@@ -1143,18 +1442,24 @@ function Tamer.onHealthChange(creature, attacker, primaryDamage, primaryType, se
 	if targetEntry then
 		local data = targetEntry.data
 		mult = mult / (physical and targetEntry.mult.def or targetEntry.mult.spdef) * buffValue(targetEntry, "def")
-		local ability = Tamer.getAbilityId(data)
-		if ABSORB[ability] == primaryType then
-			creature:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
-			return math.floor(math.abs(primaryDamage) * 0.5), COMBAT_HEALING, 0, COMBAT_NONE
-		elseif ability == "esquiva" and math.random(100) <= 10 then
+		-- passivas de defesa (todas as da espécie, somam)
+		for _, ability in ipairs(Tamer.getAbilities(data)) do
+			if ABSORB[ability] == primaryType then
+				creature:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
+				return math.floor(math.abs(primaryDamage) * 0.5), COMBAT_HEALING, 0, COMBAT_NONE
+			end
+		end
+		if Tamer.hasAbility(data, "esquiva") and math.random(100) <= 10 then
 			creature:getPosition():sendMagicEffect(CONST_ME_BLOCKHIT)
 			return 0, primaryType, 0, secondaryType
-		elseif ability == "couro_grosso" and physical then
+		end
+		if Tamer.hasAbility(data, "couro_grosso") and physical then
 			mult = mult * 0.75
-		elseif ability == "carapaca" then
+		end
+		if Tamer.hasAbility(data, "carapaca") then
 			mult = mult * 0.85
-		elseif ability == "aura_sagrada" and primaryType == COMBAT_DEATHDAMAGE then
+		end
+		if Tamer.hasAbility(data, "aura_sagrada") and primaryType == COMBAT_DEATHDAMAGE then
 			mult = mult * 0.6
 		end
 	end
@@ -1175,6 +1480,15 @@ function Tamer.onHealthChange(creature, attacker, primaryDamage, primaryType, se
 		end
 		if heal >= 1 then
 			attacker:addHealth(math.floor(heal))
+		end
+	end
+	-- passivas de ataque: ao ser atingida e ao causar dano
+	if dealt > 0 then
+		if targetEntry and attacker and attacker ~= creature then
+			Tamer.triggerPassives(targetEntry, creature, "hit", attacker)
+		end
+		if attackerEntry then
+			Tamer.triggerPassives(attackerEntry, attacker, "attack", creature)
 		end
 	end
 	if targetEntry and attacker and origin == ORIGIN_MELEE and dealt > 0 and Tamer.hasAbility(targetEntry.data, "espinhos") then
@@ -1433,6 +1747,7 @@ local function moveInfo(id, slot)
 	return {
 		slot = slot, id = id, name = move.name, type = typeInfo.name, color = typeInfo.color, icon = move.icon or "",
 		power = move.power or 0, range = move.range or 0, area = move.area or 0, cooldown = move.cooldown,
+		shape = move.shape or "", length = move.length or 0, radius = move.radius or 0,
 		heal = move.heal or 0, drain = move.drain or 0,
 		buff = move.buff and (move.buff.stat == "def" and "Defesa" or "Dano") or "",
 	}
@@ -1444,6 +1759,11 @@ function Tamer.describe(data, player)
 	local nature = Tamer.getNature(data)
 	local abilityId = Tamer.getAbilityId(data)
 	local ability = TAMER_ABILITIES[abilityId] or { name = abilityId or "-", description = "" }
+	local passives = {}
+	for _, id in ipairs(Tamer.getAbilities(data)) do
+		local info = TAMER_ABILITIES[id] or { name = id, description = "" }
+		passives[#passives + 1] = { name = info.name, description = info.description }
+	end
 	local mtype = MonsterType(data.species)
 	local outfit = mtype and mtype:outfit() or {}
 	local ballInfo = Tamer.ballByKey(data.ball)
@@ -1463,6 +1783,37 @@ function Tamer.describe(data, player)
 	local moves = {}
 	for slot, id in ipairs(Tamer.getMoves(data)) do
 		moves[#moves + 1] = moveInfo(id, slot)
+	end
+	-- ícones distintos na barra: um ícone repetido no mesmo Pokémon vira o próximo livre do tipo do golpe
+	local usedIcons = {}
+	local function uniqueIcon(info, moveId)
+		local move = TAMER_MOVES[moveId]
+		local pool = TAMER_ICON_POOLS and move and TAMER_ICON_POOLS[move.type]
+		if usedIcons[info.icon] and pool then
+			for _, icon in ipairs(pool) do
+				if not usedIcons[icon] then
+					info.icon = icon
+					break
+				end
+			end
+		end
+		usedIcons[info.icon] = true
+	end
+	for slot, id in ipairs(Tamer.getMoves(data)) do
+		uniqueIcon(moves[slot], id)
+	end
+	local attackPassives = {}
+	for _, passive in ipairs(species.passives or {}) do
+		local move = TAMER_MOVES[passive.move]
+		if move then
+			local info = moveInfo(passive.move, 0)
+			info.trigger = passive.trigger
+			info.chance = passive.chance
+			info.power = math.floor((move.power or 0) * TAMER.passivePower)
+			info.cooldown = TAMER.passiveCooldown
+			uniqueIcon(info, passive.move)
+			attackPassives[#attackPassives + 1] = info
+		end
 	end
 	local nextMoves = {}
 	for _, entry in ipairs(species.moves) do
@@ -1491,14 +1842,51 @@ function Tamer.describe(data, player)
 		health = summon and summon:getHealth() or math.floor(stats.hp * math.max(0, data.hp) + 0.5),
 		maxHealth = summon and summon:getMaxHealth() or stats.hp,
 		nature = { name = nature.name, up = nature.up and TAMER_STAT_NAMES[nature.up] or "", down = nature.down and TAMER_STAT_NAMES[nature.down] or "" },
-		ability = { name = ability.name, description = ability.description },
+		ability = { name = ability.name, description = ability.description }, abilities = passives,
+		passives = attackPassives,
 		types = types, stats = statList, evTotal = evTotal, evMax = TAMER.maxEvTotal,
 		moves = moves, nextMoves = nextMoves, evolutions = evolutions,
 		catchRate = species.catchRate,
-		ball = ballInfo and ballInfo.name or "", lookType = outfit.lookType or 0,
+		ball = ballInfo and ballInfo.name or "", lookType = Tamer.addonLook(data) or outfit.lookType or 0,
+		addons = Tamer.addonLooks(data), addon = data.addon or 0,
 		lookHead = outfit.lookHead or 0, lookBody = outfit.lookBody or 0, lookLegs = outfit.lookLegs or 0,
 		lookFeet = outfit.lookFeet or 0, lookAddons = outfit.lookAddons or 0,
 	}
+end
+
+-- ids (do client) das esferas cheias: na mochila o client troca o desenho delas pelo Pokémon parado (balllooks)
+function Tamer.filledClientIds()
+	if not Tamer.filledIds then
+		local ids, seen = {}, {}
+		for _, ball in pairs(TAMER.balls) do
+			local clientId = ItemType(ball.filled):getClientId()
+			if not seen[clientId] then
+				seen[clientId] = true
+				ids[#ids + 1] = clientId
+			end
+		end
+		Tamer.filledIds = ids
+	end
+	return Tamer.filledIds
+end
+
+-- aparência do Pokémon de cada esfera pedida pelo client: items = { { cid, slot, id }, ... } (slot do container)
+function Tamer.sendBallLooks(player, items)
+	local list = {}
+	for _, entry in ipairs(items) do
+		local container = player:getContainerById(entry.cid)
+		local item = container and container:getItem(entry.slot)
+		if item and item:getType():getClientId() == entry.id and Tamer.isFilledBall(item) then
+			local data = Tamer.read(item)
+			local mtype = data and MonsterType(data.species)
+			local outfit = mtype and mtype:outfit() or {}
+			if data then
+				list[#list + 1] = { cid = entry.cid, slot = entry.slot, id = entry.id,
+					lookType = Tamer.addonLook(data) or outfit.lookType or 0, fainted = data.hp <= 0, shiny = data.shiny }
+			end
+		end
+	end
+	Tamer.send(player, { action = "balllooks", list = list })
 end
 
 -- ids (do client) dos itens que precisam de alvo: o client passa a oferecer "Usar com" neles
@@ -1532,6 +1920,7 @@ function Tamer.sendParty(player)
 	end
 	local entry = Tamer.getEntry(player)
 	local summon = entry and Creature(entry.cid)
-	Tamer.send(player, { action = "party", creatures = creatures, active = entry and entry.data.uid or "", useWith = Tamer.useWithClientIds(),
+	Tamer.send(player, { action = "party", creatures = creatures, active = entry and entry.data.uid or "",
+		activeCid = summon and summon:getId() or 0, useWith = Tamer.useWithClientIds(), filledIds = Tamer.filledClientIds(),
 		auto = Tamer.isAuto(player), hold = summon and summon:isHoldingPosition() or false })
 end

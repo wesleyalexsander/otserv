@@ -1,15 +1,32 @@
 """Cadastra Pokémon no Domador a partir da PokeAPI (https://pokeapi.co).
 
+Espécies:
+  - as de IDS (a geração 1 e os lendários dos banners; os nomes delas não mudam, as esferas guardam a espécie pelo nome)
+  - todas as espécies reais e formas de Alola do pokelooktypes.lua do PKMD (client/modules/gamelib), com o nome de lá
+  - os customizados do PKMD (eventos e fusões): herdam tipo, atributos e golpes de um Pokémon base (tirando prefixos e
+    sufixos como Christmas, Undead, Monster, X/Y; senão CUSTOM_BASE), sem evolução, com o sprite próprio
+  - as versões Shiny do PKMD: herdam tudo do Pokémon (ou customizado) normal, com o sprite Shiny
+  - as Mega do PKMD: tipos e atributos da forma Mega da PokeAPI (charizard-mega-x...), com o sprite Mega; sem a forma
+    na PokeAPI, herdam do Pokémon normal
+
+Golpes: os reais de cada Pokémon (os que ele aprende por nível na geração mais nova da PokeAPI), até MAX_MOVES,
+convertidos para o Domador (ver tamer_move). Os customizados usam os golpes do base e, se aparecerem no
+PokedexTierList.lua do PKMD, o tipo de lá.
+
 Gera:
   data/scripts/lib/tamer_pokemon.lua   espécies (atributos, tipos, golpes, habilidades, evoluções)
+  data/scripts/lib/tamer_moves_pokemon.lua  golpes reais convertidos (entram em TAMER_MOVES)
   data/monster/pokemon/<nome>.xml      monstro base de cada espécie (o Domador usa vida e aparência dele)
   data/monster/monsters.xml            bloco entre os marcadores "pokemon (gerado)"
+  data/scripts/lib/tamer_looks.lua     aparências de cada espécie (forma normal + addons), para o Set Addon
 
-O client não tem sprites de Pokémon: cada um usa a aparência de um monstro do Tibia parecido
-(LOOK_BY_TYPE e LOOK_OVERRIDE). Para trocar por um sprite próprio, mude o look no XML gerado
-ou o LOOK_OVERRIDE aqui e rode de novo.
+Aparência: o sprite do Pokémon importado do PKMD (client/modules/gamelib/pokelooktypes.lua, gerado por
+client/tools/pkmd/import_pkmd_outfits.py; o primeiro looktype da lista é a forma normal). Quem não estiver lá usa
+a aparência de um monstro do Tibia parecido (LOOK_BY_TYPE e LOOK_OVERRIDE). O corpo continua o do monstro do Tibia.
 
 Uso (na pasta server/):  python tools/pokeapi/generate_pokemon.py
+  --aparencia  só troca o <look> dos XMLs que já existem pelo sprite importado (sem PokeAPI e sem mexer nas
+               espécies); serve para depois de importar ou reimportar os sprites
 As respostas da PokeAPI ficam em tools/pokeapi/cache/ para não baixar de novo.
 """
 import json
@@ -26,16 +43,9 @@ API = 'https://pokeapi.co/api/v2/'
 # geração 1 inteira + os lendários/míticos dos banners
 IDS = list(range(1, 152)) + [249, 250, 251, 384, 385]
 
-# tipo da PokeAPI -> tipo do Domador (TAMER_TYPES)
-TYPE_MAP = {
-    'normal': 'normal', 'fighting': 'normal', 'flying': 'normal', 'steel': 'normal',
-    'fire': 'fogo', 'dragon': 'fogo',
-    'water': 'gelo', 'ice': 'gelo',
-    'electric': 'energia',
-    'grass': 'terra', 'poison': 'terra', 'ground': 'terra', 'rock': 'terra', 'bug': 'terra',
-    'psychic': 'sagrado', 'fairy': 'sagrado',
-    'ghost': 'trevas', 'dark': 'trevas',
-}
+# tipo da PokeAPI -> tipo do Domador (TAMER_TYPES): são os 18 tipos Pokémon, com o mesmo nome
+TYPE_MAP = {t: t for t in ('normal', 'fire', 'water', 'electric', 'grass', 'ice', 'fighting', 'poison', 'ground',
+                           'flying', 'psychic', 'bug', 'rock', 'ghost', 'dragon', 'dark', 'steel', 'fairy')}
 
 # golpes (TAMER_MOVES) por tipo da PokeAPI, do mais fraco ao mais forte
 MOVES_BY_TYPE = {
@@ -121,6 +131,178 @@ LOOK_OVERRIDE = {
     'mewtwo': 'Juggernaut', 'mew': 'Wisp', 'celebi': 'Wisp', 'jirachi': 'Wisp',
 }
 
+# customizados do PKMD sem um Pokémon base no nome (fusões e criações): de quem herdam tipo, atributos e golpes.
+# Revise à vontade; o valor é o nome de uma espécie da PokeAPI ou de outro customizado.
+CUSTOM_BASE = {
+    'Aggromp': 'Aggron', 'Aquaffet': 'Wobbuffet', 'Atreus': 'Lucario', 'Baphlosion': 'Typhlosion',
+    'Baylax': 'Snorlax', 'Beautvoir': 'Gardevoir', 'Blasnair': 'Blastoise', 'Bulmander': 'Bulbasaur',
+    'Candly 3': 'Litwick', 'Cerberution': 'Houndoom', 'Chanderizor': 'Scizor', 'Charicard X': 'Charizard',
+    'Charicard Y': 'Charizard', 'Chartle': 'Charmander', 'Christmas Cerberution': 'Cerberution',
+    'Christmas Mega Cerberution': 'Cerberution', 'Demon Cerberution': 'Cerberution',
+    'Demon Mega Cerberution': 'Cerberution', 'Monster Cerberution': 'Cerberution', 'Cloyrowak': 'Marowak',
+    'Condomffet': 'Wobbuffet', 'Corvkbuzz': 'Corviknight', 'Cryoledge': 'Ceruledge', 'Cubetrode': 'Electrode',
+    'Darkchu': 'Pikachu', 'Dementor': 'Dusknoir', 'Demogorgon': 'Hydreigon', 'Dildotrio': 'Dugtrio',
+    'Dodonzo': 'Dodrio', 'Dragonbel': 'Dragonite', 'Dragonecro': 'Dragonite', 'Dreavor': 'Kleavor',
+    'Easterig': 'Lopunny', 'Eclipsorite': 'Lunatone', 'Electabee': 'Electabuzz', 'Electrimortar': 'Electivire',
+    'Embotoise': 'Emboar', 'Enfeite': 'Delibird', 'Fawkes': 'Moltres', 'Freaky Yoshi': 'Sceptile',
+    'Freakystein': 'Golurk', 'Frenzyffet': 'Wobbuffet', 'Fuleco': 'Sandslash', 'Furia da Luz': 'Reshiram',
+    'Furia da Noite': 'Zekrom', 'Galveon': 'Galvantula', 'Gardeken': 'Gardevoir', 'Gardeslash': 'Gallade',
+    'Gascruel': 'Tentacruel', 'Gengazam': 'Gengar', 'Glasir': 'Glalie', 'Glassffet': 'Wobbuffet',
+    'Glayrantrum': 'Tyrantrum', 'Goldeon': 'Eevee', 'Haunix': 'Onix', 'Idroid': 'Porygon2',
+    'Infernocosta': 'Infernape', 'Iron Bomb': 'Electrode', 'Iron Jet': 'Skarmory', 'Ironffet': 'Wobbuffet',
+    'Jabulani': 'Voltorb', 'Kangaskara': 'Kangaskhan', 'Karateon': 'Hitmonlee', 'Kengar': 'Gengar',
+    'Lucarioslash': 'Lucario', 'Luxweed': 'Luxray', 'Machampnos': 'Machamp', 'Mawganium': 'Meganium',
+    'Metapi': 'Metapod', 'Mickey': 'Rattata', 'Milkchampa': 'Miltank', 'Mimic Spikes': 'Mimikyu',
+    'Naguine': 'Seviper', 'Necromence': 'Salamence', 'Noiaplume': 'Vileplume', 'Officer': 'Machoke',
+    'Pegasoul': 'Rapidash', 'Pikacruel': 'Pikachu', 'Pikaking': 'Pikachu', 'Pikaqueen': 'Pikachu',
+    'Pikatops': 'Pikachu', 'Rockeon': 'Eevee', 'Rockffet': 'Wobbuffet', 'Sacilee': 'Hitmonlee',
+    'Simipal': 'Simipour', 'Six Seven': 'Slaking', 'Skorpeon': 'Drapion', 'Squirsaur': 'Squirtle',
+    'Thing': 'Ditto', 'Thorffet': 'Wobbuffet', 'Torplume': 'Torkoal', 'Tortunator': 'Torterra',
+    'Treshvenu': 'Venusaur', 'Tyranitomb': 'Tyranitar', 'Umbray': 'Umbreon', 'Volcaragon': 'Volcarona',
+    'Whomping Willow': 'Sudowoodo', 'Wyveon': 'Noivern', 'Zorocario': 'Zoroark',
+    # fusões que só aparecem nas versões Shiny/Mega do PKMD
+    'Jaws': 'Sharpedo', 'Venuzard': 'Venusaur', 'Aerokops': 'Aerodactyl', 'Camuwobbu': 'Wobbuffet',
+    'Dragoffet': 'Wobbuffet', 'Machampnus': 'Machamp', 'Scythreebell': 'Scyther',
+}
+# prefixos e sufixos que não mudam a espécie (Christmas Pikachu -> Pikachu, Lycanroc D -> Lycanroc)
+CUSTOM_PREFIXES = {'Christmas', 'Undead', 'Monster', 'Elder', 'Gold', 'Golden', 'Demon', 'Dark', 'Easter', 'Crystal',
+                   'Baby', 'Big', 'Giant', 'Ghost', 'Ghostly', 'Frost', 'Fire', 'Freaky', 'Evil', 'God', 'Boss',
+                   'Champion', 'Clown', 'Dracula', 'Mermaid', 'Witch', 'Red', 'Green', 'Rock', 'Bug', 'Glacial',
+                   'Phantom', 'Santa', 'Fenrir', 'G', 'Mega', 'Shiny', 'Ultima', 'Unknown', 'Bomba', 'Iron', 'Paldean',
+                   'Alola', 'Cueio'}
+CUSTOM_SUFFIXES = ['de Sagitario', 'Strawhat', 'Brasil', 'Woogie', 'Vibro', 'Legion', 'Blackzone', 'Galarian', 'Zen',
+                   'X', 'Y', 'Z', 'D', 'M', 'N', 'H', 'F', 'W']
+CUSTOM_WORDS = {'Mander': 'Charmander', 'Saur': 'Bulbasaur', 'Nidorana': 'Nidoran F', 'Nidorano': 'Nidoran M'}
+# nomes do PKMD que são espécies que já existem com outro nome
+PKMD_ALIASES = {'Farfetchd': 'farfetchd', 'Nidorana': 'nidoran-f', 'Nidorano': 'nidoran-m', 'Mr. Mime': 'mr-mime'}
+
+# ---------------------------------------------------------------- golpes reais
+MAX_MOVES = 13
+# gerações da PokeAPI, da mais nova para a mais antiga: vale a primeira em que o Pokémon aprende golpes por nível
+VERSION_GROUPS = ['scarlet-violet', 'sword-shield', 'ultra-sun-ultra-moon', 'sun-moon', 'omega-ruby-alpha-sapphire',
+                  'x-y', 'black-2-white-2', 'black-white', 'heartgold-soulsilver', 'platinum', 'diamond-pearl',
+                  'emerald', 'firered-leafgreen', 'ruby-sapphire', 'crystal', 'gold-silver', 'yellow', 'red-blue']
+AREA_TARGETS = {'all-opponents', 'all-other-pokemon', 'all-pokemon', 'entire-field', 'opponents-field'}
+# aparência por tipo da PokeAPI: ícone (magia do Tibia na barra do client) de golpe corpo a corpo, à distância e em
+# área; efeito de distância; efeito no alvo; efeito da área
+MOVE_STYLE = {
+    'normal': ('Brutal Strike', 'Whirlwind Throw', 'Groundshaker', 'LARGEROCK', 'HITAREA', 'GROUNDSHAKER'),
+    'fighting': ('Physical Strike', 'Whirlwind Throw', 'Groundshaker', 'WHIRLWINDSWORD', 'BLOCKHIT', 'GROUNDSHAKER'),
+    'flying': ('Front Sweep', 'Whirlwind Throw', 'Rage of the Skies', 'WHIRLWINDSWORD', 'SMALLCLOUDS', 'BIGCLOUDS'),
+    'steel': ('Brutal Strike', 'Whirlwind Throw', 'Groundshaker', 'SPEAR', 'BLOCKHIT', 'STONES'),
+    'fire': ('Flame Strike', 'Fire Wave', 'Hells Core', 'FIRE', 'FIREATTACK', 'FIREAREA'),
+    'dragon': ('Front Sweep', 'Great Fireball', 'Hells Core', 'FIRE', 'PURPLEENERGY', 'EXPLOSIONAREA'),
+    'water': ('Ice Strike', 'Ice Wave', 'Eternal Winter', 'SMALLICE', 'WATERSPLASH', 'WATERSPLASH'),
+    'ice': ('Ice Strike', 'Ice Wave', 'Eternal Winter', 'SMALLICE', 'ICEATTACK', 'ICETORNADO'),
+    'electric': ('Energy Strike', 'Lightning', 'Rage of the Skies', 'ENERGY', 'ENERGYHIT', 'ENERGYAREA'),
+    'grass': ('Terra Strike', 'Terra Wave', 'Wrath of Nature', 'SMALLEARTH', 'SMALLPLANTS', 'PLANTATTACK'),
+    'poison': ('Envenom', 'Terra Wave', 'Poison Bomb', 'POISON', 'HITBYPOISON', 'GREEN_RINGS'),
+    'ground': ('Terra Strike', 'Stone Shower', 'Groundshaker', 'SMALLSTONE', 'STONES', 'GROUNDSHAKER'),
+    'rock': ('Terra Strike', 'Stone Shower', 'Stalagmite', 'LARGEROCK', 'STONES', 'STONES'),
+    'bug': ('Envenom', 'Terra Strike', 'Wrath of Nature', 'POISON', 'HITBYPOISON', 'CARNIPHILA'),
+    'psychic': ('Holy Flash', 'Divine Missile', 'Divine Caldera', 'SMALLHOLY', 'PURPLEENERGY', 'HOLYAREA'),
+    'fairy': ('Holy Flash', 'Divine Missile', 'Divine Caldera', 'SMALLHOLY', 'HOLYDAMAGE', 'HOLYAREA'),
+    'ghost': ('Death Strike', 'Sudden Death', 'Annihilation', 'DEATH', 'MORTAREA', 'MORTAREA'),
+    'dark': ('Physical Strike', 'Death Strike', 'Annihilation', 'SUDDENDEATH', 'MAGIC_RED', 'BLACKSMOKE'),
+}
+# ícones (magias do Tibia, modules/gamelib/spells.lua do client): vários por tipo, escolhidos pelo nome do golpe,
+# para golpes diferentes do mesmo tipo não terem o mesmo ícone na barra
+ICON_POOLS = {
+    'normal': ['Brutal Strike', 'Physical Strike', 'Front Sweep', 'Whirlwind Throw', 'Berserk', 'Fierce Berserk',
+               'Groundshaker', 'Charge'],
+    'fighting': ['Physical Strike', 'Brutal Strike', 'Berserk', 'Fierce Berserk', 'Groundshaker', 'Charge',
+                 'Blood Rage'],
+    'flying': ['Whirlwind Throw', 'Front Sweep', 'Rage of the Skies', 'Ethereal Spear', 'Strong Ethereal Spear',
+               'Swift Foot'],
+    'steel': ['Ethereal Spear', 'Strong Ethereal Spear', 'Brutal Strike', 'Whirlwind Throw', 'Groundshaker',
+              'Physical Strike'],
+    'fire': ['Flame Strike', 'Strong Flame Strike', 'Ultimate Flame Strike', 'Fire Wave', 'Great Fireball', 'Fireball',
+             'Firebomb', 'Hells Core', 'Explosion'],
+    'dragon': ['Great Fireball', 'Hells Core', 'Explosion', 'Ultimate Flame Strike', 'Fierce Berserk', 'Annihilation'],
+    'water': ['Ice Strike', 'Strong Ice Strike', 'Ice Wave', 'Strong Ice Wave', 'Eternal Winter', 'Icicle'],
+    'ice': ['Ice Strike', 'Strong Ice Strike', 'Ultimate Ice Strike', 'Ice Wave', 'Strong Ice Wave', 'Eternal Winter',
+            'Icicle', 'Avalanche'],
+    'electric': ['Energy Strike', 'Strong Energy Strike', 'Ultimate Energy Strike', 'Energy Beam', 'Great Energy Beam',
+                 'Energy Wave', 'Lightning', 'Thunderstorm', 'Rage of the Skies', 'Energybomb'],
+    'grass': ['Terra Strike', 'Strong Terra Strike', 'Ultimate Terra Strike', 'Terra Wave', 'Wrath of Nature',
+              'Wild Growth'],
+    'poison': ['Envenom', 'Poison Bomb', 'Poison Field', 'Terra Wave', 'Strong Terra Strike'],
+    'ground': ['Terra Strike', 'Strong Terra Strike', 'Groundshaker', 'Stone Shower', 'Stalagmite', 'Avalanche'],
+    'rock': ['Stone Shower', 'Stalagmite', 'Terra Strike', 'Strong Terra Strike', 'Groundshaker', 'Whirlwind Throw'],
+    'bug': ['Envenom', 'Poison Bomb', 'Terra Strike', 'Wrath of Nature', 'Wild Growth'],
+    'psychic': ['Holy Flash', 'Divine Missile', 'Holy Missile', 'Divine Caldera', 'Energy Beam', 'Great Energy Beam',
+                'Heavy Magic Missile'],
+    'fairy': ['Holy Flash', 'Divine Missile', 'Holy Missile', 'Divine Caldera', 'Salvation', 'Divine Healing'],
+    'ghost': ['Death Strike', 'Sudden Death', 'Soulfire', 'Curse', 'Inflict Wound', 'Annihilation'],
+    'dark': ['Death Strike', 'Sudden Death', 'Curse', 'Inflict Wound', 'Annihilation', 'Soulfire'],
+}
+HEAL_ICONS = ['Intense Healing', 'Light Healing', 'Ultimate Healing', 'Heal Friend', 'Mass Healing', 'Divine Healing']
+DAMAGE_BUFF_ICONS = ['Blood Rage', 'Berserk', 'Sharpshooter', 'Charge']
+DEFENSE_BUFF_ICONS = ['Protector', 'Magic Shield', 'Protect Party']
+AILMENT_ICONS = {'slow': ['Paralyze', 'Curse', 'Electrify'], 'poison': ['Envenom', 'Poison Bomb'],
+                 'burn': ['Ignite', 'Firebomb']}
+
+
+# forma do golpe (visual e quadros atingidos), pelo alvo da PokeAPI e por palavras do nome:
+#   beam   raio em linha reta (length)            Thunderbolt, Hyper Beam, Flamethrower, Ice Beam
+#   wave   onda em cone que abre à frente (length, spread)   Surf, Heat Wave, Dragon Breath, Icy Wind
+#   circle explosão em volta (radius)            Earthquake, Discharge, Explosion
+#   burst  projétil que explode no alvo (radius)  Shadow Ball, Sludge Bomb, Focus Blast
+#   rain   chuva de efeitos em volta do alvo (radius)  Rock Slide, Blizzard, Draco Meteor
+#   single só o alvo (corpo a corpo ou à distância)
+SHAPE_WORDS = [
+    ('circle', ('quake', 'discharge', 'explosion', 'destruct', 'magnitude', 'bulldoze', 'eruption', 'lava-plume',
+                'sludge-wave', 'boomburst', 'petal-blizzard', 'judgment', 'origin')),
+    ('rain', ('slide', 'storm', 'meteor', 'blizzard', 'tomb', 'avalanche', 'fall', 'barrage', 'hail', 'shower',
+              'spike-cannon', 'stone-edge', 'leaf-tornado')),
+    ('beam', ('beam', 'ray', 'thrower', 'pump', 'cannon', 'gun', 'laser', 'pulse', 'thunderbolt', 'shock', 'spear',
+              'arrow', 'jet', 'hydro', 'zap')),
+    ('wave', ('wave', 'breath', 'surf', 'wind', 'voice', 'gust', 'snarl', 'cutter', 'muddy', 'hurricane', 'roar',
+              'twister', 'swift', 'whirlpool', 'razor-leaf', 'acid', 'smog', 'powder', 'spore')),
+    ('burst', ('ball', 'bomb', 'sphere', 'blast', 'orb', 'sludge', 'shadow', 'mist', 'moonblast', 'egg')),
+]
+
+
+def move_shape(slug, target, physical, power):
+    """(forma, parâmetros) do golpe; ver SHAPE_WORDS."""
+    shape = None
+    for name, words in SHAPE_WORDS:
+        if any(w in slug for w in words):
+            shape = name
+            break
+    if target == 'all-other-pokemon':
+        shape = 'circle'
+    elif target in AREA_TARGETS and shape in (None, 'beam', 'burst'):
+        shape = 'wave'
+    if physical and shape in ('beam', 'burst', 'wave') and target not in AREA_TARGETS:
+        shape = None  # golpe de contato com nome parecido (Shadow Claw, Ice Shard...): corpo a corpo
+    big = power >= 100
+    if shape == 'beam':
+        return 'beam', {'length': 6 if big else 5}
+    if shape == 'wave':
+        return 'wave', {'length': 5 if big else 4, 'spread': 3 if big else 2}
+    if shape == 'circle':
+        return 'circle', {'area': 3 if big else 2}
+    if shape == 'burst':
+        return 'burst', {'radius': 2 if big else 1, 'range': 5}
+    if shape == 'rain':
+        return 'rain', {'radius': 3 if big else 2, 'range': 6}
+    return 'single', {}
+
+
+def pick_icon(pool, slug):
+    return pool[sum(ord(c) * (i + 1) for i, c in enumerate(slug)) % len(pool)]
+
+
+# estado da PokeAPI -> condição do Domador (veneno, queimadura; o resto vira lentidão)
+AILMENTS = {'burn': ('burn', 10, 5), 'poison': ('poison', 8, 8), 'paralysis': ('slow', 0, 4), 'freeze': ('slow', 0, 5),
+            'sleep': ('slow', 0, 4), 'confusion': ('slow', 0, 3), 'trap': ('slow', 0, 3), 'infatuation': ('slow', 0, 3),
+            'yawn': ('slow', 0, 3), 'perish-song': ('slow', 0, 3)}
+# elemento do PokedexTierList do PKMD -> tipo da PokeAPI
+PKMD_ELEMENTS = {'fight': 'fighting', 'fighting': 'fighting', 'psychic': 'psychic', 'psy': 'psychic'}
+PKMD_TIERLIST = os.path.abspath(os.path.join(ROOT, '..', '..', 'PKMD DATA', 'modules', 'game_pokedexm',
+                                             'PokedexTierList.lua'))
+
 # nome do monstro no jogo (ASCII, o client desenha Windows-1252)
 NAME_OVERRIDE = {'nidoran-f': 'Nidoran F', 'nidoran-m': 'Nidoran M', 'mr-mime': 'Mr. Mime',
                  'farfetchd': "Farfetch'd", 'ho-oh': 'Ho-Oh'}
@@ -196,15 +378,28 @@ def learnset(types, base):
     return moves
 
 
-def abilities(types, base):
-    first = ABILITY_BY_TYPE[types[0]]
-    top = max(('hp', 'atk', 'def', 'spatk', 'spdef', 'speed'), key=lambda s: base[s])
-    second = ABILITY_BY_STAT[top]
-    if second == first:
-        second = ABILITY_BY_TYPE.get(types[1]) if len(types) > 1 else 'regeneracao'
-        if second in (None, first):
-            second = 'regeneracao' if first != 'regeneracao' else 'ferocidade'
-    return [first, second]
+# passivas extras dos customizados (depois das do tipo e dos atributos), escolhidas pelo nome para variar
+CUSTOM_PASSIVES = ['sanguessuga', 'espinhos', 'olho_critico', 'esquiva', 'regeneracao', 'ferocidade', 'carapaca', 'furia']
+
+
+def abilities(types, base, count=2, name=''):
+    """Passivas (todas valem juntas): a do tipo principal e a do maior atributo; os customizados ganham também a do
+    segundo tipo, a do segundo maior atributo e uma extra até chegar em count (máx. 4)."""
+    stats = sorted(('hp', 'atk', 'def', 'spatk', 'spdef', 'speed'), key=lambda s: -base[s])
+    candidates = [ABILITY_BY_TYPE[types[0]], ABILITY_BY_STAT[stats[0]]]
+    if len(types) > 1:
+        candidates.append(ABILITY_BY_TYPE[types[1]])
+    candidates.append(ABILITY_BY_STAT[stats[1]])
+    seed = sum(ord(c) for c in name)
+    candidates += [CUSTOM_PASSIVES[(seed + i) % len(CUSTOM_PASSIVES)] for i in range(len(CUSTOM_PASSIVES))]
+    candidates += ['regeneracao', 'ferocidade']
+    out = []
+    for ability in candidates:
+        if ability and ability not in out:
+            out.append(ability)
+        if len(out) == count:
+            break
+    return out
 
 
 def evolutions_of(chain, slug, known):
@@ -237,6 +432,77 @@ def evolutions_of(chain, slug, known):
     return out
 
 
+POKE_LOOKS = os.path.abspath(os.path.join(ROOT, '..', 'client', 'modules', 'gamelib', 'pokelooktypes.lua'))
+# nome no Domador -> nome no pokelooktypes.lua do PKMD, quando são escritos diferente
+POKE_LOOK_ALIASES = {
+    "farfetch'd": 'farfetchd',
+    'nidoran f': 'nidorana',
+    'nidoran m': 'nidorano',
+}
+
+
+def read_pokemon_looks():
+    """nome do Pokémon (minúsculo) -> looktypes no nosso .dat (o primeiro é a forma normal, os outros addons)."""
+    if not os.path.exists(POKE_LOOKS):
+        return {}
+    src = open(POKE_LOOKS, encoding='utf-8').read()
+    return {name.lower(): [int(x) for x in re.findall(r'\d+', ids)]
+            for name, ids in re.findall(r'\["([^"]+)"\]\s*=\s*\{([^}]*)\}', src) if re.search(r'\d', ids)}
+
+
+def pokemon_looks(name, poke_looks):
+    key = name.lower()
+    return poke_looks.get(POKE_LOOK_ALIASES.get(key, key)) or []
+
+
+def pokemon_look(name, poke_looks):
+    looks = pokemon_looks(name, poke_looks)
+    return looks[0] if looks else None
+
+
+def write_tamer_looks(names, poke_looks):
+    """data/scripts/lib/tamer_looks.lua: TAMER_LOOKS[espécie] = {normal, addon 1, ...} (espécie em minúsculo, como no
+    TAMER_SPECIES). O Domador usa no Set Addon (Tamer.setAddon) e quando a criatura sai da esfera."""
+    lines = ['-- Aparências das espécies do Domador: a forma normal e os addons (looktypes do nosso .dat). GERADO por',
+             '-- tools/pokeapi/generate_pokemon.py a partir de client/modules/gamelib/pokelooktypes.lua: não edite à mão.',
+             'TAMER_LOOKS = {']
+    for name in sorted(names, key=str.lower):
+        looks = pokemon_looks(name, poke_looks)
+        if looks:
+            lines.append('\t["%s"] = { %s },' % (name.lower().replace('"', '\\"'), ', '.join(map(str, looks))))
+    lines.append('}')
+    with open(os.path.join(DATA, 'scripts', 'lib', 'tamer_looks.lua'), 'w', encoding='utf-8', newline='\n') as f:
+        f.write('\n'.join(lines) + '\n')
+
+
+def apply_pokemon_looks():
+    """--aparencia: troca o look type dos XMLs já gerados pelo sprite importado, mantendo o corpo."""
+    poke_looks = read_pokemon_looks()
+    if not poke_looks:
+        sys.exit('não achei ' + POKE_LOOKS)
+    folder = os.path.join(DATA, 'monster', 'pokemon')
+    changed, missing, names = 0, [], []
+    for file in sorted(os.listdir(folder)):
+        if not file.endswith('.xml'):
+            continue
+        path = os.path.join(folder, file)
+        xml = open(path, encoding='utf-8').read()
+        name = re.search(r'<monster name="([^"]+)"', xml).group(1)
+        names.append(name)
+        look = pokemon_look(name, poke_looks)
+        if not look:
+            missing.append(name)
+            continue
+        new = re.sub(r'<look type="\d+"', f'<look type="{look}"', xml, count=1)
+        new = re.sub(r'aparência: [^>]*?-->', 'aparência: sprite do PKMD -->', new, count=1)
+        if new != xml:
+            open(path, 'w', encoding='utf-8', newline='\n').write(new)
+            changed += 1
+    write_tamer_looks(names, poke_looks)
+    print(f'{changed} XMLs com o sprite importado' + (f'; sem sprite: {", ".join(missing)}' if missing else ''))
+    print('aparências em data/scripts/lib/tamer_looks.lua')
+
+
 def read_tibia_looks():
     """nome do monstro (minúsculo) -> (look type, corpse) dos monstros que já existem."""
     looks = {}
@@ -256,6 +522,59 @@ def read_tibia_looks():
 
 def lua_str(s):
     return '"' + s.replace('\\', '\\\\').replace('"', '\\"') + '"'
+
+
+# nomes dos efeitos no XML dos monstros (src/tools.cpp do servidor): CONST_ME_X -> "nome", CONST_ANI_X -> "nome"
+def read_xml_effect_names():
+    src = open(os.path.join(ROOT, 'src', 'tools.cpp'), encoding='latin-1').read()
+    me = {c: n for n, c in re.findall(r'\{"([a-z0-9]+)",\s*CONST_ME_([A-Z0-9_]+)\}', src)}
+    ani = {c: n for n, c in re.findall(r'\{"([a-z0-9]+)",\s*CONST_ANI_([A-Z0-9_]+)\}', src)}
+    return me, ani
+
+
+XML_ME, XML_ANI = read_xml_effect_names()
+# tipo do golpe -> nome do ataque (elemento) no XML do monstro
+XML_COMBAT = {
+    'normal': 'physical', 'fighting': 'physical', 'flying': 'physical', 'rock': 'physical', 'steel': 'physical',
+    'fire': 'fire', 'water': 'drown', 'electric': 'energy', 'grass': 'earth', 'poison': 'earth', 'ground': 'earth',
+    'bug': 'earth', 'ice': 'ice', 'psychic': 'holy', 'fairy': 'holy', 'ghost': 'death', 'dark': 'death',
+    'dragon': 'energy',
+}
+WILD_MOVES = 4  # golpes reais de cada selvagem (os mais fortes que ele aprende até o nível máximo em que aparece)
+
+
+def wild_attacks(sp, spell):
+    """Ataques do XML do selvagem a partir dos golpes reais da espécie (forma, alcance, efeitos)."""
+    out = []
+    chosen = [MOVES_OUT[m] for lvl, m in sp['moves'] if m in MOVES_OUT and MOVES_OUT[m].get('power')
+              and lvl <= sp['wild'][1]]
+    chosen.sort(key=lambda mv: -mv['power'])
+    for mv in chosen[:WILD_MOVES]:
+        damage = max(1, round(spell * mv['power'] / 100))
+        chance = int(clamp(round(1500 / mv['cooldown'] * 100), 8, 30))
+        attrs = [f'name="{XML_COMBAT.get(mv["type"], "physical")}"', 'interval="2000"', f'chance="{chance}"',
+                 f'min="-{max(1, damage * 2 // 3)}"', f'max="-{damage}"']
+        shape = mv.get('shape', 'single')
+        if shape == 'beam':
+            attrs += [f'length="{mv["length"]}"', 'spread="0"']
+        elif shape == 'wave':
+            attrs += [f'length="{mv["length"]}"', f'spread="{mv["spread"]}"']
+        elif shape == 'circle':
+            attrs += [f'radius="{mv["area"]}"', 'target="0"']
+        elif shape in ('burst', 'rain'):
+            attrs += [f'range="{mv["range"]}"', f'radius="{mv["radius"]}"', 'target="1"']
+        else:
+            attrs += [f'range="{mv.get("range", 1)}"', 'target="1"']
+        inner = []
+        if mv.get('shoot') and mv['shoot'][10:] in XML_ANI:
+            inner.append(f'\t\t\t<attribute key="shootEffect" value="{XML_ANI[mv["shoot"][10:]]}" />')
+        if mv.get('effect') and mv['effect'][9:] in XML_ME:
+            inner.append(f'\t\t\t<attribute key="areaEffect" value="{XML_ME[mv["effect"][9:]]}" />')
+        out.append(f'\t\t<!-- {mv["name"]} ({mv["type"]}, {shape}) -->')
+        out.append('\t\t<attack ' + ' '.join(attrs) + '>')
+        out += inner
+        out.append('\t\t</attack>')
+    return out
 
 
 def monster_xml(sp, look):
@@ -284,7 +603,9 @@ def monster_xml(sp, look):
         '\t<attacks>',
         f'\t\t<attack name="melee" interval="2000" min="0" max="-{melee}" />',
     ]
-    element = ELEMENT[sp['pokeTypes'][0]] or (ELEMENT[sp['pokeTypes'][1]] if len(sp['pokeTypes']) > 1 else None)
+    real = wild_attacks(sp, spell)
+    lines += real
+    element = None if real else (ELEMENT[sp['pokeTypes'][0]] or (ELEMENT[sp['pokeTypes'][1]] if len(sp['pokeTypes']) > 1 else None))
     if element:
         combat, shoot, area = element
         lines += [
@@ -310,7 +631,7 @@ def species_lua(sp):
     lines = [
         f'\t-- #{sp["dex"]:03d} {sp["name"]} ({"/".join(sp["pokeTypes"])}){" lendário" if sp["legendary"] else ""}',
         f'\t[{lua_str(sp["key"])}] = {{',
-        f'\t\tdex = {sp["dex"]}, pokemon = true,',
+        f'\t\tdex = {sp["dex"]}, pokemon = true,{" variant = true," if sp.get("variant") else ""}',
         f'\t\ttypes = {{ {", ".join(lua_str(t) for t in sp["types"])} }}, '
         f'base = {{ hp = {b["hp"]}, atk = {b["atk"]}, def = {b["def"]}, spatk = {b["spatk"]}, '
         f'spdef = {b["spdef"]}, speed = {b["speed"]} }},',
@@ -318,6 +639,10 @@ def species_lua(sp):
         f'abilities = {{ {", ".join(lua_str(a) for a in sp["abilities"])} }}, evYield = {{ {ev} }},',
         f'\t\tmoves = {{ {moves} }},',
     ]
+    if sp.get('passives'):
+        passives = ', '.join('{ move = %s, trigger = %s, chance = %d }' % (lua_str(p['move']), lua_str(p['trigger']),
+                             p['chance']) for p in sp['passives'])
+        lines.append(f'\t\tpassives = {{ {passives} }},')
     if sp['evolutions']:
         evo = ', '.join('{ to = %s, %s }' % (lua_str(e['to']), f'level = {e["level"]}' if 'level' in e
                         else f'item = {e["item"]}') for e in sp['evolutions'])
@@ -326,59 +651,385 @@ def species_lua(sp):
     return '\n'.join(lines)
 
 
+def slugify(name):
+    return re.sub(r'[^a-z0-9]+', '-', name.lower().replace("'", '').replace('.', '')).strip('-')
+
+
+def default_pokemon(species):
+    """nome do pokemon padrão da espécie na PokeAPI (aegislash -> aegislash-shield)."""
+    for variety in species['varieties']:
+        if variety['is_default']:
+            return variety['pokemon']['name']
+    return species['name']
+
+
+def custom_base(name, known_species):
+    """Espécie base de um customizado (slug da PokeAPI) ou nome de outro customizado em CUSTOM_BASE."""
+    if name in CUSTOM_BASE:
+        return CUSTOM_BASE[name]
+    words = name.split()
+    changed = True
+    while changed and words:
+        changed = False
+        if len(words) > 1 and words[0] in CUSTOM_PREFIXES:
+            words = words[1:]
+            changed = True
+        for suffix in CUSTOM_SUFFIXES:
+            sw = suffix.split()
+            if len(words) > len(sw) and words[-len(sw):] == sw:
+                words = words[:-len(sw)]
+                changed = True
+    candidate = CUSTOM_WORDS.get(' '.join(words), ' '.join(words))
+    if slugify(candidate) in known_species:
+        return candidate
+    return CUSTOM_BASE.get(candidate)  # sobrou o nome de um customizado (Mega Cerberution -> Cerberution)
+
+
+def clamp(value, lo, hi):
+    return max(lo, min(hi, value))
+
+
+def round_to(value, step):
+    return int(round(value / step) * step)
+
+
+def lua_value(value):
+    if isinstance(value, bool):
+        return 'true' if value else 'false'
+    if isinstance(value, (int, float)):
+        return str(value)
+    if isinstance(value, str) and value.startswith('CONST_'):
+        return value
+    if isinstance(value, str):
+        return lua_str(value)
+    if isinstance(value, dict):
+        return '{ ' + ', '.join(f'{k} = {lua_value(v)}' for k, v in value.items()) + ' }'
+    raise ValueError(value)
+
+
+MOVES_OUT = {}  # id -> golpe do Domador (só os que alguém usa)
+
+
+def tamer_move(slug):
+    """Converte um golpe da PokeAPI para TAMER_MOVES. Devolve o id ou None (golpe de status sem uso no Domador)."""
+    move_id = 'pk_' + slug.replace('-', '_')
+    if move_id in MOVES_OUT:
+        return move_id
+    m = fetch(f'move/{slug}')
+    name = next((n['name'] for n in m['names'] if n['language']['name'] == 'en'), slug.replace('-', ' ').title())
+    name = name.encode('ascii', 'ignore').decode() or slug
+    ptype = m['type']['name']
+    if ptype not in MOVE_STYLE:
+        return None
+    melee_icon, ranged_icon, area_icon, shoot, effect, area_effect = MOVE_STYLE[ptype]
+    meta = m.get('meta') or {}
+    category = (meta.get('category') or {}).get('name', '')
+    ailment = (meta.get('ailment') or {}).get('name', 'none')
+    move = {'name': name, 'type': TYPE_MAP[ptype]}
+    if m['damage_class']['name'] != 'status':
+        power = m['power'] or (150 if category == 'ohko' else 60)
+        move['power'] = int(clamp(round(power * 1.15), 35, 200))
+        physical = m['damage_class']['name'] == 'physical'
+        shape, params = move_shape(slug, m['target']['name'], physical, power)
+        move['icon'] = pick_icon(ICON_POOLS[ptype], slug)
+        move['shape'] = shape
+        move.update(params)
+        if shape == 'single':
+            move['range'] = 1 if physical else (5 if power >= 80 else 4)
+            move['cooldown'] = int(clamp(round_to(power * 90, 500), 3000, 25000))
+            if not physical:
+                move['shoot'] = 'CONST_ANI_' + shoot
+            move['effect'] = 'CONST_ME_' + effect
+        else:
+            move['cooldown'] = int(clamp(round_to(power * 120, 500), 4000, 30000))
+            move['effect'] = 'CONST_ME_' + (effect if shape == 'beam' else area_effect)
+            if shape in ('burst', 'rain'):
+                move['shoot'] = 'CONST_ANI_' + shoot
+        if (meta.get('drain') or 0) > 0:
+            move['drain'] = meta['drain']
+        if ailment in AILMENTS and (meta.get('ailment_chance') or 0) > 0:
+            kind, cpower, ticks = AILMENTS[ailment]
+            move['condition'] = {'type': kind, 'chance': meta['ailment_chance'], 'power': cpower, 'ticks': ticks}
+    elif (meta.get('healing') or 0) > 0 or category == 'heal':
+        move.update(icon=pick_icon(HEAL_ICONS, slug), heal=int(clamp(meta.get('healing') or 50, 20, 50)), cooldown=25000,
+                    effect='CONST_ME_MAGIC_GREEN')
+    elif category == 'net-good-stats' and any(c['change'] > 0 for c in m['stat_changes']):
+        stats = {c['stat']['name'] for c in m['stat_changes'] if c['change'] > 0}
+        if stats & {'attack', 'special-attack'}:
+            move.update(icon=pick_icon(DAMAGE_BUFF_ICONS, slug), buff={'stat': 'dmg', 'value': 1.3, 'duration': 8000}, cooldown=22000,
+                        effect='CONST_ME_MAGIC_BLUE')
+        else:
+            move.update(icon=pick_icon(DEFENSE_BUFF_ICONS, slug), buff={'stat': 'def', 'value': 0.7, 'duration': 8000}, cooldown=22000,
+                        effect='CONST_ME_BLOCKHIT')
+    elif category == 'ailment' and ailment in AILMENTS:
+        kind, cpower, ticks = AILMENTS[ailment]
+        move.update(icon=pick_icon(AILMENT_ICONS[kind], slug), power=25, range=4, cooldown=15000,
+                    shoot='CONST_ANI_' + shoot, effect='CONST_ME_' + effect,
+                    condition={'type': kind, 'chance': 100, 'power': cpower or 10, 'ticks': ticks})
+    else:
+        return None
+    MOVES_OUT[move_id] = move
+    return move_id
+
+
+def real_learnset(poke):
+    """Golpes que o Pokémon aprende por nível (a geração mais nova que tiver), até MAX_MOVES: [(nível, id)]."""
+    by_group = {}
+    for entry in poke['moves']:
+        for detail in entry['version_group_details']:
+            if detail['move_learn_method']['name'] == 'level-up':
+                group = detail['version_group']['name']
+                by_group.setdefault(group, []).append((max(1, detail['level_learned_at']), entry['move']['name']))
+    learned = next((by_group[g] for g in VERSION_GROUPS if g in by_group), [])
+    moves, seen = [], set()
+    for level, slug in sorted(learned):
+        move_id = tamer_move(slug)
+        if move_id and move_id not in seen:
+            seen.add(move_id)
+            moves.append((level, move_id))
+    if len(moves) > MAX_MOVES:  # os 2 primeiros (para o começo) e os mais fortes do fim
+        moves = moves[:2] + moves[-(MAX_MOVES - 2):]
+    if moves:
+        moves[0] = (1, moves[0][1])
+    return moves
+
+
+# passivas: golpes que disparam sozinhos (não ocupam slot de golpe). Metade dispara ao ser atingido (contra-ataque),
+# metade ao atacar (golpe extra no alvo); chance por evento em %
+PASSIVE_TRIGGERS = [('hit', 20), ('attack', 12)]
+
+
+def pick_passives(poke, poke_types, learned, count):
+    """Passivas de ataque: golpes de dano que o Pokémon pode aprender (qualquer forma), do tipo dele, fora dos golpes
+    da barra; os de área primeiro, depois os mais fortes. Sem golpes do tipo, vale qualquer golpe de dano dele."""
+    used = {m for _, m in learned}
+    options = []
+    for entry in poke['moves']:
+        move_id = tamer_move(entry['move']['name'])
+        move = MOVES_OUT.get(move_id) if move_id else None
+        if move and move.get('power') and move.get('power', 0) > 25 and move_id not in used and move_id not in options:
+            options.append(move_id)
+    own = [m for m in options if MOVES_OUT[m]['type'] in poke_types]
+    pool = own if len(own) >= count else own + [m for m in options if m not in own]
+    pool.sort(key=lambda m: (0 if MOVES_OUT[m].get('area') else 1, -MOVES_OUT[m]['power']))
+    # poucos golpes de dano (Ditto, Wobbuffet...): completa com os golpes genéricos do Domador do tipo dele
+    utility = {'endurecer', 'recuperar', 'concentracao', 'teia'}
+    for t in poke_types + ['normal'] + list(MOVES_BY_TYPE):
+        for move_id in reversed(MOVES_BY_TYPE[t]):
+            if len(pool) >= count:
+                break
+            if move_id not in pool and move_id not in used and move_id not in utility:
+                pool.append(move_id)
+    passives = []
+    for i, move_id in enumerate(pool[:count]):
+        trigger, chance = PASSIVE_TRIGGERS[i % len(PASSIVE_TRIGGERS)]
+        passives.append({'move': move_id, 'trigger': trigger, 'chance': chance})
+    return passives
+
+
+def read_pkmd_types():
+    """Tipos (da PokeAPI) dos Pokémon do PokedexTierList.lua do PKMD, pelo nome em minúsculo."""
+    if not os.path.exists(PKMD_TIERLIST):
+        return {}
+    src = open(PKMD_TIERLIST, encoding='latin-1').read()
+    out = {}
+    for block in re.findall(r'\{([^{}]*)\}', src):
+        name = re.search(r'\["name"\]\s*=\s*"([^"]+)"', block)
+        element = re.search(r'\["element"\]\s*=\s*"([^"]+)"', block)
+        if name and element:
+            types = []
+            for word in element.group(1).split(','):
+                t = PKMD_ELEMENTS.get(word.strip().lower(), word.strip().lower())
+                if t in TYPE_MAP and t not in types:
+                    types.append(t)
+            if types:
+                out[name.group(1).lower()] = types
+    return out
+
+
+def mega_form(name, all_species, all_pokemon):
+    """Mega do PKMD ('Mega Charizard X') -> (slug da espécie, slug do pokemon da forma Mega ou o padrão)."""
+    rest = name[len('Mega '):]
+    suffix = ''
+    m = re.match(r'(.+) ([XY])$', rest)
+    if m:
+        rest, suffix = m.group(1), '-' + m.group(2).lower()
+    species_slug = PKMD_ALIASES.get(rest, slugify(rest))
+    if species_slug not in all_species:
+        return None, None
+    form = f'{species_slug}-mega{suffix}'
+    return species_slug, form if form in all_pokemon else None
+
+
+def build_entry(name, slug, dex, poke, species, chain, known, names_by_slug, looks, poke_looks, variant=False,
+                types_override=None, passives=2):
+    """Monta a espécie do Domador a partir dos dados da PokeAPI (poke/species do próprio ou do base)."""
+    poke_types = types_override or [t['type']['name'] for t in sorted(poke['types'], key=lambda t: t['slot'])]
+    types = []
+    for t in poke_types:
+        if TYPE_MAP[t] not in types:
+            types.append(TYPE_MAP[t])
+    base = {STAT_KEYS[x['stat']['name']]: x['base_stat'] for x in poke['stats']}
+    legendary = species['is_legendary'] or species['is_mythical']
+    ev_yield = {STAT_KEYS[x['stat']['name']]: x['effort'] for x in poke['stats'] if x['effort'] > 0}
+
+    # aparência: o sprite do PKMD; sem ele, um monstro do Tibia pelo tipo (voador normal usa pássaro) e tamanho
+    look_type = poke_types[0]
+    if look_type == 'normal' and 'flying' in poke_types:
+        look_type = 'flying'
+    look_name = LOOK_OVERRIDE.get(species['name']) or LOOK_BY_TYPE[look_type][size_tier(poke['height'])]
+    look = (*looks[look_name.lower()], look_name)
+    sprite = pokemon_look(name, poke_looks)
+    if sprite:
+        look = (sprite, look[1], 'sprite do PKMD')
+
+    moves = real_learnset(poke) or learnset(poke_types, base)
+    evolutions = []
+    if chain:
+        evolutions = [{**e, 'to': names_by_slug[e['to']].lower()} for e in evolutions_of(chain, species['name'], known)]
+    return {
+        'dex': dex, 'slug': slug, 'name': name, 'key': name.lower(), 'pokeTypes': poke_types, 'types': types,
+        'base': base, 'legendary': legendary, 'catchRate': species['capture_rate'],
+        'wild': wild_level(sum(base.values()), legendary),
+        'abilities': abilities(poke_types, base, passives, name),
+        'passives': pick_passives(poke, poke_types, moves, passives),
+        'evYield': ev_yield, 'moves': moves, 'evolutions': evolutions,
+        'exp': (poke['base_experience'] or 60) * 2, 'look': look, 'variant': variant,
+    }
+
+
 def main():
+    if '--aparencia' in sys.argv:
+        return apply_pokemon_looks()
     looks, index = read_tibia_looks()
-    raw = []
-    for i, dex in enumerate(IDS, 1):
-        sys.stdout.write(f'\rPokeAPI {i}/{len(IDS)}')
-        sys.stdout.flush()
-        poke = fetch(f'pokemon/{dex}')
+    poke_looks = read_pokemon_looks()
+    pkmd_names = []
+    if os.path.exists(POKE_LOOKS):
+        pkmd_names = [n for n, _ in re.findall(r'\["([^"]+)"\]\s*=\s*\{([^}]*)\}', open(POKE_LOOKS, encoding='utf-8').read())]
+    all_species = {r['name'] for r in fetch('pokemon-species?limit=2000')['results']}
+    pkmd_types = read_pkmd_types()
+    all_pokemon = {r['name'] for r in fetch('pokemon?limit=2000')['results']}
+
+    # espécies reais: as de IDS (nomes de sempre) e as do PKMD
+    real = {}  # slug da espécie -> nome no jogo
+    for dex in IDS:
         species = fetch(f'pokemon-species/{dex}')
-        chain = fetch(species['evolution_chain']['url'])
-        raw.append((dex, poke, species, chain))
+        real[species['name']] = display_name(species['name'])
+    regional, custom, shiny, mega = [], [], [], []
+    for name in pkmd_names:
+        if name.startswith('Mega '):
+            mega.append(name)
+            continue
+        if name.startswith('Shiny '):
+            shiny.append(name)
+            continue
+        slug = PKMD_ALIASES.get(name, slugify(name))
+        m = re.match(r'Alola (.+)', name)
+        if slug in all_species:
+            real.setdefault(slug, name)
+        elif m and f'{slugify(m.group(1))}-alola' in all_pokemon:
+            regional.append((name, f'{slugify(m.group(1))}-alola', slugify(m.group(1))))
+        else:
+            custom.append(name)
+
+    raw = {}
+    for i, slug in enumerate(sorted(real), 1):
+        sys.stdout.write(f'\rPokeAPI {i}/{len(real)}')
+        sys.stdout.flush()
+        species = fetch(f'pokemon-species/{slug}')
+        poke = fetch(f'pokemon/{default_pokemon(species)}')
+        chain = fetch(species['evolution_chain']['url']) if species.get('evolution_chain') else None
+        raw[slug] = (poke, species, chain)
     print()
 
-    slugs = {species['name'] for _, _, species, _ in raw}
     tibia_names = {n.lower() for n in re.findall(r'<monster name="([^"]+)"', index.split('<!-- pokemon (gerado) -->')[0])}
-    result = []
-    for dex, poke, species, chain in raw:
-        slug = species['name']
-        name = display_name(slug)
-        key = name.lower()
-        if key in tibia_names:
-            sys.exit(f'{name}: já existe um monstro do Tibia com esse nome')
-        poke_types = [t['type']['name'] for t in sorted(poke['types'], key=lambda t: t['slot'])]
-        types = []
-        for t in poke_types:
-            if TYPE_MAP[t] not in types:
-                types.append(TYPE_MAP[t])
-        base = {STAT_KEYS[s['stat']['name']]: s['base_stat'] for s in poke['stats']}
-        legendary = species['is_legendary'] or species['is_mythical']
-        ev_yield = {STAT_KEYS[s['stat']['name']]: s['effort'] for s in poke['stats'] if s['effort'] > 0}
+    known = set(real)
+    result, skipped = [], []
 
-        # aparência: override por espécie; senão tipo (voador normal usa pássaro) e tamanho
-        look_type = poke_types[0]
-        if look_type == 'normal' and 'flying' in poke_types:
-            look_type = 'flying'
-        look_name = LOOK_OVERRIDE.get(slug) or LOOK_BY_TYPE[look_type][size_tier(poke['height'])]
-        if look_name.lower() not in looks:
-            sys.exit(f'{name}: monstro de aparência "{look_name}" não existe no monsters.xml')
-        look = (*looks[look_name.lower()], look_name)
+    def add(entry):
+        if entry['key'] in tibia_names:
+            skipped.append(entry['name'] + ' (já existe um monstro do Tibia com esse nome)')
+        elif any(r['key'] == entry['key'] for r in result):
+            skipped.append(entry['name'] + ' (repetido)')
+        else:
+            result.append(entry)
 
-        result.append({
-            'dex': dex, 'slug': slug, 'name': name, 'key': key, 'pokeTypes': poke_types, 'types': types,
-            'base': base, 'legendary': legendary, 'catchRate': species['capture_rate'],
-            'wild': wild_level(sum(base.values()), legendary), 'abilities': abilities(poke_types, base),
-            'evYield': ev_yield, 'moves': learnset(poke_types, base),
-            'evolutions': [{**e, 'to': display_name(e['to']).lower()} for e in evolutions_of(chain, slug, slugs)],
-            'exp': (poke['base_experience'] or 60) * 2, 'look': look,
-        })
+    for slug in sorted(real, key=lambda x: raw[x][1]['id']):
+        poke, species, chain = raw[slug]
+        add(build_entry(real[slug], slug, species['id'], poke, species, chain, known, real, looks, poke_looks))
+    for name, pokemon_slug, species_slug in regional:
+        species = fetch(f'pokemon-species/{species_slug}')
+        poke = fetch(f'pokemon/{pokemon_slug}')
+        add(build_entry(name, slugify(name), species['id'], poke, species, None, known, real, looks, poke_looks, True))
+    for name in custom:
+        base, seen = custom_base(name, all_species), {name}
+        while base and slugify(base) not in all_species and base not in seen:  # base é outro customizado
+            seen.add(base)
+            base = custom_base(base, all_species)
+        if not base or slugify(base) not in all_species:
+            skipped.append(name + ' (sem Pokémon base)')
+            continue
+        species = fetch(f'pokemon-species/{slugify(base)}')
+        poke = fetch(f'pokemon/{default_pokemon(species)}')
+        add(build_entry(name, slugify(name), species['id'], poke, species, None, known, real, looks, poke_looks, True,
+                        pkmd_types.get(name.lower()), passives=4))
+    # Mega: a forma Mega da PokeAPI (ou o Pokémon normal, se ela não existir lá)
+    for name in mega:
+        species_slug, form = mega_form(name, all_species, all_pokemon)
+        if not species_slug:  # Mega de customizado: herda o Pokémon base do customizado, 4 passivas
+            base, seen = custom_base(name, all_species), {name}
+            while base and slugify(base) not in all_species and base not in seen:
+                seen.add(base)
+                base = custom_base(base, all_species)
+            if not base or slugify(base) not in all_species:
+                skipped.append(name + ' (sem Pokémon base)')
+                continue
+            species = fetch(f'pokemon-species/{slugify(base)}')
+            poke = fetch(f'pokemon/{default_pokemon(species)}')
+            add(build_entry(name, slugify(name), species['id'], poke, species, None, known, real, looks, poke_looks,
+                            True, pkmd_types.get(name.lower()), passives=4))
+            continue
+        species = fetch(f'pokemon-species/{species_slug}')
+        poke = fetch(f'pokemon/{form or default_pokemon(species)}')
+        add(build_entry(name, slugify(name), species['id'], poke, species, None, known, real, looks, poke_looks, True,
+                        pkmd_types.get(name.lower())))
+    # Shiny: o mesmo Pokémon (ou customizado) normal, com o sprite Shiny; customizado continua com 4 passivas
+    for name in shiny:
+        inner = name[len('Shiny '):]
+        if inner.startswith('Mega '):
+            species_slug, form = mega_form(inner, all_species, all_pokemon)
+            if species_slug:
+                species = fetch(f'pokemon-species/{species_slug}')
+                poke = fetch(f'pokemon/{form or default_pokemon(species)}')
+                add(build_entry(name, slugify(name), species['id'], poke, species, None, known, real, looks, poke_looks,
+                                True, pkmd_types.get(name.lower()) or pkmd_types.get(inner.lower())))
+                continue
+        inner_slug = PKMD_ALIASES.get(inner, slugify(inner))
+        is_custom = inner_slug not in all_species and not re.match(r'Alola ', inner)
+        base, seen = (inner if not is_custom else custom_base(inner, all_species)), {name, inner}
+        if is_custom:
+            while base and slugify(base) not in all_species and base not in seen:
+                seen.add(base)
+                base = custom_base(base, all_species)
+        base_slug = inner_slug if not is_custom else (slugify(base) if base else None)
+        m = re.match(r'Alola (.+)', inner)
+        if m:
+            base_slug = slugify(m.group(1))
+        if not base_slug or base_slug not in all_species:
+            skipped.append(name + ' (sem Pokémon base)')
+            continue
+        species = fetch(f'pokemon-species/{base_slug}')
+        pokemon_slug = f'{base_slug}-alola' if m else default_pokemon(species)
+        poke = fetch(f'pokemon/{pokemon_slug}')
+        add(build_entry(name, slugify(name), species['id'], poke, species, None, known, real, looks, poke_looks, True,
+                        pkmd_types.get(name.lower()) or pkmd_types.get(inner.lower()), passives=4 if is_custom else 2))
 
     # espécies
     out = [
         '-- Pokémon do Domador. GERADO por tools/pokeapi/generate_pokemon.py a partir da PokeAPI: não edite à mão,',
         '-- mude o gerador e rode de novo. Os campos são os mesmos de TAMER_SPECIES (ver tamer_data.lua);',
-        '-- dex = número da Pokédex, pokemon = true separa estas espécies dos monstros do Tibia.',
+        '-- dex = número da Pokédex, pokemon = true separa estas espécies dos monstros do Tibia; variant = true marca as',
+        '-- formas regionais e os customizados do PKMD (repetem o dex do Pokémon base).',
         '-- O monstro base de cada um fica em data/monster/pokemon/.',
         '',
         'local POKEMON = {',
@@ -387,6 +1038,19 @@ def main():
     out += ['}', '', 'for key, species in pairs(POKEMON) do', '\tTAMER_SPECIES[key] = species', 'end', '']
     with open(os.path.join(DATA, 'scripts', 'lib', 'tamer_pokemon.lua'), 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(out))
+
+    # golpes reais
+    out = ['-- Golpes reais dos Pokémon (PokeAPI) convertidos para o Domador. GERADO por tools/pokeapi/generate_pokemon.py:',
+           '-- não edite à mão. Mesmos campos de TAMER_MOVES (ver tamer_data.lua).', '']
+    for move_id in sorted(MOVES_OUT):
+        out.append(f'TAMER_MOVES[{lua_str(move_id)}] = {lua_value(MOVES_OUT[move_id])}')
+    # ícones possíveis por tipo: a barra troca um ícone repetido no mesmo Pokémon pelo próximo livre (Tamer.describe)
+    out += ['', 'TAMER_ICON_POOLS = {']
+    for t, pool in ICON_POOLS.items():
+        out.append('	%s = { %s },' % (t, ', '.join(lua_str(i) for i in pool)))
+    out.append('}')
+    with open(os.path.join(DATA, 'scripts', 'lib', 'tamer_moves_pokemon.lua'), 'w', encoding='utf-8', newline='\n') as f:
+        f.write('\n'.join(out) + '\n')
 
     # monstros
     folder = os.path.join(DATA, 'monster', 'pokemon')
@@ -407,7 +1071,12 @@ def main():
     with open(os.path.join(DATA, 'monster', 'monsters.xml'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(index)
 
-    print(f'{len(result)} Pokémon gerados')
+    write_tamer_looks([sp['name'] for sp in result], poke_looks)
+    print(f'{len(result)} Pokémon gerados ({len(real)} espécies, {len(regional)} regionais, {len(shiny)} shiny, '
+          f'{len(mega)} mega, {len(result) - len(real) - len(regional) - len(shiny) - len(mega)} customizados)')
+    print(f'{len(MOVES_OUT)} golpes reais em data/scripts/lib/tamer_moves_pokemon.lua')
+    for line in skipped:
+        print('  fora: ' + line)
 
 
 if __name__ == '__main__':

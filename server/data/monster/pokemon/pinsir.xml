@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#127 Pinsir); aparência: Wasp -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#127 Pinsir); aparência: sprite do PKMD -->
 <monster name="Pinsir" nameDescription="a Pinsir" race="blood" experience="350" speed="185">
 	<health now="795" max="795" />
-	<look type="44" corpse="5989" />
+	<look type="2193" corpse="5989" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,9 +19,21 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-88" />
-		<attack name="earth" interval="2000" chance="15" range="6" target="1" min="-31" max="-63">
-			<attribute key="shootEffect" value="poison" />
-			<attribute key="areaEffect" value="poison" />
+		<!-- X-Scissor (bug, single) -->
+		<attack name="earth" interval="2000" chance="21" min="-38" max="-58" range="1" target="1">
+			<attribute key="areaEffect" value="greenspark" />
+		</attack>
+		<!-- Strength (normal, single) -->
+		<attack name="physical" interval="2000" chance="21" min="-38" max="-58" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Submission (fighting, single) -->
+		<attack name="physical" interval="2000" chance="21" min="-38" max="-58" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+		<!-- Vital Throw (fighting, single) -->
+		<attack name="physical" interval="2000" chance="23" min="-33" max="-50" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
 		</attack>
 	</attacks>
 	<defenses armor="17" defense="17" />

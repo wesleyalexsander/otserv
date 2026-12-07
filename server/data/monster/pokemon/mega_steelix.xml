@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#208 Mega Steelix); aparência: sprite do PKMD -->
+<monster name="Mega Steelix" nameDescription="a Mega Steelix" race="blood" experience="428" speed="130">
+	<health now="957" max="957" />
+	<look type="1143" corpse="7282" />
+	<targetchange interval="4000" chance="10" />
+	<flags>
+		<flag summonable="0" />
+		<flag attackable="1" />
+		<flag hostile="1" />
+		<flag illusionable="0" />
+		<flag convinceable="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="0" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
+		<flag runonhealth="0" />
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-93" />
+		<!-- Double-Edge (normal, single) -->
+		<attack name="physical" interval="2000" chance="14" min="-64" max="-97" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+		<!-- Iron Tail (steel, single) -->
+		<attack name="physical" interval="2000" chance="17" min="-53" max="-80" range="1" target="1">
+			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+		<!-- Stone Edge (rock, rain) -->
+		<attack name="physical" interval="2000" chance="12" min="-53" max="-80" range="6" radius="3" target="1">
+			<attribute key="shootEffect" value="largerock" />
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+		<!-- Slam (normal, single) -->
+		<attack name="physical" interval="2000" chance="21" min="-42" max="-64" range="1" target="1">
+			<attribute key="areaEffect" value="blackspark" />
+		</attack>
+	</attacks>
+	<defenses armor="38" defense="38" />
+</monster>

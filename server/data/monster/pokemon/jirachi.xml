@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#385 Jirachi); aparência: Wisp -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#385 Jirachi); aparência: sprite do PKMD -->
 <monster name="Jirachi" nameDescription="a Jirachi" race="blood" experience="540" speed="200">
 	<health now="2040" max="2040" />
-	<look type="294" corpse="6324" />
+	<look type="1555" corpse="6324" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
@@ -19,9 +19,23 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-80" />
-		<attack name="holy" interval="2000" chance="15" range="6" target="1" min="-48" max="-96">
+		<!-- Psychic (psychic, single) -->
+		<attack name="holy" interval="2000" chance="19" min="-66" max="-99" range="5" target="1">
 			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="holydamage" />
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Meteor Mash (steel, rain) -->
+		<attack name="physical" interval="2000" chance="14" min="-66" max="-99" range="6" radius="2" target="1">
+			<attribute key="shootEffect" value="spear" />
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+		<!-- Zen Headbutt (psychic, single) -->
+		<attack name="holy" interval="2000" chance="21" min="-58" max="-88" range="1" target="1">
+			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- Swift (normal, wave) -->
+		<attack name="physical" interval="2000" chance="21" min="-44" max="-66" length="4" spread="2">
+			<attribute key="areaEffect" value="groundshaker" />
 		</attack>
 	</attacks>
 	<defenses armor="17" defense="17" />
