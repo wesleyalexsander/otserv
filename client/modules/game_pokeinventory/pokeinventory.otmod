@@ -1,0 +1,9 @@
+Module
+  name: game_pokeinventory
+  description: Poke Inventário (miniwindow: Pokémon ativo, equipe e ações) - só a interface, sem back-end
+  author: Klauszera
+  sandboxed: true
+  scripts: [ pokeinventory ]
+  dependencies: [ client_topmenu, game_interface ]
+  @onLoad: init()
+  @onUnload: terminate()

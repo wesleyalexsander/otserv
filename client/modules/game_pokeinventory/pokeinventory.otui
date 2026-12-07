@@ -1,0 +1,471 @@
+PokeInvSection < Label
+  font: gacha-small
+  color: #8a91a3
+  text-auto-resize: true
+
+PokeInvValue < Label
+  font: gacha-small
+  color: #f1f3f8
+  text-auto-resize: true
+
+PokeInvMuted < Label
+  font: gacha-small
+  color: #6f7890
+  text-auto-resize: true
+
+PokeInvChip < UIWidget
+  height: 18
+  image-source: /images/game/pokeinventory/chip
+  image-border: 9
+  icon-align: left
+  icon-offset: 5 0
+  icon-color: #c9d1e2
+  font: gacha-small
+  color: #e6e9ef
+  text-align: left
+  text-offset: 21 1
+
+PokeInvBar < UIWidget
+  height: 8
+  image-source: /images/game/pokeinventory/bar_bg
+  image-border-left: 4
+  image-border-right: 4
+
+PokeInvBarFill < UIWidget
+  id: fill
+  anchors.top: parent.top
+  anchors.bottom: parent.bottom
+  anchors.left: parent.left
+  image-border-left: 4
+  image-border-right: 4
+  phantom: true
+
+PokeInvSlot < UIButton
+  size: 56 56
+  image-source: /images/game/pokeinventory/slot
+  change-cursor-image: true
+  cursor: pointer
+  $hover:
+    image-source: /images/game/pokeinventory/slot_hover
+
+PokeInvActiveSlot < PokeInvSlot
+  image-source: /images/game/pokeinventory/slot_active
+  $hover:
+    image-source: /images/game/pokeinventory/slot_active
+
+PokeInvAction < UIButton
+  size: 42 42
+  image-source: /images/game/pokeinventory/action
+  icon-color: #b9c2d6
+  change-cursor-image: true
+  cursor: pointer
+  $hover:
+    image-source: /images/game/pokeinventory/action_hover
+    icon-color: #ffffff
+  $pressed:
+    image-source: /images/game/pokeinventory/action_down
+    icon-color: #9aa3b8
+
+PokeInvTool < UIButton
+  size: 22 22
+  image-source: /images/game/pokeinventory/tool
+  icon-color: #c9d1e2
+  change-cursor-image: true
+  cursor: pointer
+  $hover:
+    image-source: /images/game/pokeinventory/tool_hover
+    icon-color: #ffffff
+  $pressed:
+    image-source: /images/game/pokeinventory/tool_down
+
+PokeInvMiniBar < UIWidget
+  width: 40
+  height: 4
+  anchors.bottom: parent.bottom
+  anchors.horizontalCenter: parent.horizontalCenter
+  margin-bottom: 4
+  image-source: /images/game/pokeinventory/bar_mini_bg
+  image-border-left: 2
+  image-border-right: 2
+  phantom: true
+
+PokeInvMiniFill < UIWidget
+  id: fill
+  anchors.top: parent.top
+  anchors.bottom: parent.bottom
+  anchors.left: parent.left
+  image-source: /images/game/pokeinventory/bar_mini_hp
+  image-border-left: 2
+  image-border-right: 2
+  phantom: true
+
+PokeInvBadge < UIWidget
+  size: 18 12
+  image-source: /images/game/pokeinventory/badge
+  font: verdana-9px-bold
+  color: #f1f3f8
+  text-align: center
+  phantom: true
+
+PokeInvSlotCreature < UICreature
+  id: creature
+  size: 50 50
+  anchors.horizontalCenter: parent.horizontalCenter
+  anchors.top: parent.top
+  margin-top: 1
+  phantom: true
+
+PokeInvActionDim < PokeInvAction
+  icon-color: #646c80
+  $hover:
+    icon-color: #9aa3b8
+  $pressed:
+    icon-color: #586074
+
+PokeInvItemAction < PokeInvAction
+
+  UIItem
+    id: item
+    size: 32 32
+    anchors.centerIn: parent
+    virtual: true
+    phantom: true
+
+MiniWindow
+  id: pokeInventoryWindow
+  !text: tr('Poke Inventário')
+  height: 424
+  icon: /images/game/pokeinventory/ball_icon
+  &save: true
+  &autoOpen: 8
+
+  MiniWindowContents
+    padding-left: 4
+    padding-right: 4
+
+    UIWidget
+      id: hero
+      size: 178 104
+      anchors.top: parent.top
+      anchors.left: parent.left
+      margin-top: 4
+      image-source: /images/game/pokeinventory/hero_day
+
+      Label
+        id: name
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-top: 7
+        margin-left: 9
+        font: gacha-bold
+        color: #f1f3f8
+        text-auto-resize: true
+        text: Greninja
+
+      Label
+        id: level
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-top: 24
+        margin-left: 9
+        font: gacha-small
+        color: #b8c6e6
+        text-auto-resize: true
+        text: Nv. 54
+
+      UIWidget
+        id: portrait
+        size: 72 72
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-top: 16
+        margin-left: 98
+        phantom: true
+
+        UICreature
+          id: creature
+          size: 64 64
+          anchors.centerIn: parent
+          phantom: true
+          &exampleOutfit: 1473
+
+        PokeInvBadge
+          id: sleep
+          anchors.top: parent.top
+          anchors.right: parent.right
+          text: Zz
+          visible: false
+
+      UIWidget
+        id: hpIcon
+        size: 12 12
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-top: 43
+        margin-left: 9
+        image-source: /images/game/pokeinventory/icon_heart
+        image-color: #ff6b6b
+
+      PokeInvValue
+        id: hpValue
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-top: 41
+        margin-left: 25
+        text: 2596
+
+      PokeInvMuted
+        id: hpMax
+        anchors.bottom: hpValue.bottom
+        anchors.left: hpValue.right
+        margin-left: 3
+        text: / 3245
+        color: #a3aec6
+
+      PokeInvBar
+        id: hpBar
+        width: 85
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-top: 57
+        margin-left: 9
+        tooltip: Vida: 2596 / 3245
+
+        PokeInvBarFill
+          width: 68
+          image-source: /images/game/pokeinventory/bar_hp
+
+      PokeInvBar
+        id: mpBar
+        width: 85
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-top: 68
+        margin-left: 9
+        tooltip: Energia: 45%
+
+        PokeInvBarFill
+          width: 38
+          image-source: /images/game/pokeinventory/bar_xp
+
+      PokeInvChip
+        id: clock
+        width: 62
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-top: 80
+        margin-left: 7
+        icon: /images/game/pokeinventory/icon_clock
+        text: 21:60
+        tooltip: Horário do jogo
+
+      PokeInvChip
+        id: avg
+        width: 62
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-top: 80
+        margin-left: 73
+        text-offset: 9 1
+        text: AVG 0%
+        tooltip: AVG da equipe: 0%
+
+    Panel
+      id: tools
+      width: 178
+      height: 22
+      anchors.top: hero.bottom
+      anchors.left: parent.left
+      margin-top: 6
+      layout:
+        type: horizontalBox
+        spacing: 4
+
+      PokeInvTool
+        id: climatic
+        icon: /images/game/pokeinventory/weather_sunny
+        icon-color: #ffffff
+        tooltip: Clima: ensolarado
+      PokeInvTool
+        id: mochilaCap
+        icon: /images/game/pokeinventory/icon_bag
+        tooltip: Capacidade da mochila
+      PokeInvTool
+        id: avgInfo
+        icon: /images/game/pokeinventory/icon_refresh
+        tooltip: Atualizar o AVG da equipe
+      PokeInvTool
+        id: tmButton
+        icon: /images/game/pokeinventory/icon_tm
+        tooltip: TM
+      PokeInvTool
+        id: evolveButton
+        icon: /images/game/pokeinventory/icon_evolve
+        icon-color: #ff7a6e
+        tooltip: Evoluir Pokémon
+      PokeInvTool
+        id: up
+        icon: /images/game/pokeinventory/icon_up
+        tooltip: Subir (voando)
+      PokeInvTool
+        id: down
+        icon: /images/game/pokeinventory/icon_down
+        tooltip: Descer (voando)
+
+    PokeInvSection
+      id: teamLabel
+      anchors.top: tools.bottom
+      anchors.left: parent.left
+      margin-top: 8
+      margin-left: 2
+      !text: tr('Equipe')
+
+    PokeInvMuted
+      id: teamCount
+      anchors.top: tools.bottom
+      anchors.right: tools.right
+      margin-top: 8
+      margin-right: 2
+      text: 6/6
+
+    Panel
+      id: team
+      width: 178
+      height: 117
+      anchors.top: teamLabel.bottom
+      anchors.left: parent.left
+      margin-top: 4
+      layout:
+        type: grid
+        cell-size: 56 56
+        cell-spacing: 5
+        num-columns: 3
+        flow: true
+
+      PokeInvActiveSlot
+        tooltip: Greninja (ativo) - Vida 80%
+        PokeInvSlotCreature
+          &exampleOutfit: 1473
+        PokeInvMiniBar
+          PokeInvMiniFill
+            width: 32
+            image-source: /images/game/pokeinventory/bar_mini_hp
+      PokeInvSlot
+        tooltip: Pikachu (assistente) - Vida 100%
+        PokeInvSlotCreature
+          &exampleOutfit: 2176
+        PokeInvMiniBar
+          PokeInvMiniFill
+            width: 40
+            image-source: /images/game/pokeinventory/bar_mini_hp
+        PokeInvBadge
+          id: assist
+          anchors.top: parent.top
+          anchors.right: parent.right
+          margin-top: 3
+          margin-right: 3
+          text: P2
+          tooltip: Assistente
+      PokeInvSlot
+        tooltip: Charizard - Vida 60%
+        PokeInvSlotCreature
+          &exampleOutfit: 1064
+        PokeInvMiniBar
+          PokeInvMiniFill
+            width: 24
+            image-source: /images/game/pokeinventory/bar_mini_hp
+      PokeInvSlot
+        tooltip: Bulbasaur - Vida 15%
+        PokeInvSlotCreature
+          &exampleOutfit: 1030
+        PokeInvMiniBar
+          PokeInvMiniFill
+            width: 6
+            image-source: /images/game/pokeinventory/bar_mini_low
+      PokeInvSlot
+        tooltip: Squirtle - Desmaiado
+        PokeInvSlotCreature
+          opacity: 0.35
+          &exampleOutfit: 3025
+        PokeInvMiniBar
+        PokeInvBadge
+          id: fainted
+          anchors.top: parent.top
+          anchors.right: parent.right
+          margin-top: 3
+          margin-right: 3
+          color: #ff6b6b
+          text: KO
+      PokeInvSlot
+        tooltip: Gengar - Vida 100%
+        PokeInvSlotCreature
+          &exampleOutfit: 1394
+        PokeInvMiniBar
+          PokeInvMiniFill
+            width: 40
+            image-source: /images/game/pokeinventory/bar_mini_hp
+
+    PokeInvSection
+      id: actionsLabel
+      anchors.top: team.bottom
+      anchors.left: parent.left
+      margin-top: 8
+      margin-left: 2
+      !text: tr('Ações')
+
+    Panel
+      id: actions
+      width: 178
+      height: 87
+      anchors.top: actionsLabel.bottom
+      anchors.left: parent.left
+      margin-top: 4
+      layout:
+        type: grid
+        cell-size: 42 42
+        cell-spacing: 3
+        num-columns: 4
+        flow: true
+
+      PokeInvActionDim
+        icon: /images/game/pokeinventory/icon_key
+        tooltip: Slot da chave
+      PokeInvActionDim
+        icon: /images/game/pokeinventory/icon_sprout
+        tooltip: Slot de cabeça
+      PokeInvAction
+        icon: /images/game/pokeinventory/icon_console
+        tooltip: Pokédex
+      PokeInvAction
+        icon: /images/game/pokeinventory/icon_glove
+        tooltip: PokéStop
+      PokeInvItemAction
+        tooltip: Mochila
+        &exampleItem: 9601
+      PokeInvActionDim
+        icon: /images/game/pokeinventory/icon_ball
+        tooltip: Pokébola do Pokémon
+
+        UIWidget
+          size: 5 5
+          anchors.left: parent.left
+          anchors.bottom: parent.bottom
+          margin-left: 5
+          margin-bottom: 5
+          background-color: #e83a3a
+          phantom: true
+      PokeInvItemAction
+        tooltip: Captura automática: arraste uma esfera para cá e ative
+        &exampleItem: 3026
+
+        UIWidget
+          width: 28
+          height: 2
+          anchors.horizontalCenter: parent.horizontalCenter
+          anchors.bottom: parent.bottom
+          margin-bottom: 4
+          background-color: #d43a3a
+          phantom: true
+      PokeInvAction
+        icon: /images/game/pokeinventory/icon_point_down
+        tooltip: Order
