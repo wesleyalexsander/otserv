@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#144 Shiny Articuno); aparência: sprite do PKMD -->
-<monster name="Shiny Articuno" nameDescription="a Shiny Articuno" race="blood" experience="522" speed="185">
-	<health now="1932" max="1932" />
+<monster name="Shiny Articuno" nameDescription="a Shiny Articuno" race="blood" experience="5220" speed="185">
+	<health now="24150" max="24150" />
 	<look type="963" corpse="7091" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
@@ -13,30 +13,44 @@
 		<flag pushable="0" />
 		<flag canpushitems="1" />
 		<flag canpushcreatures="0" />
-		<flag targetdistance="3" />
+		<flag targetdistance="1" />
 		<flag staticattack="90" />
 		<flag runonhealth="0" />
 	</flags>
 	<attacks>
-		<attack name="melee" interval="2000" min="0" max="-72" />
+		<attack name="melee" interval="2000" min="0" max="-250" />
 		<!-- Hurricane (flying, wave) -->
-		<attack name="physical" interval="2000" chance="12" min="-77" max="-116" length="5" spread="3">
+		<attack name="physical" interval="2000" chance="12" min="-308" max="-462" length="11" spread="4">
 			<attribute key="areaEffect" value="bigclouds" />
 		</attack>
 		<!-- Ice Beam (ice, beam) -->
-		<attack name="ice" interval="2000" chance="14" min="-63" max="-95" length="5" spread="0">
+		<attack name="ice" interval="2000" chance="14" min="-252" max="-378" length="11" spread="0">
 			<attribute key="areaEffect" value="iceattack" />
 		</attack>
-		<!-- Freeze-Dry (ice, single) -->
-		<attack name="ice" interval="2000" chance="23" min="-49" max="-74" range="4" target="1">
+		<!-- Freeze-Dry (ice, burst) -->
+		<attack name="ice" interval="2000" chance="23" min="-196" max="-294" range="4" radius="4" target="1">
 			<attribute key="shootEffect" value="smallice" />
 			<attribute key="areaEffect" value="iceattack" />
 		</attack>
-		<!-- Ancient Power (rock, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-42" max="-63" range="4" target="1">
+		<!-- Ancient Power (rock, burst) -->
+		<attack name="physical" interval="2000" chance="27" min="-168" max="-253" range="4" radius="4" target="1">
 			<attribute key="shootEffect" value="largerock" />
 			<attribute key="areaEffect" value="stones" />
 		</attack>
+		<!-- poder do boss: círculo e onda (ice) -->
+		<attack name="ice" interval="2000" chance="25" radius="5" target="0" min="-367" max="-587">
+			<attribute key="areaEffect" value="iceattack" />
+		</attack>
+		<attack name="ice" interval="2000" chance="20" length="8" spread="3" min="-367" max="-514">
+			<attribute key="areaEffect" value="iceattack" />
+		</attack>
 	</attacks>
-	<defenses armor="17" defense="17" />
+	<defenses armor="51" defense="51">
+		<defense name="healing" interval="2000" chance="8" min="966" max="1932">
+			<attribute key="areaEffect" value="blueshimmer" />
+		</defense>
+	</defenses>
+	<immunities>
+		<immunity paralyze="1" />
+	</immunities>
 </monster>

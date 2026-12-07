@@ -57,6 +57,11 @@ enum tileflags_t
 class Tile : public LuaObject
 {
 public:
+    // criaturas com o sprite centralizado no sqm (Pokémon, Creature::getSpriteCenterShift) passam do sqm para a direita
+    // e para baixo, que são desenhados depois e cobririam o sprite: enquanto o MapView desenha um andar, elas vão para
+    // esta lista e são desenhadas depois de todos os sqms do andar
+    static std::vector<std::pair<CreaturePtr, Point>>* deferredCreatures;
+
     enum {
         MAX_THINGS = 10
     };

@@ -383,7 +383,8 @@ public:
     {
         mapPosition = m_queue.size();
     }
-    void correctOutfit(const Rect& dest, int fromPos, bool oldScaling);
+    // fit: a criatura inteira dentro de dest e centralizada (diminui as grandes, não aumenta as pequenas)
+    void correctOutfit(const Rect& dest, int fromPos, bool oldScaling, bool fit = false);
 
     void setShader(const std::string& shader)
     {

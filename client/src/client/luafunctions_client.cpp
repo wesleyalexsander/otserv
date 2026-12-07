@@ -519,6 +519,8 @@ void Client::registerLuaFunctions()
     g_lua.bindClassMemberFunction<Creature>("getIcon", &Creature::getIcon);
     g_lua.bindClassMemberFunction<Creature>("setOutfit", &Creature::setOutfit);
     g_lua.bindClassMemberFunction<Creature>("setScale", &Creature::setScale);
+    g_lua.bindClassMemberFunction<Creature>("setOpacity", &Creature::setOpacity);
+    g_lua.bindClassMemberFunction<Creature>("getOpacity", &Creature::getOpacity);
     g_lua.bindClassMemberFunction<Creature>("getScale", &Creature::getScale);
     g_lua.bindClassMemberFunction<Creature>("getOutfit", &Creature::getOutfit);
     g_lua.bindClassMemberFunction<Creature>("setOutfitColor", &Creature::setOutfitColor);
@@ -884,6 +886,7 @@ void Client::registerLuaFunctions()
     g_lua.bindClassMemberFunction<UICreature>("isAnimating", &UICreature::isAnimating);
     g_lua.bindClassMemberFunction<UICreature>("setCenter", &UICreature::setCenter);
     g_lua.bindClassMemberFunction<UICreature>("setOldScaling", &UICreature::setOldScaling);
+    g_lua.bindClassMemberFunction<UICreature>("setCreatureFit", &UICreature::setCreatureFit);
 
     g_lua.registerClass<UIMap, UIWidget>();
     g_lua.bindClassStaticFunction<UIMap>("create", []{ return UIMapPtr(new UIMap); });

@@ -1,0 +1,59 @@
+-- Enfermeira Joy: cura as criaturas do Domador (Centro Pokémon das cidades da Região Pokémon,
+-- tools/mapgen/pokemon_region.py). Quem vende os itens é o Mercador.
+-- usa as funcoes de esfera do Domador (carrega se o NPC subir antes dos scripts);
+-- a criatura que esta fora e curada direto no summon e o ciclo do servidor grava a vida na esfera
+if not Tamer then
+	dofile("data/scripts/lib/tamer_data.lua")
+	dofile("data/scripts/lib/tamer.lua")
+end
+
+local keywordHandler = KeywordHandler:new()
+local npcHandler = NpcHandler:new(keywordHandler)
+NpcSystem.parseParameters(npcHandler)
+
+function onCreatureAppear(cid)              npcHandler:onCreatureAppear(cid)            end
+function onCreatureDisappear(cid)           npcHandler:onCreatureDisappear(cid)         end
+function onCreatureSay(cid, type, msg)      npcHandler:onCreatureSay(cid, type, msg)    end
+function onThink()                          npcHandler:onThink()                        end
+
+-- as falas passam por Tamer.latin1: o client desenha as mensagens em Latin-1 (os scripts são UTF-8)
+npcHandler:setMessage(MESSAGE_GREET, Tamer.latin1("Bem-vindo ao Centro Pokémon, |PLAYERNAME|! Quer que eu {cure} você e suas criaturas?"))
+npcHandler:setMessage(MESSAGE_FAREWELL, "Volte sempre!")
+
+-- cura o treinador (vida e mana cheias, sem veneno, queimadura e lentidão) e todas as criaturas que ele carrega
+local function heal(cid, message, keywords, parameters, node)
+	if not npcHandler:isFocused(cid) then
+		return false
+	end
+	local player = Player(cid)
+	player:addHealth(player:getMaxHealth() - player:getHealth())
+	player:addMana(player:getMaxMana() - player:getMana())
+	player:removeCondition(CONDITION_POISON)
+	player:removeCondition(CONDITION_FIRE)
+	player:removeCondition(CONDITION_PARALYZE)
+	local count = 0
+	for _, ball in ipairs(Tamer.listBalls(player)) do
+		local data = Tamer.read(ball)
+		if data then
+			data.hp = 1
+			Tamer.write(ball, data)
+			count = count + 1
+		end
+	end
+	for _, summon in ipairs(player:getSummons()) do
+		summon:addHealth(summon:getMaxHealth())
+	end
+	player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
+	if count == 0 then
+		npcHandler:say(Tamer.latin1("Pronto! Você está totalmente recuperado."), cid)
+	else
+		npcHandler:say(Tamer.latin1("Pronto! Você e suas criaturas estão totalmente recuperados."), cid)
+	end
+	return true
+end
+
+keywordHandler:addKeyword({ "cure" }, heal)
+keywordHandler:addKeyword({ "curar" }, heal)
+keywordHandler:addKeyword({ "heal" }, heal)
+
+npcHandler:addModule(FocusModule:new())

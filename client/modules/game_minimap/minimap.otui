@@ -5,3 +5,239 @@ MinimapWindow
   @onClose: modules.game_minimap.onMiniWindowClose()
   &save: true
   &autoOpen: 1
+
+MapIconButton < UIButton
+  size: 30 30
+  image-source: /images/game/eggbanner/iconbutton
+  image-border: 8
+  icon-color: #c9d1e2
+  change-cursor-image: true
+  cursor: pointer
+  $hover:
+    image-source: /images/game/eggbanner/iconbutton_hover
+    icon-color: #ffffff
+
+MapSpawnMark < UICreature
+  size: 30 30
+  creature-fit: true
+  focusable: false
+
+MapSectionLabel < Label
+  font: gacha-small
+  color: #8a91a3
+  text-auto-resize: true
+
+MapPlaceButton < UIButton
+  height: 28
+  image-source: /images/game/eggbanner/panel
+  image-border: 8
+  font: gacha-body
+  color: #d6dbe6
+  text-align: left
+  text-offset: 12 0
+  change-cursor-image: true
+  cursor: pointer
+  $hover:
+    image-source: /images/game/eggbanner/panel_hover
+    color: #ffffff
+
+MapHuntRow < UIButton
+  height: 36
+  image-source: /images/game/eggbanner/panel
+  image-border: 8
+  change-cursor-image: true
+  cursor: pointer
+  $hover:
+    image-source: /images/game/eggbanner/panel_hover
+
+  UICreature
+    id: creature
+    size: 30 30
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 4
+    creature-fit: true
+    phantom: true
+
+  Label
+    id: name
+    anchors.left: creature.right
+    anchors.top: parent.top
+    margin-left: 6
+    margin-top: 4
+    font: gacha-body
+    color: #f1f3f8
+    text-auto-resize: true
+    phantom: true
+
+  Label
+    id: info
+    anchors.left: name.left
+    anchors.top: name.bottom
+    font: gacha-small
+    color: #8a91a3
+    text-auto-resize: true
+    phantom: true
+
+MapFullWindow < UIWindow
+  size: 960 640
+  anchors.centerIn: parent
+  image-source: /images/game/gacha/card
+  image-border: 8
+  @onEscape: modules.game_minimap.toggleFullMap()
+
+  UIWidget
+    id: header
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 56
+    phantom: true
+
+    Label
+      id: title
+      anchors.left: parent.left
+      anchors.top: parent.top
+      margin-left: 18
+      margin-top: 12
+      font: gacha-bold
+      color: #f1f3f8
+      text: Mapa
+      text-auto-resize: true
+
+    Label
+      id: placeLabel
+      anchors.left: title.left
+      anchors.top: title.bottom
+      margin-top: 2
+      font: gacha-small
+      color: #8a91a3
+      text-auto-resize: true
+
+    MapIconButton
+      id: closeButton
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-right: 14
+      icon: /images/game/eggbanner/icon_close
+      tooltip: Fechar o mapa (Ctrl+M ou Esc)
+      @onClick: modules.game_minimap.toggleFullMap()
+
+  UIWidget
+    id: sidebar
+    anchors.top: header.bottom
+    anchors.left: parent.left
+    anchors.bottom: footer.top
+    width: 260
+    margin-left: 14
+    phantom: true
+
+    MapSectionLabel
+      id: placesTitle
+      anchors.top: parent.top
+      anchors.left: parent.left
+      text: LOCAIS
+
+    UIWidget
+      id: places
+      anchors.top: placesTitle.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 6
+      layout:
+        type: verticalBox
+        spacing: 4
+        fit-children: true
+
+    MapSectionLabel
+      id: searchTitle
+      anchors.top: places.bottom
+      anchors.left: parent.left
+      margin-top: 14
+      text: BUSCAR POKÉMON
+
+    TextEdit
+      id: searchEdit
+      anchors.top: searchTitle.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 6
+      height: 26
+      placeholder: Ex.: Pikachu ou 25
+      placeholder-color: #8a91a3
+
+    MapSectionLabel
+      id: resultsInfo
+      anchors.top: searchEdit.bottom
+      anchors.left: parent.left
+      margin-top: 6
+
+    ScrollablePanel
+      id: results
+      anchors.top: resultsInfo.bottom
+      anchors.left: parent.left
+      anchors.right: resultsScroll.left
+      anchors.bottom: pokemonCheck.top
+      margin-top: 6
+      margin-right: 4
+      margin-bottom: 10
+      vertical-scrollbar: resultsScroll
+      layout:
+        type: verticalBox
+        spacing: 4
+
+    VerticalScrollBar
+      id: resultsScroll
+      anchors.top: resultsInfo.bottom
+      anchors.bottom: pokemonCheck.top
+      anchors.right: parent.right
+      margin-top: 6
+      margin-bottom: 10
+      step: 40
+      pixels-scroll: true
+
+    CheckBox
+      id: pokemonCheck
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: whereButton.top
+      margin-bottom: 8
+      font: gacha-body
+      color: #d6dbe6
+      text: Mostrar Pokémon no mapa
+      @onCheckChange: modules.game_minimap.setPokemonVisible(self:isChecked())
+
+    MapPlaceButton
+      id: whereButton
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      margin-bottom: 4
+      text-align: center
+      text-offset: 0 0
+      text: Onde estou
+      @onClick: modules.game_minimap.centerOnPlayer()
+
+  UIWidget
+    id: mapPanel
+    anchors.top: header.bottom
+    anchors.left: sidebar.right
+    anchors.right: parent.right
+    anchors.bottom: footer.top
+    margin-left: 12
+    margin-right: 14
+    image-source: /images/game/eggbanner/panel
+    image-border: 8
+    padding: 4
+
+  Label
+    id: footer
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    height: 30
+    margin-left: 18
+    font: gacha-small
+    color: #8a91a3
+    text-align: left
+    text: Arraste para mover  ·  Roda do mouse: zoom  ·  Clique no mapa: andar até lá  ·  Clique num local ou Pokémon: ir até ele

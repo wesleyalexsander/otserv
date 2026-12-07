@@ -1,4 +1,11 @@
+-- o jogador não perde itens ao morrer (equipamento, mochila, esferas): sai antes de qualquer perda. O resto do
+-- script (amuleto de perda, skull vermelho/preto) fica para se um dia voltar a valer
+local PLAYERS_DROP_ITEMS = false
+
 function onDeath(player, corpse, killer, mostDamageKiller, lastHitUnjustified, mostDamageUnjustified)
+	if not PLAYERS_DROP_ITEMS then
+		return true
+	end
 	if player:hasFlag(PlayerFlag_NotGenerateLoot) or player:getVocation():getId() == VOCATION_NONE then
 		return true
 	end

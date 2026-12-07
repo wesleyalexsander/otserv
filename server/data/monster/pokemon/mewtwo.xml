@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#150 Mewtwo); aparência: sprite do PKMD -->
-<monster name="Mewtwo" nameDescription="a Mewtwo" race="blood" experience="612" speed="230">
-	<health now="2268" max="2268" />
+<monster name="Mewtwo" nameDescription="a Mewtwo" race="blood" experience="6120" speed="230">
+	<health now="28350" max="28350" />
 	<look type="2038" corpse="6336" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
@@ -13,30 +13,44 @@
 		<flag pushable="0" />
 		<flag canpushitems="1" />
 		<flag canpushcreatures="0" />
-		<flag targetdistance="3" />
+		<flag targetdistance="1" />
 		<flag staticattack="90" />
 		<flag runonhealth="0" />
 	</flags>
 	<attacks>
-		<attack name="melee" interval="2000" min="0" max="-89" />
-		<!-- Psychic (psychic, single) -->
-		<attack name="holy" interval="2000" chance="19" min="-91" max="-137" range="5" target="1">
+		<attack name="melee" interval="2000" min="0" max="-312" />
+		<!-- Psychic (psychic, burst) -->
+		<attack name="holy" interval="2000" chance="19" min="-366" max="-549" range="5" radius="4" target="1">
 			<attribute key="shootEffect" value="smallholy" />
 			<attribute key="areaEffect" value="purpleenergy" />
 		</attack>
 		<!-- Aura Sphere (fighting, burst) -->
-		<attack name="physical" interval="2000" chance="16" min="-81" max="-122" range="5" radius="1" target="1">
+		<attack name="physical" interval="2000" chance="16" min="-326" max="-490" range="5" radius="4" target="1">
 			<attribute key="shootEffect" value="whirlwindsword" />
 			<attribute key="areaEffect" value="groundshaker" />
 		</attack>
-		<!-- Psycho Cut (psychic, single) -->
-		<attack name="holy" interval="2000" chance="23" min="-70" max="-106" range="1" target="1">
+		<!-- Psycho Cut (psychic, burst) -->
+		<attack name="holy" interval="2000" chance="23" min="-284" max="-426" range="4" radius="4" target="1">
 			<attribute key="areaEffect" value="purpleenergy" />
 		</attack>
 		<!-- Swift (normal, wave) -->
-		<attack name="physical" interval="2000" chance="21" min="-61" max="-92" length="4" spread="2">
+		<attack name="physical" interval="2000" chance="21" min="-245" max="-368" length="10" spread="3">
 			<attribute key="areaEffect" value="groundshaker" />
 		</attack>
+		<!-- poder do boss: círculo e onda (psychic) -->
+		<attack name="holy" interval="2000" chance="25" radius="5" target="0" min="-533" max="-853">
+			<attribute key="areaEffect" value="holydamage" />
+		</attack>
+		<attack name="holy" interval="2000" chance="20" length="8" spread="3" min="-533" max="-746">
+			<attribute key="areaEffect" value="holydamage" />
+		</attack>
 	</attacks>
-	<defenses armor="15" defense="15" />
+	<defenses armor="45" defense="45">
+		<defense name="healing" interval="2000" chance="8" min="1134" max="2268">
+			<attribute key="areaEffect" value="blueshimmer" />
+		</defense>
+	</defenses>
+	<immunities>
+		<immunity paralyze="1" />
+	</immunities>
 </monster>

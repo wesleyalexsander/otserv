@@ -137,11 +137,48 @@ function talk.onSay(player, words, param)
 
 	local stats = Tamer.calcStats(data)
 	player:sendTextMessage(MESSAGE_INFO_DESCR, string.format(
-		"Criada: %s%s nível %d para %s. Natureza %s, passivas %s.\nPV %d | Atq %d | Def %d | AtE %d | DfE %d | Vel %d",
-		Tamer.displayName(data), data.shiny and " (brilhante)" or "", data.level, receiver:getName(), Tamer.getNature(data).name,
+		"Criada: %s%s nível %d para %s. Habilidade %s.\nPV %d | Atq %d | Def %d | AtE %d | DfE %d | Vel %d",
+		Tamer.displayName(data), data.shiny and " (brilhante)" or "", data.level, receiver:getName(),
 		Tamer.abilityNames(data), stats.hp, stats.atk, stats.def, stats.spatk, stats.spdef, stats.speed))
 	return false
 end
 
 talk:separator(" ")
 talk:register()
+
+-- /tier <comum|incomum|raro|epico|lendario|mitico>[, jogador]: muda o tier de todas as criaturas que o jogador carrega (padrão: você)
+local tierTalk = TalkAction("/tier")
+
+function tierTalk.onSay(player, words, param)
+	if player:getAccountType() < ACCOUNT_TYPE_GOD then
+		return true
+	end
+	local tierName, targetName = param:match("^%s*([^,]-)%s*,%s*(.-)%s*$")
+	if not tierName then
+		tierName = trim(param)
+	end
+	local index = Tamer.tierIndex(tierName)
+	if not index then
+		player:sendCancelMessage("Use: /tier <comum|incomum|raro|epico|lendario|mitico>[, jogador]")
+		return false
+	end
+	local target = player
+	if targetName and targetName ~= "" then
+		target = Player(targetName)
+		if not target then
+			player:sendCancelMessage("Jogador não está online: " .. targetName)
+			return false
+		end
+	end
+	local count = 0
+	for _, item in ipairs(Tamer.listBalls(target)) do
+		item:setCustomAttribute("t_tier", index)
+		count = count + 1
+	end
+	player:sendTextMessage(MESSAGE_INFO_DESCR, string.format("%d criatura(s) de %s agora são Tier %s.", count,
+		target:getName(), TAMER_TIERS[index].name))
+	return false
+end
+
+tierTalk:separator(" ")
+tierTalk:register()

@@ -91,6 +91,7 @@ TamerBallLook < UICreature
   size: 32 32
   anchors.centerIn: parent
   phantom: true
+  creature-fit: true
 
 TamerMoveCard < UIWidget
   width: 200
@@ -161,10 +162,28 @@ UIWidget
 
   Panel
     id: tools
-    size: 126 22
+    size: 178 22
     layout:
       type: horizontalBox
       spacing: 4
+
+    TamerTool
+      id: targetButton
+      icon: /images/game/tamer/icon_target
+      tooltip: Alvo automático (ataca o selvagem mais perto quando você não tem alvo)
+      @onClick: modules.game_tamer.toggleAutoTarget()
+
+    TamerTool
+      id: autoButton
+      icon: /images/game/tamer/icon_auto
+      tooltip: Golpes automáticos
+      @onClick: modules.game_tamer.toggleAuto()
+
+    TamerTool
+      id: megaButton
+      icon: /images/game/tamer/icon_mega
+      tooltip: Mega Evolução automática (ao sair da esfera e ao entrar em combate)
+      @onClick: modules.game_tamer.toggleAutoMega()
 
     TamerTool
       id: holdButton
@@ -173,10 +192,10 @@ UIWidget
       @onClick: modules.game_tamer.toggleHold()
 
     TamerTool
-      id: autoButton
-      icon: /images/game/tamer/icon_auto
-      tooltip: Golpes automáticos
-      @onClick: modules.game_tamer.toggleAuto()
+      id: recallButton
+      icon: /images/game/tamer/icon_recall
+      tooltip: Recolher para a esfera
+      @onClick: modules.game_tamer.recall()
 
     TamerTool
       id: resetOrderButton
@@ -189,9 +208,3 @@ UIWidget
       icon: /images/game/tamer/icon_rotate
       tooltip: Barra na vertical / horizontal
       @onClick: modules.game_tamer.toggleOrientation()
-
-    TamerTool
-      id: recallButton
-      icon: /images/game/tamer/icon_recall
-      tooltip: Recolher para a esfera
-      @onClick: modules.game_tamer.recall()

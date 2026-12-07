@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#250 Ho-Oh); aparência: sprite do PKMD -->
-<monster name="Ho-Oh" nameDescription="a Ho-Oh" race="blood" experience="612" speed="190">
-	<health now="2268" max="2268" />
+<monster name="Ho-Oh" nameDescription="a Ho-Oh" race="blood" experience="6120" speed="190">
+	<health now="28350" max="28350" />
 	<look type="1508" corpse="5984" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
@@ -18,26 +18,40 @@
 		<flag runonhealth="0" />
 	</flags>
 	<attacks>
-		<attack name="melee" interval="2000" min="0" max="-99" />
-		<!-- Sacred Fire (fire, single) -->
-		<attack name="fire" interval="2000" chance="17" min="-82" max="-123" range="1" target="1">
+		<attack name="melee" interval="2000" min="0" max="-346" />
+		<!-- Sacred Fire (fire, burst) -->
+		<attack name="fire" interval="2000" chance="17" min="-327" max="-491" range="4" radius="4" target="1">
 			<attribute key="areaEffect" value="fireattack" />
 		</attack>
-		<!-- Extrasensory (psychic, single) -->
-		<attack name="holy" interval="2000" chance="21" min="-65" max="-98" range="5" target="1">
+		<!-- Extrasensory (psychic, burst) -->
+		<attack name="holy" interval="2000" chance="21" min="-262" max="-393" range="5" radius="4" target="1">
 			<attribute key="shootEffect" value="smallholy" />
 			<attribute key="areaEffect" value="purpleenergy" />
 		</attack>
-		<!-- Ancient Power (rock, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-49" max="-74" range="4" target="1">
+		<!-- Ancient Power (rock, burst) -->
+		<attack name="physical" interval="2000" chance="27" min="-196" max="-295" range="4" radius="4" target="1">
 			<attribute key="shootEffect" value="largerock" />
 			<attribute key="areaEffect" value="stones" />
 		</attack>
 		<!-- Weather Ball (normal, burst) -->
-		<attack name="physical" interval="2000" chance="25" min="-40" max="-61" range="5" radius="1" target="1">
+		<attack name="physical" interval="2000" chance="25" min="-162" max="-243" range="5" radius="4" target="1">
 			<attribute key="shootEffect" value="largerock" />
 			<attribute key="areaEffect" value="groundshaker" />
 		</attack>
+		<!-- poder do boss: círculo e onda (fire) -->
+		<attack name="fire" interval="2000" chance="25" radius="5" target="0" min="-427" max="-683">
+			<attribute key="areaEffect" value="firearea" />
+		</attack>
+		<attack name="fire" interval="2000" chance="20" length="8" spread="3" min="-427" max="-598">
+			<attribute key="areaEffect" value="firearea" />
+		</attack>
 	</attacks>
-	<defenses armor="15" defense="15" />
+	<defenses armor="45" defense="45">
+		<defense name="healing" interval="2000" chance="8" min="1134" max="2268">
+			<attribute key="areaEffect" value="blueshimmer" />
+		</defense>
+	</defenses>
+	<immunities>
+		<immunity paralyze="1" />
+	</immunities>
 </monster>

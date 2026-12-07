@@ -1,15 +1,18 @@
 -- Formas das criaturas para o client (modules/game_creatureforms): baby (criatura menor) e aura (chama em volta da
--- criatura, um dos nomes de CREATURE_FORMS.auras). As duas podem estar juntas.
+-- criatura: um dos nomes de CREATURE_FORMS.auras ou uma cor livre, ver CreatureForms.isAura). As duas podem estar juntas.
 -- Protocolo: opcode estendido CREATURE_FORMS.opcode com JSON.
 --   client -> servidor: {"action":"get","data":{"cids":[n,...]}} (criaturas que apareceram na tela do jogador)
---   servidor -> client: {"action":"forms","list":[{"cid":n,"baby":bool,"aura":"ssj"},...]} (aura "" = sem aura)
+--   servidor -> client: {"action":"forms","list":[{"cid":n,"baby":bool,"aura":"ssj","ghost":bool,"boss":bool},...]}
+--   (aura "" = sem aura; ghost = Pokémon do tipo fantasma, translúcido no client; boss = barra de boss no client)
 --
 -- Outros sistemas ligam a forma com CreatureForms.set(creature, {baby = true, aura = "kaioken"}) e desligam com
 -- CreatureForms.set(creature, nil). {ultra = true}, do formato antigo, ainda vale como aura "ultra".
 -- Quem está vendo a criatura recebe na hora; quem chegar depois pergunta ao ver.
 -- A forma de um player fica salva (storage CREATURE_FORMS.storage) e volta no login; a da criatura do Domador fica na
 -- esfera (campo form do Tamer) e volta quando ela sai.
--- GM: /forma [baby] [ultra|ssj|kaioken|black] | ambos | normal [eu|pokemon]
+-- GM: /forma [baby] [ultra|ssj|kaioken|black|#rrggbb] | ambos | normal [eu|pokemon]
+--   cor livre: "#rrggbb" (meio da chama; as pontas saem dela) ou "#rrggbb#rrggbb/pulsação,intensidade,pontas,
+--   velocidade,tom", por exemplo /forma #33ccff ou /forma #ff00ff#440044/14,0.25
 --   vale para o alvo atual; sem alvo, para a criatura do Domador que está fora e, sem ela, para o próprio personagem.
 --   "eu" ou "pokemon" no fim escolhem direto.
 
@@ -28,6 +31,8 @@ local CREATURE_FORMS = {
 	-- lista, senão as formas salvas mudam de aura
 	storage = 46400,
 	auraOrder = {"ultra", "ssj", "kaioken", "black"},
+	-- aura de cor livre salva: customBase + cor do meio (rgb) * 2 + 1 se baby (as pontas e a pulsação não são salvas)
+	customBase = 1000,
 }
 
 local forms = {} -- id da criatura -> {baby, aura}
@@ -39,17 +44,69 @@ local function encodeList(list)
 	return Tamer.encode({action = "forms", list = list})
 end
 
+-- Pokémon do tipo fantasma: o client desenha translúcido (e o monstro atravessa parede, flag passwalls do XML).
+-- A espécie vem da esfera (criatura domada, que tem apelido) ou do nome (selvagem)
+local function speciesOf(cid)
+	local creature = Creature(cid)
+	if not creature or not creature:isMonster() or not TAMER_SPECIES then
+		return nil
+	end
+	local tamerEntry = Tamer and Tamer.entryBySummon and Tamer.entryBySummon(cid)
+	return tamerEntry and TAMER_SPECIES[tamerEntry.data.species] or TAMER_SPECIES[creature:getName():lower()]
+end
+
+local function isGhost(cid)
+	local species = speciesOf(cid)
+	for _, t in ipairs(species and species.types or {}) do
+		if t == "ghost" then
+			return true
+		end
+	end
+	return false
+end
+
+-- boss (lendários e míticos, boss = true na espécie): o client mostra a barra de boss (modules/game_bossbar)
+local function isBoss(cid)
+	local species = speciesOf(cid)
+	return species ~= nil and species.boss == true
+end
+
 local function entry(cid, form)
-	return {cid = cid, baby = form and form.baby or false, aura = form and form.aura or ""}
+	return {cid = cid, baby = form and form.baby or false, aura = form and form.aura or "", ghost = isGhost(cid),
+		boss = isBoss(cid)}
 end
 
 function CreatureForms.get(creature)
 	return forms[creature:getId()]
 end
 
+-- aura de cor livre: "#rrggbb", com "#rrggbb" das pontas e "/números" (pulsação, intensidade, pontas, velocidade, tom)
+-- opcionais
+local function isCustomAura(aura)
+	if type(aura) ~= "string" then
+		return false
+	end
+	local rest = aura:match("^#%x%x%x%x%x%x(.*)$")
+	if not rest then
+		return false
+	end
+	local outer, params = rest:match("^(#?%x*)(.*)$")
+	if outer ~= "" and not outer:match("^#%x%x%x%x%x%x$") then
+		return false
+	end
+	return params == "" or params:match("^/[%d%.,]*$") ~= nil
+end
+
+function CreatureForms.isAura(aura)
+	return CREATURE_FORMS.auras[aura] ~= nil or isCustomAura(aura)
+end
+
 local function encodeForm(form)
 	if not form then
 		return -1
+	end
+	if isCustomAura(form.aura) then
+		return CREATURE_FORMS.customBase + tonumber(form.aura:sub(2, 7), 16) * 2 + (form.baby and 1 or 0)
 	end
 	local index = 0
 	for i, name in ipairs(CREATURE_FORMS.auraOrder) do
@@ -65,6 +122,10 @@ local function decodeForm(value)
 	if not value or value <= 0 then
 		return nil
 	end
+	if value >= CREATURE_FORMS.customBase then
+		value = value - CREATURE_FORMS.customBase
+		return {baby = value % 2 == 1, aura = string.format("#%06x", math.floor(value / 2))}
+	end
 	local aura = CREATURE_FORMS.auraOrder[math.floor(value / 2)]
 	local baby = value % 2 == 1
 	if not baby and not aura then
@@ -76,14 +137,14 @@ end
 CreatureForms.encode = encodeForm
 CreatureForms.decode = decodeForm
 
--- form: {baby = bool, aura = nome de CREATURE_FORMS.auras} ou nil para voltar ao normal
+-- form: {baby = bool, aura = nome de CREATURE_FORMS.auras ou cor livre "#rrggbb..."} ou nil para voltar ao normal
 function CreatureForms.set(creature, form)
 	local cid = creature:getId()
 	local aura = form and form.aura
 	if form and not aura and form.ultra then
 		aura = "ultra"
 	end
-	if aura and not CREATURE_FORMS.auras[aura] then
+	if aura and not CreatureForms.isAura(aura) then
 		aura = nil
 	end
 	if form and (form.baby or aura) then
@@ -135,12 +196,12 @@ function opcodeEvent.onExtendedOpcode(player, opcode, buffer)
 		end
 		cid = tonumber(cid)
 		local form = forms[cid]
-		if form then
-			if Creature(cid) then
-				table.insert(list, entry(cid, form))
-			else
-				forms[cid] = nil -- a criatura já não existe
-			end
+		if form and not Creature(cid) then
+			forms[cid] = nil -- a criatura já não existe
+			form = nil
+		end
+		if form or isGhost(cid) or isBoss(cid) then
+			table.insert(list, entry(cid, form))
 		end
 	end
 	if #list > 0 then
@@ -185,7 +246,7 @@ local function parseForm(param)
 	for word in param:gmatch("%S+") do
 		if word == "baby" then
 			form.baby = true
-		elseif CREATURE_FORMS.auras[word] and not form.aura then
+		elseif CreatureForms.isAura(word) and not form.aura then
 			form.aura = word
 		else
 			return nil, false
@@ -207,7 +268,7 @@ function formaTalk.onSay(player, words, param)
 	end
 	local form, valid = parseForm(param)
 	if not valid then
-		player:sendCancelMessage("Use: /forma [baby] [ultra | ssj | kaioken | black] | ambos | normal [eu | pokemon]")
+		player:sendCancelMessage("Use: /forma [baby] [ultra | ssj | kaioken | black | #rrggbb] | ambos | normal [eu | pokemon]")
 		return false
 	end
 	local summon = player:getSummons()[1]

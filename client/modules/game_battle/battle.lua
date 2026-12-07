@@ -290,9 +290,26 @@ function checkCreatures()
   battlePanel:getLayout():update()
 end
 
+-- nomes que não entram na Battle (o Boneco de Treino do servidor, scripts/talkactions/dummy.lua)
+HIDDEN_CREATURES = {
+  ['Boneco de Treino'] = true,
+}
+
 function doCreatureFitFilters(creature)
   if creature:isLocalPlayer() then
     return false
+  end
+  -- criaturas que nunca aparecem na lista (pelo nome)
+  if HIDDEN_CREATURES[creature:getName()] then
+    return false
+  end
+  -- a criatura do Domador que está fora (a sua) não aparece na lista
+  local tamer = modules.game_tamer
+  if tamer and tamer.getActive then
+    local _, activeCid = tamer.getActive()
+    if activeCid and activeCid ~= 0 and creature:getId() == activeCid then
+      return false
+    end
   end
   if creature:getHealthPercent() <= 0 then
     return false

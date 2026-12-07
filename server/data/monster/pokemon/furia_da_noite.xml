@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#644 Furia da Noite); aparência: sprite do PKMD -->
-<monster name="Furia da Noite" nameDescription="a Furia da Noite" race="blood" experience="612" speed="190">
-	<health now="2232" max="2232" />
+<monster name="Furia da Noite" nameDescription="a Furia da Noite" race="blood" experience="6120" speed="190">
+	<health now="27900" max="27900" />
 	<look type="1356" corpse="5984" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
@@ -18,23 +18,37 @@
 		<flag runonhealth="0" />
 	</flags>
 	<attacks>
-		<attack name="melee" interval="2000" min="0" max="-109" />
-		<!-- Fusion Bolt (electric, single) -->
-		<attack name="energy" interval="2000" chance="17" min="-86" max="-130" range="1" target="1">
+		<attack name="melee" interval="2000" min="0" max="-382" />
+		<!-- Fusion Bolt (electric, burst) -->
+		<attack name="energy" interval="2000" chance="17" min="-346" max="-519" range="4" radius="4" target="1">
 			<attribute key="areaEffect" value="energy" />
 		</attack>
 		<!-- Thunderbolt (electric, beam) -->
-		<attack name="energy" interval="2000" chance="14" min="-77" max="-116" length="5" spread="0">
+		<attack name="energy" interval="2000" chance="14" min="-310" max="-465" length="11" spread="0">
 			<attribute key="areaEffect" value="energy" />
 		</attack>
 		<!-- Hyper Voice (normal, wave) -->
-		<attack name="physical" interval="2000" chance="14" min="-77" max="-116" length="4" spread="2">
+		<attack name="physical" interval="2000" chance="14" min="-310" max="-465" length="10" spread="3">
 			<attribute key="areaEffect" value="groundshaker" />
 		</attack>
-		<!-- Crunch (dark, single) -->
-		<attack name="death" interval="2000" chance="21" min="-69" max="-104" range="1" target="1">
+		<!-- Crunch (dark, burst) -->
+		<attack name="death" interval="2000" chance="21" min="-276" max="-415" range="4" radius="4" target="1">
 			<attribute key="areaEffect" value="redshimmer" />
 		</attack>
+		<!-- poder do boss: círculo e onda (dragon) -->
+		<attack name="energy" interval="2000" chance="25" radius="5" target="0" min="-451" max="-722">
+			<attribute key="areaEffect" value="firearea" />
+		</attack>
+		<attack name="energy" interval="2000" chance="20" length="8" spread="3" min="-451" max="-631">
+			<attribute key="areaEffect" value="firearea" />
+		</attack>
 	</attacks>
-	<defenses armor="20" defense="20" />
+	<defenses armor="60" defense="60">
+		<defense name="healing" interval="2000" chance="8" min="1116" max="2232">
+			<attribute key="areaEffect" value="blueshimmer" />
+		</defense>
+	</defenses>
+	<immunities>
+		<immunity paralyze="1" />
+	</immunities>
 </monster>

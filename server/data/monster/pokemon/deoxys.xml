@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#386 Deoxys); aparência: sprite do PKMD -->
-<monster name="Deoxys" nameDescription="a Deoxys" race="blood" experience="540" speed="250">
-	<health now="1740" max="1740" />
+<monster name="Deoxys" nameDescription="a Deoxys" race="blood" experience="5400" speed="250">
+	<health now="21750" max="21750" />
 	<look type="1169" corpse="6340" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
@@ -18,24 +18,38 @@
 		<flag runonhealth="0" />
 	</flags>
 	<attacks>
-		<attack name="melee" interval="2000" min="0" max="-105" />
-		<!-- Psychic (psychic, single) -->
-		<attack name="holy" interval="2000" chance="19" min="-86" max="-130" range="5" target="1">
+		<attack name="melee" interval="2000" min="0" max="-368" />
+		<!-- Psychic (psychic, burst) -->
+		<attack name="holy" interval="2000" chance="19" min="-346" max="-519" range="5" radius="4" target="1">
 			<attribute key="shootEffect" value="smallholy" />
 			<attribute key="areaEffect" value="purpleenergy" />
 		</attack>
 		<!-- Psyshock (psychic, beam) -->
-		<attack name="holy" interval="2000" chance="16" min="-77" max="-116" length="5" spread="0">
+		<attack name="holy" interval="2000" chance="16" min="-309" max="-464" length="11" spread="0">
 			<attribute key="areaEffect" value="purpleenergy" />
 		</attack>
-		<!-- Zen Headbutt (psychic, single) -->
-		<attack name="holy" interval="2000" chance="21" min="-77" max="-116" range="1" target="1">
+		<!-- Zen Headbutt (psychic, burst) -->
+		<attack name="holy" interval="2000" chance="21" min="-309" max="-464" range="4" radius="4" target="1">
 			<attribute key="areaEffect" value="purpleenergy" />
 		</attack>
-		<!-- Knock Off (dark, single) -->
-		<attack name="death" interval="2000" chance="25" min="-62" max="-94" range="1" target="1">
+		<!-- Knock Off (dark, burst) -->
+		<attack name="death" interval="2000" chance="25" min="-252" max="-378" range="4" radius="4" target="1">
 			<attribute key="areaEffect" value="redshimmer" />
 		</attack>
+		<!-- poder do boss: círculo e onda (psychic) -->
+		<attack name="holy" interval="2000" chance="25" radius="5" target="0" min="-504" max="-806">
+			<attribute key="areaEffect" value="holydamage" />
+		</attack>
+		<attack name="holy" interval="2000" chance="20" length="8" spread="3" min="-504" max="-706">
+			<attribute key="areaEffect" value="holydamage" />
+		</attack>
 	</attacks>
-	<defenses armor="8" defense="8" />
+	<defenses armor="24" defense="24">
+		<defense name="healing" interval="2000" chance="8" min="870" max="1740">
+			<attribute key="areaEffect" value="blueshimmer" />
+		</defense>
+	</defenses>
+	<immunities>
+		<immunity paralyze="1" />
+	</immunities>
 </monster>

@@ -161,33 +161,26 @@ end
 -- linhas "rótulo: valor" e notas em texto corrido
 local function details(item, itemType)
 	local rows, notes = {}, {}
-	local function row(label, value)
-		rows[#rows + 1] = { label, tostring(value) }
+	local function row(label, value, color)
+		rows[#rows + 1] = { label, tostring(value), color }
 	end
 
 	local data = TAMER and Tamer.read(item)
 	if data then
-		local stats = Tamer.calcStats(data)
-		local nature = Tamer.getNature(data)
-		row("Espécie", (data.shiny and "Brilhante " or "") .. Tamer.speciesName(data.species))
+		-- esfera com criatura: nível, IV de cada atributo com o EV ganho entre parênteses e a perfeição (soma dos IVs
+		-- sobre o máximo). Espécie, vida, natureza e passivas ficam de fora (a barra do Domador mostra)
+		local tier = Tamer.getTier(data)
+		row("Tier", tier.name, tier.color)
 		row("Nível", data.level)
-		row("Vida", data.hp <= 0 and "Desmaiada" or string.format("%d%%", math.floor(data.hp * 100 + 0.5)))
-		row("Natureza", nature.name)
-		notes[#notes + 1] = string.format("PV %d · Atq %d · Def %d · AtE %d · DfE %d · Vel %d",
-			stats.hp, stats.atk, stats.def, stats.spatk, stats.spdef, stats.speed)
-		-- listas longas vão nas notas (quebram linha); nas linhas "rótulo: valor" passariam da caixa
-		notes[#notes + 1] = "Habilidades: " .. Tamer.abilityNames(data)
-		local species = Tamer.getSpecies(data.species)
-		local passives = {}
-		for _, passive in ipairs(species and species.passives or {}) do
-			local move = TAMER_MOVES[passive.move]
-			if move then
-				passives[#passives + 1] = move.name
-			end
+		row("Sexo", TAMER_GENDER_NAMES[data.gender] or "Sem sexo")
+		row("Habilidade", Tamer.abilityNames(data))
+		local ivTotal = 0
+		for _, stat in ipairs(TAMER_STATS) do
+			ivTotal = ivTotal + data.iv[stat]
+			row(TAMER_STAT_NAMES[stat], string.format("%d (+%d)", data.iv[stat], data.ev[stat]))
 		end
-		if #passives > 0 then
-			notes[#notes + 1] = "Passivas: " .. table.concat(passives, ", ")
-		end
+		row("Perfeição", string.format("%d%%", math.floor(ivTotal * 100 / (#TAMER_STATS * TAMER.maxIv) + 0.5)))
+		return rows, notes
 	elseif TAMER and TAMER.balls[item:getId()] then
 		local ball = TAMER.balls[item:getId()]
 		row("Captura", ball.guaranteed and "Garantida" or string.format("Bônus x%.1f", ball.bonus):gsub("%.", ","))
@@ -206,8 +199,12 @@ local function details(item, itemType)
 		local species = Tamer.corpseSpecies(item)
 		local best = Tamer.bestChance(0, Tamer.getSpecies(species))
 		row("Espécie", Tamer.speciesName(species))
-		notes[#notes + 1] = string.format("Use uma esfera para capturar (%.1f%% com %s).", best and best.chance or 0,
-			best and best.name or "-"):gsub("(%d)%.(%d)", "%1,%2")
+		if Tamer.getSpecies(species).boss then
+			notes[#notes + 1] = "Boss: não pode ser capturado."
+		else
+			notes[#notes + 1] = string.format("Use uma esfera para capturar (%.1f%% com %s).", best and best.chance or 0,
+				best and best.name or "-"):gsub("(%d)%.(%d)", "%1,%2")
+		end
 	end
 
 	local attack, defense, extra, armor = itemType:getAttack(), itemType:getDefense(), itemType:getExtraDefense(), itemType:getArmor()

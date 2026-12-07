@@ -19,10 +19,8 @@ function init()
 
   -- auras das formas (modules/game_creatureforms): chama em volta da criatura, desenhada na margem que o client deixa
   -- em volta da sprite; funcionam junto com a escala da criatura (baby). Todas usam o mesmo vertex
-  g_shaders.createOutfitShader("outfit_ultra", "/shaders/outfit_outline_ultra", "/shaders/outfit_ultra")
-  g_shaders.createOutfitShader("outfit_ssj", "/shaders/outfit_outline_ultra", "/shaders/outfit_ssj")
-  g_shaders.createOutfitShader("outfit_kaioken", "/shaders/outfit_outline_ultra", "/shaders/outfit_kaioken")
-  g_shaders.createOutfitShader("outfit_black", "/shaders/outfit_outline_ultra", "/shaders/outfit_black")
+  -- aura com a cor por parametro: o outfit usa "outfit_aura#rrggbb..." (ver game_creatureforms)
+  g_shaders.createOutfitShader("outfit_aura", "/shaders/outfit_outline_ultra", "/shaders/outfit_aura")
 
   -- you can use creature:setOutfitShader("outfit_rainbow") to set shader
 

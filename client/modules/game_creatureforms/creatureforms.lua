@@ -1,6 +1,6 @@
 -- Formas das criaturas, ligadas pelo servidor (server/data/scripts/creaturescripts/creatureforms.lua):
 --   baby = criatura menor (Creature:setScale, BABY_SCALE)
---   aura = chama em volta da criatura, um dos shaders de AURA_SHADERS (modules/game_shaders)
+--   aura = chama em volta da criatura: um nome de AURA_PRESETS ou uma cor ("#rrggbb", ver auraShaderName)
 -- As duas funcionam juntas: com a criatura menor o shader desenha num framebuffer com margem para a aura caber
 -- (DrawQueueItemOutfitWithShader no C++).
 -- Protocolo: opcode estendido OPCODE com JSON.
@@ -10,12 +10,29 @@
 
 local OPCODE = 218
 local BABY_SCALE = 0.8
-local AURA_SHADERS = {
-  ultra = 'outfit_ultra',     -- Instinto Superior (prata e azul)
-  ssj = 'outfit_ssj',         -- Super Saiyajin (dourada)
-  kaioken = 'outfit_kaioken', -- Kaio-ken (vermelha)
-  black = 'outfit_black',     -- Goku Black (rosa)
+local GHOST_OPACITY = 0.55 -- Pokémon do tipo fantasma (ghost do servidor): translúcido
+-- todas as auras são o mesmo shader (outfit_aura) com parâmetros no nome:
+--   #MEIO#PONTAS/pulsação,intensidade da pulsação,finura das línguas,velocidade da chama,tom do personagem
+-- a aura também pode chegar do servidor como esse texto direto ("#33ccff", "#ff00ff#550055/12,0.2"): só MEIO é
+-- obrigatório, o resto tem padrão no C++ (DrawQueueItemOutfitWithShader)
+local AURA_SHADER = 'outfit_aura'
+local AURA_PRESETS = {
+  ultra = '#8cc7ff#6b61ff/9,0.12,1.0,1.0,0.5',     -- Instinto Superior (prata e azul)
+  ssj = '#ffd12e#ff850d/11,0.14,1.5,1.35,0.45',    -- Super Saiyajin (dourada, chama espetada)
+  kaioken = '#ff2414#9e000a/14,0.25,1.2,1.5,0.6',  -- Kaio-ken (vermelha, pulsa forte)
+  black = '#f247b8#6b0a6b/8,0.12,1.1,1.1,0.45',    -- Goku Black (rosa)
 }
+
+local function isCustomAura(aura)
+  return aura:match('^#%x%x%x%x%x%x') ~= nil and aura:match('^#%x%x%x%x%x%x[#%x/%d%.,]*$') ~= nil
+end
+
+local function auraShaderName(aura)
+  if type(aura) ~= 'string' or aura == '' then return nil end
+  if AURA_PRESETS[aura] then return AURA_SHADER .. AURA_PRESETS[aura] end
+  if isCustomAura(aura) then return AURA_SHADER .. aura end
+  return nil
+end
 local REQUEST_INTERVAL = 150 -- ms juntando criaturas novas antes de perguntar
 local MAX_CIDS = 50
 
@@ -47,12 +64,19 @@ local function applyShader(creature, shader, force)
 end
 
 local function auraShader(form)
-  return form and form.aura and AURA_SHADERS[form.aura] or nil
+  return form and auraShaderName(form.aura) or nil
+end
+
+-- a criatura é um boss (o servidor marca; usado pela barra de boss, modules/game_bossbar)
+function isBoss(cid)
+  local form = forms[cid]
+  return form ~= nil and form.boss == true
 end
 
 local function apply(creature)
   local form = forms[creature:getId()]
   creature:setScale(form and form.baby and BABY_SCALE or 1)
+  creature:setOpacity(form and form.ghost and GHOST_OPACITY or 1)
   applyShader(creature, auraShader(form))
 end
 
@@ -98,10 +122,10 @@ local function onExtendedJSONOpcode(protocol, opcode, data)
   for _, entry in ipairs(data.list) do
     local cid = tonumber(entry.cid)
     if cid then
-      local aura = type(entry.aura) == 'string' and AURA_SHADERS[entry.aura] and entry.aura or nil
+      local aura = auraShaderName(entry.aura) and entry.aura or nil
       if not aura and entry.ultra == true then aura = 'ultra' end
-      if entry.baby or aura then
-        forms[cid] = {baby = entry.baby == true, aura = aura}
+      if entry.baby or aura or entry.ghost or entry.boss then
+        forms[cid] = {baby = entry.baby == true, aura = aura, ghost = entry.ghost == true, boss = entry.boss == true}
       else
         forms[cid] = nil
       end

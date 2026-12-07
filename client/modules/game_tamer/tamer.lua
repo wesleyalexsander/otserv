@@ -7,7 +7,8 @@
 --                       {"action":"cooldown","slot":n,"move":id,"ms":n}
 --   (cada criatura do party traz moves, até 13, e passives: golpes que disparam sozinhos, com trigger e chance)
 --   client -> servidor: {"action":"open"} | {"action":"move","data":{"slot":n}} | {"action":"recall"}
---                       {"action":"stop"} | {"action":"auto","data":{"on":bool}}
+--                       {"action":"stop"} | {"action":"auto","data":{"on":bool}} | {"action":"automega","data":{"on":bool}}
+--                       {"action":"autotarget","data":{"on":bool}}
 --                       {"action":"addon","data":{"index":n}} (enviado pelo game_pokeaddon)
 --                       {"action":"balllooks","data":{"items":[{cid,slot,id},...]}} -> {"action":"balllooks","list":[...]}
 --   Nas mochilas abertas, a esfera cheia (ids em filledIds, que vêm no party) aparece como o Pokémon parado: o item
@@ -42,6 +43,8 @@ local order = {}
 local ORDER_NODE = 'game_tamer_order'
 local activeCid = 0 -- id dela no mapa (para o menu do clique direito, ver game_pokeaddon)
 local autoOn = false
+local autoMegaOn = false
+local autoTargetOn = false
 
 function send(action, data)
   local protocolGame = g_game.getProtocolGame()
@@ -187,19 +190,29 @@ end
 
 -- ---------------------------------------------------------------- posição (arrastar)
 
+-- topo útil do mapa: a barra do topo do client (FPS, ping, ícones) fica por cima do mapa e cobre o começo dele
+local function mapTop()
+  local top = bar:getParent():getY()
+  local topMenu = modules.client_topmenu and modules.client_topmenu.getTopMenu and modules.client_topmenu.getTopMenu()
+  if topMenu and topMenu:isVisible() then
+    top = math.max(top, topMenu:getY() + topMenu:getHeight())
+  end
+  return top
+end
+
 local function clampToMap(x, y)
   local area = bar:getParent():getRect()
   x = math.max(area.x, math.min(x, area.x + area.width - bar:getWidth()))
-  y = math.max(area.y, math.min(y, area.y + area.height - bar:getHeight()))
+  y = math.max(mapTop(), math.min(y, area.y + area.height - bar:getHeight()))
   return x, y
 end
 
--- lugar padrão: no topo do mapa, centralizada
+-- lugar padrão: no topo do mapa (abaixo da barra do topo do client), centralizada
 local function defaultPlace()
   bar:breakAnchors()
   bar:addAnchor(AnchorTop, 'parent', AnchorTop)
   bar:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
-  bar:setMarginTop(8)
+  bar:setMarginTop(mapTop() - bar:getParent():getY() + 8)
 end
 
 local function restorePlace()
@@ -276,7 +289,7 @@ end
 local SLOT, SPACING = 28, 4 -- golpes e passivas
 local PAD = 8 -- borda da barra
 local GAP = 10 -- espaço até o divisor
-local TOOL, TOOL_COUNT = 22, 5 -- botões numa fila (lado a lado deitada, um embaixo do outro em pé)
+local TOOL, TOOL_COUNT = 22, 7 -- botões numa fila (lado a lado deitada, um embaixo do outro em pé)
 local TOOLS_LONG, TOOLS_SHORT = TOOL_COUNT * TOOL + (TOOL_COUNT - 1) * SPACING, TOOL
 
 local function lineLength(count)
@@ -439,10 +452,19 @@ end
 local function onParty(data)
   autoOn = data.auto == true
   bar.tools.autoButton:setOn(autoOn)
+  autoMegaOn = data.autoMega == true
+  bar.tools.megaButton:setOn(autoMegaOn)
+  autoTargetOn = data.autoTarget == true
+  bar.tools.targetButton:setOn(autoTargetOn)
   bar.tools.holdButton:setOn(data.hold == true)
   local activeUid = tostring(data.active or '')
+  local oldCid = activeCid
+  activeCid = activeUid ~= '' and (tonumber(data.activeCid) or 0) or 0
+  -- a Battle esconde a criatura que está fora (game_battle): atualiza quando ela muda
+  if activeCid ~= oldCid and modules.game_battle and modules.game_battle.checkCreatures then
+    modules.game_battle.checkCreatures()
+  end
   if activeUid == '' then return hide() end
-  activeCid = tonumber(data.activeCid) or 0
   for _, creature in ipairs(data.creatures or {}) do
     if tostring(creature.uid) == activeUid then
       return show(creature)
@@ -566,6 +588,14 @@ end
 
 function toggleAuto()
   send('auto', {on = not autoOn})
+end
+
+function toggleAutoMega()
+  send('automega', {on = not autoMegaOn})
+end
+
+function toggleAutoTarget()
+  send('autotarget', {on = not autoTargetOn})
 end
 
 local function onGameStart()

@@ -1,0 +1,62 @@
+UIWidget
+  id: bossBar
+  size: 440 58
+  anchors.top: parent.top
+  anchors.horizontalCenter: parent.horizontalCenter
+  margin-top: 8
+  image-source: /images/game/tamer/bar
+  image-border: 12
+  phantom: true
+  focusable: false
+  visible: false
+
+  UICreature
+    id: portrait
+    size: 44 44
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    creature-fit: true
+    phantom: true
+
+  Label
+    id: name
+    anchors.left: portrait.right
+    anchors.top: parent.top
+    margin-left: 10
+    margin-top: 9
+    font: gacha-bold
+    color: #f1f3f8
+    text-auto-resize: true
+    phantom: true
+
+  Label
+    id: tag
+    anchors.left: name.right
+    anchors.verticalCenter: name.verticalCenter
+    margin-left: 8
+    font: gacha-small
+    color: #ff5a5a
+    text: BOSS
+    text-auto-resize: true
+    phantom: true
+
+  Label
+    id: percent
+    anchors.right: parent.right
+    anchors.verticalCenter: name.verticalCenter
+    margin-right: 14
+    font: gacha-small
+    color: #d6dbe6
+    text-auto-resize: true
+    phantom: true
+
+  ModernBar10
+    id: health
+    anchors.left: portrait.right
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-left: 10
+    margin-right: 14
+    margin-bottom: 11
+    phantom: true

@@ -12,7 +12,9 @@ Tamer.capturing = Tamer.capturing or {} -- [monsterId] = true enquanto a esfera 
 local PREFIX = "t_"
 -- form: forma da criatura fora da esfera (baby e aura, creaturescripts/creatureforms.lua; 0 = normal)
 -- addon: aparência escolhida no Set Addon (posição em TAMER_LOOKS[espécie]; 0 = forma normal)
-local FIELDS_NUMBER = { "level", "exp", "hp", "nature", "abilitySlot", "recall", "form", "addon" }
+-- gender: TAMER_GENDER (1 macho, 2 fêmea, 3 sem sexo; 0 = esfera antiga, sorteado na primeira leitura)
+-- tier: posição em TAMER_TIERS (0 = esfera antiga, vale como o primeiro)
+local FIELDS_NUMBER = { "level", "exp", "hp", "nature", "abilitySlot", "recall", "form", "addon", "gender", "tier" }
 local FIELDS_STRING = { "uid", "species", "nick", "ball", "ot" }
 
 -- ---------------------------------------------------------------- utilidades
@@ -27,8 +29,16 @@ function Tamer.ascii(text)
 	return (text:gsub("[\195][\128-\191]", function(c) return ASCII[c] or "" end))
 end
 
+-- texto UTF-8 (os scripts) -> Latin-1, que o console e as mensagens do client desenham certo ("é" em vez de "Ã©")
+function Tamer.latin1(text)
+	-- só as letras de U+0080 a U+00FF (bytes C2/C3 + continuação), que são as do português
+	return (text:gsub("([\194\195])([\128-\191])", function(lead, cont)
+		return string.char(cont:byte() + (lead == "\195" and 64 or 0))
+	end))
+end
+
 function Tamer.message(player, text, kind)
-	player:sendTextMessage(kind or MESSAGE_INFO_DESCR, text)
+	player:sendTextMessage(kind or MESSAGE_INFO_DESCR, Tamer.latin1(text))
 end
 
 -- JSON minimo para o client (o TFS 1.4.2 nao traz biblioteca de JSON)
@@ -106,14 +116,44 @@ function Tamer.expForLevel(level)
 end
 
 function Tamer.getNature(data)
+	if not TAMER.useNatures then
+		return TAMER_NATURES[1]
+	end
 	return TAMER_NATURES[data.nature] or TAMER_NATURES[1]
 end
 
--- passivas: todas as habilidades da espécie valem ao mesmo tempo (2 nos Pokémon, até 4 nos customizados) e não
--- ocupam os slots de golpe. abilitySlot ficou só por compatibilidade com as esferas antigas.
+-- habilidade: o Pokémon tem UMA das habilidades reais da espécie (tamer_pokemon_abilities.lua), a de abilitySlot
+-- (1..#abilities = normais, #abilities + 1 = a oculta, hiddenAbility). Os monstros do Tibia continuam com todas as
+-- da espécie valendo juntas. Não ocupam os slots de golpe.
 function Tamer.getAbilities(data)
 	local species = Tamer.getSpecies(data.species)
-	return species and species.abilities or {}
+	if not species then
+		return {}
+	end
+	local list = species.abilities or {}
+	if not species.pokemon or #list == 0 then
+		return list
+	end
+	local slot = data.abilitySlot or 1
+	if slot == #list + 1 and species.hiddenAbility then
+		return { species.hiddenAbility }
+	end
+	return { list[(math.max(1, slot) - 1) % #list + 1] }
+end
+
+-- efeito no combate de uma habilidade (a real aponta para um dos efeitos de TAMER_ABILITIES)
+function Tamer.abilityEffect(id)
+	local info = TAMER_ABILITIES[id]
+	return info and info.effect or id
+end
+
+-- slot sorteado ao nascer: uma das normais; 5% de chance da oculta
+function Tamer.rollAbilitySlot(species)
+	local count = math.max(1, #(species.abilities or {}))
+	if species.hiddenAbility and math.random(100) <= 5 then
+		return count + 1
+	end
+	return math.random(count)
 end
 
 -- primeira passiva (para quem só mostra uma)
@@ -123,7 +163,7 @@ end
 
 function Tamer.hasAbility(data, id)
 	for _, ability in ipairs(Tamer.getAbilities(data)) do
-		if ability == id then
+		if ability == id or Tamer.abilityEffect(ability) == id then
 			return true
 		end
 	end
@@ -190,7 +230,33 @@ function Tamer.getMoves(data)
 	for i = math.max(1, #learned - TAMER.maxMoves + 1), #learned do
 		moves[#moves + 1] = learned[i]
 	end
+	-- Mega Evolução: um golpe para cada Mega da espécie (Charizard tem X e Y); some enquanto está em forma Mega
+	if species.megas and not data.megaBase then
+		for _, megaKey in ipairs(species.megas) do
+			local id = Tamer.megaMoveId(megaKey, #species.megas > 1)
+			if id then
+				moves[#moves + 1] = id
+			end
+		end
+	end
 	return moves
+end
+
+-- golpe "Mega Evolução" de uma Mega (criado na primeira vez que é pedido)
+function Tamer.megaMoveId(megaKey, withSuffix)
+	local mega = Tamer.getSpecies(megaKey)
+	if not mega then
+		return nil
+	end
+	local id = "mega:" .. megaKey
+	if not TAMER_MOVES[id] then
+		local suffix = withSuffix and megaKey:match(" ([xyz])$")
+		TAMER_MOVES[id] = {
+			name = "Mega Evolução" .. (suffix and (" " .. suffix:upper()) or ""),
+			icon = "Divine Caldera", type = mega.types[1], cooldown = TAMER.megaCooldown, mega = megaKey,
+		}
+	end
+	return id
 end
 
 -- tipos de uma criatura para a efetividade: a criatura domada pela espécie dela; o monstro selvagem pela espécie de
@@ -202,6 +268,26 @@ function Tamer.creatureTypes(creature)
 		species = TAMER_SPECIES[creature:getName():lower()]
 	end
 	return species and species.types or nil
+end
+
+-- Pokémon selvagem: monstro sem dono cuja espécie é um Pokémon (TAMER_SPECIES com pokemon = true)
+function Tamer.isWildPokemon(creature)
+	if not creature or not creature:isMonster() or creature:getMaster() then
+		return false
+	end
+	local species = TAMER_SPECIES[creature:getName():lower()]
+	return species ~= nil and species.pokemon == true
+end
+
+-- modo paz (/paz, conta GM/admin): Pokémon selvagem não ataca o jogador
+function Tamer.isPeaceful(player)
+	return player:getStorageValue(TAMER.peaceStorage) == 1
+end
+
+-- criatura do Domador que o jogador tem fora (nil se nenhuma)
+function Tamer.activeSummon(player)
+	local entry = Tamer.active[player:getId()]
+	return entry and Creature(entry.cid) or nil
 end
 
 function Tamer.effectiveness(moveType, types)
@@ -233,10 +319,167 @@ function Tamer.isStab(speciesName, moveType)
 	return false
 end
 
+-- ---------------------------------------------------------------- habilidades (efeitos)
+-- Cada habilidade tem uma ficha (spec) com o que ela faz no combate: as reais vêm de tamer_pokemon_abilities.lua
+-- (gerada a partir de tools/pokeapi/ability_specs.py, onde estão as chaves e o que cada uma faz); as antigas dos
+-- monstros do Tibia (TAMER_ABILITIES de tamer_data.lua) usam LEGACY_SPECS. Os efeitos de várias habilidades somam.
+
+local LEGACY_SPECS = {
+	couro_grosso = { physicalResist = 0.75 },
+	carapaca = { taken = 0.85 },
+	corpo_igneo = { absorb = { types = { "fire" }, halfDamage = true } },
+	corpo_gelido = { absorb = { types = { "ice" }, halfDamage = true } },
+	condutor = { absorb = { types = { "electric", "dragon" }, halfDamage = true } },
+	raizes = { absorb = { types = { "grass", "ground", "poison", "bug" }, halfDamage = true } },
+	aura_sagrada = { resist = { types = { "ghost", "dark" }, mult = 0.6 } },
+	regeneracao = { regen = -1 }, -- -1: TAMER.regenAbilityPercent (o TAMER carrega depois deste arquivo)
+	sanguessuga = { leech = 15 },
+	furia = { typeBoost = { mult = 1.3, lowHp = 0.35 } },
+	ferocidade = { dmg = 1.1 },
+	pes_ligeiros = { speed = 1.2 },
+	olho_critico = { critChance = 12 },
+	esquiva = { evasion = 10 },
+	espinhos = { contactDamage = 20 },
+	toxina = { inflict = { { type = "poison", chance = 20 } } },
+}
+
+local NO_SPECS = {}
+local STATUS_CONDITIONS = { poison = CONDITION_POISON, burn = CONDITION_FIRE, slow = CONDITION_PARALYZE }
+local ALL_STATUS = { "poison", "burn", "slow" }
+-- tipo Pokémon de um dano que não veio de golpe de criatura domada (monstro selvagem sem espécie, condição)
+local COMBAT_DEFAULT_TYPE = {
+	[COMBAT_PHYSICALDAMAGE] = "normal", [COMBAT_FIREDAMAGE] = "fire", [COMBAT_DROWNDAMAGE] = "water",
+	[COMBAT_ENERGYDAMAGE] = "electric", [COMBAT_EARTHDAMAGE] = "grass", [COMBAT_ICEDAMAGE] = "ice",
+	[COMBAT_HOLYDAMAGE] = "psychic", [COMBAT_DEATHDAMAGE] = "ghost",
+}
+local BASE_CRIT_CHANCE = 5
+local BASE_CRIT_MULT = 1.5
+local TIMED_BUFF = 10000 -- ms dos reforços que as habilidades dão (killBuff, hitTypeBuff...)
+
+function Tamer.abilitySpec(id)
+	local info = TAMER_ABILITIES[id]
+	if info and info.spec then
+		return info.spec
+	end
+	return LEGACY_SPECS[info and info.effect or id] or NO_SPECS
+end
+
+function Tamer.abilitySpecs(data)
+	local list = {}
+	for _, id in ipairs(Tamer.getAbilities(data)) do
+		list[#list + 1] = Tamer.abilitySpec(id)
+	end
+	return list
+end
+
+local function specProduct(specs, key)
+	local value = 1
+	for _, spec in ipairs(specs) do
+		if type(spec[key]) == "number" then
+			value = value * spec[key]
+		end
+	end
+	return value
+end
+
+local function specSum(specs, key)
+	local value = 0
+	for _, spec in ipairs(specs) do
+		if type(spec[key]) == "number" then
+			value = value + spec[key]
+		end
+	end
+	return value
+end
+
+local function specAny(specs, key)
+	for _, spec in ipairs(specs) do
+		if spec[key] ~= nil then
+			return spec[key]
+		end
+	end
+	return nil
+end
+
+local function inList(list, value)
+	if not list then
+		return true
+	end
+	for _, item in ipairs(list) do
+		if item == value then
+			return true
+		end
+	end
+	return false
+end
+
+local function nameMatches(moveId, words)
+	if not moveId then
+		return false
+	end
+	for _, word in ipairs(words) do
+		if moveId:find(word, 1, true) then
+			return true
+		end
+	end
+	return false
+end
+
+local function hasStatus(creature, conditions)
+	for _, name in ipairs(conditions or ALL_STATUS) do
+		if creature:getCondition(STATUS_CONDITIONS[name]) then
+			return true
+		end
+	end
+	return false
+end
+
+-- reforço com tempo dado por habilidade (entry.abilityBuffs[nome] = {mult, untilTime})
+local function abilityBuff(entry, name)
+	local buff = entry.abilityBuffs and entry.abilityBuffs[name]
+	if buff and buff.untilTime > os.mtime() then
+		return buff.mult
+	end
+	return 1
+end
+
+local function setAbilityBuff(entry, name, mult, duration)
+	entry.abilityBuffs = entry.abilityBuffs or {}
+	entry.abilityBuffs[name] = { mult = mult, untilTime = os.mtime() + (duration or TIMED_BUFF) }
+end
+
 -- ---------------------------------------------------------------- esfera (item)
 
 function Tamer.isFilledBall(item)
 	return item and item:isItem() and item:getCustomAttribute(PREFIX .. "species") ~= nil
+end
+
+function Tamer.getTier(data)
+	return TAMER_TIERS[data.tier] or TAMER_TIERS[1]
+end
+
+-- índice do tier pelo nome, sem diferenciar maiúsculas nem acentos ("mitico", "Épico"); nil se não existir
+function Tamer.tierIndex(name)
+	local wanted = Tamer.ascii(tostring(name)):lower()
+	for index, tier in ipairs(TAMER_TIERS) do
+		if Tamer.ascii(tier.name):lower() == wanted then
+			return index
+		end
+	end
+	return nil
+end
+
+TAMER_GENDER = { male = 1, female = 2, none = 3 }
+TAMER_GENDER_NAMES = { [1] = "Macho", [2] = "Fêmea", [3] = "Sem sexo" }
+
+-- sexo pela proporção da espécie (genderRate da PokeAPI: -1 sem sexo, 0 a 8 = oitavos de chance de ser fêmea)
+function Tamer.rollGender(speciesName)
+	local species = Tamer.getSpecies(speciesName)
+	local rate = species and species.genderRate or 4
+	if rate < 0 then
+		return TAMER_GENDER.none
+	end
+	return math.random(8) <= rate and TAMER_GENDER.female or TAMER_GENDER.male
 end
 
 function Tamer.read(item)
@@ -260,10 +503,19 @@ function Tamer.read(item)
 		return nil
 	end
 	data.level = clamp(data.level, 1, TAMER.maxLevel)
+	if not TAMER_GENDER_NAMES[data.gender] then
+		data.gender = Tamer.rollGender(data.species)
+		item:setCustomAttribute(PREFIX .. "gender", data.gender)
+	end
 	return data
 end
 
 function Tamer.write(item, data)
+	-- em forma Mega a esfera guarda o Pokémon normal (a Mega só existe enquanto ele está fora)
+	local megaSpecies = data.megaBase and data.species
+	if megaSpecies then
+		data.species = data.megaBase
+	end
 	for _, k in ipairs(FIELDS_NUMBER) do
 		item:setCustomAttribute(PREFIX .. k, data[k] or 0)
 	end
@@ -278,6 +530,9 @@ function Tamer.write(item, data)
 	item:setAttribute(ITEM_ATTRIBUTE_ARTICLE, "a")
 	item:setAttribute(ITEM_ATTRIBUTE_NAME, string.format("%s%s (Nv. %d)", data.shiny and "* " or "",
 		Tamer.ascii(Tamer.displayName(data)), data.level))
+	if megaSpecies then
+		data.species = megaSpecies
+	end
 end
 
 function Tamer.newCreature(speciesName, level, ballKey, otName)
@@ -289,11 +544,12 @@ function Tamer.newCreature(speciesName, level, ballKey, otName)
 		level = clamp(level, 1, TAMER.maxLevel),
 		hp = 1,
 		nature = math.random(#TAMER_NATURES),
-		abilitySlot = math.random(math.max(1, #species.abilities)),
+		abilitySlot = Tamer.rollAbilitySlot(species),
 		recall = os.time(),
 		ball = ballKey,
 		ot = otName or "",
 		shiny = math.random() < TAMER.shinyChance,
+		gender = Tamer.rollGender(speciesName),
 		iv = {}, ev = {},
 	}
 	data.exp = Tamer.expForLevel(data.level)
@@ -380,10 +636,7 @@ local function applyStats(summon, entry, ratio)
 	local wanted = clamp(math.floor(maxHealth * ratio + 0.5), 1, maxHealth)
 	summon:addHealth(wanted - summon:getHealth())
 
-	local speedMult = clamp(entry.mult.speed, 0.7, 1.5)
-	if Tamer.hasAbility(entry.data, "pes_ligeiros") then
-		speedMult = speedMult * 1.2
-	end
+	local speedMult = clamp(entry.mult.speed, 0.7, 1.5) * specProduct(Tamer.abilitySpecs(entry.data), "speed")
 	-- velocidade de combate; seguindo o jogador ela pode correr mais (Tamer.combatThink)
 	entry.speed = math.floor(mtype:baseSpeed() * speedMult)
 	summon:changeSpeed(entry.speed - summon:getSpeed())
@@ -414,9 +667,15 @@ local function followMaster(player, summon, entry, fighting)
 		summon:changeSpeed(wanted - summon:getSpeed())
 	end
 	local playerPos, summonPos = player:getPosition(), summon:getPosition()
-	local limit = holding and TAMER.holdMaxDistance or TAMER.followTeleportDistance
-	if playerPos.z ~= summonPos.z or playerPos:getDistance(summonPos) > limit then
-		-- longe demais (ou outro andar): volta para o lado do jogador e deixa de ficar parada
+	local far
+	if holding then
+		far = playerPos:getDistance(summonPos) > TAMER.holdMaxDistance
+	else
+		-- seguindo: só volta se sair da tela do jogador (enquanto aparece na tela, vai andando até ele)
+		far = math.abs(playerPos.x - summonPos.x) > TAMER.viewRange.x or math.abs(playerPos.y - summonPos.y) > TAMER.viewRange.y
+	end
+	if playerPos.z ~= summonPos.z or far then
+		-- fora da tela (ou outro andar): volta para o lado do jogador e deixa de ficar parada
 		if holding then
 			summon:setHoldPosition(false)
 			Tamer.sendParty(player)
@@ -525,6 +784,11 @@ local function spawnSummon(player, data, position, ratio)
 	local entry = Tamer.active[player:getId()] or { cooldowns = {}, buffs = {}, lastMove = 0 }
 	entry.cid = summon:getId()
 	entry.data = data
+	-- estado das habilidades: Intimidate/Download contam a partir daqui; Disguise e Flash Fire recomeçam
+	entry.releasedAt = os.mtime()
+	entry.firstHitUsed = false
+	entry.flashFire = false
+	entry.abilityBuffs = {}
 	Tamer.active[player:getId()] = entry
 	Tamer.bySummon[summon:getId()] = player:getId()
 	applyStats(summon, entry, ratio)
@@ -626,6 +890,11 @@ function Tamer.release(player, ball)
 	player:say(string.format("Vai, %s!", Tamer.ascii(Tamer.displayName(data))), TALKTYPE_MONSTER_SAY)
 	Tamer.write(ball, data)
 	Tamer.sendParty(player)
+	-- Mega Evolução automática ligada: mega evolui assim que sai da esfera
+	entry = Tamer.getEntry(player)
+	if entry and Tamer.isAutoMega(player) then
+		Tamer.autoMega(player, entry)
+	end
 	return true
 end
 
@@ -636,6 +905,10 @@ function Tamer.recall(player, silent)
 	end
 	local summon = Creature(entry.cid)
 	entry.data.recall = os.time()
+	local recallHeal = specSum(Tamer.abilitySpecs(entry.data), "recallHeal")
+	if summon and recallHeal > 0 and summon:getHealth() > 0 then
+		summon:addHealth(math.floor(summon:getMaxHealth() * recallHeal / 100))
+	end
 	Tamer.save(player, entry)
 	clearEntry(player:getId())
 	if summon then
@@ -695,6 +968,68 @@ function Tamer.evolve(player, data, entry, toSpecies)
 	end
 	Tamer.message(player, string.format("%s evoluiu para %s!", wasDefaultName and fromName or data.nick,
 		Tamer.speciesName(toSpecies)), MESSAGE_EVENT_ADVANCE)
+end
+
+-- Mega Evolução: a criatura que está fora vira a Mega (mesma vida proporcional, nível, IV/EV e habilidade pelo
+-- mesmo slot). A esfera continua com o Pokémon normal (Tamer.write); ele volta ao normal ao ser recolhido, ao desmaiar
+-- ou, com TAMER.megaDuration, quando o tempo acaba.
+function Tamer.megaEvolve(player, entry, megaKey)
+	local data = entry.data
+	if data.megaBase then
+		return false, string.format("%s já está em forma Mega.", Tamer.displayName(data))
+	end
+	local species = Tamer.getSpecies(data.species)
+	local allowed = false
+	for _, key in ipairs(species and species.megas or {}) do
+		if key == megaKey then
+			allowed = true
+		end
+	end
+	if not allowed or not Tamer.getSpecies(megaKey) then
+		return false, string.format("%s não tem essa Mega Evolução.", Tamer.displayName(data))
+	end
+	local fromName = Tamer.displayName(data)
+	data.megaBase = data.species
+	data.species = megaKey
+	respawn(player, entry)
+	local summon = Creature(entry.cid)
+	if not summon then
+		data.species = data.megaBase
+		data.megaBase = nil
+		return false, "Não foi possível mega evoluir aqui."
+	end
+	summon:getPosition():sendMagicEffect(CONST_ME_HOLYAREA)
+	player:say(string.format("%s, Mega Evolua!", Tamer.ascii(fromName)), TALKTYPE_MONSTER_SAY)
+	Tamer.sendParty(player)
+	if (TAMER.megaDuration or 0) > 0 then
+		local uid, playerId = data.uid, player:getId()
+		addEvent(function()
+			local owner = Player(playerId)
+			local current = owner and Tamer.getEntry(owner)
+			if current and current.data.uid == uid and current.data.megaBase then
+				Tamer.megaRevert(owner, current)
+			end
+		end, TAMER.megaDuration)
+	end
+	return true
+end
+
+-- volta da forma Mega para o Pokémon normal, com a criatura fora
+function Tamer.megaRevert(player, entry)
+	local data = entry.data
+	if not data.megaBase then
+		return false
+	end
+	data.species = data.megaBase
+	data.megaBase = nil
+	respawn(player, entry)
+	local summon = Creature(entry.cid)
+	if summon then
+		summon:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
+	end
+	Tamer.message(player, string.format("%s voltou à forma normal.", Tamer.displayName(data)))
+	Tamer.sendParty(player)
+	return true
 end
 
 local function levelEvolution(data)
@@ -795,6 +1130,9 @@ function Tamer.rollCapture(hpRatio, species, ball)
 end
 
 function Tamer.captureChance(hpRatio, species, ball)
+	if species and species.boss then
+		return 0
+	end
 	local a = catchValue(hpRatio, species, ball)
 	if ball.guaranteed or a >= 255 then
 		return 100
@@ -928,6 +1266,11 @@ function Tamer.throwBall(player, item, target)
 		hpRatio = target:getHealth() / math.max(1, target:getMaxHealth())
 	end
 	local species = Tamer.getSpecies(speciesName)
+	-- boss (os lendários e míticos, boss = true na espécie): não pode ser capturado; a esfera não é gasta
+	if species and species.boss then
+		Tamer.message(player, string.format("%s é um boss e não pode ser capturado.", Tamer.speciesName(speciesName)))
+		return false
+	end
 	local from, to = player:getPosition(), target:getPosition()
 	if from.z ~= to.z or from:getDistance(to) > TAMER.captureRange or not from:isSightClear(to) then
 		Tamer.message(player, "A criatura está longe demais.")
@@ -1005,6 +1348,15 @@ end
 local function applyCondition(attacker, target, info, damageBase)
 	if not target or not info or math.random(100) > (info.chance or 100) then
 		return
+	end
+	-- habilidade que impede o status (Immunity, Limber, Water Veil...)
+	local targetEntry = Tamer.entryBySummon(target:getId())
+	if targetEntry then
+		for _, spec in ipairs(Tamer.abilitySpecs(targetEntry.data)) do
+			if spec.statusImmune and inList(spec.statusImmune, info.type) then
+				return
+			end
+		end
 	end
 	local condition
 	if info.type == "slow" then
@@ -1162,7 +1514,9 @@ local function executeMove(summon, player, entry, move, target, maxDamage, minDa
 				end
 			end
 		end
-		if auto and #victims == 0 then
+		-- no automático, golpe que mira um alvo (explosão/chuva) sem ninguém na área não sai; os em volta ou à frente da
+		-- criatura (círculo, raio, onda) saem livremente, mesmo sem inimigo perto
+		if auto and #victims == 0 and (shape == "burst" or shape == "rain") then
 			return false
 		end
 		if shape == "burst" and move.shoot then
@@ -1179,11 +1533,28 @@ local function executeMove(summon, player, entry, move, target, maxDamage, minDa
 		end
 	end
 
+	local condition = move.condition
+	if condition then
+		local specs = Tamer.abilitySpecs(entry.data)
+		if specAny(specs, "sheerForce") then
+			condition = nil
+		else
+			local chanceMult = specProduct(specs, "conditionChance")
+			if chanceMult ~= 1 then
+				local copy = {}
+				for k, v in pairs(condition) do
+					copy[k] = v
+				end
+				copy.chance = math.min(100, (condition.chance or 100) * chanceMult)
+				condition = copy
+			end
+		end
+	end
 	entry.pendingDrain = move.drain
 	for _, creature in ipairs(victims) do
 		doTargetCombat(summon, creature, typeInfo.combat, -maxDamage, -minDamage,
 			shape == "single" and (move.effect or CONST_ME_NONE) or CONST_ME_NONE, ORIGIN_SPELL)
-		applyCondition(summon, creature, move.condition, damageBase)
+		applyCondition(summon, creature, condition, damageBase)
 	end
 	entry.pendingDrain = nil
 	return true
@@ -1220,6 +1591,19 @@ function Tamer.useMove(player, slot, auto)
 	if ready > now then
 		return fail(string.format("%s fica pronto em %d s.", move.name, math.ceil((ready - now) / 1000)), true)
 	end
+	if move.mega then
+		if auto then
+			return false
+		end
+		local ok, reason = Tamer.megaEvolve(player, entry, move.mega)
+		if not ok then
+			return fail(reason, true)
+		end
+		entry.lastMove = now
+		entry.cooldowns[moveId] = now + move.cooldown
+		Tamer.send(player, { action = "cooldown", slot = slot, move = moveId, ms = move.cooldown })
+		return true
+	end
 
 	local pos = summon:getPosition()
 	if not move.heal and not move.buff and Tile(pos):hasFlag(TILESTATE_PROTECTIONZONE) then
@@ -1237,14 +1621,17 @@ function Tamer.useMove(player, slot, auto)
 		pos:sendMagicEffect(move.effect or CONST_ME_MAGIC_GREEN)
 	elseif move.buff then
 		local active = entry.buffs[move.buff.stat]
-		if auto and (not target or (active and active.untilTime > now)) then
+		if auto and active and active.untilTime > now then
 			return false
 		end
-		entry.buffs[move.buff.stat] = { value = move.buff.value, untilTime = now + move.buff.duration }
+		local buffMult = specProduct(Tamer.abilitySpecs(data), "buffMult")
+		entry.buffs[move.buff.stat] = { value = 1 + (move.buff.value - 1) * buffMult, untilTime = now + move.buff.duration }
 		pos:sendMagicEffect(move.effect or CONST_ME_MAGIC_BLUE)
 	else
 		local stab = Tamer.isStab(data.species, move.type) and 1.5 or 1
 		entry.pendingMoveType = move.type
+		entry.pendingMove = move
+		entry.pendingMoveId = moveId
 		entry.effectivenessShown = false
 		local maxDamage = math.max(1, math.floor(damageBase * move.power / 100 * stab))
 		local minDamage = math.max(1, math.floor(maxDamage * 0.85))
@@ -1252,15 +1639,23 @@ function Tamer.useMove(player, slot, auto)
 		local ok, reason = executeMove(summon, player, entry, move, target, maxDamage, minDamage, damageBase, auto)
 		if not ok then
 			entry.pendingMoveType = nil
+			entry.pendingMove = nil
 			return fail(reason, true)
 		end
 	end
 
 	entry.pendingMoveType = nil
+	entry.pendingMove = nil
 	summon:say(Tamer.ascii(move.name):upper() .. "!", TALKTYPE_MONSTER_SAY)
 	entry.lastMove = now
-	entry.cooldowns[moveId] = now + move.cooldown
-	Tamer.send(player, { action = "cooldown", slot = slot, move = moveId, ms = move.cooldown })
+	local specs = Tamer.abilitySpecs(data)
+	local cooldown = move.cooldown * specProduct(specs, "cooldownMult")
+	if move.heal or move.buff then
+		cooldown = cooldown * specProduct(specs, "supportCooldown")
+	end
+	cooldown = math.floor(cooldown)
+	entry.cooldowns[moveId] = now + cooldown
+	Tamer.send(player, { action = "cooldown", slot = slot, move = moveId, ms = cooldown })
 	return true
 end
 
@@ -1294,14 +1689,18 @@ local function castPassive(summonId, otherId, moveId)
 
 	entry.inPassive = true
 	entry.pendingMoveType = move.type
+	entry.pendingMove = move
+	entry.pendingMoveId = moveId
 	entry.effectivenessShown = false
 	local ok = executeMove(summon, player, entry, move, other, maxDamage, minDamage, damageBase, true)
 	if not ok then
 		entry.pendingMoveType = nil
+		entry.pendingMove = nil
 		entry.inPassive = false
 		return
 	end
 	entry.pendingMoveType = nil
+	entry.pendingMove = nil
 	entry.inPassive = false
 	summon:say(Tamer.ascii(move.name):upper() .. "!", TALKTYPE_MONSTER_SAY)
 end
@@ -1337,13 +1736,85 @@ function Tamer.isAuto(player)
 	return player:getStorageValue(TAMER.autoStorage) == 1
 end
 
+function Tamer.setAutoTarget(player, enabled)
+	player:setStorageValue(TAMER.autoTargetStorage, enabled and 1 or 0)
+end
+
+function Tamer.isAutoTarget(player)
+	return player:getStorageValue(TAMER.autoTargetStorage) == 1
+end
+
+-- alvo automático: o selvagem mais perto da criatura (até TAMER.autoTargetRange, à vista, fora de zona de proteção);
+-- mantém o atual enquanto ele for válido
+local function autoTarget(summon)
+	local current = summon:getTarget()
+	if current and current:isMonster() and not current:getMaster() and canEngage(summon, current) then
+		return current
+	end
+	local pos = summon:getPosition()
+	local range = TAMER.autoTargetRange
+	local best, bestDistance
+	for _, creature in ipairs(Game.getSpectators(pos, false, false, range, range, range, range)) do
+		if creature:isMonster() and not creature:getMaster() and canEngage(summon, creature) then
+			local cpos = creature:getPosition()
+			local distance = pos:getDistance(cpos)
+			if (not bestDistance or distance < bestDistance) and pos:isSightClear(cpos) then
+				best, bestDistance = creature, distance
+			end
+		end
+	end
+	return best
+end
+
+function Tamer.setAutoMega(player, enabled)
+	player:setStorageValue(TAMER.autoMegaStorage, enabled and 1 or 0)
+end
+
+function Tamer.isAutoMega(player)
+	return player:getStorageValue(TAMER.autoMegaStorage) == 1
+end
+
+-- Mega Evolução automática: usa o primeiro golpe de Mega Evolução que estiver pronto (Charizard: a X). Chamada ao
+-- entrar em combate e ao sair da esfera (Tamer.release)
+function Tamer.autoMega(player, entry)
+	if entry.data.megaBase then
+		return
+	end
+	local now = os.mtime()
+	if now - entry.lastMove < TAMER.moveGlobalCooldown then
+		return
+	end
+	for slot, id in ipairs(Tamer.getMoves(entry.data)) do
+		local move = TAMER_MOVES[id]
+		if move and move.mega then
+			if (entry.cooldowns[id] or 0) <= now then
+				Tamer.useMove(player, slot)
+			end
+			return
+		end
+	end
+end
+
 -- a criatura vai ate o alvo do jogador e ataca; no modo automatico, solta os golpes sozinha
 function Tamer.combatThink()
 	for playerId, entry in pairs(Tamer.active) do
 		local player = Player(playerId)
 		local summon = player and Creature(entry.cid)
 		if summon then
+			-- Pokémon selvagem não ataca o jogador que tem criatura fora: quem estiver mirando nele vai na criatura
+			for _, wild in ipairs(Game.getSpectators(player:getPosition(), false, false, 9, 9, 7, 7)) do
+				if Tamer.isWildPokemon(wild) then
+					local current = wild:getTarget()
+					if current and current:getId() == playerId then
+						wild:selectTarget(summon)
+					end
+				end
+			end
 			local target = player:getTarget()
+			-- sem alvo do jogador, o alvo automático escolhe o selvagem mais perto
+			if not (target and canEngage(summon, target)) and Tamer.isAutoTarget(player) then
+				target = autoTarget(summon)
+			end
 			local targetId = target and target:getId()
 			local engage = target and targetId ~= summon:getId() and Tamer.bySummon[targetId] ~= playerId and canEngage(summon, target)
 			followMaster(player, summon, entry, engage or summon:getTarget() ~= nil)
@@ -1357,8 +1828,13 @@ function Tamer.combatThink()
 					summon:setFollowCreature(target)
 				end
 			end
-			if Tamer.isAuto(player) and moveTarget(player, summon) then
-				-- do golpe mais forte para o mais fraco; cura primeiro (so usa com a vida baixa)
+			if Tamer.isAutoMega(player) and moveTarget(player, summon) then
+				Tamer.autoMega(player, entry)
+			end
+			if Tamer.isAuto(player) then
+				-- do golpe mais forte para o mais fraco; cura primeiro (so usa com a vida baixa). Sem alvo, saem só os que
+				-- não precisam dele (cura, reforço e área em volta/à frente da criatura, mesmo sem inimigo perto): os de
+				-- alvo falham em silêncio no modo automático
 				local order = {}
 				for slot, id in ipairs(Tamer.getMoves(entry.data)) do
 					local move = TAMER_MOVES[id]
@@ -1385,7 +1861,35 @@ local function buffValue(entry, stat)
 	return 1
 end
 
-local ABSORB = { corpo_igneo = COMBAT_FIREDAMAGE, corpo_gelido = COMBAT_ICEDAMAGE, condutor = COMBAT_ENERGYDAMAGE, raizes = COMBAT_EARTHDAMAGE }
+-- tipo Pokémon do dano recebido: o do golpe da criatura domada; senão o tipo do agressor que bate com o dano; senão
+-- o tipo padrão do dano do Tibia
+local function incomingType(attacker, attackerEntry, primaryType)
+	if attackerEntry and attackerEntry.pendingMoveType then
+		return attackerEntry.pendingMoveType
+	end
+	if attacker then
+		for _, t in ipairs(Tamer.creatureTypes(attacker) or {}) do
+			local info = TAMER_TYPES[t]
+			if info and info.combat == primaryType then
+				return t
+			end
+		end
+	end
+	return COMBAT_DEFAULT_TYPE[primaryType]
+end
+
+local function inflictAll(source, target, list, damageBase, contact)
+	for _, info in ipairs(list or {}) do
+		if (not info.contact or contact) and not target:getCondition(STATUS_CONDITIONS[info.type]) then
+			applyCondition(source, target, { type = info.type, chance = info.chance, power = 6, ticks = 6 }, damageBase)
+		end
+	end
+end
+
+local function blocked(creature, effect, primaryType, secondaryType)
+	creature:getPosition():sendMagicEffect(effect)
+	return 0, primaryType, 0, secondaryType
+end
 
 function Tamer.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
 	if primaryType == COMBAT_HEALING then
@@ -1393,14 +1897,52 @@ function Tamer.onHealthChange(creature, attacker, primaryDamage, primaryType, se
 	end
 	local mult = 1
 	local physical = primaryType == COMBAT_PHYSICALDAMAGE
+	local indirect = origin == ORIGIN_CONDITION
+	local now = os.mtime()
+
+	local attackerEntry = attacker and Tamer.entryBySummon(attacker:getId())
+	local targetEntry = Tamer.entryBySummon(creature:getId())
+	local attackerSpecs = attackerEntry and Tamer.abilitySpecs(attackerEntry.data) or NO_SPECS
+	local targetSpecs = targetEntry and Tamer.abilitySpecs(targetEntry.data) or NO_SPECS
+	-- Mold Breaker e parecidas: as habilidades de defesa do alvo não valem
+	if specAny(attackerSpecs, "ignoreAbilities") then
+		targetSpecs = NO_SPECS
+	end
+	local move = attackerEntry and attackerEntry.pendingMove
+	local moveId = attackerEntry and attackerEntry.pendingMoveId
+	local contact = origin == ORIGIN_MELEE or (move ~= nil and (move.range or 1) <= 1)
+
+	-- o treinador protegido pela criatura que está fora (Friend Guard)
+	if creature:isPlayer() then
+		local ownEntry = Tamer.getEntry(creature)
+		if ownEntry then
+			mult = mult * specProduct(Tamer.abilitySpecs(ownEntry.data), "ownerGuard")
+		end
+	end
 
 	-- quem ataca e uma criatura domada
-	local attackerEntry = attacker and Tamer.entryBySummon(attacker:getId())
+	local moveType = attackerEntry and attackerEntry.pendingMoveType
+	local effect = 1
+	local critical = false
 	if attackerEntry then
 		local data = attackerEntry.data
-		-- efetividade do tipo do golpe contra os tipos de quem recebe (o aviso vai para o dono, uma vez por golpe)
-		if attackerEntry.pendingMoveType then
-			local effect = Tamer.effectiveness(attackerEntry.pendingMoveType, Tamer.creatureTypes(creature))
+		if moveType then
+			-- golpe Normal que vira outro tipo (Pixilate...) ou todos viram Normais (Normalize)
+			local normalTo = specAny(attackerSpecs, "normalTo")
+			if normalTo and moveType == "normal" then
+				moveType = normalTo.type
+				mult = mult * normalTo.mult
+			end
+			local normalizeAll = specAny(attackerSpecs, "normalizeAll")
+			if normalizeAll then
+				moveType = "normal"
+				mult = mult * normalizeAll
+			end
+			-- efetividade do tipo do golpe contra os tipos de quem recebe (o aviso vai para o dono, uma vez por golpe)
+			effect = Tamer.effectiveness(moveType, Tamer.creatureTypes(creature))
+			if effect == 0 and specAny(attackerSpecs, "scrappy") and (moveType == "normal" or moveType == "fighting") then
+				effect = 1
+			end
 			if effect ~= 1 and not attackerEntry.effectivenessShown then
 				attackerEntry.effectivenessShown = true
 				local owner = attacker:getMaster()
@@ -1414,72 +1956,218 @@ function Tamer.onHealthChange(creature, attacker, primaryDamage, primaryType, se
 				end
 			end
 			if effect == 0 then
-				creature:getPosition():sendMagicEffect(CONST_ME_POFF)
-				return 0, primaryType, 0, secondaryType
+				return blocked(creature, CONST_ME_POFF, primaryType, secondaryType)
+			end
+			if effect < 1 then
+				mult = mult * specProduct(attackerSpecs, "notVeryEffective")
 			end
 			mult = mult * effect
+
+			-- golpe do mesmo tipo (o 1,5× já vem no dano do golpe): Adaptability aumenta; Protean dá a todos
+			if Tamer.isStab(data.species, attackerEntry.pendingMoveType) then
+				mult = mult * specProduct(attackerSpecs, "stab")
+			elseif specAny(attackerSpecs, "stabAll") then
+				mult = mult * 1.5
+			end
+			if attackerEntry.flashFire and moveType == "fire" then
+				mult = mult * 1.5
+			end
+			for _, spec in ipairs(attackerSpecs) do
+				if spec.nameBoost and nameMatches(moveId, spec.nameBoost.words) then
+					mult = mult * spec.nameBoost.mult
+				end
+			end
+			if move and move.power and move.power <= 60 then
+				mult = mult * specProduct(attackerSpecs, "weak")
+			end
+			if contact then
+				mult = mult * specProduct(attackerSpecs, "contact")
+			end
+			if move and move.condition then
+				mult = mult * specProduct(attackerSpecs, "sheerForce")
+			end
+			if physical and not indirect and math.random(100) <= specSum(attackerSpecs, "missPhysical") then
+				return blocked(creature, CONST_ME_POFF, primaryType, secondaryType)
+			end
 		end
+		-- golpes de um tipo (sem types = todos), com ou sem limite de vida (Blaze, Overgrow...)
+		local healthRatio = attacker:getHealth() / math.max(1, attacker:getMaxHealth())
+		for _, spec in ipairs(attackerSpecs) do
+			local boost = spec.typeBoost
+			if boost and (not boost.types or (moveType and inList(boost.types, moveType)))
+					and (not boost.lowHp or healthRatio <= boost.lowHp) then
+				mult = mult * boost.mult
+			end
+		end
+
 		mult = mult * (physical and attackerEntry.mult.atk or attackerEntry.mult.spatk) * buffValue(attackerEntry, "dmg")
-		-- passivas de ataque (todas as da espécie, somam)
-		if Tamer.hasAbility(data, "ferocidade") then
-			mult = mult * 1.1
+		mult = mult * specProduct(attackerSpecs, "dmg") * specProduct(attackerSpecs, physical and "physical" or "special")
+		if creature:getHealth() < creature:getMaxHealth() then
+			mult = mult * specProduct(attackerSpecs, "analytic")
 		end
-		if Tamer.hasAbility(data, "furia") and attacker:getHealth() < attacker:getMaxHealth() * 0.35 then
-			mult = mult * 1.3
+		if healthRatio <= 0.5 then
+			mult = mult * specProduct(attackerSpecs, "lowHpPenalty")
 		end
-		if Tamer.hasAbility(data, "olho_critico") and math.random(100) <= 12 then
-			mult = mult * 1.5
-			creature:getPosition():sendMagicEffect(CONST_ME_CRAPS)
+		for _, spec in ipairs(attackerSpecs) do
+			local boost = spec.statusBoost
+			if boost and (not boost.physical or physical) and hasStatus(attacker, boost.conditions) then
+				mult = mult * boost.mult
+			end
+			local slowed = spec.slowedBoost
+			if slowed and attacker:getCondition(CONDITION_PARALYZE) then
+				mult = mult * ((physical and slowed.physical or slowed.special) or 1)
+			end
+			local intro = spec.introDmg
+			if intro and attackerEntry.releasedAt and now - attackerEntry.releasedAt < intro.seconds * 1000 then
+				mult = mult * intro.mult
+			end
 		end
-		if Tamer.hasAbility(data, "toxina") and (physical or primaryType == COMBAT_EARTHDAMAGE) and math.random(100) <= 20
-				and not creature:getCondition(CONDITION_POISON) then
-			applyCondition(attacker, creature, { type = "poison", chance = 100, power = 6, ticks = 6 }, Tamer.damageBase(data.species))
+		mult = mult * abilityBuff(attackerEntry, "kill") * abilityBuff(attackerEntry, "hit") * abilityBuff(attackerEntry, "crit")
+			* abilityBuff(attackerEntry, "moodyDmg")
+		-- Rivalry: o sexo das duas criaturas domadas
+		if specAny(attackerSpecs, "rivalry") and targetEntry then
+			local mine, theirs = data.gender, targetEntry.data.gender
+			if mine ~= TAMER_GENDER.none and theirs ~= TAMER_GENDER.none and TAMER_GENDER_NAMES[mine] and TAMER_GENDER_NAMES[theirs] then
+				mult = mult * (mine == theirs and 1.25 or 0.75)
+			end
+		end
+		if not indirect then
+			-- golpe crítico: chance base para todos, mais a das habilidades; o alvo pode ser imune
+			local chance = BASE_CRIT_CHANCE + specSum(attackerSpecs, "critChance")
+			if not specAny(targetSpecs, "critImmune") and math.random(100) <= chance then
+				critical = true
+				mult = mult * (specAny(attackerSpecs, "critMult") or BASE_CRIT_MULT)
+				creature:getPosition():sendMagicEffect(CONST_ME_CRAPS)
+			end
+			for _, spec in ipairs(attackerSpecs) do
+				if spec.inflict then
+					inflictAll(attacker, creature, spec.inflict, Tamer.damageBase(data.species), contact)
+				end
+			end
 		end
 	end
 
 	-- quem recebe e uma criatura domada
-	local targetEntry = Tamer.entryBySummon(creature:getId())
 	if targetEntry then
 		local data = targetEntry.data
-		mult = mult / (physical and targetEntry.mult.def or targetEntry.mult.spdef) * buffValue(targetEntry, "def")
-		-- passivas de defesa (todas as da espécie, somam)
-		for _, ability in ipairs(Tamer.getAbilities(data)) do
-			if ABSORB[ability] == primaryType then
-				creature:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
-				return math.floor(math.abs(primaryDamage) * 0.5), COMBAT_HEALING, 0, COMBAT_NONE
+		local defBuff = specAny(attackerSpecs, "ignoreBuffs") and 1 or buffValue(targetEntry, "def")
+		mult = mult / (physical and targetEntry.mult.def or targetEntry.mult.spdef) * defBuff
+		local inType = incomingType(attacker, attackerEntry, primaryType)
+		if attackerEntry and moveType then
+			inType = moveType
+		end
+		if attacker and attacker ~= creature then
+			targetEntry.lastAttackerId = attacker:getId()
+		end
+		if not indirect then
+			for _, spec in ipairs(targetSpecs) do
+				local hitBuff = spec.hitTypeBuff
+				if hitBuff and inList(hitBuff.types, inType) then
+					setAbilityBuff(targetEntry, "hit", hitBuff.mult)
+				end
+				if critical and spec.critTakenBuff then
+					setAbilityBuff(targetEntry, "crit", spec.critTakenBuff)
+				end
+			end
+			for _, spec in ipairs(targetSpecs) do
+				local absorb = spec.absorb
+				if absorb and inList(absorb.types, inType) then
+					creature:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
+					if absorb.halfDamage then
+						return math.floor(math.abs(primaryDamage) * 0.5), COMBAT_HEALING, 0, COMBAT_NONE
+					end
+					return math.max(1, math.floor(creature:getMaxHealth() * absorb.heal / 100)), COMBAT_HEALING, 0, COMBAT_NONE
+				end
+				if spec.immune and inList(spec.immune, inType) then
+					if spec.flashFire and inType == "fire" then
+						targetEntry.flashFire = true
+					end
+					return blocked(creature, CONST_ME_POFF, primaryType, secondaryType)
+				end
+				if spec.nameImmune and nameMatches(moveId, spec.nameImmune) then
+					return blocked(creature, CONST_ME_POFF, primaryType, secondaryType)
+				end
 			end
 		end
-		if Tamer.hasAbility(data, "esquiva") and math.random(100) <= 10 then
-			creature:getPosition():sendMagicEffect(CONST_ME_BLOCKHIT)
-			return 0, primaryType, 0, secondaryType
+		if indirect then
+			if specAny(targetSpecs, "noIndirect") then
+				return 0, primaryType, 0, secondaryType
+			end
+			if specAny(targetSpecs, "poisonHeal") and creature:getCondition(CONDITION_POISON) and primaryType == COMBAT_EARTHDAMAGE then
+				return math.abs(primaryDamage), COMBAT_HEALING, 0, COMBAT_NONE
+			end
+		else
+			-- efetividade do que ela recebe: a do golpe domado; a do tipo do agressor selvagem
+			local incomingEffect = attackerEntry and moveType and effect or Tamer.effectiveness(inType, Tamer.creatureTypes(creature))
+			if specAny(targetSpecs, "wonderGuard") and incomingEffect <= 1 then
+				return blocked(creature, CONST_ME_BLOCKHIT, primaryType, secondaryType)
+			end
+			if specAny(targetSpecs, "firstHit") and not targetEntry.firstHitUsed then
+				targetEntry.firstHitUsed = true
+				return blocked(creature, CONST_ME_BLOCKHIT, primaryType, secondaryType)
+			end
+			if not specAny(attackerSpecs, "ignoreEvasion") and math.random(100) <= specSum(targetSpecs, "evasion") then
+				return blocked(creature, CONST_ME_BLOCKHIT, primaryType, secondaryType)
+			end
+			if incomingEffect > 1 then
+				mult = mult * specProduct(targetSpecs, "superResist")
+			end
 		end
-		if Tamer.hasAbility(data, "couro_grosso") and physical then
-			mult = mult * 0.75
+		for _, spec in ipairs(targetSpecs) do
+			if spec.resist and inList(spec.resist.types, inType) then
+				mult = mult * spec.resist.mult
+			end
+			if spec.nameResist and nameMatches(moveId, spec.nameResist.words) then
+				mult = mult * spec.nameResist.mult
+			end
+			local intro = spec.introResist
+			if intro and targetEntry.releasedAt and now - targetEntry.releasedAt < intro.seconds * 1000 then
+				mult = mult * intro.mult
+			end
 		end
-		if Tamer.hasAbility(data, "carapaca") then
-			mult = mult * 0.85
+		mult = mult * specProduct(targetSpecs, physical and "physicalResist" or "specialResist") * specProduct(targetSpecs, "taken")
+		if creature:getHealth() >= creature:getMaxHealth() then
+			mult = mult * specProduct(targetSpecs, "fullHpResist")
 		end
-		if Tamer.hasAbility(data, "aura_sagrada") and primaryType == COMBAT_DEATHDAMAGE then
-			mult = mult * 0.6
+		if hasStatus(creature) then
+			mult = mult * specProduct(targetSpecs, "statusDefense")
 		end
+		mult = mult * abilityBuff(targetEntry, "moodyDef")
 	end
 
 	if mult ~= 1 then
 		primaryDamage = math.floor(primaryDamage * mult + 0.5)
 		secondaryDamage = math.floor(secondaryDamage * mult + 0.5)
 	end
+	-- Sturdy: com a vida cheia, um golpe não derruba
+	if targetEntry and not indirect and specAny(targetSpecs, "sturdy") and creature:getHealth() >= creature:getMaxHealth() then
+		local health = creature:getHealth()
+		if math.abs(primaryDamage) + math.abs(secondaryDamage) >= health then
+			secondaryDamage = 0
+			primaryDamage = (primaryDamage < 0 and -1 or 1) * math.max(0, health - 1)
+			creature:getPosition():sendMagicEffect(CONST_ME_BLOCKHIT)
+		end
+	end
 	local dealt = math.abs(primaryDamage) + math.abs(secondaryDamage)
 
 	if attackerEntry and dealt > 0 then
-		local heal = 0
-		if Tamer.hasAbility(attackerEntry.data, "sanguessuga") then
-			heal = heal + dealt * 0.15
-		end
+		local heal = dealt * specSum(attackerSpecs, "leech") / 100
 		if attackerEntry.pendingDrain then
 			heal = heal + dealt * attackerEntry.pendingDrain / 100
 		end
 		if heal >= 1 then
-			attacker:addHealth(math.floor(heal))
+			-- Liquid Ooze: quem drena perde a vida em vez de curar
+			if specAny(targetSpecs, "oozeDrain") then
+				attacker:addHealth(-math.floor(heal))
+			else
+				attacker:addHealth(math.floor(heal))
+			end
+		end
+		if dealt >= creature:getHealth() then
+			local killBuff = specProduct(attackerSpecs, "killBuff")
+			if killBuff ~= 1 then
+				setAbilityBuff(attackerEntry, "kill", killBuff)
+			end
 		end
 	end
 	-- passivas de ataque: ao ser atingida e ao causar dano
@@ -1491,10 +2179,16 @@ function Tamer.onHealthChange(creature, attacker, primaryDamage, primaryType, se
 			Tamer.triggerPassives(attackerEntry, attacker, "attack", creature)
 		end
 	end
-	if targetEntry and attacker and origin == ORIGIN_MELEE and dealt > 0 and Tamer.hasAbility(targetEntry.data, "espinhos") then
-		local reflect = math.floor(dealt * 0.2)
+	-- habilidades de contato: quem a ataca corpo a corpo leva dano ou status
+	if targetEntry and attacker and attacker ~= creature and contact and not indirect and dealt > 0 then
+		local reflect = math.floor(dealt * specSum(targetSpecs, "contactDamage") / 100)
 		if reflect > 0 then
 			attacker:addHealth(-reflect)
+		end
+		for _, spec in ipairs(targetSpecs) do
+			if spec.contactInflict then
+				inflictAll(creature, attacker, spec.contactInflict, Tamer.damageBase(targetEntry.data.species), true)
+			end
 		end
 	end
 	return primaryDamage, primaryType, secondaryDamage, secondaryType
@@ -1509,6 +2203,12 @@ function Tamer.onDeath(creature, corpse)
 		-- criatura domada desmaiou
 		local entry = Tamer.active[playerId]
 		local player = Player(playerId)
+		local blast = specSum(Tamer.abilitySpecs(entry.data), "deathBlast")
+		local killer = blast > 0 and entry.lastAttackerId and Creature(entry.lastAttackerId)
+		if killer and killer:getHealth() > 0 then
+			killer:addHealth(-math.floor(creature:getMaxHealth() * blast / 100))
+			killer:getPosition():sendMagicEffect(CONST_ME_EXPLOSIONHIT)
+		end
 		entry.data.hp = 0
 		entry.data.recall = os.time()
 		if player then
@@ -1557,6 +2257,53 @@ end
 
 -- ---------------------------------------------------------------- ciclo (vida, regeneracao, esfera)
 
+-- habilidades que agem com o tempo (a cada TAMER.thinkInterval): cura, perda de vida, status, Moody, Emergency Exit
+function Tamer.abilityThink(player, entry, summon)
+	local specs = Tamer.abilitySpecs(entry.data)
+	local maxHealth = summon:getMaxHealth()
+	local regen = 0
+	for _, spec in ipairs(specs) do
+		if spec.regen then
+			regen = regen + (spec.regen < 0 and TAMER.regenAbilityPercent or spec.regen)
+		end
+	end
+	if regen > 0 and summon:getHealth() < maxHealth then
+		summon:addHealth(math.max(1, math.floor(maxHealth * regen / 100)))
+	end
+	local drain = specSum(specs, "selfDrain")
+	if drain > 0 and summon:getHealth() > maxHealth * drain / 100 then
+		summon:addHealth(-math.max(1, math.floor(maxHealth * drain / 100)))
+	end
+	for _, spec in ipairs(specs) do
+		for _, name in ipairs(spec.statusImmune or {}) do
+			summon:removeCondition(STATUS_CONDITIONS[name])
+		end
+	end
+	local cure = specSum(specs, "selfCure")
+	if cure > 0 and hasStatus(summon) and math.random(100) <= cure then
+		for _, name in ipairs(ALL_STATUS) do
+			summon:removeCondition(STATUS_CONDITIONS[name])
+		end
+		summon:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
+	end
+	local ownerCure = specSum(specs, "ownerCure")
+	if ownerCure > 0 and hasStatus(player, { "poison", "burn" }) and math.random(100) <= ownerCure then
+		player:removeCondition(CONDITION_POISON)
+		player:removeCondition(CONDITION_FIRE)
+		player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
+	end
+	if specAny(specs, "moody") and math.random(100) <= 15 then
+		setAbilityBuff(entry, math.random(2) == 1 and "moodyDmg" or "moodyDef", 1.2)
+	end
+	local autoRecall = specAny(specs, "autoRecall")
+	if autoRecall and summon:getHealth() < maxHealth * autoRecall then
+		Tamer.message(player, string.format("%s voltou sozinha para a esfera.", Tamer.displayName(entry.data)))
+		Tamer.recall(player)
+		return false
+	end
+	return true
+end
+
 function Tamer.think()
 	for playerId, entry in pairs(Tamer.active) do
 		local player = Player(playerId)
@@ -1564,13 +2311,19 @@ function Tamer.think()
 		if not player then
 			clearEntry(playerId)
 		elseif not summon then
-			-- sumiu sem morrer (ex.: removida pelo servidor): volta para a esfera com a vida que tinha
-			entry.data.recall = os.time()
+			-- sumiu sem morrer (ex.: removida pelo servidor num teleporte): reaparece do lado do jogador com a vida que
+			-- tinha; sem a esfera ou sem espaço, volta para a esfera
 			local ball = Tamer.findBall(player, entry.data.uid)
-			if ball then
-				Tamer.write(ball, entry.data)
+			local respawned = ball and entry.data.hp > 0 and spawnSummon(player, entry.data, nil, entry.data.hp)
+			if respawned then
+				respawned:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
+			else
+				entry.data.recall = os.time()
+				if ball then
+					Tamer.write(ball, entry.data)
+				end
+				clearEntry(playerId)
 			end
-			clearEntry(playerId)
 			Tamer.sendParty(player)
 		else
 			local ball = Tamer.findBall(player, entry.data.uid)
@@ -1581,10 +2334,8 @@ function Tamer.think()
 				summon:remove()
 				Tamer.message(player, string.format("A esfera de %s saiu do seu inventário e ela voltou para dentro.", Tamer.displayName(entry.data)))
 				Tamer.sendParty(player)
-			else
-				if Tamer.hasAbility(entry.data, "regeneracao") and summon:getHealth() < summon:getMaxHealth() then
-					summon:addHealth(math.max(1, math.floor(summon:getMaxHealth() * TAMER.regenAbilityPercent / 100)))
-				end
+			elseif Tamer.abilityThink(player, entry, summon) then
+				-- (abilityThink devolve false quando a criatura voltou para a esfera: Emergency Exit)
 				entry.data.hp = summon:getHealth() / math.max(1, summon:getMaxHealth())
 				ball:setCustomAttribute(PREFIX .. "hp", entry.data.hp)
 				Tamer.send(player, { action = "status", uid = entry.data.uid, health = summon:getHealth(), maxHealth = summon:getMaxHealth() })
@@ -1922,5 +2673,5 @@ function Tamer.sendParty(player)
 	local summon = entry and Creature(entry.cid)
 	Tamer.send(player, { action = "party", creatures = creatures, active = entry and entry.data.uid or "",
 		activeCid = summon and summon:getId() or 0, useWith = Tamer.useWithClientIds(), filledIds = Tamer.filledClientIds(),
-		auto = Tamer.isAuto(player), hold = summon and summon:isHoldingPosition() or false })
+		auto = Tamer.isAuto(player), autoMega = Tamer.isAutoMega(player), autoTarget = Tamer.isAutoTarget(player), hold = summon and summon:isHoldingPosition() or false })
 end

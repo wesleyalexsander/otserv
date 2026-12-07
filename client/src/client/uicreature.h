@@ -53,6 +53,9 @@ public:
     void setCenter(bool value);
 
     void setOldScaling(bool value) { m_oldScaling = value; }
+    // creature-fit: a criatura inteira e centralizada no widget (esfera na mochila, tooltip)
+    void setCreatureFit(bool value) { m_creatureFit = value; }
+    bool isCreatureFit() { return m_creatureFit; }
 
 protected:
     void onStyleApply(const std::string& styleName, const OTMLNodePtr& styleNode);
@@ -62,6 +65,7 @@ protected:
     stdext::boolean<false> m_autoRotating;
     stdext::boolean<false> m_animate;
     stdext::boolean<false> m_oldScaling;
+    stdext::boolean<false> m_creatureFit;
     Otc::Direction m_direction = Otc::South;
     float m_scale = 1.0;
 };

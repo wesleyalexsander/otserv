@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#384 Rayquaza); aparência: sprite do PKMD -->
-<monster name="Rayquaza" nameDescription="a Rayquaza" race="blood" experience="612" speed="195">
-	<health now="2262" max="2262" />
+<monster name="Rayquaza" nameDescription="a Rayquaza" race="blood" experience="6120" speed="195">
+	<health now="28275" max="28275" />
 	<look type="2228" corpse="11362" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
@@ -18,23 +18,37 @@
 		<flag runonhealth="0" />
 	</flags>
 	<attacks>
-		<attack name="melee" interval="2000" min="0" max="-109" />
-		<!-- Dragon Ascent (flying, single) -->
-		<attack name="physical" interval="2000" chance="14" min="-120" max="-181" range="1" target="1">
+		<attack name="melee" interval="2000" min="0" max="-382" />
+		<!-- Dragon Ascent (flying, burst) -->
+		<attack name="physical" interval="2000" chance="14" min="-481" max="-722" range="4" radius="4" target="1">
 			<attribute key="areaEffect" value="smallclouds" />
 		</attack>
 		<!-- Hyper Voice (normal, wave) -->
-		<attack name="physical" interval="2000" chance="14" min="-90" max="-135" length="4" spread="2">
+		<attack name="physical" interval="2000" chance="14" min="-359" max="-539" length="10" spread="3">
 			<attribute key="areaEffect" value="groundshaker" />
 		</attack>
 		<!-- Dragon Pulse (dragon, beam) -->
-		<attack name="energy" interval="2000" chance="15" min="-85" max="-128" length="5" spread="0">
+		<attack name="energy" interval="2000" chance="15" min="-342" max="-513" length="11" spread="0">
 			<attribute key="areaEffect" value="purpleenergy" />
 		</attack>
-		<!-- Crunch (dark, single) -->
-		<attack name="death" interval="2000" chance="21" min="-80" max="-121" range="1" target="1">
+		<!-- Crunch (dark, burst) -->
+		<attack name="death" interval="2000" chance="21" min="-320" max="-481" range="4" radius="4" target="1">
 			<attribute key="areaEffect" value="redshimmer" />
 		</attack>
+		<!-- poder do boss: círculo e onda (dragon) -->
+		<attack name="energy" interval="2000" chance="25" radius="5" target="0" min="-523" max="-837">
+			<attribute key="areaEffect" value="firearea" />
+		</attack>
+		<attack name="energy" interval="2000" chance="20" length="8" spread="3" min="-523" max="-732">
+			<attribute key="areaEffect" value="firearea" />
+		</attack>
 	</attacks>
-	<defenses armor="15" defense="15" />
+	<defenses armor="45" defense="45">
+		<defense name="healing" interval="2000" chance="8" min="1131" max="2262">
+			<attribute key="areaEffect" value="blueshimmer" />
+		</defense>
+	</defenses>
+	<immunities>
+		<immunity paralyze="1" />
+	</immunities>
 </monster>

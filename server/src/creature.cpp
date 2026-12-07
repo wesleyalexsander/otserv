@@ -494,7 +494,12 @@ void Creature::onCreatureMove(Creature* creature, const Tile* newTile, const Pos
 			}
 
 			for (Creature* despawnCreature : despawnList) {
-				g_game.removeCreature(despawnCreature, true);
+				// summon de jogador (criatura do Domador) vai junto com ele (/goto, /t, portal); os outros somem
+				if (getPlayer() && g_game.internalTeleport(despawnCreature, newPos, true, FLAG_NOLIMIT) == RETURNVALUE_NOERROR) {
+					g_game.addMagicEffect(despawnCreature->getPosition(), CONST_ME_TELEPORT);
+				} else {
+					g_game.removeCreature(despawnCreature, true);
+				}
 			}
 		}
 

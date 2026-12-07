@@ -102,11 +102,22 @@ void Creature::draw(const Point& dest, bool animate, LightView* lightView)
     if (m_outfit.getCategory() != ThingCategoryCreature)
         animationOffset -= getDisplacement();
 
+    // Pokémon (sprite maior que 1 sqm): o sprite é centralizado no sqm (getSpriteCenterShift)
+    Point centerShift;
+    bool centered = getSpriteCenterShift(centerShift);
+    Point outfitDest = dest - jumpOffset + animationOffset + centerShift;
+
     size_t drawQueueSize = g_drawQueue->size();
-    m_outfit.draw(dest - jumpOffset + animationOffset, m_walking ? m_walkDirection : m_direction, m_walkAnimationPhase, true, lightView);
+    m_outfit.draw(outfitDest, m_walking ? m_walkDirection : m_direction, m_walkAnimationPhase, true, lightView);
+    // criatura translúcida (Pokémon fantasma, game_creatureforms): antes da escala, para valer também no baby
+    if (m_opacity < 1.0f)
+        g_drawQueue->setOpacity(drawQueueSize, m_opacity);
     // criatura com escala: o outfit (com montaria, asas e aura) muda de tamanho em volta dos pes
-    if (m_scale != 1.0f)
-        g_drawQueue->scaleSmooth(drawQueueSize, PointF(creatureCenter.x, creatureCenter.y + sprSize / 2), m_scale);
+    if (m_scale != 1.0f) {
+        PointF feet = centered ? PointF(dest.x - jumpOffset.x + animationOffset.x + sprSize / 2.0f, dest.y - jumpOffset.y + animationOffset.y + sprSize)
+                               : PointF(creatureCenter.x, creatureCenter.y + sprSize / 2);
+        g_drawQueue->scaleSmooth(drawQueueSize, feet, m_scale);
+    }
     if (m_marked) {
         g_drawQueue->setMark(drawQueueSize, updatedMarkedColor());
     }
@@ -137,21 +148,25 @@ void Creature::drawShadow(const Point& dest)
     if (m_outfit.getCategory() != ThingCategoryCreature)
         animationOffset -= getDisplacement();
 
+    Point centerShift;
+    bool centered = getSpriteCenterShift(centerShift);
+
     size_t drawQueueSize = g_drawQueue->size();
-    m_outfit.draw(dest + animationOffset, m_walking ? m_walkDirection : m_direction, m_walkAnimationPhase, true, nullptr);
+    m_outfit.draw(dest + animationOffset + centerShift, m_walking ? m_walkDirection : m_direction, m_walkAnimationPhase, true, nullptr);
     if (m_scale != 1.0f) {
         const int sprSize = g_sprites.spriteSize();
-        Point feet = dest + m_walkOffset - getDisplacement() + Point(sprSize / 2, sprSize);
+        Point feet = centered ? dest + m_walkOffset + Point(sprSize / 2, sprSize)
+                              : dest + m_walkOffset - getDisplacement() + Point(sprSize / 2, sprSize);
         g_drawQueue->scale(drawQueueSize, PointF(feet.x, feet.y), m_scale);
     }
 }
 
-void Creature::drawOutfit(const Rect& destRect, Otc::Direction direction, const Color& color, bool animate, bool ui, bool oldScaling)
+void Creature::drawOutfit(const Rect& destRect, Otc::Direction direction, const Color& color, bool animate, bool ui, bool oldScaling, bool fit)
 {
     if (direction == Otc::InvalidDirection)
         direction = m_direction;
 
-    m_outfit.draw(destRect, direction, 0, animate, ui, oldScaling);
+    m_outfit.draw(destRect, direction, 0, animate, ui, oldScaling, fit);
 }
 
 void Creature::drawInformation(const Point& point, bool useGray, const Rect& parentRect, int drawFlags)
@@ -881,6 +896,60 @@ void Creature::updateShield()
         }, SHIELD_BLINK_TICKS);
     } else if (!m_shieldBlink)
         m_showShieldTexture = true;
+}
+
+bool Creature::getIdleSpriteRect(Rect& rect)
+{
+    if (m_outfit.getCategory() != ThingCategoryCreature || m_outfit.getMount() != 0)
+        return false;
+    ThingType* type = rawGetThingType();
+    if (!type || type->isNull() || (type->getWidth() <= 1 && type->getHeight() <= 1))
+        return false;
+
+    // a mesma direção do Outfit::draw (diagonal vira leste/oeste) e o quadro parado
+    Otc::Direction direction = m_walking ? m_walkDirection : m_direction;
+    if (direction == Otc::NorthEast || direction == Otc::SouthEast)
+        direction = Otc::East;
+    else if (direction == Otc::NorthWest || direction == Otc::SouthWest)
+        direction = Otc::West;
+    int xPattern = std::min<int>((int)direction, type->getNumPatternX() - 1);
+
+    Point dest;
+    if (g_game.getFeature(Otc::GameCenteredOutfits))
+        dest.x += (type->getWidth() - 1) * (g_sprites.spriteSize() / 2);
+    rect = type->getDrawSize(dest, 0, xPattern, 0, 0, 0);
+    return rect.width() > 1 && rect.height() > 1;
+}
+
+bool Creature::getSpriteCenterShift(Point& shift)
+{
+    Rect rect;
+    if (!getIdleSpriteRect(rect))
+        return false;
+    const int sprSize = g_sprites.spriteSize();
+    // centro do sprite no centro do sqm e os pés (base do sprite) 2 px acima do fim do sqm
+    shift.x = (int)std::round(sprSize / 2.0f - (rect.left() + rect.width() / 2.0f));
+    shift.y = (sprSize - 2 * g_sprites.getOffsetFactor()) - (rect.top() + rect.height());
+    return true;
+}
+
+bool Creature::getAutoInformationPoint(Point& point)
+{
+    Rect rect;
+    Point shift;
+    if (!getIdleSpriteRect(rect) || !getSpriteCenterShift(shift))
+        return false;
+    const int sprSize = g_sprites.spriteSize();
+    // depois de centralizado, o sprite fica no meio do sqm: nome e barras no centro e em cima dele
+    float centerX = sprSize / 2.0f;
+    float top = (float)(rect.top() + shift.y);
+    if (m_scale != 1.0f) {
+        // criatura com escala (baby): o sprite encolhe em volta dos pés, no centro do sqm (ver Creature::draw)
+        top = sprSize + (top - sprSize) * m_scale;
+    }
+    // o mapview soma este ponto ao lugar da criatura sem o deslocamento do outfit: desconta aqui
+    point = Point((int)std::round(centerX), (int)std::round(top) - 4 * g_sprites.getOffsetFactor());
+    return true;
 }
 
 Point Creature::getDrawOffset()

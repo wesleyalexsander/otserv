@@ -1,9 +1,11 @@
-// Aura do Kaio-ken: chama vermelha que pulsa forte (miolo rosado, vermelho vivo no meio, vermelho escuro nas
-// pontas) e o corpo do personagem avermelhado. Vertex em outfit_outline_ultra.frag.
+// Aura parametrizada: chama que sobe do corpo, com faiscas e o personagem tingido. A cor e o jeito da chama vem do
+// client (DrawQueueItemOutfitWithShader le o nome "outfit_aura#MEIO#PONTAS/pulsacao,intensidade,pontas,velocidade,tom"):
+//   u_AuraColor.rgb = cor do meio da chama, u_AuraColor.a = quanto o personagem pega o tom da aura
+//   u_AuraOuter.rgb = cor das pontas
+//   u_AuraParams = (velocidade da pulsacao, intensidade da pulsacao, finura das linguas de fogo, velocidade da chama)
+// O miolo colado no corpo, as faiscas e o tom do personagem saem da cor do meio. Vertex em outfit_outline_ultra.frag.
 // O client desenha a sprite isolada numa celula com margem transparente (DrawQueueItemOutfitWithShader), entao tudo e
 // medido em pixels da sprite: a diagonal da u_TextureMatrix e um pixel (o y ja vem com o sinal de "para baixo").
-// Gerado a partir do mesmo modelo das outras auras (outfit_ultra, outfit_ssj, outfit_kaioken, outfit_black): so o
-// bloco de constantes muda entre elas.
 uniform mat4 u_Color;
 uniform sampler2D u_Tex0;
 uniform float u_Time;
@@ -13,17 +15,11 @@ varying vec2 v_TexCoord2;
 varying vec2 v_TexCoord3;
 varying vec2 v_Position;
 
-const vec3 CORE = vec3(1.0, 0.72, 0.66);   // rosado colado no corpo
-const vec3 MID = vec3(1.0, 0.14, 0.08);    // vermelho vivo
-const vec3 OUTER = vec3(0.62, 0.0, 0.04);  // vermelho escuro nas pontas
-const vec3 SPARK = vec3(1.0, 0.6, 0.5);
-const vec3 TINT = vec3(1.35, 0.55, 0.5);   // corpo vermelho do Kaio-ken
-const float TINT_AMOUNT = 0.6;
-const float AURA_ALPHA = 0.8;
-const float TONGUE_FREQ = 1.2;
-const float FLAME_SPEED = 1.5;
-const float FLICKER_SPEED = 14.0;          // pulsacao rapida e funda
-const float FLICKER_DEPTH = 0.25;
+uniform vec4 u_AuraColor;
+uniform vec4 u_AuraOuter;
+uniform vec4 u_AuraParams;
+
+const float AURA_ALPHA = 0.76;
 
 float hash(vec2 p) {
     return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
@@ -48,6 +44,18 @@ void main()
     // posicao em pixels (y cresce para baixo na tela), para o ruido e as faiscas
     vec2 p = vec2(uv.x / px.x, uv.y / px.y);
     float t = u_Time;
+
+    vec3 MID = u_AuraColor.rgb;
+    vec3 OUTER = u_AuraOuter.rgb;
+    vec3 CORE = mix(MID, vec3(1.0), 0.78);  // quase branco colado no corpo
+    vec3 SPARK = mix(MID, vec3(1.0), 0.65);
+    float gray = dot(MID, vec3(0.3333));
+    vec3 TINT = vec3(1.0) + (MID - vec3(gray)) * 0.6; // o personagem puxa para a cor da aura
+    float TINT_AMOUNT = u_AuraColor.a;
+    float FLICKER_SPEED = u_AuraParams.x;
+    float FLICKER_DEPTH = u_AuraParams.y;
+    float TONGUE_FREQ = u_AuraParams.z;
+    float FLAME_SPEED = u_AuraParams.w;
 
     // cores do outfit (template ao lado da sprite), como no shader padrao. A copia da sprite tem filtro linear (bom
     // para a aura); o personagem e lido no centro do texel para continuar nitido quando o mapa esta em resolucao maior

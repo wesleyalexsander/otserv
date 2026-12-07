@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#379 Registeel); aparência: sprite do PKMD -->
-<monster name="Registeel" nameDescription="a Registeel" race="blood" experience="522" speed="150">
-	<health now="1872" max="1872" />
+<monster name="Registeel" nameDescription="a Registeel" race="blood" experience="5220" speed="150">
+	<health now="23400" max="23400" />
 	<look type="2232" corpse="7282" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
@@ -18,23 +18,37 @@
 		<flag runonhealth="0" />
 	</flags>
 	<attacks>
-		<attack name="melee" interval="2000" min="0" max="-66" />
-		<!-- Superpower (fighting, single) -->
-		<attack name="physical" interval="2000" chance="14" min="-73" max="-110" range="1" target="1">
+		<attack name="melee" interval="2000" min="0" max="-233" />
+		<!-- Superpower (fighting, burst) -->
+		<attack name="physical" interval="2000" chance="14" min="-293" max="-440" range="4" radius="4" target="1">
 			<attribute key="areaEffect" value="yellowspark" />
 		</attack>
-		<!-- Hammer Arm (fighting, single) -->
-		<attack name="physical" interval="2000" chance="17" min="-61" max="-92" range="1" target="1">
+		<!-- Hammer Arm (fighting, burst) -->
+		<attack name="physical" interval="2000" chance="17" min="-244" max="-367" range="4" radius="4" target="1">
 			<attribute key="areaEffect" value="yellowspark" />
 		</attack>
 		<!-- Flash Cannon (steel, beam) -->
-		<attack name="physical" interval="2000" chance="16" min="-49" max="-74" length="5" spread="0">
+		<attack name="physical" interval="2000" chance="16" min="-195" max="-293" length="11" spread="0">
 			<attribute key="areaEffect" value="yellowspark" />
 		</attack>
-		<!-- Iron Head (steel, single) -->
-		<attack name="physical" interval="2000" chance="21" min="-49" max="-74" range="1" target="1">
+		<!-- Iron Head (steel, burst) -->
+		<attack name="physical" interval="2000" chance="21" min="-195" max="-293" range="4" radius="4" target="1">
 			<attribute key="areaEffect" value="yellowspark" />
+		</attack>
+		<!-- poder do boss: círculo e onda (steel) -->
+		<attack name="physical" interval="2000" chance="25" radius="5" target="0" min="-319" max="-510">
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+		<attack name="physical" interval="2000" chance="20" length="8" spread="3" min="-319" max="-447">
+			<attribute key="areaEffect" value="groundshaker" />
 		</attack>
 	</attacks>
-	<defenses armor="25" defense="25" />
+	<defenses armor="75" defense="75">
+		<defense name="healing" interval="2000" chance="8" min="936" max="1872">
+			<attribute key="areaEffect" value="blueshimmer" />
+		</defense>
+	</defenses>
+	<immunities>
+		<immunity paralyze="1" />
+	</immunities>
 </monster>

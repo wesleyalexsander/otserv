@@ -254,7 +254,7 @@ void DrawQueueConditionMark::end(DrawQueue* queue)
     g_painter->resetShaderProgram();
 }
 
-// margem em volta dos itens do grupo: auras de shader (outfit_ultra) desenham fora da sprite (OUTFIT_SHADER_MARGIN)
+// margem em volta dos itens do grupo: auras de shader (outfit_aura) desenham fora da sprite (OUTFIT_SHADER_MARGIN)
 static const int SCALED_GROUP_MARGIN = 32;
 float DrawQueue::currentScaling = 1.f;
 bool DrawQueue::hdMode = false;
@@ -466,7 +466,7 @@ void DrawQueue::removeFrom(size_t start)
     m_queue.resize(start);
 }
 
-void DrawQueue::correctOutfit(const Rect& dest, int fromPos, bool oldScaling)
+void DrawQueue::correctOutfit(const Rect& dest, int fromPos, bool oldScaling, bool fit)
 {
     std::vector<Rect*> rects;
     if (!oldScaling) {
@@ -502,6 +502,28 @@ void DrawQueue::correctOutfit(const Rect& dest, int fromPos, bool oldScaling)
 
         int x1 = -g_sprites.spriteSize(), y1 = -g_sprites.spriteSize(), x2 = g_sprites.spriteSize(), y2 = g_sprites.spriteSize();
         float scale = std::min<float>((float)dest.height() / (y2 - y1), (float)dest.width() / (x2 - x1));
+
+        // sprite maior que a caixa de 2x2 sqm (Pokémon gigante) ou fit: diminui até caber inteiro no widget, centralizado
+        if (!rects.empty()) {
+            Rect bounds = *rects[0];
+            for (auto& rect : rects)
+                bounds = bounds.united(*rect);
+            int left = bounds.left() - x1 - centerX, top = bounds.top() - y1 - centerY;
+            int right = left + bounds.width(), bottom = top + bounds.height();
+            int box = x2 - x1;
+            if (fit || left < 0 || top < 0 || right > box || bottom > box) {
+                float fit = std::min<float>((float)dest.width() / bounds.width(), (float)dest.height() / bounds.height());
+                scale = std::min<float>(scale, fit);
+                float offsetX = dest.left() + (dest.width() - bounds.width() * scale) / 2.0f;
+                float offsetY = dest.top() + (dest.height() - bounds.height() * scale) / 2.0f;
+                for (auto& rect : rects) {
+                    int x = rect->left() - bounds.left(), y = rect->top() - bounds.top();
+                    *rect = Rect(offsetX + x * scale, offsetY + y * scale, rect->size() * scale);
+                }
+                return;
+            }
+        }
+
         for (auto& rect : rects) {
             int x = rect->left() - x1 - centerX, y = rect->top() - y1 - centerY; // offset
             *rect = Rect(dest.left() + x * scale, dest.top() + y * scale, rect->size() * scale);

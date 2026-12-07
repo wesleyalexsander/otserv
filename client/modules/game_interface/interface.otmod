@@ -42,6 +42,7 @@ Module
     - game_pokeinventory
     - game_tamer
     - game_pokeaddon
+    - game_bossbar
     - game_itemselector
     - client_textedit
     - client_profiles

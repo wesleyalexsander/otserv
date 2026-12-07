@@ -51,9 +51,12 @@ public:
     void drawShadow(const Point& dest);
     // tamanho no mapa (1 = normal; ex.: 0.8 para pokemon baby): o outfit muda em volta dos pes
     void setScale(float scale) { m_scale = std::max(0.1f, std::min(scale, 4.0f)); }
+    // opacidade do outfit (1 = normal): Pokémon fantasma fica translúcido (game_creatureforms)
+    void setOpacity(float opacity) { m_opacity = std::max(0.0f, std::min(opacity, 1.0f)); }
+    float getOpacity() { return m_opacity; }
     float getScale() { return m_scale; }
 
-    virtual void drawOutfit(const Rect& destRect, Otc::Direction direction = Otc::InvalidDirection, const Color& color = Color::white, bool animate = false, bool ui = false, bool oldScaling = false);
+    virtual void drawOutfit(const Rect& destRect, Otc::Direction direction = Otc::InvalidDirection, const Color& color = Color::white, bool animate = false, bool ui = false, bool oldScaling = false, bool fit = false);
 
     void drawInformation(const Point& point, bool useGray, const Rect& parentRect, int drawFlags);
 
@@ -92,6 +95,13 @@ public:
     void resetInformationColor() { m_useCustomInformationColor = false; setHealthPercent(getHealthPercent());  }
 
     Point getInformationOffset() { return m_informationOffset; }
+    // nome e barras centralizados em cima do sprite de verdade (criatura maior que 1 sqm): ponto relativo ao lugar onde o
+    // outfit é desenhado; falso para quem fica no lugar padrão (sprite de 1 sqm, montaria)
+    bool getAutoInformationPoint(Point& point);
+    // sprite maior que 1 sqm (Pokémon): retângulo visível do quadro parado na direção atual, relativo ao lugar onde o
+    // outfit é desenhado, e o deslocamento que centraliza esse sprite no sqm (centro na horizontal, pés embaixo)
+    bool getIdleSpriteRect(Rect& rect);
+    bool getSpriteCenterShift(Point& shift);
     void setInformationOffset(int x, int y) { m_informationOffset = Point(x, y); }
 
     void setText(const std::string& text, const Color& color);
@@ -223,6 +233,7 @@ protected:
     Otc::Direction m_walkDirection;
     Outfit m_outfit;
     float m_scale = 1.0f;
+    float m_opacity = 1.0f;
     Light m_light;
     uint16 m_speed;
     double m_baseSpeed;

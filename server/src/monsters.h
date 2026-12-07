@@ -129,6 +129,7 @@ class MonsterType
 		int32_t armor = 0;
 
 		bool canPushItems = false;
+		bool canPassWalls = false; // flag passwalls: anda através de paredes e objetos (Pokémon fantasma)
 		bool canPushCreatures = false;
 		bool pushable = true;
 		bool isAttackable = true;

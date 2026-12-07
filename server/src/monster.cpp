@@ -647,6 +647,12 @@ bool Monster::isTarget(const Creature* creature) const
 	if (creature->getPosition().z != getPosition().z) {
 		return false;
 	}
+
+	// monstro selvagem não mira o jogador que tem criatura fora (a criatura do Domador vira o alvo dele)
+	const Player* player = creature->getPlayer();
+	if (!isSummon() && player && player->getSummonCount() > 0) {
+		return false;
+	}
 	return true;
 }
 
@@ -792,7 +798,10 @@ void Monster::onThink(uint32_t interval)
 					setFollowCreature(attackedCreature);
 				}
 			} else if (!targetList.empty()) {
-				if (!followCreature || !hasFollowPath) {
+				// o alvo deixou de valer (ex.: o jogador soltou a criatura do Domador): escolhe outro na hora
+				if (attackedCreature && !isTarget(attackedCreature)) {
+					searchTarget();
+				} else if (!followCreature || !hasFollowPath) {
 					searchTarget();
 				} else if (isFleeing()) {
 					if (attackedCreature && !canUseAttack(getPosition(), attackedCreature)) {

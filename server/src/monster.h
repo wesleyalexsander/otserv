@@ -94,6 +94,9 @@ class Monster final : public Creature
 		bool canPushCreatures() const {
 			return mType->info.canPushCreatures;
 		}
+		bool canPassWalls() const {
+			return mType->info.canPassWalls;
+		}
 		bool isHostile() const {
 			return mType->info.isHostile;
 		}

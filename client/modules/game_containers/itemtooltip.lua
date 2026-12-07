@@ -111,7 +111,7 @@ local function show(info, item, ownerHovered)
 
   tooltip.rows:destroyChildren()
   for _, row in ipairs(info.rows or {}) do
-    addRow(tooltip.rows, row[1], row[2])
+    addRow(tooltip.rows, row[1], row[2], row[3])
   end
   local notes = table.concat(info.notes or {}, '\n')
   tooltip.notes:setText(notes)

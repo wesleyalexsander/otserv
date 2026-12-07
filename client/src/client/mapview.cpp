@@ -171,6 +171,10 @@ void MapView::drawFloor(short floor, const Position& cameraPosition, const TileP
         }
     }
 
+    // Pokémon com o sprite centralizado no sqm são desenhados depois de todos os sqms do andar (ver Tile::deferredCreatures)
+    std::vector<std::pair<CreaturePtr, Point>> deferred;
+    Tile::deferredCreatures = &deferred;
+
     // shadows must be drawn over every ground of the floor, so ground has to be drawn first
     bool drawShadows = m_shadows.enabled && (m_shadows.creatures || m_shadows.items);
     if (g_game.getFeature(Otc::GameMapDrawGroundFirst) || drawShadows) {
@@ -226,6 +230,10 @@ void MapView::drawFloor(short floor, const Position& cameraPosition, const TileP
         }
     }
 
+    Tile::deferredCreatures = nullptr;
+    for (auto& entry : deferred)
+        entry.first->draw(entry.second, true, m_lightView.get());
+
     for (const MissilePtr& missile : g_map.getFloorMissiles(floor)) {
         missile->draw(transformPositionTo2D(missile->getPosition(), cameraPosition), true, m_lightView.get());
     }
@@ -252,6 +260,10 @@ void MapView::drawMapForeground(const Rect& rect)
 
         PointF jumpOffset = creature->getJumpOffset();
         Point creatureOffset = Point(16 * g_sprites.getOffsetFactor() - creature->getDisplacementX(), -creature->getDisplacementY() - 2 * g_sprites.getOffsetFactor());
+        // Pokémon (sprite maior que 1 sqm): nome e barras no centro e em cima do sprite, em qualquer direção
+        Point autoPoint;
+        if (creature->getAutoInformationPoint(autoPoint))
+            creatureOffset = autoPoint; // relativo ao canto do sqm (o sprite já foi centralizado nele)
         Position pos = creature->getPrewalkingPosition();
         Point p = transformPositionTo2D(pos, cameraPosition) - drawOffset;
         p += (creature->getDrawOffset() + creatureOffset) - Point(jumpOffset.x, jumpOffset.y);

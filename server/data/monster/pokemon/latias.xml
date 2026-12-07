@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#380 Latias); aparência: sprite do PKMD -->
-<monster name="Latias" nameDescription="a Latias" race="blood" experience="540" speed="210">
-	<health now="1920" max="1920" />
+<monster name="Latias" nameDescription="a Latias" race="blood" experience="5400" speed="210">
+	<health now="24000" max="24000" />
 	<look type="1604" corpse="6302" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
@@ -13,30 +13,44 @@
 		<flag pushable="0" />
 		<flag canpushitems="1" />
 		<flag canpushcreatures="0" />
-		<flag targetdistance="3" />
+		<flag targetdistance="1" />
 		<flag staticattack="90" />
 		<flag runonhealth="0" />
 	</flags>
 	<attacks>
-		<attack name="melee" interval="2000" min="0" max="-70" />
+		<attack name="melee" interval="2000" min="0" max="-245" />
 		<!-- Mist Ball (psychic, burst) -->
-		<attack name="holy" interval="2000" chance="13" min="-74" max="-111" range="5" radius="1" target="1">
+		<attack name="holy" interval="2000" chance="13" min="-296" max="-445" range="5" radius="4" target="1">
 			<attribute key="shootEffect" value="smallholy" />
 			<attribute key="areaEffect" value="holyarea" />
 		</attack>
-		<!-- Psychic (psychic, single) -->
-		<attack name="holy" interval="2000" chance="19" min="-70" max="-105" range="5" target="1">
+		<!-- Psychic (psychic, burst) -->
+		<attack name="holy" interval="2000" chance="19" min="-280" max="-420" range="5" radius="4" target="1">
 			<attribute key="shootEffect" value="smallholy" />
 			<attribute key="areaEffect" value="purpleenergy" />
 		</attack>
 		<!-- Dragon Pulse (dragon, beam) -->
-		<attack name="energy" interval="2000" chance="15" min="-66" max="-100" length="5" spread="0">
+		<attack name="energy" interval="2000" chance="15" min="-266" max="-400" length="11" spread="0">
 			<attribute key="areaEffect" value="purpleenergy" />
 		</attack>
-		<!-- Zen Headbutt (psychic, single) -->
-		<attack name="holy" interval="2000" chance="21" min="-62" max="-94" range="1" target="1">
+		<!-- Zen Headbutt (psychic, burst) -->
+		<attack name="holy" interval="2000" chance="21" min="-250" max="-375" range="4" radius="4" target="1">
 			<attribute key="areaEffect" value="purpleenergy" />
+		</attack>
+		<!-- poder do boss: círculo e onda (dragon) -->
+		<attack name="energy" interval="2000" chance="25" radius="5" target="0" min="-408" max="-653">
+			<attribute key="areaEffect" value="firearea" />
+		</attack>
+		<attack name="energy" interval="2000" chance="20" length="8" spread="3" min="-408" max="-571">
+			<attribute key="areaEffect" value="firearea" />
 		</attack>
 	</attacks>
-	<defenses armor="15" defense="15" />
+	<defenses armor="45" defense="45">
+		<defense name="healing" interval="2000" chance="8" min="960" max="1920">
+			<attribute key="areaEffect" value="blueshimmer" />
+		</defense>
+	</defenses>
+	<immunities>
+		<immunity paralyze="1" />
+	</immunities>
 </monster>

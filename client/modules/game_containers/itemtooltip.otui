@@ -73,6 +73,7 @@ ItemTooltip < UIWidget
         size: 42 42
         anchors.centerIn: parent
         phantom: true
+        creature-fit: true
         visible: false
 
     Label
@@ -84,7 +85,7 @@ ItemTooltip < UIWidget
       margin-top: 3
       height: 19
       font: gacha-bold
-      color: #ffcb05
+      color: #ffffff
       phantom: true
 
     Label

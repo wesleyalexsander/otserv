@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#145 Zapdos); aparência: sprite do PKMD -->
-<monster name="Zapdos" nameDescription="a Zapdos" race="blood" experience="522" speed="200">
-	<health now="1932" max="1932" />
+<monster name="Zapdos" nameDescription="a Zapdos" race="blood" experience="5220" speed="200">
+	<health now="24150" max="24150" />
 	<look type="2979" corpse="8966" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
@@ -13,29 +13,43 @@
 		<flag pushable="0" />
 		<flag canpushitems="1" />
 		<flag canpushcreatures="0" />
-		<flag targetdistance="3" />
+		<flag targetdistance="1" />
 		<flag staticattack="90" />
 		<flag runonhealth="0" />
 	</flags>
 	<attacks>
-		<attack name="melee" interval="2000" min="0" max="-74" />
-		<!-- Thunder (electric, single) -->
-		<attack name="energy" interval="2000" chance="15" min="-92" max="-139" range="5" target="1">
+		<attack name="melee" interval="2000" min="0" max="-259" />
+		<!-- Thunder (electric, burst) -->
+		<attack name="energy" interval="2000" chance="15" min="-368" max="-553" range="5" radius="4" target="1">
 			<attribute key="shootEffect" value="energy" />
 			<attribute key="areaEffect" value="energy" />
 		</attack>
-		<!-- Drill Peck (flying, single) -->
-		<attack name="physical" interval="2000" chance="21" min="-67" max="-101" range="1" target="1">
+		<!-- Drill Peck (flying, burst) -->
+		<attack name="physical" interval="2000" chance="21" min="-269" max="-404" range="4" radius="4" target="1">
 			<attribute key="areaEffect" value="smallclouds" />
 		</attack>
 		<!-- Discharge (electric, circle) -->
-		<attack name="energy" interval="2000" chance="16" min="-67" max="-101" radius="2" target="0">
+		<attack name="energy" interval="2000" chance="16" min="-269" max="-404" radius="5" target="0">
 			<attribute key="areaEffect" value="energyarea" />
 		</attack>
-		<!-- Pluck (flying, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-50" max="-76" range="1" target="1">
+		<!-- Pluck (flying, burst) -->
+		<attack name="physical" interval="2000" chance="27" min="-202" max="-303" range="4" radius="4" target="1">
 			<attribute key="areaEffect" value="smallclouds" />
 		</attack>
+		<!-- poder do boss: círculo e onda (electric) -->
+		<attack name="energy" interval="2000" chance="25" radius="5" target="0" min="-439" max="-702">
+			<attribute key="areaEffect" value="energyarea" />
+		</attack>
+		<attack name="energy" interval="2000" chance="20" length="8" spread="3" min="-439" max="-615">
+			<attribute key="areaEffect" value="energyarea" />
+		</attack>
 	</attacks>
-	<defenses armor="14" defense="14" />
+	<defenses armor="42" defense="42">
+		<defense name="healing" interval="2000" chance="8" min="966" max="1932">
+			<attribute key="areaEffect" value="blueshimmer" />
+		</defense>
+	</defenses>
+	<immunities>
+		<immunity paralyze="1" />
+	</immunities>
 </monster>

@@ -19,6 +19,10 @@ Gera:
   data/monster/pokemon/<nome>.xml      monstro base de cada espécie (o Domador usa vida e aparência dele)
   data/monster/monsters.xml            bloco entre os marcadores "pokemon (gerado)"
   data/scripts/lib/tamer_looks.lua     aparências de cada espécie (forma normal + addons), para o Set Addon
+  data/scripts/lib/tamer_pokemon_abilities.lua  habilidades reais (PokeAPI), cada uma com um efeito do Domador
+
+Habilidades: as reais de cada Pokémon (as normais e a oculta). Cada criatura nasce com uma delas (Tamer.newCreature);
+o efeito no combate é um dos de TAMER_ABILITIES (ver ability_effect).
 
 Aparência: o sprite do Pokémon importado do PKMD (client/modules/gamelib/pokelooktypes.lua, gerado por
 client/tools/pkmd/import_pkmd_outfits.py; o primeiro looktype da lista é a forma normal). Quem não estiver lá usa
@@ -382,6 +386,76 @@ def learnset(types, base):
 CUSTOM_PASSIVES = ['sanguessuga', 'espinhos', 'olho_critico', 'esquiva', 'regeneracao', 'ferocidade', 'carapaca', 'furia']
 
 
+from ability_specs import SPECS as ABILITY_SPECS  # noqa: E402
+
+# efeito do Domador de cada habilidade real sem ficha em ability_specs.py: pelas palavras do efeito curto (inglês) da PokeAPI; sem nenhuma, pelo
+# tipo do Pokémon (ABILITY_BY_TYPE). A ordem importa: a primeira regra que bater vale.
+ABILITY_EFFECT_OVERRIDE = {
+    'overgrow': 'furia', 'blaze': 'furia', 'torrent': 'furia', 'swarm': 'furia', 'guts': 'furia',
+    'intimidate': 'carapaca', 'levitate': 'esquiva', 'sturdy': 'carapaca', 'multiscale': 'carapaca',
+    'flash-fire': 'corpo_igneo', 'water-absorb': 'corpo_gelido', 'storm-drain': 'corpo_gelido',
+    'volt-absorb': 'condutor', 'lightning-rod': 'condutor', 'motor-drive': 'condutor',
+    'sap-sipper': 'raizes', 'earth-eater': 'raizes', 'thick-fat': 'couro_grosso', 'huge-power': 'ferocidade',
+    'pure-power': 'ferocidade', 'speed-boost': 'pes_ligeiros', 'regenerator': 'regeneracao',
+    'rough-skin': 'espinhos', 'iron-barbs': 'espinhos', 'poison-point': 'toxina', 'poison-touch': 'toxina',
+    'super-luck': 'olho_critico', 'sniper': 'olho_critico',
+}
+ABILITY_EFFECT_WORDS = [
+    (('critical',), 'olho_critico'),
+    (('evasion', 'evade', 'avoid'), 'esquiva'),
+    (('speed',), 'pes_ligeiros'),
+    (('poison',), 'toxina'),
+    (('makes contact', 'contact'), 'espinhos'),
+    (('drain', 'absorb'), 'sanguessuga'),
+    (('heals', 'restores', 'recovers', 'hp'), 'regeneracao'),
+    (('fire',), 'corpo_igneo'),
+    (('ice', 'hail', 'snow'), 'corpo_gelido'),
+    (('electric',), 'condutor'),
+    (('ground', 'grass'), 'raizes'),
+    (('super effective', 'damage taken', 'reduces damage', 'takes less'), 'carapaca'),
+    (('physical', 'defense'), 'couro_grosso'),
+    (('power', 'attack', 'damage'), 'ferocidade'),
+]
+ABILITIES_OUT = {}  # slug -> {name, effect}
+
+
+def ability_info(slug, poke_types):
+    """Nome (inglês, como nos jogos) e efeito do Domador de uma habilidade real."""
+    if slug in ABILITIES_OUT:
+        return ABILITIES_OUT[slug]
+    data = fetch(f'ability/{slug}')
+    name = next((n['name'] for n in data['names'] if n['language']['name'] == 'en'), slug.replace('-', ' ').title())
+    text = next((e['short_effect'] for e in data.get('effect_entries', []) if e['language']['name'] == 'en'), '')
+    if not text:
+        text = next((e['flavor_text'] for e in data.get('flavor_text_entries', []) if e['language']['name'] == 'en'), '')
+    text = text.lower()
+    effect = ABILITY_EFFECT_OVERRIDE.get(slug)
+    if not effect:
+        for words, candidate in ABILITY_EFFECT_WORDS:
+            if any(w in text for w in words):
+                effect = candidate
+                break
+    if not effect:
+        effect = ABILITY_BY_TYPE[poke_types[0]]
+    ABILITIES_OUT[slug] = {'name': name, 'effect': effect}
+    return ABILITIES_OUT[slug]
+
+
+def real_abilities(poke, poke_types):
+    """(normais, oculta) da PokeAPI, na ordem dos slots."""
+    normal, hidden = [], None
+    for entry in sorted(poke.get('abilities', []), key=lambda a: a['slot']):
+        slug = entry['ability']['name']
+        ability_info(slug, poke_types)
+        if entry['is_hidden']:
+            hidden = slug
+        elif slug not in normal:
+            normal.append(slug)
+    if not normal and hidden:
+        normal, hidden = [hidden], None
+    return normal, hidden
+
+
 def abilities(types, base, count=2, name=''):
     """Passivas (todas valem juntas): a do tipo principal e a do maior atributo; os customizados ganham também a do
     segundo tipo, a do segundo maior atributo e uma extra até chegar em count (máx. 4)."""
@@ -543,9 +617,18 @@ XML_COMBAT = {
 WILD_MOVES = 4  # golpes reais de cada selvagem (os mais fortes que ele aprende até o nível máximo em que aparece)
 
 
+# boss: os lendários e míticos da PokeAPI viram chefes (boss = true na espécie; não dá para capturar, ver
+# Tamer.capture). "boss" e não "lendário" para não confundir com o tier Lendário das criaturas. Muito mais vida e
+# dano, golpes em área maiores (o de alvo único vira explosão em volta do alvo), um círculo e uma onda do tipo deles,
+# cura e imunidade a paralisia
+BOSS = {'health': 25, 'melee': 3.5, 'spell': 4, 'exp': 10, 'grow': 3, 'heal': (4, 8), 'armor': 3,
+        'circle_chance': 25, 'wave_chance': 20}
+
+
 def wild_attacks(sp, spell):
     """Ataques do XML do selvagem a partir dos golpes reais da espécie (forma, alcance, efeitos)."""
     out = []
+    grow = BOSS['grow'] if sp['legendary'] else 0
     chosen = [MOVES_OUT[m] for lvl, m in sp['moves'] if m in MOVES_OUT and MOVES_OUT[m].get('power')
               and lvl <= sp['wild'][1]]
     chosen.sort(key=lambda mv: -mv['power'])
@@ -555,14 +638,18 @@ def wild_attacks(sp, spell):
         attrs = [f'name="{XML_COMBAT.get(mv["type"], "physical")}"', 'interval="2000"', f'chance="{chance}"',
                  f'min="-{max(1, damage * 2 // 3)}"', f'max="-{damage}"']
         shape = mv.get('shape', 'single')
+        if grow and shape == 'single':
+            # boss: o golpe de alvo único vira uma explosão em volta do alvo
+            shape = 'burst'
+            mv = dict(mv, range=max(mv.get('range', 1), 4), radius=1)
         if shape == 'beam':
-            attrs += [f'length="{mv["length"]}"', 'spread="0"']
+            attrs += [f'length="{mv["length"] + grow * 2}"', 'spread="0"']
         elif shape == 'wave':
-            attrs += [f'length="{mv["length"]}"', f'spread="{mv["spread"]}"']
+            attrs += [f'length="{mv["length"] + grow * 2}"', f'spread="{mv["spread"] + grow // 2}"']
         elif shape == 'circle':
-            attrs += [f'radius="{mv["area"]}"', 'target="0"']
+            attrs += [f'radius="{mv["area"] + grow}"', 'target="0"']
         elif shape in ('burst', 'rain'):
-            attrs += [f'range="{mv["range"]}"', f'radius="{mv["radius"]}"', 'target="1"']
+            attrs += [f'range="{mv["range"]}"', f'radius="{mv["radius"] + grow}"', 'target="1"']
         else:
             attrs += [f'range="{mv.get("range", 1)}"', 'target="1"']
         inner = []
@@ -580,16 +667,18 @@ def wild_attacks(sp, spell):
 def monster_xml(sp, look):
     b = sp['base']
     bst = sum(b.values())
-    health = round(b['hp'] * 3 + bst * 1.2) * (2 if sp['legendary'] else 1)
+    boss = sp['legendary']  # lendários e míticos da PokeAPI
+    health = round(b['hp'] * 3 + bst * 1.2) * (BOSS['health'] if boss else 1)
     speed = 100 + b['speed']
-    melee = round(b['atk'] * 0.5 + bst * 0.05)
-    spell = round(b['spatk'] * 0.6 + bst * 0.06)
+    melee = round((b['atk'] * 0.5 + bst * 0.05) * (BOSS['melee'] if boss else 1))
+    spell = round((b['spatk'] * 0.6 + bst * 0.06) * (BOSS['spell'] if boss else 1))
+    experience = sp['exp'] * (BOSS['exp'] if boss else 1)
     armor = round(b['def'] / 6)
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         f'<!-- gerado por tools/pokeapi/generate_pokemon.py (#{sp["dex"]} {sp["name"]}); aparência: {look[2]} -->',
         f'<monster name="{sp["name"]}" nameDescription="{("an" if sp["name"][0] in "AEIOU" else "a")} {sp["name"]}" '
-        f'race="blood" experience="{sp["exp"]}" speed="{speed}">',
+        f'race="blood" experience="{experience}" speed="{speed}">',
         f'\t<health now="{health}" max="{health}" />',
         f'\t<look type="{look[0]}" corpse="{look[1]}" />',
         '\t<targetchange interval="4000" chance="10" />',
@@ -597,8 +686,11 @@ def monster_xml(sp, look):
         '\t\t<flag summonable="0" />', '\t\t<flag attackable="1" />', '\t\t<flag hostile="1" />',
         '\t\t<flag illusionable="0" />', '\t\t<flag convinceable="0" />', '\t\t<flag pushable="0" />',
         '\t\t<flag canpushitems="1" />', '\t\t<flag canpushcreatures="0" />',
-        f'\t\t<flag targetdistance="{1 if b["atk"] >= b["spatk"] else 3}" />',
+        # sempre vai para cima do alvo (com distância maior, quem atira ficava se afastando, parecendo fugir)
+        '\t\t<flag targetdistance="1" />',
         '\t\t<flag staticattack="90" />', '\t\t<flag runonhealth="0" />',
+        # fantasma atravessa parede e objetos (flag nossa do servidor, Tile::queryAdd)
+        *(['\t\t<flag passwalls="1" />'] if 'ghost' in sp['pokeTypes'] else []),
         '\t</flags>',
         '\t<attacks>',
         f'\t\t<attack name="melee" interval="2000" min="0" max="-{melee}" />',
@@ -615,12 +707,37 @@ def monster_xml(sp, look):
             f'\t\t\t<attribute key="areaEffect" value="{area}" />',
             '\t\t</attack>',
         ]
-    lines += [
-        '\t</attacks>',
-        f'\t<defenses armor="{armor}" defense="{armor}" />',
-        '</monster>',
-        '',
-    ]
+    defenses = [f'\t<defenses armor="{armor}" defense="{armor}" />']
+    if boss:
+        # o poder do boss: um círculo grande em volta dele e uma onda longa, no tipo principal
+        main_type = sp['pokeTypes'][0]
+        combat = XML_COMBAT.get(main_type, 'physical')
+        element = ELEMENT.get(main_type)
+        area = element[2] if element else XML_ME.get('GROUNDSHAKER', 'groundshaker')
+        lines += [
+            f'\t\t<!-- poder do boss: círculo e onda ({main_type}) -->',
+            f'\t\t<attack name="{combat}" interval="2000" chance="{BOSS['circle_chance']}" radius="5" target="0" '
+            f'min="-{spell}" max="-{round(spell * 1.6)}">',
+            f'\t\t\t<attribute key="areaEffect" value="{area}" />',
+            '\t\t</attack>',
+            f'\t\t<attack name="{combat}" interval="2000" chance="{BOSS['wave_chance']}" length="8" spread="3" '
+            f'min="-{spell}" max="-{round(spell * 1.4)}">',
+            f'\t\t\t<attribute key="areaEffect" value="{area}" />',
+            '\t\t</attack>',
+        ]
+        low, high = BOSS['heal']
+        defenses = [
+            f'\t<defenses armor="{armor * BOSS["armor"]}" defense="{armor * BOSS["armor"]}">',
+            f'\t\t<defense name="healing" interval="2000" chance="8" min="{health * low // 100}" '
+            f'max="{health * high // 100}">',
+            '\t\t\t<attribute key="areaEffect" value="blueshimmer" />',
+            '\t\t</defense>',
+            '\t</defenses>',
+            '\t<immunities>',
+            '\t\t<immunity paralyze="1" />',
+            '\t</immunities>',
+        ]
+    lines += ['\t</attacks>'] + defenses + ['</monster>', '']
     return '\n'.join(lines)
 
 
@@ -629,16 +746,24 @@ def species_lua(sp):
     ev = ', '.join(f'{k} = {v}' for k, v in sp['evYield'].items())
     moves = ', '.join(f'{{ {lvl}, {lua_str(m)} }}' for lvl, m in sp['moves'])
     lines = [
-        f'\t-- #{sp["dex"]:03d} {sp["name"]} ({"/".join(sp["pokeTypes"])}){" lendário" if sp["legendary"] else ""}',
+        f'\t-- #{sp["dex"]:03d} {sp["name"]} ({"/".join(sp["pokeTypes"])}){" boss" if sp["legendary"] else ""}',
         f'\t[{lua_str(sp["key"])}] = {{',
-        f'\t\tdex = {sp["dex"]}, pokemon = true,{" variant = true," if sp.get("variant") else ""}',
+        f'\t\tdex = {sp["dex"]}, pokemon = true,{" variant = true," if sp.get("variant") else ""}'
+        f'{" boss = true," if sp["legendary"] else ""}',
         f'\t\ttypes = {{ {", ".join(lua_str(t) for t in sp["types"])} }}, '
         f'base = {{ hp = {b["hp"]}, atk = {b["atk"]}, def = {b["def"]}, spatk = {b["spatk"]}, '
         f'spdef = {b["spdef"]}, speed = {b["speed"]} }},',
-        f'\t\tcatchRate = {sp["catchRate"]}, wildLevel = {{ {sp["wild"][0]}, {sp["wild"][1]} }}, '
-        f'abilities = {{ {", ".join(lua_str(a) for a in sp["abilities"])} }}, evYield = {{ {ev} }},',
+        f'\t\tcatchRate = {sp["catchRate"]}, genderRate = {sp["genderRate"]}, '
+        f'wildLevel = {{ {sp["wild"][0]}, {sp["wild"][1]} }}, '
+        f'abilities = {{ {", ".join(lua_str(a) for a in sp["abilities"])} }},'
+        f'{" hiddenAbility = " + lua_str(sp["hiddenAbility"]) + "," if sp.get("hiddenAbility") else ""}'
+        f' evYield = {{ {ev} }},',
         f'\t\tmoves = {{ {moves} }},',
     ]
+    if sp.get('megas'):
+        lines.append(f'		megas = {{ {", ".join(lua_str(m) for m in sorted(sp["megas"]))} }},')
+    if sp.get('megaOf'):
+        lines.append(f'		megaOf = {lua_str(sp["megaOf"])},')
     if sp.get('passives'):
         passives = ', '.join('{ move = %s, trigger = %s, chance = %d }' % (lua_str(p['move']), lua_str(p['trigger']),
                              p['chance']) for p in sp['passives'])
@@ -847,6 +972,29 @@ def read_pkmd_types():
     return out
 
 
+def link_megas(result):
+    """Liga cada Mega ao Pokémon que mega evolui nela: o base ganha megas = {...} (o golpe Mega Evolução, ver
+    Tamer.megaEvolve) e a Mega ganha megaOf. 'Mega Charizard X' -> 'charizard'; 'Shiny Mega Gengar' -> 'shiny gengar'."""
+    by_key = {sp['key']: sp for sp in result}
+    for sp in result:
+        key = sp['key']
+        if key.startswith('shiny mega '):
+            inner = 'shiny ' + key[len('shiny mega '):]
+        elif key.startswith('mega '):
+            inner = key[len('mega '):]
+        else:
+            continue
+        base = inner if inner in by_key else None
+        if not base:
+            m = re.match(r'(.+) [xyz]$', inner)
+            if m and m.group(1) in by_key:
+                base = m.group(1)
+        if not base or base == key:
+            continue
+        sp['megaOf'] = base
+        by_key[base].setdefault('megas', []).append(key)
+
+
 def mega_form(name, all_species, all_pokemon):
     """Mega do PKMD ('Mega Charizard X') -> (slug da espécie, slug do pokemon da forma Mega ou o padrão)."""
     rest = name[len('Mega '):]
@@ -890,8 +1038,10 @@ def build_entry(name, slug, dex, poke, species, chain, known, names_by_slug, loo
     return {
         'dex': dex, 'slug': slug, 'name': name, 'key': name.lower(), 'pokeTypes': poke_types, 'types': types,
         'base': base, 'legendary': legendary, 'catchRate': species['capture_rate'],
+        'genderRate': species.get('gender_rate', -1),
         'wild': wild_level(sum(base.values()), legendary),
-        'abilities': abilities(poke_types, base, passives, name),
+        'abilities': real_abilities(poke, poke_types)[0] or abilities(poke_types, base, 1, name),
+        'hiddenAbility': real_abilities(poke, poke_types)[1],
         'passives': pick_passives(poke, poke_types, moves, passives),
         'evYield': ev_yield, 'moves': moves, 'evolutions': evolutions,
         'exp': (poke['base_experience'] or 60) * 2, 'look': look, 'variant': variant,
@@ -1034,6 +1184,7 @@ def main():
         '',
         'local POKEMON = {',
     ]
+    link_megas(result)
     out += [species_lua(sp) for sp in result]
     out += ['}', '', 'for key, species in pairs(POKEMON) do', '\tTAMER_SPECIES[key] = species', 'end', '']
     with open(os.path.join(DATA, 'scripts', 'lib', 'tamer_pokemon.lua'), 'w', encoding='utf-8', newline='\n') as f:
@@ -1050,6 +1201,25 @@ def main():
         out.append('	%s = { %s },' % (t, ', '.join(lua_str(i) for i in pool)))
     out.append('}')
     with open(os.path.join(DATA, 'scripts', 'lib', 'tamer_moves_pokemon.lua'), 'w', encoding='utf-8', newline='\n') as f:
+        f.write('\n'.join(out) + '\n')
+
+    # habilidades reais
+    out = ['-- Habilidades reais dos Pokémon (PokeAPI). GERADO por tools/pokeapi/generate_pokemon.py: não edite à mão.',
+           '-- spec: o efeito no combate (tools/pokeapi/ability_specs.py, lido pelo motor de habilidades de tamer.lua).',
+           '-- Sem spec, effect aponta para um dos efeitos antigos de TAMER_ABILITIES (tamer_data.lua).', '']
+    for slug in sorted(ABILITIES_OUT):
+        info = ABILITIES_OUT[slug]
+        if slug in ABILITY_SPECS:
+            # efeito revisado (ability_specs.py): a ficha que o motor de habilidades aplica e a descrição do efeito no jogo
+            text, spec = ABILITY_SPECS[slug]
+            out.append(f'TAMER_ABILITIES[{lua_str(slug)}] = {{ name = {lua_str(info["name"])}, description = {lua_str(text)}, '
+                       f'spec = {spec} }}')
+        else:
+            # sem ficha: o efeito aproximado pelas palavras do efeito (ver ability_effect)
+            print(f'  habilidade sem ficha em ability_specs.py: {slug} (usando {info["effect"]})')
+            out.append(f'TAMER_ABILITIES[{lua_str(slug)}] = {{ name = {lua_str(info["name"])}, effect = {lua_str(info["effect"])}, '
+                       f'description = TAMER_ABILITIES[{lua_str(info["effect"])}].description }}')
+    with open(os.path.join(DATA, 'scripts', 'lib', 'tamer_pokemon_abilities.lua'), 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(out) + '\n')
 
     # monstros

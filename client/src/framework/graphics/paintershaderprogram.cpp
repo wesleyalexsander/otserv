@@ -57,6 +57,9 @@ void PainterShaderProgram::setupUniforms()
     bindUniformLocation(RESOLUTION_UNIFORM, "u_Resolution");
     bindUniformLocation(OFFSET_UNIFORM, "u_Offset");
     bindUniformLocation(CENTER_UNIFORM, "u_Center");
+    bindUniformLocation(AURA_COLOR_UNIFORM, "u_AuraColor");
+    bindUniformLocation(AURA_OUTER_UNIFORM, "u_AuraOuter");
+    bindUniformLocation(AURA_PARAMS_UNIFORM, "u_AuraParams");
 
     // VALUES
     setUniformValue(TRANSFORM_MATRIX_UNIFORM, m_transformMatrix);
@@ -178,6 +181,15 @@ void PainterShaderProgram::setOffset(const Point& offset)
     bind();
     m_offset = offset;
     setUniformValue(OFFSET_UNIFORM, (float)m_offset.x, (float)m_offset.y);
+}
+
+void PainterShaderProgram::setAura(const Color& color, float tint, const Color& outer, float flickerSpeed,
+                                   float flickerDepth, float tongueFreq, float flameSpeed)
+{
+    bind();
+    setUniformValue(AURA_COLOR_UNIFORM, color.rF(), color.gF(), color.bF(), tint);
+    setUniformValue(AURA_OUTER_UNIFORM, outer.rF(), outer.gF(), outer.bF(), 1.0f);
+    setUniformValue(AURA_PARAMS_UNIFORM, flickerSpeed, flickerDepth, tongueFreq, flameSpeed);
 }
 
 void PainterShaderProgram::setCenter(const Point& center)

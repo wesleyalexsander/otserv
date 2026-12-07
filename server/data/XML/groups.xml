@@ -138,4 +138,46 @@
 			<flag isalwayspremium="1" />
 		</flags>
 	</group>
+	<!-- igual ao god, mas os monstros atacam: o /paz troca o god entre o 6 e o 7 para testar (scripts/tamer/tamer.lua) -->
+	<group id="7" name="god (atacavel)" access="1" maxdepotitems="0" maxvipentries="200">
+		<flags>
+			<flag cannotusecombat="0" />
+			<flag cannotattackplayer="1" />
+			<flag cannotattackmonster="0" />
+			<flag cannotbeattacked="0" />
+			<flag canconvinceall="1" />
+			<flag cansummonall="1" />
+			<flag canillusionall="1" />
+			<flag cansenseinvisibility="1" />
+			<flag ignoredbymonsters="0" />
+			<flag notgaininfight="1" />
+			<flag hasinfinitemana="1" />
+			<flag hasinfinitesoul="1" />
+			<flag hasnoexhaustion="1" />
+			<flag cannotusespells="0" />
+			<flag cannotpickupitem="0" />
+			<flag canalwayslogin="1" />
+			<flag canbroadcast="1" />
+			<flag canedithouses="1" />
+			<flag cannotbebanned="1" />
+			<flag cannotbepushed="1" />
+			<flag hasinfinitecapacity="1" />
+			<flag canpushallcreatures="1" />
+			<flag cantalkredprivate="1" />
+			<flag cantalkredchannel="1" />
+			<flag talkorangehelpchannel="1" />
+			<flag notgainexperience="1" />
+			<flag notgainmana="1" />
+			<flag notgainhealth="1" />
+			<flag notgainskill="1" />
+			<flag setmaxspeed="1" />
+			<flag specialvip="1" />
+			<flag notgenerateloot="0" />
+			<flag ignoreprotectionzone="1" />
+			<flag ignorespellcheck="1" />
+			<flag ignoreweaponcheck="1" />
+			<flag cannotbemuted="1" />
+			<flag isalwayspremium="1" />
+		</flags>
+	</group>
 </groups>

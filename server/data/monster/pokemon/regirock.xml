@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#377 Regirock); aparência: sprite do PKMD -->
-<monster name="Regirock" nameDescription="a Regirock" race="blood" experience="522" speed="150">
-	<health now="1872" max="1872" />
+<monster name="Regirock" nameDescription="a Regirock" race="blood" experience="5220" speed="150">
+	<health now="23400" max="23400" />
 	<look type="2231" corpse="5999" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
@@ -18,25 +18,39 @@
 		<flag runonhealth="0" />
 	</flags>
 	<attacks>
-		<attack name="melee" interval="2000" min="0" max="-79" />
-		<!-- Superpower (fighting, single) -->
-		<attack name="physical" interval="2000" chance="14" min="-60" max="-90" range="1" target="1">
+		<attack name="melee" interval="2000" min="0" max="-276" />
+		<!-- Superpower (fighting, burst) -->
+		<attack name="physical" interval="2000" chance="14" min="-238" max="-357" range="4" radius="4" target="1">
 			<attribute key="areaEffect" value="yellowspark" />
 		</attack>
-		<!-- Hammer Arm (fighting, single) -->
-		<attack name="physical" interval="2000" chance="17" min="-50" max="-75" range="1" target="1">
+		<!-- Hammer Arm (fighting, burst) -->
+		<attack name="physical" interval="2000" chance="17" min="-198" max="-298" range="4" radius="4" target="1">
 			<attribute key="areaEffect" value="yellowspark" />
 		</attack>
 		<!-- Stone Edge (rock, rain) -->
-		<attack name="physical" interval="2000" chance="12" min="-50" max="-75" range="6" radius="3" target="1">
+		<attack name="physical" interval="2000" chance="12" min="-198" max="-298" range="6" radius="6" target="1">
 			<attribute key="shootEffect" value="largerock" />
 			<attribute key="areaEffect" value="stones" />
 		</attack>
 		<!-- Rock Slide (rock, rain) -->
-		<attack name="physical" interval="2000" chance="17" min="-37" max="-56" range="6" radius="2" target="1">
+		<attack name="physical" interval="2000" chance="17" min="-148" max="-223" range="6" radius="5" target="1">
 			<attribute key="shootEffect" value="largerock" />
 			<attribute key="areaEffect" value="stones" />
 		</attack>
+		<!-- poder do boss: círculo e onda (rock) -->
+		<attack name="physical" interval="2000" chance="25" radius="5" target="0" min="-259" max="-414">
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+		<attack name="physical" interval="2000" chance="20" length="8" spread="3" min="-259" max="-363">
+			<attribute key="areaEffect" value="stones" />
+		</attack>
 	</attacks>
-	<defenses armor="33" defense="33" />
+	<defenses armor="99" defense="99">
+		<defense name="healing" interval="2000" chance="8" min="936" max="1872">
+			<attribute key="areaEffect" value="blueshimmer" />
+		</defense>
+	</defenses>
+	<immunities>
+		<immunity paralyze="1" />
+	</immunities>
 </monster>

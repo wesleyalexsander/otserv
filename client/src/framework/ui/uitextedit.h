@@ -53,7 +53,8 @@ public:
     void setAutoScroll(bool autoScroll) { m_autoScroll = autoScroll; }
     void setAutoSubmit(bool autoSubmit) { m_autoSubmit = autoSubmit; }
 
-    void setPlaceholder(std::string placeholder) { m_placeholder = placeholder; }
+    // UTF-8 (otui e Lua) vira o texto que a fonte desenha, como o texto dos widgets (UIWidget::setText)
+    void setPlaceholder(std::string placeholder) { m_placeholder = stdext::utf8_to_display(placeholder); }
     void setPlaceholderColor(const Color& color) { m_placeholderColor = color; }
     void setPlaceholderAlign(Fw::AlignmentFlag align) { m_placeholderAlign = align; }
     void setPlaceholderFont(const std::string& fontName);

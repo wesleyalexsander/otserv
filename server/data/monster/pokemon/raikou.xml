@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#243 Raikou); aparência: sprite do PKMD -->
-<monster name="Raikou" nameDescription="a Raikou" race="blood" experience="522" speed="215">
-	<health now="1932" max="1932" />
+<monster name="Raikou" nameDescription="a Raikou" race="blood" experience="5220" speed="215">
+	<health now="24150" max="24150" />
 	<look type="2220" corpse="8966" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
@@ -13,29 +13,43 @@
 		<flag pushable="0" />
 		<flag canpushitems="1" />
 		<flag canpushcreatures="0" />
-		<flag targetdistance="3" />
+		<flag targetdistance="1" />
 		<flag staticattack="90" />
 		<flag runonhealth="0" />
 	</flags>
 	<attacks>
-		<attack name="melee" interval="2000" min="0" max="-72" />
-		<!-- Extreme Speed (normal, single) -->
-		<attack name="physical" interval="2000" chance="21" min="-64" max="-96" range="1" target="1">
+		<attack name="melee" interval="2000" min="0" max="-250" />
+		<!-- Extreme Speed (normal, burst) -->
+		<attack name="physical" interval="2000" chance="21" min="-254" max="-382" range="4" radius="4" target="1">
 			<attribute key="areaEffect" value="blackspark" />
 		</attack>
-		<!-- Crunch (dark, single) -->
-		<attack name="death" interval="2000" chance="21" min="-64" max="-96" range="1" target="1">
+		<!-- Crunch (dark, burst) -->
+		<attack name="death" interval="2000" chance="21" min="-254" max="-382" range="4" radius="4" target="1">
 			<attribute key="areaEffect" value="redshimmer" />
 		</attack>
-		<!-- Extrasensory (psychic, single) -->
-		<attack name="holy" interval="2000" chance="21" min="-64" max="-96" range="5" target="1">
+		<!-- Extrasensory (psychic, burst) -->
+		<attack name="holy" interval="2000" chance="21" min="-254" max="-382" range="5" radius="4" target="1">
 			<attribute key="shootEffect" value="smallholy" />
 			<attribute key="areaEffect" value="purpleenergy" />
 		</attack>
 		<!-- Discharge (electric, circle) -->
-		<attack name="energy" interval="2000" chance="16" min="-64" max="-96" radius="2" target="0">
+		<attack name="energy" interval="2000" chance="16" min="-254" max="-382" radius="5" target="0">
+			<attribute key="areaEffect" value="energyarea" />
+		</attack>
+		<!-- poder do boss: círculo e onda (electric) -->
+		<attack name="energy" interval="2000" chance="25" radius="5" target="0" min="-415" max="-664">
+			<attribute key="areaEffect" value="energyarea" />
+		</attack>
+		<attack name="energy" interval="2000" chance="20" length="8" spread="3" min="-415" max="-581">
 			<attribute key="areaEffect" value="energyarea" />
 		</attack>
 	</attacks>
-	<defenses armor="12" defense="12" />
+	<defenses armor="36" defense="36">
+		<defense name="healing" interval="2000" chance="8" min="966" max="1932">
+			<attribute key="areaEffect" value="blueshimmer" />
+		</defense>
+	</defenses>
+	<immunities>
+		<immunity paralyze="1" />
+	</immunities>
 </monster>

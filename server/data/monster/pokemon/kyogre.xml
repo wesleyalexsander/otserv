@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#382 Kyogre); aparência: sprite do PKMD -->
-<monster name="Kyogre" nameDescription="a Kyogre" race="blood" experience="604" speed="190">
-	<health now="2208" max="2208" />
+<monster name="Kyogre" nameDescription="a Kyogre" race="blood" experience="6040" speed="190">
+	<health now="27600" max="27600" />
 	<look type="1599" corpse="8307" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
@@ -13,29 +13,43 @@
 		<flag pushable="0" />
 		<flag canpushitems="1" />
 		<flag canpushcreatures="0" />
-		<flag targetdistance="3" />
+		<flag targetdistance="1" />
 		<flag staticattack="90" />
 		<flag runonhealth="0" />
 	</flags>
 	<attacks>
-		<attack name="melee" interval="2000" min="0" max="-84" />
-		<!-- Sheer Cold (ice, single) -->
-		<attack name="ice" interval="2000" chance="11" min="-149" max="-224" range="5" target="1">
+		<attack name="melee" interval="2000" min="0" max="-292" />
+		<!-- Sheer Cold (ice, burst) -->
+		<attack name="ice" interval="2000" chance="11" min="-597" max="-896" range="5" radius="4" target="1">
 			<attribute key="shootEffect" value="smallice" />
 			<attribute key="areaEffect" value="iceattack" />
 		</attack>
 		<!-- Origin Pulse (water, circle) -->
-		<attack name="drown" interval="2000" chance="12" min="-109" max="-164" radius="3" target="0">
+		<attack name="drown" interval="2000" chance="12" min="-437" max="-656" radius="6" target="0">
 			<attribute key="areaEffect" value="watersplash" />
 		</attack>
-		<!-- Aqua Tail (water, single) -->
-		<attack name="drown" interval="2000" chance="19" min="-89" max="-134" range="1" target="1">
+		<!-- Aqua Tail (water, burst) -->
+		<attack name="drown" interval="2000" chance="19" min="-358" max="-537" range="4" radius="4" target="1">
 			<attribute key="areaEffect" value="watersplash" />
 		</attack>
 		<!-- Muddy Water (water, wave) -->
-		<attack name="drown" interval="2000" chance="14" min="-89" max="-134" length="4" spread="2">
+		<attack name="drown" interval="2000" chance="14" min="-358" max="-537" length="10" spread="3">
 			<attribute key="areaEffect" value="watersplash" />
 		</attack>
+		<!-- poder do boss: círculo e onda (water) -->
+		<attack name="drown" interval="2000" chance="25" radius="5" target="0" min="-521" max="-834">
+			<attribute key="areaEffect" value="iceattack" />
+		</attack>
+		<attack name="drown" interval="2000" chance="20" length="8" spread="3" min="-521" max="-729">
+			<attribute key="areaEffect" value="iceattack" />
+		</attack>
 	</attacks>
-	<defenses armor="15" defense="15" />
+	<defenses armor="45" defense="45">
+		<defense name="healing" interval="2000" chance="8" min="1104" max="2208">
+			<attribute key="areaEffect" value="blueshimmer" />
+		</defense>
+	</defenses>
+	<immunities>
+		<immunity paralyze="1" />
+	</immunities>
 </monster>

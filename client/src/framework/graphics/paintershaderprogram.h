@@ -53,7 +53,12 @@ protected:
 
         RESOLUTION_UNIFORM = 13,
         OFFSET_UNIFORM = 14,
-        CENTER_UNIFORM = 15
+        CENTER_UNIFORM = 15,
+        // aura parametrizada (shader outfit_aura, ver DrawQueueItemOutfitWithShader): cor do meio + tom do personagem,
+        // cor das pontas e (pulsação, intensidade, pontas da chama, velocidade)
+        AURA_COLOR_UNIFORM = 16,
+        AURA_OUTER_UNIFORM = 17,
+        AURA_PARAMS_UNIFORM = 18
     };
 
     friend class Painter;
@@ -74,6 +79,8 @@ public:
     void setResolution(const Size& resolution);
     void setOffset(const Point& offset);
     void setCenter(const Point& center);
+    void setAura(const Color& color, float tint, const Color& outer, float flickerSpeed, float flickerDepth,
+                 float tongueFreq, float flameSpeed);
     void updateTime();
 
     void addMultiTexture(const std::string& file);

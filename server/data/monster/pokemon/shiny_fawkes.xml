@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#146 Shiny Fawkes); aparência: sprite do PKMD -->
-<monster name="Shiny Fawkes" nameDescription="a Shiny Fawkes" race="blood" experience="522" speed="190">
-	<health now="1932" max="1932" />
+<monster name="Shiny Fawkes" nameDescription="a Shiny Fawkes" race="blood" experience="5220" speed="190">
+	<health now="24150" max="24150" />
 	<look type="2442" corpse="5973" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
@@ -13,29 +13,43 @@
 		<flag pushable="0" />
 		<flag canpushitems="1" />
 		<flag canpushcreatures="0" />
-		<flag targetdistance="3" />
+		<flag targetdistance="1" />
 		<flag staticattack="90" />
 		<flag runonhealth="0" />
 	</flags>
 	<attacks>
-		<attack name="melee" interval="2000" min="0" max="-79" />
+		<attack name="melee" interval="2000" min="0" max="-276" />
 		<!-- Hurricane (flying, wave) -->
-		<attack name="physical" interval="2000" chance="12" min="-92" max="-139" length="5" spread="3">
+		<attack name="physical" interval="2000" chance="12" min="-368" max="-553" length="11" spread="4">
 			<attribute key="areaEffect" value="bigclouds" />
 		</attack>
 		<!-- Heat Wave (fire, wave) -->
-		<attack name="fire" interval="2000" chance="13" min="-80" max="-120" length="4" spread="2">
+		<attack name="fire" interval="2000" chance="13" min="-319" max="-479" length="10" spread="3">
 			<attribute key="areaEffect" value="firearea" />
 		</attack>
-		<!-- Air Slash (flying, single) -->
-		<attack name="physical" interval="2000" chance="21" min="-63" max="-95" range="4" target="1">
+		<!-- Air Slash (flying, burst) -->
+		<attack name="physical" interval="2000" chance="21" min="-252" max="-378" range="4" radius="4" target="1">
 			<attribute key="shootEffect" value="whirlwindsword" />
 			<attribute key="areaEffect" value="smallclouds" />
 		</attack>
-		<!-- Wing Attack (flying, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-50" max="-76" range="1" target="1">
+		<!-- Wing Attack (flying, burst) -->
+		<attack name="physical" interval="2000" chance="27" min="-202" max="-303" range="4" radius="4" target="1">
 			<attribute key="areaEffect" value="smallclouds" />
 		</attack>
+		<!-- poder do boss: círculo e onda (fire) -->
+		<attack name="fire" interval="2000" chance="25" radius="5" target="0" min="-439" max="-702">
+			<attribute key="areaEffect" value="firearea" />
+		</attack>
+		<attack name="fire" interval="2000" chance="20" length="8" spread="3" min="-439" max="-615">
+			<attribute key="areaEffect" value="firearea" />
+		</attack>
 	</attacks>
-	<defenses armor="15" defense="15" />
+	<defenses armor="45" defense="45">
+		<defense name="healing" interval="2000" chance="8" min="966" max="1932">
+			<attribute key="areaEffect" value="blueshimmer" />
+		</defense>
+	</defenses>
+	<immunities>
+		<immunity paralyze="1" />
+	</immunities>
 </monster>

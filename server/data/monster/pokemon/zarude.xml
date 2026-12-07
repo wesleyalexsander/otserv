@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#893 Zarude); aparência: sprite do PKMD -->
-<monster name="Zarude" nameDescription="a Zarude" race="blood" experience="600" speed="205">
-	<health now="2070" max="2070" />
+<monster name="Zarude" nameDescription="a Zarude" race="blood" experience="6000" speed="205">
+	<health now="25875" max="25875" />
 	<look type="3142" corpse="6340" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
@@ -18,25 +18,39 @@
 		<flag runonhealth="0" />
 	</flags>
 	<attacks>
-		<attack name="melee" interval="2000" min="0" max="-90" />
+		<attack name="melee" interval="2000" min="0" max="-315" />
 		<!-- Energy Ball (grass, burst) -->
-		<attack name="earth" interval="2000" chance="14" min="-53" max="-80" range="5" radius="1" target="1">
+		<attack name="earth" interval="2000" chance="14" min="-214" max="-321" range="5" radius="4" target="1">
 			<attribute key="shootEffect" value="smallearth" />
 			<attribute key="areaEffect" value="plantattack" />
 		</attack>
-		<!-- U-turn (bug, single) -->
-		<attack name="earth" interval="2000" chance="23" min="-41" max="-62" range="1" target="1">
+		<!-- U-turn (bug, burst) -->
+		<attack name="earth" interval="2000" chance="23" min="-166" max="-250" range="4" radius="4" target="1">
 			<attribute key="areaEffect" value="greenspark" />
 		</attack>
-		<!-- Grass Knot (grass, single) -->
-		<attack name="earth" interval="2000" chance="27" min="-36" max="-54" range="4" target="1">
+		<!-- Grass Knot (grass, burst) -->
+		<attack name="earth" interval="2000" chance="27" min="-143" max="-215" range="4" radius="4" target="1">
 			<attribute key="shootEffect" value="smallearth" />
 			<attribute key="areaEffect" value="smallplants" />
 		</attack>
-		<!-- Bite (dark, single) -->
-		<attack name="death" interval="2000" chance="27" min="-36" max="-54" range="1" target="1">
+		<!-- Bite (dark, burst) -->
+		<attack name="death" interval="2000" chance="27" min="-143" max="-215" range="4" radius="4" target="1">
 			<attribute key="areaEffect" value="redshimmer" />
 		</attack>
+		<!-- poder do boss: círculo e onda (dark) -->
+		<attack name="death" interval="2000" chance="25" radius="5" target="0" min="-312" max="-499">
+			<attribute key="areaEffect" value="mortarea" />
+		</attack>
+		<attack name="death" interval="2000" chance="20" length="8" spread="3" min="-312" max="-437">
+			<attribute key="areaEffect" value="mortarea" />
+		</attack>
 	</attacks>
-	<defenses armor="18" defense="18" />
+	<defenses armor="54" defense="54">
+		<defense name="healing" interval="2000" chance="8" min="1035" max="2070">
+			<attribute key="areaEffect" value="blueshimmer" />
+		</defense>
+	</defenses>
+	<immunities>
+		<immunity paralyze="1" />
+	</immunities>
 </monster>

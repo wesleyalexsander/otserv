@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#383 Groudon); aparência: sprite do PKMD -->
-<monster name="Groudon" nameDescription="a Groudon" race="blood" experience="604" speed="190">
-	<health now="2208" max="2208" />
+<monster name="Groudon" nameDescription="a Groudon" race="blood" experience="6040" speed="190">
+	<health now="27600" max="27600" />
 	<look type="1481" corpse="6021" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
@@ -18,23 +18,37 @@
 		<flag runonhealth="0" />
 	</flags>
 	<attacks>
-		<attack name="melee" interval="2000" min="0" max="-108" />
-		<!-- Fissure (ground, single) -->
-		<attack name="earth" interval="2000" chance="11" min="-114" max="-172" range="1" target="1">
+		<attack name="melee" interval="2000" min="0" max="-380" />
+		<!-- Fissure (ground, burst) -->
+		<attack name="earth" interval="2000" chance="11" min="-460" max="-690" range="4" radius="4" target="1">
 			<attribute key="areaEffect" value="stones" />
 		</attack>
 		<!-- Precipice Blades (ground, wave) -->
-		<attack name="earth" interval="2000" chance="10" min="-92" max="-138" length="5" spread="3">
+		<attack name="earth" interval="2000" chance="10" min="-368" max="-553" length="11" spread="4">
 			<attribute key="areaEffect" value="groundshaker" />
 		</attack>
 		<!-- Earthquake (ground, circle) -->
-		<attack name="earth" interval="2000" chance="12" min="-76" max="-115" radius="3" target="0">
+		<attack name="earth" interval="2000" chance="12" min="-307" max="-461" radius="6" target="0">
 			<attribute key="areaEffect" value="groundshaker" />
 		</attack>
-		<!-- Hammer Arm (fighting, single) -->
-		<attack name="physical" interval="2000" chance="17" min="-76" max="-115" range="1" target="1">
+		<!-- Hammer Arm (fighting, burst) -->
+		<attack name="physical" interval="2000" chance="17" min="-307" max="-461" range="4" radius="4" target="1">
 			<attribute key="areaEffect" value="yellowspark" />
 		</attack>
+		<!-- poder do boss: círculo e onda (ground) -->
+		<attack name="earth" interval="2000" chance="25" radius="5" target="0" min="-401" max="-642">
+			<attribute key="areaEffect" value="stones" />
+		</attack>
+		<attack name="earth" interval="2000" chance="20" length="8" spread="3" min="-401" max="-561">
+			<attribute key="areaEffect" value="stones" />
+		</attack>
 	</attacks>
-	<defenses armor="23" defense="23" />
+	<defenses armor="69" defense="69">
+		<defense name="healing" interval="2000" chance="8" min="1104" max="2208">
+			<attribute key="areaEffect" value="blueshimmer" />
+		</defense>
+	</defenses>
+	<immunities>
+		<immunity paralyze="1" />
+	</immunities>
 </monster>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#245 Suicune); aparência: sprite do PKMD -->
-<monster name="Suicune" nameDescription="a Suicune" race="blood" experience="522" speed="185">
-	<health now="1992" max="1992" />
+<monster name="Suicune" nameDescription="a Suicune" race="blood" experience="5220" speed="185">
+	<health now="24900" max="24900" />
 	<look type="3033" corpse="8307" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
@@ -13,29 +13,43 @@
 		<flag pushable="0" />
 		<flag canpushitems="1" />
 		<flag canpushcreatures="0" />
-		<flag targetdistance="3" />
+		<flag targetdistance="1" />
 		<flag staticattack="90" />
 		<flag runonhealth="0" />
 	</flags>
 	<attacks>
-		<attack name="melee" interval="2000" min="0" max="-66" />
+		<attack name="melee" interval="2000" min="0" max="-233" />
 		<!-- Surf (water, circle) -->
-		<attack name="drown" interval="2000" chance="14" min="-61" max="-92" radius="2" target="0">
+		<attack name="drown" interval="2000" chance="14" min="-244" max="-366" radius="5" target="0">
 			<attribute key="areaEffect" value="watersplash" />
 		</attack>
-		<!-- Crunch (dark, single) -->
-		<attack name="death" interval="2000" chance="21" min="-54" max="-82" range="1" target="1">
+		<!-- Crunch (dark, burst) -->
+		<attack name="death" interval="2000" chance="21" min="-218" max="-327" range="4" radius="4" target="1">
 			<attribute key="areaEffect" value="redshimmer" />
 		</attack>
-		<!-- Extrasensory (psychic, single) -->
-		<attack name="holy" interval="2000" chance="21" min="-54" max="-82" range="5" target="1">
+		<!-- Extrasensory (psychic, burst) -->
+		<attack name="holy" interval="2000" chance="21" min="-218" max="-327" range="5" radius="4" target="1">
 			<attribute key="shootEffect" value="smallholy" />
 			<attribute key="areaEffect" value="purpleenergy" />
 		</attack>
-		<!-- Ice Fang (ice, single) -->
-		<attack name="ice" interval="2000" chance="25" min="-44" max="-67" range="1" target="1">
+		<!-- Ice Fang (ice, burst) -->
+		<attack name="ice" interval="2000" chance="25" min="-177" max="-266" range="4" radius="4" target="1">
+			<attribute key="areaEffect" value="iceattack" />
+		</attack>
+		<!-- poder do boss: círculo e onda (water) -->
+		<attack name="drown" interval="2000" chance="25" radius="5" target="0" min="-355" max="-568">
+			<attribute key="areaEffect" value="iceattack" />
+		</attack>
+		<attack name="drown" interval="2000" chance="20" length="8" spread="3" min="-355" max="-497">
 			<attribute key="areaEffect" value="iceattack" />
 		</attack>
 	</attacks>
-	<defenses armor="19" defense="19" />
+	<defenses armor="57" defense="57">
+		<defense name="healing" interval="2000" chance="8" min="996" max="1992">
+			<attribute key="areaEffect" value="blueshimmer" />
+		</defense>
+	</defenses>
+	<immunities>
+		<immunity paralyze="1" />
+	</immunities>
 </monster>

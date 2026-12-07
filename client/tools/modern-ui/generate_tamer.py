@@ -11,8 +11,9 @@
 #   cooldown.png               recarga redonda: COOLDOWN_FRAMES quadros de 32x32 (COOLDOWN_COLUMNS por linha) de uma
 #                              pizza escura que some no sentido horário a partir do topo (quadro 0 = cheia)
 #   portrait.png               fundo do retrato (46x46): degradê azul escuro com borda
-#   icon_hold.png / icon_auto.png / icon_recall.png / icon_rotate.png  ícones brancos 14px dos botões (parado,
-#                              automático, recolher, girar a barra)
+#   icon_hold.png / icon_auto.png / icon_recall.png / icon_rotate.png / icon_mega.png / icon_target.png  ícones
+#                              brancos 14px dos botões (parado, automático, recolher, girar a barra, Mega Evolução
+#                              automática, alvo automático)
 # Os botões pequenos usam o tool.png do Poke Inventário (generate_pokeinventory.py).
 #
 # Uso (na raiz do client):  python tools/modern-ui/generate_tamer.py
@@ -174,6 +175,26 @@ def icon_rotate():
     return c.result()
 
 
+def icon_mega():
+    # símbolo da Mega Evolução: anel com uma gota/chama em espiral no meio
+    c = Canvas(14, 14, ss=8)
+    c.ring(7, 7, 5.6, 1.3, WHITE)
+    c.poly([(7.0, 2.9), (9.6, 6.6), (9.2, 9.0), (7.0, 10.6), (4.8, 9.0), (4.6, 7.2), (6.2, 8.2), (6.0, 6.0)], WHITE)
+    return c.result()
+
+
+def icon_target():
+    # alvo automático: mira (anel, ponto no meio e quatro traços para fora)
+    c = Canvas(14, 14, ss=8)
+    c.ring(7, 7, 4.2, 1.3, WHITE)
+    c.rect(6.3, 0.6, 7.7, 3.6, WHITE)
+    c.rect(6.3, 10.4, 7.7, 13.4, WHITE)
+    c.rect(0.6, 6.3, 3.6, 7.7, WHITE)
+    c.rect(10.4, 6.3, 13.4, 7.7, WHITE)
+    c.ring(7, 7, 1.2, 1.2, WHITE)
+    return c.result()
+
+
 def icon_recall():
     c = Canvas(14, 14, ss=8)
     c.ring(7, 7, 5.4, 1.4, WHITE)
@@ -203,6 +224,8 @@ if __name__ == '__main__':
         'icon_auto': icon_auto(),
         'icon_recall': icon_recall(),
         'icon_rotate': icon_rotate(),
+        'icon_mega': icon_mega(),
+        'icon_target': icon_target(),
     }
     for name, img in out.items():
         img.save(os.path.join(OUT, name + '.png'))

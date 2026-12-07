@@ -365,11 +365,11 @@ void Outfit::draw(Point dest, Otc::Direction direction, uint walkAnimationPhase,
     }
 }
 
-void Outfit::draw(const Rect& dest, Otc::Direction direction, uint animationPhase, bool animate, bool ui, bool oldScaling)
+void Outfit::draw(const Rect& dest, Otc::Direction direction, uint animationPhase, bool animate, bool ui, bool oldScaling, bool fit)
 {
     int size = g_drawQueue->size();
     draw(Point(0, 0), direction, animationPhase, animate, nullptr, ui);
-    g_drawQueue->correctOutfit(dest, size, oldScaling);
+    g_drawQueue->correctOutfit(dest, size, oldScaling, fit);
 }
 
 void Outfit::resetClothes()
@@ -443,15 +443,70 @@ void DrawQueueItemOutfit::draw(const Point& pos)
     g_painter->resetShaderProgram();
 }
 
-// margem transparente (em pixels da sprite) em volta da sprite isolada: shaders como o outfit_ultra desenham uma aura
+// margem transparente (em pixels da sprite) em volta da sprite isolada: shaders como o outfit_aura desenham uma aura
 // para fora da sprite
 static const int OUTFIT_SHADER_MARGIN = 28;
 
 
+// aura parametrizada: "outfit_aura#MEIO#PONTAS/pulsação,intensidade,pontas,velocidade,tom" (só MEIO é obrigatório;
+// sem PONTAS, elas são o meio escurecido). Devolve o nome do shader sem os parâmetros.
+struct AuraParams {
+    bool enabled = false;
+    Color color = Color::white, outer = Color::white;
+    float tint = 0.45f, flickerSpeed = 9.0f, flickerDepth = 0.12f, tongueFreq = 1.0f, flameSpeed = 1.0f;
+};
+
+static bool parseHexColor(const std::string& hex, Color& color)
+{
+    if (hex.size() != 6 || hex.find_first_not_of("0123456789abcdefABCDEF") != std::string::npos)
+        return false;
+    unsigned value = std::stoul(hex, nullptr, 16);
+    color = Color((uint8)((value >> 16) & 0xFF), (uint8)((value >> 8) & 0xFF), (uint8)(value & 0xFF));
+    return true;
+}
+
+static std::string parseAuraShader(const std::string& shader, AuraParams& aura)
+{
+    size_t hash = shader.find('#');
+    if (hash == std::string::npos)
+        return shader;
+    std::string rest = shader.substr(hash + 1);
+    std::string params;
+    size_t slash = rest.find('/');
+    if (slash != std::string::npos) {
+        params = rest.substr(slash + 1);
+        rest = rest.substr(0, slash);
+    }
+    size_t second = rest.find('#');
+    std::string mid = rest.substr(0, second);
+    if (!parseHexColor(mid, aura.color))
+        return shader.substr(0, hash);
+    aura.enabled = true;
+    if (second == std::string::npos || !parseHexColor(rest.substr(second + 1), aura.outer))
+        aura.outer = Color((uint8)(aura.color.r() * 0.55f), (uint8)(aura.color.g() * 0.55f), (uint8)(aura.color.b() * 0.55f));
+    float* values[] = { &aura.flickerSpeed, &aura.flickerDepth, &aura.tongueFreq, &aura.flameSpeed, &aura.tint };
+    size_t start = 0;
+    for (float* value : values) {
+        if (start >= params.size())
+            break;
+        size_t comma = params.find(',', start);
+        std::string part = params.substr(start, comma == std::string::npos ? std::string::npos : comma - start);
+        try {
+            if (!part.empty())
+                *value = std::stof(part);
+        } catch (...) {}
+        if (comma == std::string::npos)
+            break;
+        start = comma + 1;
+    }
+    return shader.substr(0, hash);
+}
+
 void DrawQueueItemOutfitWithShader::draw()
 {
     if (!m_texture) return;
-    PainterShaderProgramPtr shader = g_shaders.getShader(m_shader);
+    AuraParams aura;
+    PainterShaderProgramPtr shader = g_shaders.getShader(parseAuraShader(m_shader, aura));
     if (!shader) return DrawQueueItemTexturedRect::draw();
 
     // A textura do outfit e uma folha com todos os quadros lado a lado: um shader que olha em volta de cada pixel
@@ -509,6 +564,9 @@ void DrawQueueItemOutfitWithShader::draw()
     g_painter->setShaderProgram(shader);
     g_painter->setOffset(Point(hasTemplate ? cell.width() : 0, 0));
     shader->setMatrixColor(mat4);
+    if (aura.enabled)
+        shader->setAura(aura.color, aura.tint, aura.outer, aura.flickerSpeed, aura.flickerDepth, aura.tongueFreq,
+                        aura.flameSpeed);
     shader->setCenter(center);
     shader->bindMultiTextures();
     g_painter->drawTexturedRect(drawRect, isolated, Rect(0, 0, cell));

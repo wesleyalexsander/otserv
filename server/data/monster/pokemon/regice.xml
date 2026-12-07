@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#378 Regice); aparência: sprite do PKMD -->
-<monster name="Regice" nameDescription="a Regice" race="blood" experience="522" speed="150">
-	<health now="1872" max="1872" />
+<monster name="Regice" nameDescription="a Regice" race="blood" experience="5220" speed="150">
+	<health now="23400" max="23400" />
 	<look type="2230" corpse="7091" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
@@ -13,29 +13,43 @@
 		<flag pushable="0" />
 		<flag canpushitems="1" />
 		<flag canpushcreatures="0" />
-		<flag targetdistance="3" />
+		<flag targetdistance="1" />
 		<flag staticattack="90" />
 		<flag runonhealth="0" />
 	</flags>
 	<attacks>
-		<attack name="melee" interval="2000" min="0" max="-54" />
-		<!-- Superpower (fighting, single) -->
-		<attack name="physical" interval="2000" chance="14" min="-87" max="-131" range="1" target="1">
+		<attack name="melee" interval="2000" min="0" max="-189" />
+		<!-- Superpower (fighting, burst) -->
+		<attack name="physical" interval="2000" chance="14" min="-348" max="-523" range="4" radius="4" target="1">
 			<attribute key="areaEffect" value="yellowspark" />
 		</attack>
 		<!-- Blizzard (ice, rain) -->
-		<attack name="ice" interval="2000" chance="12" min="-80" max="-120" range="6" radius="3" target="1">
+		<attack name="ice" interval="2000" chance="12" min="-318" max="-478" range="6" radius="6" target="1">
 			<attribute key="shootEffect" value="smallice" />
 			<attribute key="areaEffect" value="icetornado" />
 		</attack>
-		<!-- Hammer Arm (fighting, single) -->
-		<attack name="physical" interval="2000" chance="17" min="-72" max="-109" range="1" target="1">
+		<!-- Hammer Arm (fighting, burst) -->
+		<attack name="physical" interval="2000" chance="17" min="-290" max="-436" range="4" radius="4" target="1">
 			<attribute key="areaEffect" value="yellowspark" />
 		</attack>
 		<!-- Ice Beam (ice, beam) -->
-		<attack name="ice" interval="2000" chance="14" min="-65" max="-98" length="5" spread="0">
+		<attack name="ice" interval="2000" chance="14" min="-260" max="-390" length="11" spread="0">
+			<attribute key="areaEffect" value="iceattack" />
+		</attack>
+		<!-- poder do boss: círculo e onda (ice) -->
+		<attack name="ice" interval="2000" chance="25" radius="5" target="0" min="-379" max="-606">
+			<attribute key="areaEffect" value="iceattack" />
+		</attack>
+		<attack name="ice" interval="2000" chance="20" length="8" spread="3" min="-379" max="-531">
 			<attribute key="areaEffect" value="iceattack" />
 		</attack>
 	</attacks>
-	<defenses armor="17" defense="17" />
+	<defenses armor="51" defense="51">
+		<defense name="healing" interval="2000" chance="8" min="936" max="1872">
+			<attribute key="areaEffect" value="blueshimmer" />
+		</defense>
+	</defenses>
+	<immunities>
+		<immunity paralyze="1" />
+	</immunities>
 </monster>

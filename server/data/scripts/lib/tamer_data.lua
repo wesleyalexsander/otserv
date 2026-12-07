@@ -15,6 +15,10 @@ TAMER = {
 	-- experiencia total para chegar ao nivel n: floor(expCurve * n^3)
 	expCurve = 0.8,
 
+	-- natureza (+10% num atributo, -10% em outro): desligada, toda criatura conta como Equilibrada. A sorteada continua
+	-- gravada na esfera e volta a valer ao ligar
+	useNatures = false,
+
 	maxIv = 31,
 	maxEv = 252, -- por atributo
 	maxEvTotal = 510,
@@ -27,12 +31,20 @@ TAMER = {
 	passiveCooldown = 6000, -- ms entre dois disparos da mesma passiva
 	combatInterval = 500, -- ms do ciclo que manda a criatura atacar e solta os golpes automaticos
 	followSpeedBonus = 20, -- fora de combate a criatura anda na velocidade do jogador + isto
-	followTeleportDistance = 7, -- mais longe que isso (ou em outro andar), aparece do lado do jogador
+	-- seguindo o jogador, a criatura só aparece do lado dele quando sai da tela (ou vai para outro andar)
+	viewRange = { x = 8, y = 6 }, -- sqm visíveis do centro da tela para cada lado
 	holdMaxDistance = 20, -- parada (Stop/ordem): mais longe que isso do jogador, volta para o lado dele
 	orderRange = 10, -- distancia maxima do jogador ate o quadro de uma ordem
 	autoHealBelow = 50, -- golpe automatico de cura so com a vida abaixo desta %
 	autoStorage = 45100, -- storage do jogador: golpes automaticos ligados (1) ou nao
+	autoMegaStorage = 45101, -- storage do jogador: Mega Evolução automática ao entrar em combate (1) ou não
+	autoTargetStorage = 45102, -- storage do jogador: alvo automático (1) ou não
+	peaceStorage = 45103, -- storage do jogador: modo paz (/paz), Pokémon selvagem não ataca (1) ou ataca
+	autoTargetRange = 6, -- alvo automático: distância máxima (em sqm) do selvagem até a criatura
 	maxMoves = 13,
+	-- Mega Evolução (golpe "Mega Evolução" dos Pokémon com species.megas, ver Tamer.megaEvolve)
+	megaCooldown = 60000, -- ms até poder mega evoluir de novo (conta a partir da transformação)
+	megaDuration = 0, -- ms que a forma Mega dura; 0 = até voltar para a esfera ou desmaiar
 
 	-- cura dentro da esfera: % da vida maxima por minuto guardada (nao revive desmaiada)
 	ballRegenPerMinute = 2,
@@ -76,6 +88,17 @@ TAMER = {
 }
 
 TAMER_STATS = { "hp", "atk", "def", "spatk", "spdef", "speed" }
+
+-- tier da criatura (campo tier da esfera, índice nesta lista; 0 = esfera antiga, vale como o primeiro). Por enquanto
+-- só aparece no tooltip, com a cor do tier
+TAMER_TIERS = {
+	{ name = "Comum", color = "#c8c8c8" },
+	{ name = "Incomum", color = "#4cd964" },
+	{ name = "Raro", color = "#3ea8ff" },
+	{ name = "Épico", color = "#b45cff" },
+	{ name = "Lendário", color = "#ffa31a" },
+	{ name = "Mítico", color = "#ff3d6e" },
+}
 TAMER_STAT_NAMES = {
 	hp = "PV", atk = "Ataque", def = "Defesa", spatk = "At. Especial", spdef = "Def. Especial", speed = "Velocidade",
 }

@@ -50,7 +50,7 @@ void UICreature::drawSelf(Fw::DrawPane drawPane)
             }
         }
 
-        m_creature->drawOutfit(Rect(getPaddingRect().topLeft(), getSize() * m_scale), m_direction, m_imageColor, m_animate, true, m_oldScaling);
+        m_creature->drawOutfit(Rect(getPaddingRect().topLeft(), getSize() * m_scale), m_direction, m_imageColor, m_animate, true, m_oldScaling, m_creatureFit);
     }
 }
 
@@ -117,6 +117,8 @@ void UICreature::onStyleApply(const std::string& styleName, const OTMLNodePtr& s
             setAnimate(node->value<bool>());
         } else if (node->tag() == "old-scaling") {
             setOldScaling(node->value<bool>());
+        } else if (node->tag() == "creature-fit") {
+            setCreatureFit(node->value<bool>());
         }
     }
 }

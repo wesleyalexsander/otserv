@@ -13,9 +13,10 @@
 		<flag pushable="0" />
 		<flag canpushitems="1" />
 		<flag canpushcreatures="0" />
-		<flag targetdistance="3" />
+		<flag targetdistance="1" />
 		<flag staticattack="90" />
 		<flag runonhealth="0" />
+		<flag passwalls="1" />
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-55" />

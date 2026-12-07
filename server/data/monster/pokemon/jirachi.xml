@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#385 Jirachi); aparência: sprite do PKMD -->
-<monster name="Jirachi" nameDescription="a Jirachi" race="blood" experience="540" speed="200">
-	<health now="2040" max="2040" />
+<monster name="Jirachi" nameDescription="a Jirachi" race="blood" experience="5400" speed="200">
+	<health now="25500" max="25500" />
 	<look type="1555" corpse="6324" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
@@ -18,25 +18,39 @@
 		<flag runonhealth="0" />
 	</flags>
 	<attacks>
-		<attack name="melee" interval="2000" min="0" max="-80" />
-		<!-- Psychic (psychic, single) -->
-		<attack name="holy" interval="2000" chance="19" min="-66" max="-99" range="5" target="1">
+		<attack name="melee" interval="2000" min="0" max="-280" />
+		<!-- Psychic (psychic, burst) -->
+		<attack name="holy" interval="2000" chance="19" min="-264" max="-396" range="5" radius="4" target="1">
 			<attribute key="shootEffect" value="smallholy" />
 			<attribute key="areaEffect" value="purpleenergy" />
 		</attack>
 		<!-- Meteor Mash (steel, rain) -->
-		<attack name="physical" interval="2000" chance="14" min="-66" max="-99" range="6" radius="2" target="1">
+		<attack name="physical" interval="2000" chance="14" min="-264" max="-396" range="6" radius="5" target="1">
 			<attribute key="shootEffect" value="spear" />
 			<attribute key="areaEffect" value="stones" />
 		</attack>
-		<!-- Zen Headbutt (psychic, single) -->
-		<attack name="holy" interval="2000" chance="21" min="-58" max="-88" range="1" target="1">
+		<!-- Zen Headbutt (psychic, burst) -->
+		<attack name="holy" interval="2000" chance="21" min="-235" max="-353" range="4" radius="4" target="1">
 			<attribute key="areaEffect" value="purpleenergy" />
 		</attack>
 		<!-- Swift (normal, wave) -->
-		<attack name="physical" interval="2000" chance="21" min="-44" max="-66" length="4" spread="2">
+		<attack name="physical" interval="2000" chance="21" min="-176" max="-265" length="10" spread="3">
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+		<!-- poder do boss: círculo e onda (steel) -->
+		<attack name="physical" interval="2000" chance="25" radius="5" target="0" min="-384" max="-614">
+			<attribute key="areaEffect" value="groundshaker" />
+		</attack>
+		<attack name="physical" interval="2000" chance="20" length="8" spread="3" min="-384" max="-538">
 			<attribute key="areaEffect" value="groundshaker" />
 		</attack>
 	</attacks>
-	<defenses armor="17" defense="17" />
+	<defenses armor="51" defense="51">
+		<defense name="healing" interval="2000" chance="8" min="1020" max="2040">
+			<attribute key="areaEffect" value="blueshimmer" />
+		</defense>
+	</defenses>
+	<immunities>
+		<immunity paralyze="1" />
+	</immunities>
 </monster>

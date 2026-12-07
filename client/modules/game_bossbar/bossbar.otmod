@@ -1,0 +1,9 @@
+Module
+  name: game_bossbar
+  description: Barra de boss: vida do boss que está na tela (o que você ataca ou o mais perto)
+  author: Klauszera
+  sandboxed: true
+  scripts: [ bossbar ]
+  dependencies: [ game_interface, game_creatureforms ]
+  @onLoad: init()
+  @onUnload: terminate()

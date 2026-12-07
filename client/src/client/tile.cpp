@@ -232,6 +232,18 @@ bool Tile::hasWall()
     return false;
 }
 
+std::vector<std::pair<CreaturePtr, Point>>* Tile::deferredCreatures = nullptr;
+
+static void drawOrDeferCreature(const CreaturePtr& creature, const Point& dest, LightView* lightView)
+{
+    Point shift;
+    if (Tile::deferredCreatures && creature->getSpriteCenterShift(shift)) {
+        Tile::deferredCreatures->push_back({creature, dest});
+        return;
+    }
+    creature->draw(dest, true, lightView);
+}
+
 void Tile::drawCreatures(const Point& dest, LightView* lightView)
 {
     if (m_fill != Color::alpha)
@@ -245,7 +257,7 @@ void Tile::drawCreatures(const Point& dest, LightView* lightView)
             continue;
         Point creatureDest(dest.x + ((creature->getPrewalkingPosition().x - m_position.x) * g_sprites.spriteSize() - m_drawElevation * g_sprites.getOffsetFactor()),
                            dest.y + ((creature->getPrewalkingPosition().y - m_position.y) * g_sprites.spriteSize() - m_drawElevation * g_sprites.getOffsetFactor()));
-        creature->draw(creatureDest, true, lightView);
+        drawOrDeferCreature(creature, creatureDest, lightView);
     }
 
     // creatures
@@ -259,7 +271,7 @@ void Tile::drawCreatures(const Point& dest, LightView* lightView)
         CreaturePtr creature = thing->static_self_cast<Creature>();
         if (!creature || creature->isWalking())
             continue;
-        creature->draw(dest - m_drawElevation * g_sprites.getOffsetFactor(), true, lightView);
+        drawOrDeferCreature(creature, dest - m_drawElevation * g_sprites.getOffsetFactor(), lightView);
     }
 }
 
@@ -276,7 +288,7 @@ void Tile::drawTop(const Point& dest, LightView* lightView)
             continue;
         Point creatureDest(dest.x + ((creature->getPrewalkingPosition().x - m_position.x) * g_sprites.spriteSize() - m_drawElevation * g_sprites.getOffsetFactor()),
                    dest.y + ((creature->getPrewalkingPosition().y - m_position.y) * g_sprites.spriteSize() - m_drawElevation * g_sprites.getOffsetFactor()));
-        creature->draw(creatureDest, true, lightView);
+        drawOrDeferCreature(creature, creatureDest, lightView);
     }
 
     // creatures
@@ -290,7 +302,7 @@ void Tile::drawTop(const Point& dest, LightView* lightView)
         CreaturePtr creature = thing->static_self_cast<Creature>();
         if (!creature || creature->isWalking())
             continue;
-        creature->draw(dest - m_drawElevation * g_sprites.getOffsetFactor(), true, lightView);
+        drawOrDeferCreature(creature, dest - m_drawElevation * g_sprites.getOffsetFactor(), lightView);
     }
 
     // effects
@@ -981,7 +993,8 @@ void Tile::setText(const std::string& text, Color color)
     if (!m_text) {
         m_text = StaticTextPtr(new StaticText());
     }
-    m_text->setText(text);
+    // UTF-8 (Lua) vira o texto que a fonte desenha, como o texto dos widgets (UIWidget::setText)
+    m_text->setText(stdext::utf8_to_display(text));
     m_text->setColor(color);
 }
 

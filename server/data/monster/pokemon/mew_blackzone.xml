@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#151 Mew Blackzone); aparência: sprite do PKMD -->
-<monster name="Mew Blackzone" nameDescription="a Mew Blackzone" race="blood" experience="540" speed="200">
-	<health now="2040" max="2040" />
+<monster name="Mew Blackzone" nameDescription="a Mew Blackzone" race="blood" experience="5400" speed="200">
+	<health now="25500" max="25500" />
 	<look type="2036" corpse="6324" />
 	<targetchange interval="4000" chance="10" />
 	<flags>
@@ -18,16 +18,30 @@
 		<flag runonhealth="0" />
 	</flags>
 	<attacks>
-		<attack name="melee" interval="2000" min="0" max="-80" />
-		<!-- Ancient Power (rock, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-44" max="-66" range="4" target="1">
+		<attack name="melee" interval="2000" min="0" max="-280" />
+		<!-- Ancient Power (rock, burst) -->
+		<attack name="physical" interval="2000" chance="27" min="-176" max="-265" range="4" radius="4" target="1">
 			<attribute key="shootEffect" value="largerock" />
 			<attribute key="areaEffect" value="stones" />
 		</attack>
-		<!-- Pound (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-29" max="-44" range="1" target="1">
+		<!-- Pound (normal, burst) -->
+		<attack name="physical" interval="2000" chance="30" min="-118" max="-177" range="4" radius="4" target="1">
 			<attribute key="areaEffect" value="blackspark" />
 		</attack>
+		<!-- poder do boss: círculo e onda (psychic) -->
+		<attack name="holy" interval="2000" chance="25" radius="5" target="0" min="-384" max="-614">
+			<attribute key="areaEffect" value="holydamage" />
+		</attack>
+		<attack name="holy" interval="2000" chance="20" length="8" spread="3" min="-384" max="-538">
+			<attribute key="areaEffect" value="holydamage" />
+		</attack>
 	</attacks>
-	<defenses armor="17" defense="17" />
+	<defenses armor="51" defense="51">
+		<defense name="healing" interval="2000" chance="8" min="1020" max="2040">
+			<attribute key="areaEffect" value="blueshimmer" />
+		</defense>
+	</defenses>
+	<immunities>
+		<immunity paralyze="1" />
+	</immunities>
 </monster>

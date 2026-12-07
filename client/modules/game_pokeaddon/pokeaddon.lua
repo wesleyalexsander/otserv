@@ -22,9 +22,15 @@ local function isOwnCreature(creature)
   return active ~= nil and cid ~= 0 and creature:getId() == cid
 end
 
+-- a janela continua aberta depois de escolher: o destaque passa para a escolhida na hora (o party do servidor
+-- confirma em seguida)
 local function choose(index)
   modules.game_tamer.send('addon', {index = index})
-  hide()
+  local active = modules.game_tamer.getActive()
+  if active then
+    active.addon = index
+    show()
+  end
 end
 
 function show()

@@ -1,7 +1,7 @@
 -- Domador: eventos, itens, comandos e protocolo com o client (logica em data/scripts/lib/tamer.lua).
 --
 -- Comandos:
---   !m1 .. !m13         usa o golpe 1..13 da criatura que esta fora (no alvo atual)
+--   !m1 .. !m15         usa o golpe 1..15 da criatura que esta fora (no alvo atual; 14 e 15 = Mega Evolução)
 --   !stop               a criatura fica parada no lugar (continua atacando); de novo, volta a seguir
 --   !voltar             recolhe a criatura
 --   !apelido <nome>     apelido da criatura que esta fora (vazio remove)
@@ -25,6 +25,81 @@ spawnCallback.onSpawn = function(monster, position, startup, artificial)
 end
 
 spawnCallback:register()
+
+-- o jogador não ataca nem escolhe como alvo a própria criatura (o servidor recusa e o client cancela o alvo); e o
+-- Pokémon selvagem não ataca o jogador que tem uma criatura fora:
+-- Combat::canTargetCreature e canDoCombat chamam Creature:onTargetCombat (ligado em data/events/events.xml)
+local targetCallback = EventCallback
+
+targetCallback.onTargetCombat = function(creature, target)
+	if creature and target and creature:isPlayer() then
+		local master = target:getMaster()
+		if master and master:getId() == creature:getId() then
+			return RETURNVALUE_YOUMAYNOTATTACKTHISCREATURE
+		end
+	end
+	-- Pokémon selvagem só ataca o jogador sem criatura fora (com ela fora, ataca a criatura: Tamer.combatThink) e
+	-- fora do modo paz (/paz)
+	if creature and target and target:isPlayer() and Tamer.isWildPokemon(creature)
+			and (Tamer.activeSummon(target) or Tamer.isPeaceful(target)) then
+		return RETURNVALUE_YOUMAYNOTATTACKTHISPLAYER
+	end
+	return RETURNVALUE_NOERROR
+end
+
+targetCallback:register()
+
+-- /paz (conta GM/admin): liga/desliga o modo em que Pokémon selvagem não ataca o jogador. Fica salvo no personagem.
+local peaceTalk = TalkAction("/paz")
+
+function peaceTalk.onSay(player, words, param)
+	-- conta GM/admin (qualquer personagem dela) ou grupo com acesso de GM
+	if player:getAccountType() < ACCOUNT_TYPE_GAMEMASTER and not player:getGroup():getAccess() then
+		return true
+	end
+	-- personagem god: o grupo god (6) já é ignorado pelos monstros (flags ignoredbymonsters e cannotbeattacked);
+	-- para testar, o /paz troca para o "god (atacavel)" (7, igual mas sem essas flags) e volta
+	local groupId = player:getGroup():getId()
+	local on
+	if groupId == 6 or groupId == 7 then
+		on = groupId == 7
+		player:setGroup(Group(on and 6 or 7))
+		player:setStorageValue(TAMER.peaceStorage, 0)
+	else
+		on = not Tamer.isPeaceful(player)
+		player:setStorageValue(TAMER.peaceStorage, on and 1 or 0)
+	end
+	player:getPosition():sendMagicEffect(on and CONST_ME_MAGIC_GREEN or CONST_ME_MAGIC_RED)
+	Tamer.message(player, on and "Modo paz ligado: os Pokémon selvagens não te atacam."
+		or "Modo paz desligado: os Pokémon selvagens te atacam.")
+	return false
+end
+
+peaceTalk:register()
+
+-- no modo paz, os selvagens em volta que estiverem mirando no jogador soltam o alvo
+local peaceThink = GlobalEvent("TamerPeace")
+
+function peaceThink.onThink(interval)
+	for _, player in ipairs(Game.getPlayers()) do
+		if Tamer.isPeaceful(player) then
+			local playerId = player:getId()
+			for _, wild in ipairs(Game.getSpectators(player:getPosition(), false, false, 9, 9, 7, 7)) do
+				if Tamer.isWildPokemon(wild) then
+					local current = wild:getTarget()
+					if current and current:getId() == playerId then
+						wild:removeTarget(player)
+						wild:searchTarget()
+					end
+				end
+			end
+		end
+	end
+	return true
+end
+
+peaceThink:interval(1000)
+peaceThink:register()
 
 local healthEvent = CreatureEvent("TamerHealth")
 
@@ -172,14 +247,18 @@ lookCallback.onLook = function(player, thing, position, distance, description)
 		local corpseSpecies = Tamer.corpseSpecies(thing)
 		if corpseSpecies then
 			local best = Tamer.bestChance(0, Tamer.getSpecies(corpseSpecies))
-			description = string.format("%s\n%s derrotado: use uma esfera para capturar (%.1f%% com %s).", description,
-				Tamer.speciesName(corpseSpecies), best and best.chance or 0, best and best.name or "-")
+			if Tamer.getSpecies(corpseSpecies).boss then
+				description = string.format("%s\n%s derrotado: é um boss e não pode ser capturado.", description,
+					Tamer.speciesName(corpseSpecies))
+			else
+				description = string.format("%s\n%s derrotado: use uma esfera para capturar (%.1f%% com %s).", description,
+					Tamer.speciesName(corpseSpecies), best and best.chance or 0, best and best.name or "-")
+			end
 		elseif data then
 			local stats = Tamer.calcStats(data)
-			local nature = Tamer.getNature(data)
 			local status = data.hp <= 0 and "desmaiada" or string.format("%d%% de vida", math.floor(data.hp * 100 + 0.5))
-			description = string.format("%s\n%s%s, nível %d (%s). Natureza %s, passivas %s.\nPV %d | Atq %d | Def %d | AtE %d | DfE %d | Vel %d",
-				description, data.shiny and "Brilhante! " or "", Tamer.speciesName(data.species), data.level, status, nature.name,
+			description = string.format("%s\n%s%s, nível %d (%s). Habilidade %s.\nPV %d | Atq %d | Def %d | AtE %d | DfE %d | Vel %d",
+				description, data.shiny and "Brilhante! " or "", Tamer.speciesName(data.species), data.level, status,
 				Tamer.abilityNames(data), stats.hp, stats.atk, stats.def, stats.spatk, stats.spdef, stats.speed)
 		elseif TAMER.balls[thing:getId()] then
 			local ball = TAMER.balls[thing:getId()]
@@ -216,7 +295,8 @@ lookCallback:register(1)
 
 -- ---------------------------------------------------------------- comandos
 
-local moveTalk = TalkAction("!m1", "!m2", "!m3", "!m4", "!m5", "!m6", "!m7", "!m8", "!m9", "!m10", "!m11", "!m12", "!m13")
+local moveTalk = TalkAction("!m1", "!m2", "!m3", "!m4", "!m5", "!m6", "!m7", "!m8", "!m9", "!m10", "!m11", "!m12", "!m13",
+	"!m14", "!m15")
 
 function moveTalk.onSay(player, words, param)
 	Tamer.useMove(player, tonumber(words:sub(3)))
@@ -324,6 +404,12 @@ function opcodeEvent.onExtendedOpcode(player, opcode, buffer)
 		end
 	elseif action == "auto" then
 		Tamer.setAuto(player, buffer:match('"on"%s*:%s*true') ~= nil)
+		Tamer.sendParty(player)
+	elseif action == "automega" then
+		Tamer.setAutoMega(player, buffer:match('"on"%s*:%s*true') ~= nil)
+		Tamer.sendParty(player)
+	elseif action == "autotarget" then
+		Tamer.setAutoTarget(player, buffer:match('"on"%s*:%s*true') ~= nil)
 		Tamer.sendParty(player)
 	elseif action == "target" then
 		local function number(key)
