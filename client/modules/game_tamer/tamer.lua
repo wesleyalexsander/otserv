@@ -82,10 +82,12 @@ local function moveDetails(move)
     table.insert(lines, move.range <= 1 and 'Corpo a corpo' or ('Alcance: ' .. move.range))
   end
   table.insert(lines, string.format('Recarga: %.1fs', (move.cooldown or 0) / 1000))
+  if move.mpCost and move.mpCost > 0 then table.insert(lines, 'MP: ' .. move.mpCost) end
   return table.concat(lines, '\n')
 end
 
 local card = nil
+local currentMp = nil -- MP da criatura que está fora (party e {"action":"mp"}); golpe sem MP fica apagado
 local vertical = false -- barra em pé (g_settings 'game_tamer', vertical)
 
 local function hideCard()
@@ -148,6 +150,19 @@ local passiveCooldowns = {} -- id do golpe da passiva -> {finish, duration}
 
 local function cooldownLabel(left)
   return left >= 10000 and tostring(math.ceil(left / 1000)) or string.format('%.1f', left / 1000)
+end
+
+-- golpe que custa mais MP do que a criatura tem fica apagado
+function updateMpState()
+  local moves = active and active.moves or {}
+  for position = 1, MAX_MOVES do
+    local button = moveButtons[position]
+    local move = order[position] and moves[order[position]]
+    if button and move then
+      local enough = currentMp == nil or currentMp >= (move.mpCost or 0)
+      button.icon:setOpacity(enough and 1 or 0.35)
+    end
+  end
 end
 
 local function updateCooldowns()
@@ -393,6 +408,7 @@ local function renderMoves()
   layoutBar()
   removeEvent(tickEvent)
   updateCooldowns()
+  updateMpState()
 end
 
 -- golpe arrastado (posição from) solto sobre outro (posição to): os dois trocam de lugar
@@ -428,6 +444,7 @@ end
 local function show(creature)
   local sameCreature = active and active.uid == creature.uid and #order == #(creature.moves or {})
   active = creature
+  currentMp = tonumber(creature.mp)
   if not sameCreature then
     order = loadOrder(creature.uid, #(creature.moves or {}))
   end
@@ -554,12 +571,25 @@ local function onExtendedJSONOpcode(protocol, opcode, data)
     if modules.game_pokeinventory and modules.game_pokeinventory.onParty then
       modules.game_pokeinventory.onParty(data)
     end
+    -- Set Addon aberto acompanha a troca de Pokémon
+    if modules.game_pokeaddon and modules.game_pokeaddon.onParty then
+      modules.game_pokeaddon.onParty()
+    end
     if not hadIds then refreshAllBallLooks() end
   elseif data.action == 'passivecd' then
     local ms = tonumber(data.ms) or 0
     if data.move and ms > 0 then
       passiveCooldowns[data.move] = {finish = g_clock.millis() + ms, duration = ms}
       if not tickEvent then updateCooldowns() end
+    end
+  elseif data.action == 'mp' then
+    if active and tostring(data.uid) == tostring(active.uid) then
+      currentMp = tonumber(data.mp)
+      active.mp, active.maxMp = data.mp, data.maxMp
+      updateMpState()
+    end
+    if modules.game_pokeinventory and modules.game_pokeinventory.onMp then
+      modules.game_pokeinventory.onMp(data)
     end
   elseif data.action == 'balllooks' then
     onBallLooks(data.list)

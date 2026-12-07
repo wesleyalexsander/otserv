@@ -77,10 +77,9 @@ local function updateHero()
     hero.hpMax:setText('/ ' .. maxHealth)
     setFill(hpBar, health / maxHealth, 85)
     hpBar:setTooltip(string.format('Vida: %d / %d', health, maxHealth))
-    local span = math.max(1, (creature.expNext or 0) - (creature.expLevel or 0))
-    local ratio = ((creature.exp or 0) - (creature.expLevel or 0)) / span
-    setFill(mpBar, ratio, 85)
-    mpBar:setTooltip(string.format('EXP: %d%% do nível %d', math.floor(ratio * 100), creature.level))
+    local mp, maxMp = tonumber(creature.mp) or 0, math.max(1, tonumber(creature.maxMp) or 1)
+    setFill(mpBar, mp / maxMp, 85)
+    mpBar:setTooltip(string.format('MP: %d / %d', mp, maxMp))
   elseif player then
     hero.name:setText(player:getName())
     hero.level:setText('Nv. ' .. player:getLevel())
@@ -119,7 +118,8 @@ local function updateTeam()
       setFill(slot.bar, creature.fainted and 0 or ratio, MINI_BAR)
       slot.fainted:setVisible(creature.fainted and true or false)
       slot:setTooltip(string.format('%s  Nv. %d\n%s\n%s', creature.name, creature.level,
-        creature.fainted and 'Desmaiado' or string.format('Vida %d%%', math.floor(ratio * 100)),
+        (creature.fainted and 'Desmaiado' or string.format('Vida %d%%', math.floor(ratio * 100))) ..
+          string.format('  ·  MP %d/%d', tonumber(creature.mp) or 0, tonumber(creature.maxMp) or 0),
         creature.out and 'Clique para recolher' or 'Clique para chamar'))
       slot.onClick = function()
         if modules.game_tamer and modules.game_tamer.send then
@@ -141,6 +141,15 @@ local function updateTeam()
     local value = count > 0 and math.floor(total / count + 0.5) or 0
     avg:setText('AVG ' .. value)
     avg:setTooltip(string.format('Nível médio da equipe: %d', value))
+  end
+end
+
+-- MP do Pokémon que está fora ({"action":"mp"} do Domador, repassado pelo game_tamer)
+function onMp(data)
+  local creature = activeCreature()
+  if creature and tostring(creature.uid) == tostring(data.uid) then
+    creature.mp, creature.maxMp = data.mp, data.maxMp
+    updateHero()
   end
 end
 

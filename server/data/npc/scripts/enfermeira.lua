@@ -36,6 +36,7 @@ local function heal(cid, message, keywords, parameters, node)
 		local data = Tamer.read(ball)
 		if data then
 			data.hp = 1
+			data.mpUsed = 0
 			Tamer.write(ball, data)
 			count = count + 1
 		end
@@ -43,6 +44,8 @@ local function heal(cid, message, keywords, parameters, node)
 	for _, summon in ipairs(player:getSummons()) do
 		summon:addHealth(summon:getMaxHealth())
 	end
+	-- MP do Pokémon que está fora: o ciclo do Domador enche quando esta storage muda (lib/tamer.lua, Tamer.think)
+	player:setStorageValue(TAMER.mpRefillStorage, os.time())
 	player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
 	if count == 0 then
 		npcHandler:say(Tamer.latin1("Pronto! Você está totalmente recuperado."), cid)

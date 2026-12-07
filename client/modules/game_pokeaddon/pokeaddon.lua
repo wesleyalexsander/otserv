@@ -33,9 +33,13 @@ local function choose(index)
   end
 end
 
-function show()
+-- monta a lista da criatura que está fora; sem nenhuma, fecha
+local function fill()
   local active = modules.game_tamer and modules.game_tamer.getActive()
-  if not active then return end
+  if not active then
+    hide()
+    return false
+  end
   local looks = active.addons or {}
   if #looks == 0 then
     looks = {active.lookType}
@@ -63,9 +67,22 @@ function show()
   local rows = math.max(1, math.ceil(#looks / COLUMNS))
   window.options:setHeight(rows * ROW_HEIGHT - 6)
   window:setHeight(BASE_HEIGHT + (rows - 1) * ROW_HEIGHT)
+  return true
+end
+
+function show()
+  if not fill() then return end
   window:show()
   window:raise()
   window:focus()
+end
+
+-- chamado pelo game_tamer a cada party: com a janela aberta, troca de Pokémon (ou recolher) atualiza a lista sem
+-- roubar o foco
+function onParty()
+  if window and window:isVisible() then
+    fill()
+  end
 end
 
 function init()

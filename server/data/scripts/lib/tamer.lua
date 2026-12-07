@@ -16,7 +16,7 @@ local PREFIX = "t_"
 -- tier: posição em TAMER_TIERS (0 = esfera antiga, vale como o primeiro)
 -- eq_<slot> e evSpent: equipamento e EV distribuído no módulo de build (lib/tamer_build.lua)
 local FIELDS_NUMBER = { "level", "exp", "hp", "nature", "abilitySlot", "recall", "form", "addon", "gender", "tier",
-	"eq_helmet", "eq_armor", "eq_weapon", "eq_shield", "eq_boots", "evSpent" }
+	"eq_helmet", "eq_armor", "eq_weapon", "eq_shield", "eq_boots", "evSpent", "mpUsed" }
 local FIELDS_STRING = { "uid", "species", "nick", "ball", "ot" }
 
 -- ---------------------------------------------------------------- utilidades
@@ -644,6 +644,44 @@ function Tamer.getEntry(player)
 	return Tamer.active[player:getId()]
 end
 
+-- ---------------------------------------------------------------- MP
+-- a esfera guarda o MP gasto (mpUsed, fração do máximo: esfera antiga ou nova começa cheia); fora da esfera o MP fica
+-- em entry.mp (pontos)
+
+function Tamer.maxMp(data)
+	return TAMER.mpBase + TAMER.mpPerLevel * data.level
+end
+
+-- MP de quem está na esfera, com o que regenerou desde que voltou (data.recall)
+function Tamer.ballMp(data)
+	local max = Tamer.maxMp(data)
+	local used = clamp(data.mpUsed or 0, 0, 1)
+	if used > 0 and (data.recall or 0) > 0 then
+		used = math.max(0, used - (os.time() - data.recall) * TAMER.mpBallRegenPercent / 100)
+	end
+	return math.floor(max * (1 - used) + 0.5), max
+end
+
+-- custo em pontos: cura e buff gastam mpSupportCost% do máximo; dano, poder / 20 + 2 (entre mpMinCost e mpMaxCost)
+function Tamer.moveMpCost(data, move)
+	if move.mega then
+		return 0
+	end
+	local percent
+	if move.heal or move.buff then
+		percent = TAMER.mpSupportCost
+	else
+		percent = clamp((move.power or 0) / 20 + 2, TAMER.mpMinCost, TAMER.mpMaxCost)
+	end
+	return math.max(1, math.floor(Tamer.maxMp(data) * percent / 100 + 0.5))
+end
+
+local function syncMpUsed(entry)
+	local max = Tamer.maxMp(entry.data)
+	entry.mp = clamp(entry.mp or max, 0, max)
+	entry.data.mpUsed = 1 - entry.mp / max
+end
+
 function Tamer.entryBySummon(creatureId)
 	local playerId = Tamer.bySummon[creatureId]
 	return playerId and Tamer.active[playerId]
@@ -663,6 +701,7 @@ function Tamer.save(player, entry)
 	if summon then
 		entry.data.hp = summon:getHealth() / math.max(1, summon:getMaxHealth())
 	end
+	syncMpUsed(entry)
 	local ball = Tamer.findBall(player, entry.data.uid)
 	if not ball then
 		return false
@@ -858,6 +897,12 @@ local function spawnSummon(player, data, position, ratio)
 	entry.firstHitUsed = false
 	entry.flashFire = false
 	entry.abilityBuffs = {}
+	-- MP: o mesmo Pokémon (respawn, evolução) mantém o que tinha; outro sai com o da esfera
+	if entry.mpUid ~= data.uid then
+		entry.mp = Tamer.ballMp(data)
+		entry.mpUid = data.uid
+	end
+	entry.mpRefill = player:getStorageValue(TAMER.mpRefillStorage)
 	Tamer.active[player:getId()] = entry
 	Tamer.bySummon[summon:getId()] = player:getId()
 	applyStats(summon, entry, ratio)
@@ -1665,6 +1710,10 @@ function Tamer.useMove(player, slot, auto)
 	if ready > now then
 		return fail(string.format("%s fica pronto em %d s.", move.name, math.ceil((ready - now) / 1000)), true)
 	end
+	local mpCost = Tamer.moveMpCost(data, move)
+	if (entry.mp or 0) < mpCost then
+		return fail(string.format("MP insuficiente para %s (%d/%d).", move.name, math.floor(entry.mp or 0), mpCost), true)
+	end
 	if move.mega then
 		if auto then
 			return false
@@ -1730,7 +1779,16 @@ function Tamer.useMove(player, slot, auto)
 	cooldown = math.floor(cooldown)
 	entry.cooldowns[moveId] = now + cooldown
 	Tamer.send(player, { action = "cooldown", slot = slot, move = moveId, ms = cooldown })
+	if mpCost > 0 then
+		entry.mp = math.max(0, (entry.mp or 0) - mpCost)
+		Tamer.sendMp(player, entry)
+	end
 	return true
+end
+
+-- MP da criatura que está fora para o client (barra do Poke Inventário e golpes sem MP na barra)
+function Tamer.sendMp(player, entry)
+	Tamer.send(player, { action = "mp", uid = entry.data.uid, mp = math.floor(entry.mp or 0), maxMp = Tamer.maxMp(entry.data) })
 end
 
 -- ---------------------------------------------------------------- combate (ciclo rapido)
@@ -2501,6 +2559,20 @@ function Tamer.think()
 				-- (abilityThink devolve false quando a criatura voltou para a esfera: Emergency Exit)
 				entry.data.hp = summon:getHealth() / math.max(1, summon:getMaxHealth())
 				ball:setCustomAttribute(PREFIX .. "hp", entry.data.hp)
+				-- MP: regenera e enche na Enfermeira Joy (o NPC marca a storage; ele roda em outro ambiente Lua)
+				local maxMp = Tamer.maxMp(entry.data)
+				local refill = player:getStorageValue(TAMER.mpRefillStorage)
+				if refill ~= entry.mpRefill then
+					entry.mpRefill = refill
+					entry.mp = maxMp
+				end
+				local before = math.floor(entry.mp or 0)
+				entry.mp = math.min(maxMp, (entry.mp or 0) + maxMp * TAMER.mpRegenPercent / 100 * TAMER.thinkInterval / 1000)
+				syncMpUsed(entry)
+				ball:setCustomAttribute(PREFIX .. "mpUsed", entry.data.mpUsed)
+				if math.floor(entry.mp) ~= before then
+					Tamer.sendMp(player, entry)
+				end
 				Tamer.send(player, { action = "status", uid = entry.data.uid, health = summon:getHealth(), maxHealth = summon:getMaxHealth() })
 			end
 		end
@@ -2715,6 +2787,7 @@ function Tamer.describe(data, player)
 	end
 	for slot, id in ipairs(Tamer.getMoves(data)) do
 		uniqueIcon(moves[slot], id)
+		moves[slot].mpCost = Tamer.moveMpCost(data, TAMER_MOVES[id])
 	end
 	local attackPassives = {}
 	for _, passive in ipairs(species.passives or {}) do
@@ -2755,6 +2828,7 @@ function Tamer.describe(data, player)
 		hp = data.hp, fainted = data.hp <= 0, out = out and true or false, shiny = data.shiny, ot = data.ot,
 		health = summon and summon:getHealth() or math.floor(stats.hp * math.max(0, data.hp) + 0.5),
 		maxHealth = summon and summon:getMaxHealth() or stats.hp,
+		mp = out and math.floor(entry.mp or 0) or Tamer.ballMp(data), maxMp = Tamer.maxMp(data),
 		nature = { name = nature.name, up = nature.up and TAMER_STAT_NAMES[nature.up] or "", down = nature.down and TAMER_STAT_NAMES[nature.down] or "" },
 		ability = { name = ability.name, description = ability.description }, abilities = passives,
 		passives = attackPassives,

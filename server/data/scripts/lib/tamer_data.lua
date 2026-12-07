@@ -48,6 +48,16 @@ TAMER = {
 
 	-- cura dentro da esfera: % da vida maxima por minuto guardada (nao revive desmaiada)
 	ballRegenPerMinute = 2,
+	-- MP: golpe gasta MP (Tamer.moveMpCost); máximo mpBase + mpPerLevel * nível. Regenera mpRegenPercent do máximo
+	-- por segundo fora da esfera e mpBallRegenPercent por segundo guardado; a Enfermeira Joy enche (mpRefillStorage)
+	mpBase = 100,
+	mpPerLevel = 2,
+	mpRegenPercent = 5,
+	mpBallRegenPercent = 5,
+	mpSupportCost = 12, -- % do máximo para cura e buff
+	mpMinCost = 3, -- % mínimo/máximo de um golpe de dano (poder / 20 + 2)
+	mpMaxCost = 20,
+	mpRefillStorage = 45104, -- storage do jogador: os.time() da última cura na Enfermeira Joy
 	thinkInterval = 2000, -- ms do ciclo que salva a vida, aplica regeneracao e confere a esfera
 	regenAbilityPercent = 3, -- habilidade Regeneracao: % da vida a cada ciclo
 
