@@ -7,7 +7,7 @@ function onDeath(player, corpse, killer, mostDamageKiller, lastHitUnjustified, m
 		nextUseStaminaTime[playerId] = nil
 	end
 
-	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You are dead.")
+	-- sem "You are dead." no meio da tela: a janela de morte já avisa (e o PvP vai por toast, pvp_killfeed.lua)
 	if not deathListEnabled then
 		return
 	end

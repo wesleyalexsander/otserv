@@ -17,7 +17,7 @@ function onCreatureSay(cid, type, msg)      npcHandler:onCreatureSay(cid, type, 
 function onThink()                          npcHandler:onThink()                        end
 
 -- as falas passam por Tamer.latin1: o client desenha as mensagens em Latin-1 (os scripts são UTF-8)
-npcHandler:setMessage(MESSAGE_GREET, Tamer.latin1("Bem-vindo ao Centro Pokémon, |PLAYERNAME|! Quer que eu {cure} você e suas criaturas?"))
+npcHandler:setMessage(MESSAGE_GREET, Tamer.latin1("Bem-vindo ao Centro Pokémon, |PLAYERNAME|! Quer que eu {cure} você e suas criaturas? O {pc} guarda os Pokémon que não cabem na equipe."))
 npcHandler:setMessage(MESSAGE_FAREWELL, "Volte sempre!")
 
 -- cura o treinador (vida e mana cheias, sem veneno, queimadura e lentidão) e todas as criaturas que ele carrega
@@ -52,6 +52,21 @@ local function heal(cid, message, keywords, parameters, node)
 	return true
 end
 
+-- PC Pokémon: o NPC roda em outro ambiente Lua, então só avisa o client (opcode do PC, creaturescripts/pokepc.lua) e o
+-- client pede para abrir; o servidor confere a distância da Enfermeira Joy
+local PC_OPCODE = 222
+local function openPC(cid, message, keywords, parameters, node)
+	if not npcHandler:isFocused(cid) then
+		return false
+	end
+	local player = Player(cid)
+	player:sendExtendedOpcode(PC_OPCODE, '{"action":"openrequest"}')
+	npcHandler:say(Tamer.latin1("Aqui está o PC. Guarde ou retire seus Pokémon."), cid)
+	return true
+end
+
+keywordHandler:addKeyword({ "pc" }, openPC)
+keywordHandler:addKeyword({ "depot" }, openPC)
 keywordHandler:addKeyword({ "cure" }, heal)
 keywordHandler:addKeyword({ "curar" }, heal)
 keywordHandler:addKeyword({ "heal" }, heal)

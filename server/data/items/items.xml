@@ -2159,16 +2159,16 @@
 		<attribute key="weight" value="840" />
 		<attribute key="slotType" value="necklace" />
 	</item>
-	<item id="2143" article="a" name="white pearl">
+	<item id="2143" article="a" name="poke ball">
 		<attribute key="weight" value="20" />
 	</item>
-	<item id="2144" article="a" name="black pearl">
+	<item id="2144" article="a" name="great ball">
 		<attribute key="weight" value="20" />
 	</item>
-	<item id="2145" article="a" name="small diamond">
+	<item id="2145" article="a" name="shiny stone">
 		<attribute key="weight" value="10" />
 	</item>
-	<item id="2146" article="a" name="small sapphire">
+	<item id="2146" article="an" name="ice stone">
 		<attribute key="weight" value="10" />
 	</item>
 	<item id="2147" article="a" name="small ruby">
@@ -2180,7 +2180,7 @@
 	<item id="2149" article="a" name="small emerald">
 		<attribute key="weight" value="10" />
 	</item>
-	<item id="2150" article="a" name="small amethyst">
+	<item id="2150" article="a" name="moon stone">
 		<attribute key="weight" value="10" />
 	</item>
 	<item id="2151" article="a" name="talon">
@@ -2190,13 +2190,13 @@
 	<item id="2152" article="a" name="platinum coin">
 		<attribute key="weight" value="10" />
 	</item>
-	<item id="2153" article="a" name="violet gem">
+	<item id="2153" article="a" name="dusk stone">
 		<attribute key="weight" value="30" />
 	</item>
 	<item id="2154" article="a" name="yellow gem">
 		<attribute key="weight" value="30" />
 	</item>
-	<item id="2155" article="a" name="green gem">
+	<item id="2155" article="a" name="leaf stone">
 		<attribute key="weight" value="30" />
 	</item>
 	<item id="2156" article="a" name="red gem">
@@ -2205,7 +2205,7 @@
 	<item id="2157" article="a" name="gold nugget">
 		<attribute key="weight" value="80" />
 	</item>
-	<item id="2158" article="a" name="blue gem">
+	<item id="2158" article="a" name="dawn stone">
 		<attribute key="weight" value="30" />
 	</item>
 	<item id="2159" article="a" name="scarab coin">
@@ -2316,14 +2316,14 @@
 		<attribute key="defense" value="14" />
 		<attribute key="weaponType" value="shield" />
 	</item>
-	<item id="2176" article="an" name="orb">
-		<attribute key="weight" value="800" />
+	<item id="2176" article="a" name="master ball">
+		<attribute key="weight" value="20" />
 	</item>
 	<item id="2177" article="a" name="life crystal">
 		<attribute key="weight" value="263" />
 	</item>
-	<item id="2178" article="a" name="mind stone">
-		<attribute key="weight" value="250" />
+	<item id="2178" article="a" name="great ball">
+		<attribute key="weight" value="20" />
 	</item>
 	<item id="2179" article="a" name="gold ring">
 		<attribute key="weight" value="100" />
@@ -2403,8 +2403,8 @@
 		<attribute key="shootType" value="fire" />
 		<attribute key="range" value="3" />
 	</item>
-	<item id="2192" article="a" name="crystal ball">
-		<attribute key="weight" value="3400" />
+	<item id="2192" article="an" name="ultra ball">
+		<attribute key="weight" value="20" />
 	</item>
 	<item id="2193" article="an" name="ankh">
 		<attribute key="weight" value="420" />
@@ -8068,8 +8068,7 @@
 	<item id="4838" name="whisper moss">
 		<attribute key="weight" value="20" />
 	</item>
-	<item id="4839" article="a" name="flask of cough syrup">
-		<attribute key="description" value="It smells like herbs." />
+	<item id="4839" article="a" name="potion">
 		<attribute key="weight" value="300" />
 	</item>
 	<item id="4840" article="a" name="witches' cap spot">
@@ -8101,7 +8100,7 @@
 		<attribute key="decayTo" value="0" />
 		<attribute key="duration" value="600" />
 	</item>
-	<item id="4849" name="strange powder">
+	<item id="4849" name="carbos">
 		<attribute key="weight" value="500" />
 	</item>
 	<item id="4850" article="a" name="hydra egg">
@@ -8290,8 +8289,8 @@
 	<item fromid="5016" toid="5017" article="a" name="skull" />
 	<item fromid="5018" toid="5019" name="some skulls" />
 	<item fromid="5020" toid="5021" article="a" name="burning skull" />
-	<item id="5022" article="an" name="orichalcum pearl">
-		<attribute key="weight" value="30" />
+	<item id="5022" article="an" name="ultra ball">
+		<attribute key="weight" value="20" />
 	</item>
 	<item fromid="5023" toid="5024" article="a" name="magic forcefield">
 		<attribute key="type" value="teleport" />
@@ -9339,8 +9338,7 @@
 		<attribute key="description" value="It contains pure fighting spirit." />
 		<attribute key="weight" value="600" />
 	</item>
-	<item id="5885" article="a" name="flask of warrior's sweat">
-		<attribute key="description" value="It contains the sweat spilled in many battles and is said to be used for certain perfumes too." />
+	<item id="5885" article="a" name="revive">
 		<attribute key="weight" value="300" />
 	</item>
 	<item id="5886" article="a" name="spool of yarn">
@@ -11480,22 +11478,20 @@
 	<item id="6546" name="Dracola's eye">
 		<attribute key="weight" value="1500" />
 	</item>
-	<item id="6547" name="yellow powder">
+	<item id="6547" name="protein">
 		<attribute key="weight" value="50" />
 		<attribute key="showcount" value="0" />
 	</item>
-	<item id="6548" name="purple powder">
+	<item id="6548" name="calcium">
 		<attribute key="weight" value="750" />
 	</item>
-	<item id="6549" name="green powder">
+	<item id="6549" name="zinc">
 		<attribute key="weight" value="750" />
 	</item>
-	<item id="6550" name="red powder">
-		<attribute key="description" value="It reeks of hatred and malice." />
+	<item id="6550" name="hp up">
 		<attribute key="weight" value="100" />
 	</item>
-	<item id="6551" name="blue powder">
-		<attribute key="description" value="Sun can be a merciless killer, but so can you." />
+	<item id="6551" name="iron">
 		<attribute key="weight" value="100" />
 	</item>
 	<item id="6552" article="a" name="dead defiler">
@@ -12149,8 +12145,7 @@
 	<item id="7272" article="a" name="raft" />
 	<item fromid="7273" toid="7276" article="a" name="stone table" />
 	<item fromid="7277" toid="7280" article="a" name="stone throne" />
-	<item id="7281" article="a" name="memory crystal">
-		<attribute key="description" value="It is able to store memories and thoughts." />
+	<item id="7281" article="a" name="rare candy">
 		<attribute key="weight" value="250" />
 	</item>
 	<item id="7282" article="a" name="slain ice golem">
@@ -17700,12 +17695,10 @@
 		<attribute key="corpseType" value="blood" />
 	</item>
 	<item fromid="9939" toid="9940" article="a" name="gate" />
-	<item id="9941" article="a" name="crystal of focus">
-		<attribute key="description" value="It is said to increase your ability to concentrate and take the right decisions." />
+	<item id="9941" article="a" name="thunder stone">
 		<attribute key="weight" value="800" />
 	</item>
-	<item id="9942" article="a" name="crystal of balance">
-		<attribute key="description" value="It is said to make your calmer and less afflicted by anger and anxiety." />
+	<item id="9942" article="a" name="water stone">
 		<attribute key="weight" value="850" />
 	</item>
 	<item id="9943" article="a" name="gate" />
@@ -17811,7 +17804,7 @@
 		<attribute key="slotType" value="ammo" />
 		<attribute key="weight" value="2400" />
 	</item>
-	<item id="9970" article="a" name="small topaz" plural="small topazes">
+	<item id="9970" article="a" name="sun stone">
 		<attribute key="weight" value="10" />
 	</item>
 	<item id="9971" article="a" name="gold ingot" plural="gold ingots">
@@ -17840,8 +17833,7 @@
 	<item id="9979" article="a" name="crystal pedestal">
 		<attribute key="weight" value="4000" />
 	</item>
-	<item id="9980" article="a" name="crystal of power">
-		<attribute key="description" value="It is said to make you more resistant to weaknesses and to supply you with energy." />
+	<item id="9980" article="a" name="fire stone">
 		<attribute key="weight" value="850" />
 	</item>
 	<item id="9981" article="a" name="yalahari figurine">
@@ -21135,8 +21127,8 @@
 	<item id="12409" article="a" name="broken helmet">
 		<attribute key="weight" value="156" />
 	</item>
-	<item id="12410" article="a" name="luminous orb">
-		<attribute key="weight" value="94" />
+	<item id="12410" article="a" name="master ball">
+		<attribute key="weight" value="20" />
 	</item>
 	<item id="12411" article="a" name="cultish symbol">
 		<attribute key="weight" value="82" />
@@ -21350,9 +21342,8 @@
 	<item id="12507" article="a" name="mystic root">
 		<attribute key="weight" value="60" />
 	</item>
-	<item id="12508" article="a" name="magic crystal">
-		<attribute key="description" value="It is able to store memories and thoughts." />
-		<attribute key="weight" value="140" />
+	<item id="12508" article="a" name="poke ball">
+		<attribute key="weight" value="20" />
 	</item>
 	<item fromid="12509" toid="12510" article="a" name="gate of deathstruction">
 		<attribute key="type" value="teleport" />
@@ -35726,7 +35717,7 @@
 	<item id="25376" article="an" name="iron token">
 		<attribute key="weight" value="200" />
 	</item>
-	<item id="25377" article="a" name="gold token">
+	<item id="25377" article="an" name="iv reroll ticket">
 		<attribute key="weight" value="200" />
 	</item>
 	<item id="25378" article="a" name="copper token">
@@ -37367,4 +37358,408 @@
 	<item id="26379" article="a" name="golden dragon tapestry" />
 	<item id="26380" article="a" name="sword tapestry" />
 	<item id="26381" article="a" name="brocade tapestry" />
+	<!-- PKMD-EQUIP: gerado por tools/pkmd/generate_equipments.py, não edite à mão -->
+	<item id="30001" article="a" name="articuno helmet">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30002" article="a" name="articuno armor">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30003" article="a" name="articuno boots">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30004" article="a" name="articuno scythe">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30005" article="a" name="mew helmet">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30006" article="a" name="mew armor">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30007" article="a" name="mew boots">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30008" article="a" name="mew wand">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30009" article="a" name="mewtwo helmet">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30010" article="a" name="mewtwo armor">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30011" article="a" name="mewtwo boots">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30012" article="a" name="mewtwo sword">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30013" article="a" name="moltres helmet">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30014" article="a" name="moltres armor">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30015" article="a" name="moltres boots">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30016" article="a" name="moltres sword">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30017" article="a" name="zapdos helmet">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30018" article="a" name="zapdos armor">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30019" article="a" name="zapdos boots">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30020" article="a" name="zapdos staff">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30021" article="a" name="cerberution helmet">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30022" article="a" name="cerberution armor">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30023" article="a" name="cerberution boots">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30024" article="a" name="cerberution club">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30025" article="a" name="falinks helmet">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30026" article="a" name="falinks armor">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30027" article="a" name="falinks boots">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30028" article="a" name="falinks shield">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30029" article="a" name="falinks sword">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30030" article="a" name="dragonite helmet">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30031" article="a" name="dragonite armor">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30032" article="a" name="dragonite boots">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30033" article="a" name="dragonite sword">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30034" article="a" name="viking boots">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30035" article="a" name="viking armor">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30036" article="a" name="viking helmet">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30037" article="a" name="viking axe">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30038" article="a" name="viking shield">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30039" article="a" name="santa hat">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30040" article="a" name="santa armor">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30041" article="a" name="santa boots">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30042" article="a" name="santa sword">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30043" article="a" name="electabuzz helmet">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30044" article="a" name="electabuzz armor">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30045" article="a" name="electabuzz boots">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30046" article="a" name="electabuzz sword">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30047" article="a" name="hitmonchan helmet">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30048" article="a" name="hitmonlee robe">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30049" article="a" name="hitmontop boots">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30050" article="a" name="hitmonchan gloves">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30051" article="a" name="lapras helmet">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30052" article="a" name="lapras armor">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30053" article="a" name="lapras boots">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30054" article="a" name="lapras shield">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30055" article="a" name="lapras wand">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30056" article="a" name="diamond sword">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30057" article="a" name="diamond boots">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30058" article="a" name="diamond armor">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30059" article="a" name="diamond helmet">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30060" article="a" name="diamond shield">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30061" article="a" name="netherite sword">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30062" article="a" name="netherite boots">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30063" article="a" name="netherite armor">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30064" article="a" name="netherite helmet">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30065" article="a" name="netherite shield">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30066" article="a" name="snorlax helmet">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30067" article="a" name="snorlax armor">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30068" article="a" name="snorlax boots">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30069" article="a" name="snorlax shield">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30070" article="a" name="blastoise helmet">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30071" article="a" name="blastoise armor">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30072" article="a" name="blastoise boots">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30073" article="a" name="blastoise gun">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30074" article="a" name="charizard helmet">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30075" article="a" name="charizard armor">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30076" article="a" name="charizard boots">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30077" article="a" name="charizard sword">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30078" article="a" name="venusaur helmet">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30079" article="a" name="venusaur armor">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30080" article="a" name="venusaur boots">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30081" article="a" name="venusaur wand">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30082" article="a" name="marowak helmet">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30083" article="a" name="wobbuffet helmet">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30084" article="a" name="wobbuffet armor">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30085" article="a" name="monster wobbuffet gloves">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30086" article="a" name="wobbuffet boots">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30087" article="a" name="wobbuffet shield">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30088" article="a" name="caterpie helmet">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30089" article="a" name="caterpie armor">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30090" article="a" name="caterpie boots">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30091" article="a" name="caterpie shield">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30092" article="a" name="pkmd sword">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30093" article="a" name="bastiodon shield">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30094" article="a" name="god champion belt">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30095" article="a" name="godzilla helmet">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30096" article="a" name="raikage helmet">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30097" article="a" name="rikudou staff">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30098" article="a" name="twin blades">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30099" article="a" name="cryo shield">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30100" article="a" name="death scythe">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30101" article="a" name="god scythe (r) sword">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30102" article="a" name="god spoon">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30103" article="a" name="golden shield">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30104" article="a" name="kabutops helmet">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30105" article="a" name="kabutops armor">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30106" article="a" name="kabutops boots">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30107" article="a" name="kabutops scythe">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30108" article="a" name="kleavor axe">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30109" article="a" name="scyther sword">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30110" article="a" name="alola marowak bone">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30111" article="a" name="royal exeggutor helmet">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30112" article="a" name="alola golem boots">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30113" article="a" name="alola sandslash armor">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30114" article="a" name="abada armor">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30115" article="a" name="alakazam helmet">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30116" article="a" name="atreus bow">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30117" article="a" name="blade of chaos">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30118" article="a" name="candly sword">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30119" article="a" name="cell armor">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30120" article="a" name="chinela">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30121" article="a" name="cristiano boots">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30122" article="a" name="finn sword">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30123" article="a" name="mimic helmet">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30124" article="a" name="rengoku cape">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30125" article="a" name="magic sword">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30126" article="a" name="stonecutter axe">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30127" article="a" name="boots of haste">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30128" article="a" name="demon armor">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30129" article="a" name="demon helmet">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30130" article="a" name="mastermind shield">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30131" article="a" name="magic plate armor">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30132" article="a" name="birthday hat">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30133" article="a" name="enchanted christmas hat">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30134" article="a" name="kings crown">
+		<attribute key="weight" value="20" />
+	</item>
+	<!-- PKMD-EQUIP fim -->
 </items>

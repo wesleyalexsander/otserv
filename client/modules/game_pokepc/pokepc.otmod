@@ -1,0 +1,9 @@
+Module
+  name: game_pokepc
+  description: PC Pokémon: guarda os Pokémon que não cabem na equipe (máximo 6)
+  author: Klauszera
+  sandboxed: true
+  scripts: [ pokepc ]
+  dependencies: [ game_interface ]
+  @onLoad: init()
+  @onUnload: terminate()

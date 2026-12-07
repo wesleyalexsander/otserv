@@ -10,6 +10,7 @@ Module
     - game_hotkeys
     - game_questlog
     - game_textmessage
+    - game_toast
     - game_chat
     - game_outfit
     - game_healthinfo
@@ -36,6 +37,8 @@ Module
     - game_eggbanner
     - game_mew
     - game_battlepass
+    - game_pokebuild
+    - game_pokepc
     - game_party
     - game_npcdialog
     - game_creatureforms

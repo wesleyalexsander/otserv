@@ -225,7 +225,7 @@
 		<monster name="Squirtle" x="-4" y="-1" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="369" centery="279" centerz="7" radius="5">
-		<monster name="Squirtle" x="-4" y="4" z="7" spawntime="15" />
+		<monster name="Squirtle" x="-4" y="5" z="7" spawntime="15" />
 		<monster name="Squirtle" x="4" y="1" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="371" centery="285" centerz="7" radius="5">
@@ -246,12 +246,12 @@
 		<monster name="Squirtle" x="-4" y="2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="410" centery="275" centerz="7" radius="5">
-		<monster name="Wartortle" x="0" y="-3" z="7" spawntime="15" />
+		<monster name="Wartortle" x="-1" y="-2" z="7" spawntime="15" />
 		<monster name="Wartortle" x="-3" y="-2" z="7" spawntime="15" />
 		<monster name="Wartortle" x="0" y="0" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="405" centery="265" centerz="7" radius="5">
-		<monster name="Wartortle" x="4" y="-1" z="7" spawntime="15" />
+		<monster name="Wartortle" x="4" y="-2" z="7" spawntime="15" />
 		<monster name="Wartortle" x="-3" y="-3" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="399" centery="284" centerz="7" radius="5">
@@ -268,7 +268,7 @@
 	</spawn>
 	<spawn centerx="415" centery="264" centerz="7" radius="5">
 		<monster name="Wartortle" x="0" y="-2" z="7" spawntime="15" />
-		<monster name="Wartortle" x="-3" y="0" z="7" spawntime="15" />
+		<monster name="Wartortle" x="-2" y="-1" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="444" centery="280" centerz="7" radius="5">
 		<monster name="Blastoise" x="2" y="-3" z="7" spawntime="15" />
@@ -287,8 +287,8 @@
 	</spawn>
 	<spawn centerx="447" centery="260" centerz="7" radius="5">
 		<monster name="Blastoise" x="4" y="0" z="7" spawntime="15" />
-		<monster name="Blastoise" x="1" y="0" z="7" spawntime="15" />
-		<monster name="Blastoise" x="4" y="3" z="7" spawntime="15" />
+		<monster name="Blastoise" x="1" y="-1" z="7" spawntime="15" />
+		<monster name="Blastoise" x="5" y="3" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="438" centery="283" centerz="7" radius="5">
 		<monster name="Blastoise" x="0" y="-1" z="7" spawntime="15" />
@@ -298,7 +298,7 @@
 	<spawn centerx="455" centery="271" centerz="7" radius="5">
 		<monster name="Blastoise" x="0" y="-4" z="7" spawntime="15" />
 		<monster name="Blastoise" x="2" y="-1" z="7" spawntime="15" />
-		<monster name="Blastoise" x="-2" y="3" z="7" spawntime="15" />
+		<monster name="Blastoise" x="-3" y="2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="485" centery="280" centerz="7" radius="5">
 		<monster name="Caterpie" x="1" y="2" z="7" spawntime="15" />
@@ -893,7 +893,7 @@
 	<spawn centerx="374" centery="363" centerz="7" radius="5">
 		<monster name="Alola Sandslash" x="1" y="1" z="7" spawntime="15" />
 		<monster name="Alola Sandslash" x="-3" y="3" z="7" spawntime="15" />
-		<monster name="Alola Sandslash" x="1" y="-2" z="7" spawntime="15" />
+		<monster name="Alola Sandslash" x="2" y="-1" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="395" centery="357" centerz="7" radius="5">
 		<monster name="Nidoran F" x="3" y="2" z="7" spawntime="15" />
@@ -1007,7 +1007,7 @@
 	</spawn>
 	<spawn centerx="561" centery="342" centerz="7" radius="5">
 		<monster name="Nidorino" x="4" y="-2" z="7" spawntime="15" />
-		<monster name="Nidorino" x="0" y="3" z="7" spawntime="15" />
+		<monster name="Nidorino" x="-1" y="3" z="7" spawntime="15" />
 		<monster name="Nidorino" x="0" y="0" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="575" centery="340" centerz="7" radius="5">
@@ -1015,7 +1015,7 @@
 		<monster name="Nidorino" x="-1" y="-1" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="576" centery="367" centerz="7" radius="5">
-		<monster name="Nidorino" x="3" y="2" z="7" spawntime="15" />
+		<monster name="Nidorino" x="2" y="2" z="7" spawntime="15" />
 		<monster name="Nidorino" x="3" y="-2" z="7" spawntime="15" />
 		<monster name="Nidorino" x="-1" y="-1" z="7" spawntime="15" />
 	</spawn>
@@ -1185,7 +1185,7 @@
 		<monster name="Alola Ninetales" x="-4" y="-1" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="333" centery="400" centerz="7" radius="5">
-		<monster name="Alola Ninetales" x="-4" y="1" z="7" spawntime="15" />
+		<monster name="Alola Ninetales" x="-4" y="2" z="7" spawntime="15" />
 		<monster name="Alola Ninetales" x="-2" y="-4" z="7" spawntime="15" />
 		<monster name="Alola Ninetales" x="-1" y="3" z="7" spawntime="15" />
 	</spawn>
@@ -1644,7 +1644,7 @@
 		<monster name="Alola Persian" x="-2" y="-3" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="542" centery="439" centerz="7" radius="5">
-		<monster name="Alola Persian" x="3" y="-2" z="7" spawntime="15" />
+		<monster name="Alola Persian" x="2" y="-2" z="7" spawntime="15" />
 		<monster name="Alola Persian" x="1" y="2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="530" centery="443" centerz="7" radius="5">
@@ -1657,7 +1657,7 @@
 	</spawn>
 	<spawn centerx="562" centery="444" centerz="7" radius="5">
 		<monster name="Psyduck" x="4" y="1" z="7" spawntime="15" />
-		<monster name="Psyduck" x="-2" y="0" z="7" spawntime="15" />
+		<monster name="Psyduck" x="-3" y="0" z="7" spawntime="15" />
 		<monster name="Psyduck" x="-4" y="3" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="573" centery="425" centerz="7" radius="5">
@@ -1666,7 +1666,7 @@
 		<monster name="Psyduck" x="0" y="-4" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="560" centery="435" centerz="7" radius="5">
-		<monster name="Psyduck" x="-3" y="3" z="7" spawntime="15" />
+		<monster name="Psyduck" x="-4" y="3" z="7" spawntime="15" />
 		<monster name="Psyduck" x="0" y="-3" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="582" centery="433" centerz="7" radius="5">
@@ -1679,7 +1679,7 @@
 		<monster name="Psyduck" x="4" y="-2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="122" centery="466" centerz="7" radius="5">
-		<monster name="Golduck" x="3" y="4" z="7" spawntime="15" />
+		<monster name="Golduck" x="2" y="5" z="7" spawntime="15" />
 		<monster name="Golduck" x="-2" y="4" z="7" spawntime="15" />
 		<monster name="Golduck" x="-1" y="-2" z="7" spawntime="15" />
 	</spawn>
@@ -1831,7 +1831,7 @@
 		<monster name="Poliwag" x="-3" y="-3" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="327" centery="474" centerz="7" radius="5">
-		<monster name="Poliwag" x="4" y="-4" z="7" spawntime="15" />
+		<monster name="Poliwag" x="3" y="-4" z="7" spawntime="15" />
 		<monster name="Poliwag" x="-1" y="4" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="364" centery="473" centerz="7" radius="5">
@@ -1845,14 +1845,14 @@
 		<monster name="Poliwhirl" x="1" y="4" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="370" centery="466" centerz="7" radius="5">
-		<monster name="Poliwhirl" x="4" y="0" z="7" spawntime="15" />
+		<monster name="Poliwhirl" x="4" y="-1" z="7" spawntime="15" />
 		<monster name="Poliwhirl" x="-1" y="0" z="7" spawntime="15" />
 		<monster name="Poliwhirl" x="-2" y="-3" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="379" centery="478" centerz="7" radius="5">
 		<monster name="Poliwhirl" x="0" y="3" z="7" spawntime="15" />
 		<monster name="Poliwhirl" x="3" y="3" z="7" spawntime="15" />
-		<monster name="Poliwhirl" x="-4" y="-4" z="7" spawntime="15" />
+		<monster name="Poliwhirl" x="-5" y="-3" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="373" centery="484" centerz="7" radius="5">
 		<monster name="Poliwhirl" x="-3" y="1" z="7" spawntime="15" />
@@ -1860,7 +1860,7 @@
 	</spawn>
 	<spawn centerx="355" centery="475" centerz="7" radius="5">
 		<monster name="Poliwhirl" x="4" y="0" z="7" spawntime="15" />
-		<monster name="Poliwhirl" x="3" y="-3" z="7" spawntime="15" />
+		<monster name="Poliwhirl" x="2" y="-2" z="7" spawntime="15" />
 		<monster name="Poliwhirl" x="0" y="-2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="419" centery="474" centerz="7" radius="5">
@@ -1874,11 +1874,11 @@
 		<monster name="Poliwrath" x="3" y="2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="403" centery="461" centerz="7" radius="5">
-		<monster name="Poliwrath" x="-1" y="4" z="7" spawntime="15" />
+		<monster name="Poliwrath" x="-2" y="3" z="7" spawntime="15" />
 		<monster name="Poliwrath" x="-3" y="-3" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="412" centery="469" centerz="7" radius="5">
-		<monster name="Poliwrath" x="-2" y="0" z="7" spawntime="15" />
+		<monster name="Poliwrath" x="-2" y="1" z="7" spawntime="15" />
 		<monster name="Poliwrath" x="4" y="4" z="7" spawntime="15" />
 		<monster name="Poliwrath" x="1" y="1" z="7" spawntime="15" />
 	</spawn>
@@ -2167,7 +2167,7 @@
 	<spawn centerx="375" centery="526" centerz="7" radius="5">
 		<monster name="Tentacruel" x="1" y="-2" z="7" spawntime="15" />
 		<monster name="Tentacruel" x="3" y="2" z="7" spawntime="15" />
-		<monster name="Tentacruel" x="-4" y="-2" z="7" spawntime="15" />
+		<monster name="Tentacruel" x="-5" y="-2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="363" centery="512" centerz="7" radius="5">
 		<monster name="Tentacruel" x="1" y="-1" z="7" spawntime="15" />
@@ -2180,7 +2180,7 @@
 	</spawn>
 	<spawn centerx="381" centery="520" centerz="7" radius="5">
 		<monster name="Tentacruel" x="2" y="-1" z="7" spawntime="15" />
-		<monster name="Tentacruel" x="-3" y="-3" z="7" spawntime="15" />
+		<monster name="Tentacruel" x="-3" y="-4" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="361" centery="523" centerz="7" radius="5">
 		<monster name="Tentacruel" x="1" y="4" z="7" spawntime="15" />
@@ -2355,7 +2355,7 @@
 	<spawn centerx="170" centery="563" centerz="7" radius="5">
 		<monster name="Slowpoke" x="3" y="4" z="7" spawntime="15" />
 		<monster name="Slowpoke" x="3" y="0" z="7" spawntime="15" />
-		<monster name="Slowpoke" x="-2" y="-2" z="7" spawntime="15" />
+		<monster name="Slowpoke" x="-2" y="-3" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="182" centery="566" centerz="7" radius="5">
 		<monster name="Slowpoke" x="1" y="2" z="7" spawntime="15" />
@@ -2364,7 +2364,7 @@
 	</spawn>
 	<spawn centerx="169" centery="543" centerz="7" radius="5">
 		<monster name="Slowpoke" x="1" y="-4" z="7" spawntime="15" />
-		<monster name="Slowpoke" x="2" y="4" z="7" spawntime="15" />
+		<monster name="Slowpoke" x="2" y="3" z="7" spawntime="15" />
 		<monster name="Slowpoke" x="-3" y="-2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="177" centery="541" centerz="7" radius="5">
@@ -2373,11 +2373,11 @@
 		<monster name="Slowpoke" x="0" y="3" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="166" centery="559" centerz="7" radius="5">
-		<monster name="Slowpoke" x="-3" y="-1" z="7" spawntime="15" />
+		<monster name="Slowpoke" x="-3" y="-2" z="7" spawntime="15" />
 		<monster name="Slowpoke" x="4" y="-1" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="158" centery="556" centerz="7" radius="5">
-		<monster name="Slowpoke" x="1" y="4" z="7" spawntime="15" />
+		<monster name="Slowpoke" x="0" y="4" z="7" spawntime="15" />
 		<monster name="Slowpoke" x="-1" y="-2" z="7" spawntime="15" />
 		<monster name="Slowpoke" x="-3" y="2" z="7" spawntime="15" />
 	</spawn>
@@ -2550,7 +2550,7 @@
 		<monster name="Seel" x="2" y="4" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="442" centery="561" centerz="7" radius="5">
-		<monster name="Seel" x="-3" y="-3" z="7" spawntime="15" />
+		<monster name="Seel" x="-3" y="-2" z="7" spawntime="15" />
 		<monster name="Seel" x="4" y="1" z="7" spawntime="15" />
 		<monster name="Seel" x="1" y="-2" z="7" spawntime="15" />
 	</spawn>
@@ -2581,7 +2581,7 @@
 		<monster name="Dewgong" x="-1" y="1" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="491" centery="540" centerz="7" radius="5">
-		<monster name="Dewgong" x="2" y="1" z="7" spawntime="15" />
+		<monster name="Dewgong" x="1" y="1" z="7" spawntime="15" />
 		<monster name="Dewgong" x="0" y="-3" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="484" centery="543" centerz="7" radius="5">
@@ -2625,7 +2625,7 @@
 	<spawn centerx="575" centery="552" centerz="7" radius="5">
 		<monster name="Muk" x="-3" y="2" z="7" spawntime="15" />
 		<monster name="Muk" x="2" y="-3" z="7" spawntime="15" />
-		<monster name="Muk" x="-1" y="-2" z="7" spawntime="15" />
+		<monster name="Muk" x="-2" y="-2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="559" centery="554" centerz="7" radius="5">
 		<monster name="Muk" x="2" y="-1" z="7" spawntime="15" />
@@ -2720,12 +2720,12 @@
 	<spawn centerx="221" centery="598" centerz="7" radius="5">
 		<monster name="Cloyster" x="3" y="2" z="7" spawntime="15" />
 		<monster name="Cloyster" x="-2" y="1" z="7" spawntime="15" />
-		<monster name="Cloyster" x="-2" y="-4" z="7" spawntime="15" />
+		<monster name="Cloyster" x="-1" y="-3" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="209" centery="596" centerz="7" radius="5">
 		<monster name="Cloyster" x="4" y="4" z="7" spawntime="15" />
-		<monster name="Cloyster" x="2" y="-1" z="7" spawntime="15" />
-		<monster name="Cloyster" x="-3" y="3" z="7" spawntime="15" />
+		<monster name="Cloyster" x="1" y="-1" z="7" spawntime="15" />
+		<monster name="Cloyster" x="-3" y="4" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="200" centery="605" centerz="7" radius="5">
 		<monster name="Cloyster" x="3" y="2" z="7" spawntime="15" />
@@ -2772,11 +2772,11 @@
 	</spawn>
 	<spawn centerx="296" centery="584" centerz="7" radius="5">
 		<monster name="Haunter" x="3" y="0" z="7" spawntime="15" />
-		<monster name="Haunter" x="-3" y="-3" z="7" spawntime="15" />
+		<monster name="Haunter" x="-4" y="-3" z="7" spawntime="15" />
 		<monster name="Haunter" x="-4" y="4" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="280" centery="601" centerz="7" radius="5">
-		<monster name="Haunter" x="-2" y="-4" z="7" spawntime="15" />
+		<monster name="Haunter" x="-3" y="-4" z="7" spawntime="15" />
 		<monster name="Haunter" x="-3" y="2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="289" centery="589" centerz="7" radius="5">
@@ -2907,7 +2907,7 @@
 	</spawn>
 	<spawn centerx="493" centery="597" centerz="7" radius="5">
 		<monster name="Krabby" x="4" y="-1" z="7" spawntime="15" />
-		<monster name="Krabby" x="0" y="1" z="7" spawntime="15" />
+		<monster name="Krabby" x="0" y="2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="476" centery="600" centerz="7" radius="5">
 		<monster name="Krabby" x="0" y="-2" z="7" spawntime="15" />
@@ -2920,7 +2920,7 @@
 		<monster name="Kingler" x="3" y="3" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="534" centery="603" centerz="7" radius="5">
-		<monster name="Kingler" x="-2" y="-4" z="7" spawntime="15" />
+		<monster name="Kingler" x="-2" y="-3" z="7" spawntime="15" />
 		<monster name="Kingler" x="4" y="-3" z="7" spawntime="15" />
 		<monster name="Kingler" x="-1" y="0" z="7" spawntime="15" />
 	</spawn>
@@ -2936,7 +2936,7 @@
 	</spawn>
 	<spawn centerx="527" centery="590" centerz="7" radius="5">
 		<monster name="Kingler" x="3" y="1" z="7" spawntime="15" />
-		<monster name="Kingler" x="-3" y="1" z="7" spawntime="15" />
+		<monster name="Kingler" x="-3" y="2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="538" centery="581" centerz="7" radius="5">
 		<monster name="Kingler" x="-1" y="-3" z="7" spawntime="15" />
@@ -3433,7 +3433,7 @@
 	</spawn>
 	<spawn centerx="334" centery="687" centerz="7" radius="5">
 		<monster name="Horsea" x="-2" y="1" z="7" spawntime="15" />
-		<monster name="Horsea" x="3" y="-3" z="7" spawntime="15" />
+		<monster name="Horsea" x="4" y="-3" z="7" spawntime="15" />
 		<monster name="Horsea" x="2" y="1" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="337" centery="663" centerz="7" radius="5">
@@ -3481,7 +3481,7 @@
 	<spawn centerx="381" centery="669" centerz="7" radius="5">
 		<monster name="Seadra" x="-2" y="3" z="7" spawntime="15" />
 		<monster name="Seadra" x="4" y="2" z="7" spawntime="15" />
-		<monster name="Seadra" x="-4" y="0" z="7" spawntime="15" />
+		<monster name="Seadra" x="-3" y="-1" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="359" centery="688" centerz="7" radius="5">
 		<monster name="Seadra" x="-1" y="2" z="7" spawntime="15" />
@@ -3510,11 +3510,11 @@
 		<monster name="Goldeen" x="0" y="2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="421" centery="681" centerz="7" radius="5">
-		<monster name="Goldeen" x="-4" y="1" z="7" spawntime="15" />
+		<monster name="Goldeen" x="-4" y="2" z="7" spawntime="15" />
 		<monster name="Goldeen" x="-2" y="4" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="449" centery="675" centerz="7" radius="5">
-		<monster name="Seaking" x="1" y="1" z="7" spawntime="15" />
+		<monster name="Seaking" x="1" y="0" z="7" spawntime="15" />
 		<monster name="Seaking" x="-4" y="4" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="435" centery="661" centerz="7" radius="5">
@@ -3562,7 +3562,7 @@
 		<monster name="Staryu" x="3" y="-1" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="493" centery="662" centerz="7" radius="5">
-		<monster name="Staryu" x="-4" y="1" z="7" spawntime="15" />
+		<monster name="Staryu" x="-4" y="0" z="7" spawntime="15" />
 		<monster name="Staryu" x="4" y="-4" z="7" spawntime="15" />
 		<monster name="Staryu" x="3" y="-1" z="7" spawntime="15" />
 	</spawn>
@@ -3590,9 +3590,9 @@
 		<monster name="Starmie" x="2" y="0" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="543" centery="676" centerz="7" radius="5">
-		<monster name="Starmie" x="-2" y="2" z="7" spawntime="15" />
-		<monster name="Starmie" x="-3" y="-4" z="7" spawntime="15" />
-		<monster name="Starmie" x="1" y="0" z="7" spawntime="15" />
+		<monster name="Starmie" x="-2" y="3" z="7" spawntime="15" />
+		<monster name="Starmie" x="-3" y="-5" z="7" spawntime="15" />
+		<monster name="Starmie" x="1" y="1" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="574" centery="683" centerz="7" radius="5">
 		<monster name="Mr. Mime" x="-3" y="1" z="7" spawntime="15" />
@@ -3834,8 +3834,8 @@
 	</spawn>
 	<spawn centerx="447" centery="723" centerz="7" radius="5">
 		<monster name="Lapras" x="2" y="1" z="7" spawntime="15" />
-		<monster name="Lapras" x="-4" y="-3" z="7" spawntime="15" />
-		<monster name="Lapras" x="2" y="-3" z="7" spawntime="15" />
+		<monster name="Lapras" x="-5" y="-3" z="7" spawntime="15" />
+		<monster name="Lapras" x="2" y="-2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="463" centery="712" centerz="7" radius="5">
 		<monster name="Lapras" x="3" y="-1" z="7" spawntime="15" />
@@ -4190,7 +4190,7 @@
 		<monster name="Snorlax" x="0" y="2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="489" centery="752" centerz="7" radius="5">
-		<monster name="Articuno" x="0" y="0" z="7" spawntime="60" />
+		<monster name="Articuno" x="1" y="-1" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="528" centery="753" centerz="7" radius="5">
 		<monster name="Zapdos" x="0" y="0" z="7" spawntime="60" />
@@ -4200,7 +4200,7 @@
 	</spawn>
 	<spawn centerx="130" centery="783" centerz="7" radius="5">
 		<monster name="Dratini" x="3" y="-2" z="7" spawntime="15" />
-		<monster name="Dratini" x="-1" y="3" z="7" spawntime="15" />
+		<monster name="Dratini" x="-1" y="2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="124" centery="781" centerz="7" radius="5">
 		<monster name="Dratini" x="-3" y="4" z="7" spawntime="15" />
@@ -4222,7 +4222,7 @@
 	</spawn>
 	<spawn centerx="135" centery="791" centerz="7" radius="5">
 		<monster name="Dratini" x="4" y="-1" z="7" spawntime="15" />
-		<monster name="Dratini" x="-3" y="3" z="7" spawntime="15" />
+		<monster name="Dratini" x="-2" y="4" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="178" centery="794" centerz="7" radius="5">
 		<monster name="Dragonair" x="2" y="2" z="7" spawntime="15" />
@@ -4460,8 +4460,8 @@
 		<monster name="Totodile" x="-3" y="0" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="935" centery="287" centerz="7" radius="5">
-		<monster name="Totodile" x="3" y="-4" z="7" spawntime="15" />
-		<monster name="Totodile" x="0" y="-2" z="7" spawntime="15" />
+		<monster name="Totodile" x="4" y="-3" z="7" spawntime="15" />
+		<monster name="Totodile" x="0" y="-1" z="7" spawntime="15" />
 		<monster name="Totodile" x="1" y="2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="917" centery="281" centerz="7" radius="5">
@@ -4512,7 +4512,7 @@
 	</spawn>
 	<spawn centerx="1002" centery="285" centerz="7" radius="5">
 		<monster name="Feraligatr" x="-1" y="0" z="7" spawntime="15" />
-		<monster name="Feraligatr" x="-1" y="-3" z="7" spawntime="15" />
+		<monster name="Feraligatr" x="-2" y="-3" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="999" centery="268" centerz="7" radius="5">
 		<monster name="Feraligatr" x="3" y="3" z="7" spawntime="15" />
@@ -5178,7 +5178,7 @@
 	</spawn>
 	<spawn centerx="1005" centery="363" centerz="7" radius="5">
 		<monster name="Azumarill" x="-4" y="-2" z="7" spawntime="15" />
-		<monster name="Azumarill" x="2" y="0" z="7" spawntime="15" />
+		<monster name="Azumarill" x="1" y="0" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1057" centery="363" centerz="7" radius="5">
 		<monster name="Sudowoodo" x="4" y="-3" z="7" spawntime="15" />
@@ -5467,11 +5467,11 @@
 	</spawn>
 	<spawn centerx="968" centery="387" centerz="7" radius="5">
 		<monster name="Quagsire" x="-2" y="-2" z="7" spawntime="15" />
-		<monster name="Quagsire" x="3" y="-2" z="7" spawntime="15" />
-		<monster name="Quagsire" x="-4" y="2" z="7" spawntime="15" />
+		<monster name="Quagsire" x="3" y="-3" z="7" spawntime="15" />
+		<monster name="Quagsire" x="-3" y="1" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="975" centery="381" centerz="7" radius="5">
-		<monster name="Quagsire" x="-3" y="3" z="7" spawntime="15" />
+		<monster name="Quagsire" x="-4" y="3" z="7" spawntime="15" />
 		<monster name="Quagsire" x="0" y="-1" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="958" centery="403" centerz="7" radius="5">
@@ -5889,8 +5889,8 @@
 	</spawn>
 	<spawn centerx="1115" centery="435" centerz="7" radius="5">
 		<monster name="Qwilfish" x="1" y="-4" z="7" spawntime="15" />
-		<monster name="Qwilfish" x="4" y="-2" z="7" spawntime="15" />
-		<monster name="Qwilfish" x="3" y="2" z="7" spawntime="15" />
+		<monster name="Qwilfish" x="3" y="-3" z="7" spawntime="15" />
+		<monster name="Qwilfish" x="1" y="2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1140" centery="446" centerz="7" radius="5">
 		<monster name="Qwilfish" x="-2" y="4" z="7" spawntime="15" />
@@ -5899,7 +5899,7 @@
 	</spawn>
 	<spawn centerx="1133" centery="433" centerz="7" radius="5">
 		<monster name="Qwilfish" x="2" y="4" z="7" spawntime="15" />
-		<monster name="Qwilfish" x="-4" y="3" z="7" spawntime="15" />
+		<monster name="Qwilfish" x="-3" y="3" z="7" spawntime="15" />
 		<monster name="Qwilfish" x="-1" y="4" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1137" centery="437" centerz="7" radius="5">
@@ -6153,11 +6153,11 @@
 	</spawn>
 	<spawn centerx="999" centery="487" centerz="7" radius="5">
 		<monster name="Swinub" x="-3" y="0" z="7" spawntime="15" />
-		<monster name="Swinub" x="1" y="0" z="7" spawntime="15" />
-		<monster name="Swinub" x="-2" y="-4" z="7" spawntime="15" />
+		<monster name="Swinub" x="0" y="0" z="7" spawntime="15" />
+		<monster name="Swinub" x="-3" y="-4" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1022" centery="478" centerz="7" radius="5">
-		<monster name="Swinub" x="-3" y="2" z="7" spawntime="15" />
+		<monster name="Swinub" x="-3" y="3" z="7" spawntime="15" />
 		<monster name="Swinub" x="3" y="-4" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1059" centery="486" centerz="7" radius="5">
@@ -6180,7 +6180,7 @@
 		<monster name="Piloswine" x="-3" y="-3" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1043" centery="463" centerz="7" radius="5">
-		<monster name="Piloswine" x="4" y="1" z="7" spawntime="15" />
+		<monster name="Piloswine" x="4" y="0" z="7" spawntime="15" />
 		<monster name="Piloswine" x="1" y="-3" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1041" centery="479" centerz="7" radius="5">
@@ -6193,7 +6193,7 @@
 	</spawn>
 	<spawn centerx="1076" centery="470" centerz="7" radius="5">
 		<monster name="Corsola" x="3" y="-1" z="7" spawntime="15" />
-		<monster name="Corsola" x="3" y="2" z="7" spawntime="15" />
+		<monster name="Corsola" x="2" y="1" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1087" centery="481" centerz="7" radius="5">
 		<monster name="Corsola" x="1" y="1" z="7" spawntime="15" />
@@ -6224,9 +6224,9 @@
 		<monster name="Remoraid" x="2" y="3" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1128" centery="475" centerz="7" radius="5">
-		<monster name="Remoraid" x="1" y="0" z="7" spawntime="15" />
+		<monster name="Remoraid" x="0" y="0" z="7" spawntime="15" />
 		<monster name="Remoraid" x="-2" y="2" z="7" spawntime="15" />
-		<monster name="Remoraid" x="-2" y="-4" z="7" spawntime="15" />
+		<monster name="Remoraid" x="-3" y="-4" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1119" centery="488" centerz="7" radius="5">
 		<monster name="Remoraid" x="-4" y="2" z="7" spawntime="15" />
@@ -6265,7 +6265,7 @@
 	<spawn centerx="699" centery="518" centerz="7" radius="5">
 		<monster name="Octillery" x="1" y="3" z="7" spawntime="15" />
 		<monster name="Octillery" x="4" y="3" z="7" spawntime="15" />
-		<monster name="Octillery" x="2" y="-3" z="7" spawntime="15" />
+		<monster name="Octillery" x="3" y="-2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="683" centery="506" centerz="7" radius="5">
 		<monster name="Octillery" x="1" y="-1" z="7" spawntime="15" />
@@ -6278,7 +6278,7 @@
 	</spawn>
 	<spawn centerx="744" centery="520" centerz="7" radius="5">
 		<monster name="Delibird" x="-1" y="-2" z="7" spawntime="15" />
-		<monster name="Delibird" x="0" y="2" z="7" spawntime="15" />
+		<monster name="Delibird" x="0" y="1" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="738" centery="501" centerz="7" radius="5">
 		<monster name="Delibird" x="-2" y="3" z="7" spawntime="15" />
@@ -6301,7 +6301,7 @@
 	<spawn centerx="770" centery="519" centerz="7" radius="5">
 		<monster name="Mantine" x="1" y="-3" z="7" spawntime="15" />
 		<monster name="Mantine" x="-2" y="4" z="7" spawntime="15" />
-		<monster name="Mantine" x="4" y="-3" z="7" spawntime="15" />
+		<monster name="Mantine" x="3" y="-3" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="761" centery="500" centerz="7" radius="5">
 		<monster name="Mantine" x="0" y="-1" z="7" spawntime="15" />
@@ -6314,7 +6314,7 @@
 	</spawn>
 	<spawn centerx="783" centery="523" centerz="7" radius="5">
 		<monster name="Mantine" x="2" y="3" z="7" spawntime="15" />
-		<monster name="Mantine" x="0" y="-4" z="7" spawntime="15" />
+		<monster name="Mantine" x="0" y="-5" z="7" spawntime="15" />
 		<monster name="Mantine" x="3" y="-2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="776" centery="512" centerz="7" radius="5">
@@ -6408,7 +6408,7 @@
 		<monster name="Houndoom" x="2" y="4" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="917" centery="515" centerz="7" radius="5">
-		<monster name="Kingdra" x="3" y="-1" z="7" spawntime="15" />
+		<monster name="Kingdra" x="3" y="-2" z="7" spawntime="15" />
 		<monster name="Kingdra" x="-1" y="4" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="916" centery="505" centerz="7" radius="5">
@@ -7036,10 +7036,10 @@
 	<spawn centerx="1487" centery="277" centerz="7" radius="5">
 		<monster name="Mudkip" x="1" y="2" z="7" spawntime="15" />
 		<monster name="Mudkip" x="-2" y="0" z="7" spawntime="15" />
-		<monster name="Mudkip" x="4" y="2" z="7" spawntime="15" />
+		<monster name="Mudkip" x="3" y="2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1501" centery="264" centerz="7" radius="5">
-		<monster name="Mudkip" x="-1" y="1" z="7" spawntime="15" />
+		<monster name="Mudkip" x="0" y="0" z="7" spawntime="15" />
 		<monster name="Mudkip" x="1" y="-4" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1475" centery="268" centerz="7" radius="5">
@@ -7053,7 +7053,7 @@
 	</spawn>
 	<spawn centerx="1490" centery="283" centerz="7" radius="5">
 		<monster name="Mudkip" x="-1" y="4" z="7" spawntime="15" />
-		<monster name="Mudkip" x="2" y="-4" z="7" spawntime="15" />
+		<monster name="Mudkip" x="2" y="-3" z="7" spawntime="15" />
 		<monster name="Mudkip" x="-4" y="2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1526" centery="272" centerz="7" radius="5">
@@ -7067,10 +7067,10 @@
 	</spawn>
 	<spawn centerx="1516" centery="280" centerz="7" radius="5">
 		<monster name="Marshtomp" x="-2" y="0" z="7" spawntime="15" />
-		<monster name="Marshtomp" x="3" y="-4" z="7" spawntime="15" />
+		<monster name="Marshtomp" x="3" y="-5" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1534" centery="284" centerz="7" radius="5">
-		<monster name="Marshtomp" x="-2" y="-4" z="7" spawntime="15" />
+		<monster name="Marshtomp" x="-1" y="-5" z="7" spawntime="15" />
 		<monster name="Marshtomp" x="-2" y="4" z="7" spawntime="15" />
 		<monster name="Marshtomp" x="4" y="1" z="7" spawntime="15" />
 	</spawn>
@@ -7086,7 +7086,7 @@
 	</spawn>
 	<spawn centerx="1567" centery="273" centerz="7" radius="5">
 		<monster name="Swampert" x="1" y="-1" z="7" spawntime="15" />
-		<monster name="Swampert" x="-4" y="4" z="7" spawntime="15" />
+		<monster name="Swampert" x="-3" y="5" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1572" centery="270" centerz="7" radius="5">
 		<monster name="Swampert" x="3" y="2" z="7" spawntime="15" />
@@ -7103,7 +7103,7 @@
 		<monster name="Swampert" x="-3" y="3" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1560" centery="265" centerz="7" radius="5">
-		<monster name="Swampert" x="0" y="4" z="7" spawntime="15" />
+		<monster name="Swampert" x="0" y="3" z="7" spawntime="15" />
 		<monster name="Swampert" x="-1" y="-3" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1582" centery="261" centerz="7" radius="5">
@@ -7363,17 +7363,17 @@
 	</spawn>
 	<spawn centerx="1500" centery="314" centerz="7" radius="5">
 		<monster name="Lotad" x="0" y="2" z="7" spawntime="15" />
-		<monster name="Lotad" x="4" y="-3" z="7" spawntime="15" />
-		<monster name="Lotad" x="-4" y="0" z="7" spawntime="15" />
+		<monster name="Lotad" x="5" y="-2" z="7" spawntime="15" />
+		<monster name="Lotad" x="-4" y="1" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1502" centery="305" centerz="7" radius="5">
 		<monster name="Lotad" x="-1" y="-3" z="7" spawntime="15" />
-		<monster name="Lotad" x="2" y="2" z="7" spawntime="15" />
+		<monster name="Lotad" x="2" y="1" z="7" spawntime="15" />
 		<monster name="Lotad" x="3" y="-2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1477" centery="313" centerz="7" radius="5">
-		<monster name="Lotad" x="-2" y="-4" z="7" spawntime="15" />
-		<monster name="Lotad" x="0" y="-1" z="7" spawntime="15" />
+		<monster name="Lotad" x="-3" y="-4" z="7" spawntime="15" />
+		<monster name="Lotad" x="0" y="0" z="7" spawntime="15" />
 		<monster name="Lotad" x="2" y="2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1493" centery="328" centerz="7" radius="5">
@@ -7399,7 +7399,7 @@
 	</spawn>
 	<spawn centerx="1524" centery="306" centerz="7" radius="5">
 		<monster name="Lombre" x="1" y="0" z="7" spawntime="15" />
-		<monster name="Lombre" x="-3" y="2" z="7" spawntime="15" />
+		<monster name="Lombre" x="-4" y="2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1534" centery="326" centerz="7" radius="5">
 		<monster name="Lombre" x="-1" y="-2" z="7" spawntime="15" />
@@ -7412,7 +7412,7 @@
 	</spawn>
 	<spawn centerx="1562" centery="321" centerz="7" radius="5">
 		<monster name="Ludicolo" x="-3" y="-3" z="7" spawntime="15" />
-		<monster name="Ludicolo" x="3" y="-2" z="7" spawntime="15" />
+		<monster name="Ludicolo" x="2" y="-2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1566" centery="302" centerz="7" radius="5">
 		<monster name="Ludicolo" x="2" y="-1" z="7" spawntime="15" />
@@ -7426,7 +7426,7 @@
 	</spawn>
 	<spawn centerx="1577" centery="316" centerz="7" radius="5">
 		<monster name="Ludicolo" x="3" y="-1" z="7" spawntime="15" />
-		<monster name="Ludicolo" x="-1" y="4" z="7" spawntime="15" />
+		<monster name="Ludicolo" x="-1" y="3" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1557" centery="306" centerz="7" radius="5">
 		<monster name="Ludicolo" x="-4" y="-4" z="7" spawntime="15" />
@@ -7582,13 +7582,13 @@
 		<monster name="Wingull" x="-2" y="-2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1332" centery="365" centerz="7" radius="5">
-		<monster name="Wingull" x="-2" y="-1" z="7" spawntime="15" />
+		<monster name="Wingull" x="-2" y="0" z="7" spawntime="15" />
 		<monster name="Wingull" x="4" y="-2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1333" centery="355" centerz="7" radius="5">
 		<monster name="Wingull" x="2" y="0" z="7" spawntime="15" />
 		<monster name="Wingull" x="1" y="-4" z="7" spawntime="15" />
-		<monster name="Wingull" x="-2" y="2" z="7" spawntime="15" />
+		<monster name="Wingull" x="-2" y="1" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1323" centery="350" centerz="7" radius="5">
 		<monster name="Wingull" x="-2" y="-3" z="7" spawntime="15" />
@@ -7601,8 +7601,8 @@
 		<monster name="Wingull" x="-1" y="3" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1365" centery="345" centerz="7" radius="5">
-		<monster name="Pelipper" x="0" y="1" z="7" spawntime="15" />
-		<monster name="Pelipper" x="3" y="-3" z="7" spawntime="15" />
+		<monster name="Pelipper" x="-1" y="1" z="7" spawntime="15" />
+		<monster name="Pelipper" x="3" y="-4" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1374" centery="344" centerz="7" radius="5">
 		<monster name="Pelipper" x="-4" y="-4" z="7" spawntime="15" />
@@ -8240,7 +8240,7 @@
 		<monster name="Sableye" x="-4" y="2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1330" centery="424" centerz="7" radius="5">
-		<monster name="Sableye" x="-2" y="4" z="7" spawntime="15" />
+		<monster name="Sableye" x="-3" y="4" z="7" spawntime="15" />
 		<monster name="Sableye" x="1" y="4" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1332" centery="436" centerz="7" radius="5">
@@ -8674,7 +8674,7 @@
 		<monster name="Carvanha" x="3" y="4" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1476" centery="473" centerz="7" radius="5">
-		<monster name="Carvanha" x="0" y="2" z="7" spawntime="15" />
+		<monster name="Carvanha" x="-1" y="1" z="7" spawntime="15" />
 		<monster name="Carvanha" x="4" y="-3" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1495" centery="476" centerz="7" radius="5">
@@ -8730,7 +8730,7 @@
 		<monster name="Wailmer" x="-2" y="-4" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1568" centery="464" centerz="7" radius="5">
-		<monster name="Wailmer" x="-2" y="1" z="7" spawntime="15" />
+		<monster name="Wailmer" x="-3" y="1" z="7" spawntime="15" />
 		<monster name="Wailmer" x="1" y="0" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1584" centery="471" centerz="7" radius="5">
@@ -9080,11 +9080,11 @@
 	</spawn>
 	<spawn centerx="1651" centery="507" centerz="7" radius="5">
 		<monster name="Altaria" x="3" y="4" z="7" spawntime="15" />
-		<monster name="Altaria" x="-2" y="2" z="7" spawntime="15" />
+		<monster name="Altaria" x="-2" y="1" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1641" centery="507" centerz="7" radius="5">
 		<monster name="Altaria" x="2" y="-4" z="7" spawntime="15" />
-		<monster name="Altaria" x="4" y="-1" z="7" spawntime="15" />
+		<monster name="Altaria" x="4" y="-2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1662" centery="506" centerz="7" radius="5">
 		<monster name="Altaria" x="4" y="4" z="7" spawntime="15" />
@@ -9145,7 +9145,7 @@
 	</spawn>
 	<spawn centerx="1241" centery="563" centerz="7" radius="5">
 		<monster name="Seviper" x="-1" y="-1" z="7" spawntime="15" />
-		<monster name="Seviper" x="1" y="-4" z="7" spawntime="15" />
+		<monster name="Seviper" x="0" y="-4" z="7" spawntime="15" />
 		<monster name="Seviper" x="4" y="-1" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1246" centery="540" centerz="7" radius="5">
@@ -9248,7 +9248,7 @@
 		<monster name="Whiscash" x="-3" y="-1" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1412" centery="551" centerz="7" radius="5">
-		<monster name="Whiscash" x="-1" y="-2" z="7" spawntime="15" />
+		<monster name="Whiscash" x="-1" y="0" z="7" spawntime="15" />
 		<monster name="Whiscash" x="1" y="4" z="7" spawntime="15" />
 		<monster name="Whiscash" x="-4" y="1" z="7" spawntime="15" />
 	</spawn>
@@ -9267,9 +9267,9 @@
 		<monster name="Whiscash" x="-3" y="2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1464" centery="556" centerz="7" radius="5">
-		<monster name="Corphish" x="0" y="-3" z="7" spawntime="15" />
+		<monster name="Corphish" x="1" y="-3" z="7" spawntime="15" />
 		<monster name="Corphish" x="0" y="0" z="7" spawntime="15" />
-		<monster name="Corphish" x="-4" y="2" z="7" spawntime="15" />
+		<monster name="Corphish" x="-1" y="2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1457" centery="543" centerz="7" radius="5">
 		<monster name="Corphish" x="-1" y="-4" z="7" spawntime="15" />
@@ -9320,7 +9320,7 @@
 	</spawn>
 	<spawn centerx="1489" centery="556" centerz="7" radius="5">
 		<monster name="Crawdaunt" x="3" y="1" z="7" spawntime="15" />
-		<monster name="Crawdaunt" x="-2" y="3" z="7" spawntime="15" />
+		<monster name="Crawdaunt" x="-2" y="4" z="7" spawntime="15" />
 		<monster name="Crawdaunt" x="2" y="-4" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1536" centery="550" centerz="7" radius="5">
@@ -9524,7 +9524,7 @@
 		<monster name="Milotic" x="-4" y="-1" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1318" centery="593" centerz="7" radius="5">
-		<monster name="Milotic" x="0" y="0" z="7" spawntime="15" />
+		<monster name="Milotic" x="0" y="-1" z="7" spawntime="15" />
 		<monster name="Milotic" x="4" y="-2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1317" centery="581" centerz="7" radius="5">
@@ -9690,7 +9690,7 @@
 	<spawn centerx="1576" centery="598" centerz="7" radius="5">
 		<monster name="Dusclops" x="0" y="-2" z="7" spawntime="15" />
 		<monster name="Dusclops" x="3" y="-4" z="7" spawntime="15" />
-		<monster name="Dusclops" x="4" y="2" z="7" spawntime="15" />
+		<monster name="Dusclops" x="3" y="2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1597" centery="580" centerz="7" radius="5">
 		<monster name="Tropius" x="-1" y="3" z="7" spawntime="15" />
@@ -9768,7 +9768,7 @@
 		<monster name="Absol" x="3" y="1" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1698" centery="599" centerz="7" radius="5">
-		<monster name="Absol" x="3" y="0" z="7" spawntime="15" />
+		<monster name="Absol" x="2" y="0" z="7" spawntime="15" />
 		<monster name="Absol" x="-2" y="-4" z="7" spawntime="15" />
 		<monster name="Absol" x="-2" y="2" z="7" spawntime="15" />
 	</spawn>
@@ -9798,8 +9798,8 @@
 		<monster name="Wynaut" x="3" y="1" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1277" centery="637" centerz="7" radius="5">
-		<monster name="Snorunt" x="4" y="-4" z="7" spawntime="15" />
-		<monster name="Snorunt" x="3" y="2" z="7" spawntime="15" />
+		<monster name="Snorunt" x="4" y="-5" z="7" spawntime="15" />
+		<monster name="Snorunt" x="3" y="3" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1283" centery="648" centerz="7" radius="5">
 		<monster name="Snorunt" x="1" y="-2" z="7" spawntime="15" />
@@ -9825,7 +9825,7 @@
 		<monster name="Snorunt" x="-3" y="3" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1329" centery="638" centerz="7" radius="5">
-		<monster name="Glalie" x="-1" y="-4" z="7" spawntime="15" />
+		<monster name="Glalie" x="-2" y="-4" z="7" spawntime="15" />
 		<monster name="Glalie" x="0" y="4" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1315" centery="647" centerz="7" radius="5">
@@ -9846,7 +9846,7 @@
 		<monster name="Glalie" x="-3" y="-2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1337" centery="635" centerz="7" radius="5">
-		<monster name="Glalie" x="-1" y="-1" z="7" spawntime="15" />
+		<monster name="Glalie" x="-1" y="0" z="7" spawntime="15" />
 		<monster name="Glalie" x="2" y="-1" z="7" spawntime="15" />
 		<monster name="Glalie" x="2" y="-4" z="7" spawntime="15" />
 	</spawn>
@@ -9864,8 +9864,8 @@
 		<monster name="Spheal" x="-1" y="-2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1372" centery="635" centerz="7" radius="5">
-		<monster name="Spheal" x="-1" y="-3" z="7" spawntime="15" />
-		<monster name="Spheal" x="3" y="1" z="7" spawntime="15" />
+		<monster name="Spheal" x="0" y="-3" z="7" spawntime="15" />
+		<monster name="Spheal" x="2" y="1" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1360" centery="625" centerz="7" radius="5">
 		<monster name="Spheal" x="0" y="-1" z="7" spawntime="15" />
@@ -9902,7 +9902,7 @@
 	</spawn>
 	<spawn centerx="1397" centery="631" centerz="7" radius="5">
 		<monster name="Sealeo" x="1" y="-3" z="7" spawntime="15" />
-		<monster name="Sealeo" x="0" y="2" z="7" spawntime="15" />
+		<monster name="Sealeo" x="-1" y="3" z="7" spawntime="15" />
 		<monster name="Sealeo" x="-3" y="1" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1443" centery="624" centerz="7" radius="5">
@@ -9921,20 +9921,20 @@
 	</spawn>
 	<spawn centerx="1451" centery="642" centerz="7" radius="5">
 		<monster name="Walrein" x="0" y="2" z="7" spawntime="15" />
-		<monster name="Walrein" x="-4" y="-1" z="7" spawntime="15" />
+		<monster name="Walrein" x="-4" y="0" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1450" centery="631" centerz="7" radius="5">
-		<monster name="Walrein" x="2" y="-1" z="7" spawntime="15" />
-		<monster name="Walrein" x="-1" y="2" z="7" spawntime="15" />
+		<monster name="Walrein" x="2" y="-2" z="7" spawntime="15" />
+		<monster name="Walrein" x="-2" y="1" z="7" spawntime="15" />
 		<monster name="Walrein" x="-4" y="0" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1456" centery="638" centerz="7" radius="5">
-		<monster name="Walrein" x="-2" y="2" z="7" spawntime="15" />
-		<monster name="Walrein" x="2" y="-1" z="7" spawntime="15" />
+		<monster name="Walrein" x="-1" y="3" z="7" spawntime="15" />
+		<monster name="Walrein" x="3" y="0" z="7" spawntime="15" />
 		<monster name="Walrein" x="4" y="3" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1494" centery="640" centerz="7" radius="5">
-		<monster name="Clamperl" x="-4" y="-4" z="7" spawntime="15" />
+		<monster name="Clamperl" x="-4" y="-3" z="7" spawntime="15" />
 		<monster name="Clamperl" x="-1" y="-1" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1494" centery="622" centerz="7" radius="5">
@@ -10001,7 +10001,7 @@
 	</spawn>
 	<spawn centerx="1561" centery="631" centerz="7" radius="5">
 		<monster name="Gorebyss" x="-3" y="2" z="7" spawntime="15" />
-		<monster name="Gorebyss" x="0" y="3" z="7" spawntime="15" />
+		<monster name="Gorebyss" x="-1" y="2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1559" centery="642" centerz="7" radius="5">
 		<monster name="Gorebyss" x="1" y="-1" z="7" spawntime="15" />
@@ -10013,7 +10013,7 @@
 	</spawn>
 	<spawn centerx="1599" centery="629" centerz="7" radius="5">
 		<monster name="Relicanth" x="-4" y="3" z="7" spawntime="15" />
-		<monster name="Relicanth" x="3" y="2" z="7" spawntime="15" />
+		<monster name="Relicanth" x="2" y="2" z="7" spawntime="15" />
 		<monster name="Relicanth" x="1" y="-4" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1600" centery="644" centerz="7" radius="5">
@@ -10029,7 +10029,7 @@
 	<spawn centerx="1609" centery="633" centerz="7" radius="5">
 		<monster name="Relicanth" x="-1" y="2" z="7" spawntime="15" />
 		<monster name="Relicanth" x="3" y="3" z="7" spawntime="15" />
-		<monster name="Relicanth" x="-1" y="-2" z="7" spawntime="15" />
+		<monster name="Relicanth" x="-1" y="-1" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1612" centery="639" centerz="7" radius="5">
 		<monster name="Relicanth" x="4" y="0" z="7" spawntime="15" />
@@ -10043,7 +10043,7 @@
 	<spawn centerx="1660" centery="636" centerz="7" radius="5">
 		<monster name="Luvdisc" x="4" y="1" z="7" spawntime="15" />
 		<monster name="Luvdisc" x="1" y="-4" z="7" spawntime="15" />
-		<monster name="Luvdisc" x="-4" y="0" z="7" spawntime="15" />
+		<monster name="Luvdisc" x="-4" y="-1" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1640" centery="634" centerz="7" radius="5">
 		<monster name="Luvdisc" x="2" y="-4" z="7" spawntime="15" />
@@ -10061,11 +10061,11 @@
 	</spawn>
 	<spawn centerx="1656" centery="648" centerz="7" radius="5">
 		<monster name="Luvdisc" x="-4" y="2" z="7" spawntime="15" />
-		<monster name="Luvdisc" x="-3" y="-1" z="7" spawntime="15" />
+		<monster name="Luvdisc" x="-3" y="0" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1664" centery="642" centerz="7" radius="5">
 		<monster name="Luvdisc" x="2" y="-3" z="7" spawntime="15" />
-		<monster name="Luvdisc" x="-1" y="-1" z="7" spawntime="15" />
+		<monster name="Luvdisc" x="-1" y="-2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1687" centery="637" centerz="7" radius="5">
 		<monster name="Bagon" x="3" y="3" z="7" spawntime="15" />
@@ -10117,7 +10117,7 @@
 		<monster name="Shelgon" x="2" y="3" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1257" centery="679" centerz="7" radius="5">
-		<monster name="Shelgon" x="-2" y="-3" z="7" spawntime="15" />
+		<monster name="Shelgon" x="-2" y="-2" z="7" spawntime="15" />
 		<monster name="Shelgon" x="-2" y="3" z="7" spawntime="15" />
 		<monster name="Shelgon" x="3" y="2" z="7" spawntime="15" />
 	</spawn>
@@ -10244,13 +10244,13 @@
 		<monster name="Latios" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="1649" centery="674" centerz="7" radius="5">
-		<monster name="Kyogre" x="0" y="0" z="7" spawntime="60" />
+		<monster name="Kyogre" x="-1" y="1" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="1689" centery="673" centerz="7" radius="5">
 		<monster name="Groudon" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="1249" centery="713" centerz="7" radius="5">
-		<monster name="Rayquaza" x="0" y="0" z="7" spawntime="60" />
+		<monster name="Rayquaza" x="0" y="1" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="1289" centery="713" centerz="7" radius="5">
 		<monster name="Jirachi" x="0" y="0" z="7" spawntime="60" />
@@ -10622,7 +10622,7 @@
 	</spawn>
 	<spawn centerx="738" centery="775" centerz="7" radius="5">
 		<monster name="Spiritomb" x="4" y="3" z="7" spawntime="15" />
-		<monster name="Spiritomb" x="4" y="0" z="7" spawntime="15" />
+		<monster name="Spiritomb" x="3" y="0" z="7" spawntime="15" />
 		<monster name="Spiritomb" x="-2" y="0" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="728" centery="783" centerz="7" radius="5">
@@ -10651,7 +10651,7 @@
 	<spawn centerx="777" centery="777" centerz="7" radius="5">
 		<monster name="Garchomp" x="4" y="-2" z="7" spawntime="15" />
 		<monster name="Garchomp" x="2" y="3" z="7" spawntime="15" />
-		<monster name="Garchomp" x="-1" y="2" z="7" spawntime="15" />
+		<monster name="Garchomp" x="1" y="2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="755" centery="789" centerz="7" radius="5">
 		<monster name="Garchomp" x="-1" y="-2" z="7" spawntime="15" />
@@ -10729,7 +10729,7 @@
 		<monster name="Toxicroak" x="2" y="-3" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="885" centery="792" centerz="7" radius="5">
-		<monster name="Toxicroak" x="1" y="1" z="7" spawntime="15" />
+		<monster name="Toxicroak" x="0" y="1" z="7" spawntime="15" />
 		<monster name="Toxicroak" x="4" y="0" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="877" centery="787" centerz="7" radius="5">
@@ -10751,7 +10751,7 @@
 		<monster name="Lumineon" x="0" y="-1" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="928" centery="767" centerz="7" radius="5">
-		<monster name="Lumineon" x="4" y="0" z="7" spawntime="15" />
+		<monster name="Lumineon" x="4" y="-1" z="7" spawntime="15" />
 		<monster name="Lumineon" x="-3" y="-4" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="942" centery="790" centerz="7" radius="5">
@@ -10760,7 +10760,7 @@
 	</spawn>
 	<spawn centerx="939" centery="780" centerz="7" radius="5">
 		<monster name="Lumineon" x="0" y="3" z="7" spawntime="15" />
-		<monster name="Lumineon" x="1" y="0" z="7" spawntime="15" />
+		<monster name="Lumineon" x="1" y="1" z="7" spawntime="15" />
 		<monster name="Lumineon" x="4" y="-3" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="922" centery="792" centerz="7" radius="5">
@@ -10809,7 +10809,7 @@
 	</spawn>
 	<spawn centerx="1012" centery="767" centerz="7" radius="5">
 		<monster name="Weavile" x="0" y="-3" z="7" spawntime="15" />
-		<monster name="Weavile" x="-1" y="2" z="7" spawntime="15" />
+		<monster name="Weavile" x="-2" y="2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1002" centery="790" centerz="7" radius="5">
 		<monster name="Weavile" x="3" y="0" z="7" spawntime="15" />
@@ -11136,12 +11136,12 @@
 		<monster name="Mamoswine" x="-4" y="4" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1007" centery="814" centerz="7" radius="5">
-		<monster name="Mamoswine" x="2" y="1" z="7" spawntime="15" />
-		<monster name="Mamoswine" x="-1" y="0" z="7" spawntime="15" />
+		<monster name="Mamoswine" x="0" y="1" z="7" spawntime="15" />
+		<monster name="Mamoswine" x="-2" y="0" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1022" centery="817" centerz="7" radius="5">
 		<monster name="Mamoswine" x="2" y="-3" z="7" spawntime="15" />
-		<monster name="Mamoswine" x="-3" y="1" z="7" spawntime="15" />
+		<monster name="Mamoswine" x="-3" y="0" z="7" spawntime="15" />
 		<monster name="Mamoswine" x="2" y="1" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1064" centery="818" centerz="7" radius="5">
@@ -11272,7 +11272,7 @@
 		<monster name="Froslass" x="-2" y="4" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="730" centery="853" centerz="7" radius="5">
-		<monster name="Froslass" x="1" y="0" z="7" spawntime="15" />
+		<monster name="Froslass" x="0" y="-1" z="7" spawntime="15" />
 		<monster name="Froslass" x="-3" y="-4" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="719" centery="863" centerz="7" radius="5">
@@ -11426,8 +11426,8 @@
 		<monster name="Simipour" x="4" y="2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1446" centery="860" centerz="7" radius="5">
-		<monster name="Simipour" x="-1" y="-4" z="7" spawntime="15" />
-		<monster name="Simipour" x="3" y="3" z="7" spawntime="15" />
+		<monster name="Simipour" x="-2" y="-4" z="7" spawntime="15" />
+		<monster name="Simipour" x="2" y="2" z="7" spawntime="15" />
 		<monster name="Simipour" x="-4" y="1" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1453" centery="845" centerz="7" radius="5">
@@ -11437,7 +11437,7 @@
 	<spawn centerx="1454" centery="854" centerz="7" radius="5">
 		<monster name="Simipour" x="3" y="-3" z="7" spawntime="15" />
 		<monster name="Simipour" x="-3" y="-2" z="7" spawntime="15" />
-		<monster name="Simipour" x="4" y="4" z="7" spawntime="15" />
+		<monster name="Simipour" x="5" y="5" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1462" centery="846" centerz="7" radius="5">
 		<monster name="Simipour" x="1" y="-3" z="7" spawntime="15" />
@@ -11647,7 +11647,7 @@
 		<monster name="Scrafty" x="4" y="1" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1280" centery="888" centerz="7" radius="5">
-		<monster name="Scrafty" x="-2" y="4" z="7" spawntime="15" />
+		<monster name="Scrafty" x="-3" y="4" z="7" spawntime="15" />
 		<monster name="Scrafty" x="-3" y="-4" z="7" spawntime="15" />
 		<monster name="Scrafty" x="0" y="-3" z="7" spawntime="15" />
 	</spawn>
@@ -11698,10 +11698,10 @@
 	<spawn centerx="1369" centery="899" centerz="7" radius="5">
 		<monster name="Carracosta" x="-4" y="0" z="7" spawntime="15" />
 		<monster name="Carracosta" x="-1" y="1" z="7" spawntime="15" />
-		<monster name="Carracosta" x="3" y="-1" z="7" spawntime="15" />
+		<monster name="Carracosta" x="3" y="-2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1382" centery="903" centerz="7" radius="5">
-		<monster name="Carracosta" x="-3" y="3" z="7" spawntime="15" />
+		<monster name="Carracosta" x="-3" y="4" z="7" spawntime="15" />
 		<monster name="Carracosta" x="3" y="2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1357" centery="892" centerz="7" radius="5">
@@ -11995,7 +11995,7 @@
 	</spawn>
 	<spawn centerx="1324" centery="942" centerz="7" radius="5">
 		<monster name="Beartic" x="0" y="0" z="7" spawntime="15" />
-		<monster name="Beartic" x="4" y="-3" z="7" spawntime="15" />
+		<monster name="Beartic" x="4" y="-2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1325" centery="952" centerz="7" radius="5">
 		<monster name="Beartic" x="4" y="-3" z="7" spawntime="15" />
@@ -12014,9 +12014,9 @@
 		<monster name="Cryogonal" x="-3" y="4" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1357" centery="934" centerz="7" radius="5">
-		<monster name="Cryogonal" x="-3" y="-4" z="7" spawntime="15" />
+		<monster name="Cryogonal" x="-4" y="-4" z="7" spawntime="15" />
 		<monster name="Cryogonal" x="-1" y="4" z="7" spawntime="15" />
-		<monster name="Cryogonal" x="-1" y="-1" z="7" spawntime="15" />
+		<monster name="Cryogonal" x="-1" y="0" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1368" centery="946" centerz="7" radius="5">
 		<monster name="Cryogonal" x="2" y="1" z="7" spawntime="15" />
@@ -12032,8 +12032,8 @@
 		<monster name="Cryogonal" x="-1" y="2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1363" centery="942" centerz="7" radius="5">
-		<monster name="Cryogonal" x="1" y="-1" z="7" spawntime="15" />
-		<monster name="Cryogonal" x="4" y="2" z="7" spawntime="15" />
+		<monster name="Cryogonal" x="0" y="0" z="7" spawntime="15" />
+		<monster name="Cryogonal" x="4" y="3" z="7" spawntime="15" />
 		<monster name="Cryogonal" x="-4" y="-4" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1420" centery="925" centerz="7" radius="5">
@@ -12174,7 +12174,7 @@
 		<monster name="Greninja" x="3" y="0" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="174" centery="934" centerz="7" radius="5">
-		<monster name="Greninja" x="-3" y="-4" z="7" spawntime="15" />
+		<monster name="Greninja" x="-3" y="-5" z="7" spawntime="15" />
 		<monster name="Greninja" x="1" y="-2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="177" centery="947" centerz="7" radius="5">
@@ -12189,11 +12189,11 @@
 	</spawn>
 	<spawn centerx="158" centery="931" centerz="7" radius="5">
 		<monster name="Greninja" x="-4" y="1" z="7" spawntime="15" />
-		<monster name="Greninja" x="-1" y="1" z="7" spawntime="15" />
+		<monster name="Greninja" x="-2" y="0" z="7" spawntime="15" />
 		<monster name="Greninja" x="-1" y="-4" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="168" centery="941" centerz="7" radius="5">
-		<monster name="Greninja" x="0" y="0" z="7" spawntime="15" />
+		<monster name="Greninja" x="-1" y="0" z="7" spawntime="15" />
 		<monster name="Greninja" x="4" y="0" z="7" spawntime="15" />
 		<monster name="Greninja" x="-2" y="3" z="7" spawntime="15" />
 	</spawn>
@@ -12483,7 +12483,7 @@
 		<monster name="Avalugg" x="-2" y="4" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="121" centery="966" centerz="7" radius="5">
-		<monster name="Avalugg" x="0" y="0" z="7" spawntime="15" />
+		<monster name="Avalugg" x="-1" y="-1" z="7" spawntime="15" />
 		<monster name="Avalugg" x="-4" y="1" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="120" centery="984" centerz="7" radius="5">
@@ -12694,7 +12694,7 @@
 	</spawn>
 	<spawn centerx="1317" centery="1078" centerz="7" radius="5">
 		<monster name="Drednaw" x="1" y="-4" z="7" spawntime="15" />
-		<monster name="Drednaw" x="4" y="3" z="7" spawntime="15" />
+		<monster name="Drednaw" x="4" y="2" z="7" spawntime="15" />
 		<monster name="Drednaw" x="-4" y="-3" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1338" centery="1094" centerz="7" radius="5">
@@ -12718,7 +12718,7 @@
 		<monster name="Grimmsnarl" x="1" y="0" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1373" centery="1081" centerz="7" radius="5">
-		<monster name="Grimmsnarl" x="-4" y="-1" z="7" spawntime="15" />
+		<monster name="Grimmsnarl" x="-5" y="-1" z="7" spawntime="15" />
 		<monster name="Grimmsnarl" x="-1" y="-1" z="7" spawntime="15" />
 		<monster name="Grimmsnarl" x="-1" y="2" z="7" spawntime="15" />
 	</spawn>
@@ -12746,7 +12746,7 @@
 		<monster name="Obstagoon" x="4" y="3" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1415" centery="1094" centerz="7" radius="5">
-		<monster name="Obstagoon" x="1" y="-2" z="7" spawntime="15" />
+		<monster name="Obstagoon" x="0" y="-2" z="7" spawntime="15" />
 		<monster name="Obstagoon" x="4" y="-1" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1408" centery="1091" centerz="7" radius="5">
@@ -12756,7 +12756,7 @@
 	</spawn>
 	<spawn centerx="1403" centery="1073" centerz="7" radius="5">
 		<monster name="Obstagoon" x="-1" y="1" z="7" spawntime="15" />
-		<monster name="Obstagoon" x="-4" y="-2" z="7" spawntime="15" />
+		<monster name="Obstagoon" x="-5" y="-2" z="7" spawntime="15" />
 		<monster name="Obstagoon" x="1" y="-4" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="1423" centery="1086" centerz="7" radius="5">
@@ -13039,8 +13039,8 @@
 		<monster name="Palafin" x="-1" y="2" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="246" centery="1126" centerz="7" radius="5">
-		<monster name="Palafin" x="-4" y="2" z="7" spawntime="15" />
-		<monster name="Palafin" x="3" y="-2" z="7" spawntime="15" />
+		<monster name="Palafin" x="-4" y="1" z="7" spawntime="15" />
+		<monster name="Palafin" x="2" y="-2" z="7" spawntime="15" />
 		<monster name="Palafin" x="-1" y="-1" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="286" centery="1116" centerz="7" radius="5">
@@ -13279,7 +13279,7 @@
 	</spawn>
 	<spawn centerx="142" centery="1166" centerz="7" radius="5">
 		<monster name="Iron Bundle" x="-2" y="-2" z="7" spawntime="15" />
-		<monster name="Iron Bundle" x="-3" y="1" z="7" spawntime="15" />
+		<monster name="Iron Bundle" x="-2" y="0" z="7" spawntime="15" />
 		<monster name="Iron Bundle" x="4" y="0" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="134" centery="1151" centerz="7" radius="5">
@@ -13407,12 +13407,12 @@
 	</spawn>
 	<spawn centerx="316" centery="1172" centerz="7" radius="5">
 		<monster name="Baxcalibur" x="-3" y="0" z="7" spawntime="15" />
-		<monster name="Baxcalibur" x="4" y="-4" z="7" spawntime="15" />
-		<monster name="Baxcalibur" x="1" y="-4" z="7" spawntime="15" />
+		<monster name="Baxcalibur" x="3" y="-3" z="7" spawntime="15" />
+		<monster name="Baxcalibur" x="0" y="-4" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="329" centery="1167" centerz="7" radius="5">
 		<monster name="Baxcalibur" x="3" y="3" z="7" spawntime="15" />
-		<monster name="Baxcalibur" x="-2" y="-3" z="7" spawntime="15" />
+		<monster name="Baxcalibur" x="-2" y="-4" z="7" spawntime="15" />
 	</spawn>
 	<spawn centerx="342" centery="1154" centerz="7" radius="5">
 		<monster name="Baxcalibur" x="-2" y="-1" z="7" spawntime="15" />
@@ -13485,5 +13485,8 @@
 	<spawn centerx="408" centery="1167" centerz="7" radius="5">
 		<monster name="Iron Valiant" x="3" y="-2" z="7" spawntime="15" />
 		<monster name="Iron Valiant" x="0" y="-3" z="7" spawntime="15" />
+	</spawn>
+	<spawn centerx="159" centery="151" centerz="7" radius="1">
+		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
 	</spawn>
 </spawns>

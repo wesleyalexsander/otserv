@@ -1,5 +1,5 @@
 TextMessageLabel < UILabel
-  font: verdana-11px-rounded
+  font: lucida-11px-rounded
   text-align: center
   text-wrap: true
   text-auto-resize: true
@@ -15,8 +15,9 @@ Panel
     layout:
       type: verticalBox
       fit-children: true
-    width: 360
+    width: 450
     anchors.centerIn: parent
+    margin-bottom: -100
 
     TextMessageLabel
       id: highCenterLabel

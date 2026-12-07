@@ -167,10 +167,38 @@ function saveMap()
   minimapWidget:save()
 end
 
+-- por cima do minimapa da miniwindow: X, Y e andar do jogador (canto de baixo) e o botão do mapa grande
+local function updateCoords(pos)
+  local coords = minimapWidget.coords
+  if not coords then return end -- layouts retro/mobile não têm as coordenadas
+  coords.x:setText(pos and tostring(pos.x) or '-')
+  coords.y:setText(pos and tostring(pos.y) or '-')
+  coords.z:setText(pos and tostring(pos.z) or '-')
+end
+
+-- clique nas coordenadas: copia "x, y, z" para o jogador colar no report de bug (o GM usa com /pos x, y, z)
+function copyPosition()
+  local player = g_game.getLocalPlayer()
+  local pos = player and player:getPosition()
+  if not pos then return end
+  local text = string.format('%d, %d, %d', pos.x, pos.y, pos.z)
+  g_window.setClipboardText(text)
+  modules.game_textmessage.displayStatusMessage('Posição copiada: ' .. text)
+end
+
+-- coordenadas e botão do mapa grande só na miniwindow (o mapa grande tem o próprio cabeçalho)
+local function setOverlayVisible(visible)
+  for _, id in ipairs({'coords', 'fullMapButton'}) do
+    local widget = minimapWidget[id]
+    if widget then widget:setVisible(visible) end
+  end
+end
+
 function updateCameraPosition()
   local player = g_game.getLocalPlayer()
   if not player then return end
   local pos = player:getPosition()
+  updateCoords(pos)
   if not pos then return end
   if not minimapWidget:isDragging() then
     if not fullmapView then
@@ -191,11 +219,13 @@ function toggleFullMap()
     minimapWidget:fill('parent')
     minimapWidget:setAlternativeWidgetsVisible(true)
     minimapWidget:hideFloor()
+    setOverlayVisible(false)
   else
     fullmapView = false
     -- o minimapa sai da janela antes dela ser destruída (senão é destruído junto, como filho do mapPanel)
     minimapWidget:setParent(minimapWindow:getChildById('contentsPanel'))
     minimapWidget:fill('parent')
+    setOverlayVisible(true)
     closeFullWindow()
     minimapWidget.floorUpWidget:show()
     minimapWidget.floorDownWidget:show()

@@ -14,7 +14,9 @@ local PREFIX = "t_"
 -- addon: aparência escolhida no Set Addon (posição em TAMER_LOOKS[espécie]; 0 = forma normal)
 -- gender: TAMER_GENDER (1 macho, 2 fêmea, 3 sem sexo; 0 = esfera antiga, sorteado na primeira leitura)
 -- tier: posição em TAMER_TIERS (0 = esfera antiga, vale como o primeiro)
-local FIELDS_NUMBER = { "level", "exp", "hp", "nature", "abilitySlot", "recall", "form", "addon", "gender", "tier" }
+-- eq_<slot> e evSpent: equipamento e EV distribuído no módulo de build (lib/tamer_build.lua)
+local FIELDS_NUMBER = { "level", "exp", "hp", "nature", "abilitySlot", "recall", "form", "addon", "gender", "tier",
+	"eq_helmet", "eq_armor", "eq_weapon", "eq_shield", "eq_boots", "evSpent" }
 local FIELDS_STRING = { "uid", "species", "nick", "ball", "ot" }
 
 -- ---------------------------------------------------------------- utilidades
@@ -197,6 +199,11 @@ function Tamer.calcStats(data)
 		local natureMult = (nature.up == stat and 1.1) or (nature.down == stat and 0.9) or 1
 		local isHp = stat == "hp"
 		stats[stat] = statFormula(base, data.iv[stat], data.ev[stat], data.level, natureMult, isHp)
+		-- equipamento e set completo (lib/tamer_build.lua)
+		local bonus = Tamer.equipBonus and Tamer.equipBonus(data)[stat]
+		if bonus then
+			stats[stat] = math.floor(stats[stat] * (1 + bonus / 100) + 0.5)
+		end
 		local ref = statFormula(base, 15, 0, TAMER.refLevel, 1, isHp)
 		mult[stat] = stats[stat] / ref
 	end
@@ -470,7 +477,44 @@ function Tamer.tierIndex(name)
 end
 
 TAMER_GENDER = { male = 1, female = 2, none = 3 }
-TAMER_GENDER_NAMES = { [1] = "Macho", [2] = "Fêmea", [3] = "Sem sexo" }
+TAMER_GENDER_NAMES = { [1] = "Male", [2] = "Female", [3] = "Sexless" }
+-- cor do sexo no tooltip: azul, rosa e cinza
+TAMER_GENDER_COLORS = { [1] = "#4aa3ff", [2] = "#ff7eb6", [3] = "#aab1c2" }
+-- cor da perfeição (soma dos IVs): degradê do vermelho (0%) pelo amarelo (50%) até o verde (100%); o olhar no client
+-- faz a mesma conta (modules/game_textmessage/textmessage.lua)
+TAMER_PERFECTION_STOPS = { { 232, 72, 72 }, { 240, 200, 60 }, { 76, 217, 100 } }
+
+function Tamer.perfectionColor(percent)
+	local t = math.max(0, math.min(100, percent)) / 50
+	local from = TAMER_PERFECTION_STOPS[t < 1 and 1 or 2]
+	local to = TAMER_PERFECTION_STOPS[t < 1 and 2 or 3]
+	local k = t < 1 and t or t - 1
+	return string.format("#%02x%02x%02x", math.floor(from[1] + (to[1] - from[1]) * k + 0.5),
+		math.floor(from[2] + (to[2] - from[2]) * k + 0.5), math.floor(from[3] + (to[3] - from[3]) * k + 0.5))
+end
+
+-- nomes dos atributos nas linhas de IV
+TAMER_STAT_SHORT = { hp = "Hp", atk = "Atk", def = "Def", spatk = "Sp. Atk", spdef = "Sp. Def", speed = "Speed" }
+
+-- linhas da criatura na esfera, as mesmas no tooltip (creaturescripts/itemtooltip.lua) e no olhar (tamer/tamer.lua):
+-- { rótulo, valor, cor }. Tier, nível, sexo, IV de cada atributo com o EV ganho entre parênteses, a perfeição (soma
+-- dos IVs sobre o máximo) e a habilidade
+function Tamer.creatureRows(data)
+	local rows = {}
+	local tier = Tamer.getTier(data)
+	rows[#rows + 1] = { "Tier", tier.name, tier.color }
+	rows[#rows + 1] = { "Level", tostring(data.level) }
+	rows[#rows + 1] = { "Sex", TAMER_GENDER_NAMES[data.gender] or TAMER_GENDER_NAMES[3], TAMER_GENDER_COLORS[data.gender] or TAMER_GENDER_COLORS[3] }
+	local ivTotal = 0
+	for _, stat in ipairs(TAMER_STATS) do
+		ivTotal = ivTotal + data.iv[stat]
+		rows[#rows + 1] = { TAMER_STAT_SHORT[stat], string.format("%d (+%d)", data.iv[stat], data.ev[stat]) }
+	end
+	local perfection = math.floor(ivTotal * 100 / (#TAMER_STATS * TAMER.maxIv) + 0.5)
+	rows[#rows + 1] = { "Perfection", string.format("%d%%", perfection), Tamer.perfectionColor(perfection) }
+	rows[#rows + 1] = { "Ability", Tamer.abilityNames(data) }
+	return rows
+end
 
 -- sexo pela proporção da espécie (genderRate da PokeAPI: -1 sem sexo, 0 a 8 = oitavos de chance de ser fêmea)
 function Tamer.rollGender(speciesName)
@@ -527,9 +571,10 @@ function Tamer.write(item, data)
 		item:setCustomAttribute(PREFIX .. "ev_" .. stat, data.ev[stat])
 	end
 	item:setCustomAttribute(PREFIX .. "shiny", data.shiny and 1 or 0)
-	item:setAttribute(ITEM_ATTRIBUTE_ARTICLE, "a")
-	item:setAttribute(ITEM_ATTRIBUTE_NAME, string.format("%s%s (Nv. %d)", data.shiny and "* " or "",
-		Tamer.ascii(Tamer.displayName(data)), data.level))
+	-- o item fica com o nome da esfera (items.xml: "poke ball"...); o Pokémon aparece nas linhas de baixo do olhar e no
+	-- tooltip. Esferas antigas tinham o nome trocado para "Mew (Nv. 100)": some quando a esfera é gravada de novo
+	item:removeAttribute(ITEM_ATTRIBUTE_ARTICLE)
+	item:removeAttribute(ITEM_ATTRIBUTE_NAME)
 	if megaSpecies then
 		data.species = megaSpecies
 	end
@@ -640,6 +685,30 @@ local function applyStats(summon, entry, ratio)
 	-- velocidade de combate; seguindo o jogador ela pode correr mais (Tamer.combatThink)
 	entry.speed = math.floor(mtype:baseSpeed() * speedMult)
 	summon:changeSpeed(entry.speed - summon:getSpeed())
+end
+
+-- muda os dados de uma criatura do jogador pela uid (módulo de build): fn(data) recebe os dados (os da criatura que
+-- está fora, se for ela), e depois grava na esfera e reaplica os atributos no summon. Devolve o retorno de fn ou nil
+function Tamer.modify(player, uid, fn)
+	local ball = Tamer.findBall(player, uid)
+	if not ball then
+		return nil, "Pokémon não encontrado."
+	end
+	local entry = Tamer.getEntry(player)
+	local out = entry and entry.data.uid == uid
+	local data = out and entry.data or Tamer.read(ball)
+	local result, err = fn(data)
+	if result == nil then
+		return nil, err
+	end
+	local summon = out and Creature(entry.cid)
+	if summon then
+		applyStats(summon, entry)
+		Tamer.save(player, entry)
+	else
+		Tamer.write(ball, data)
+	end
+	return result
 end
 
 -- alvo valido para a criatura atacar: vivo, no mesmo andar e fora de zona de protecao
@@ -862,7 +931,7 @@ function Tamer.release(player, ball)
 	end
 	if data.hp <= 0 then
 		Tamer.message(player, string.format("%s está desmaiada. Use uma %s ou visite a curandeira.",
-			Tamer.displayName(data), "Essencia Revigorante"))
+			Tamer.displayName(data), "Revive"))
 		player:getPosition():sendMagicEffect(CONST_ME_POFF)
 		return false
 	end
@@ -942,8 +1011,9 @@ local function respawn(player, entry)
 end
 
 function Tamer.ballByKey(key)
+	-- id interno (gravado nas esferas cheias: simples, superior...) ou o apelido do nome (poke, great, ultra, master)
 	for _, ball in pairs(TAMER.balls) do
-		if ball.id == key then
+		if ball.id == key or ball.alias == key then
 			return ball
 		end
 	end
@@ -1302,17 +1372,21 @@ function Tamer.throwBall(player, item, target)
 		if captured then
 			local level = math.random(species.wildLevel[1], species.wildLevel[2])
 			local data = Tamer.newCreature(speciesName, level, ball.id, p and p:getName() or "")
-			local filled = p and p:addItem(ball.filled, 1) or nil
+			-- equipe cheia (6): a esfera vai direto para o PC (lib/tamer_pc.lua)
+			local filled = p and Tamer.giveBall and Tamer.giveBall(p, ball.filled, data) or nil
 			if not filled then
 				filled = Game.createItem(ball.filled, 1, p and p:getPosition() or to)
-			end
-			if filled then
-				Tamer.write(filled, data)
+				if filled then
+					Tamer.write(filled, data)
+				end
 			end
 			to:sendMagicEffect(data.shiny and CONST_ME_FIREWORK_YELLOW or CONST_ME_MAGIC_GREEN)
 			if p then
-				Tamer.message(p, string.format("Você capturou %s%s (nível %d)!", Tamer.speciesName(speciesName),
-					data.shiny and " brilhante" or "", level), MESSAGE_EVENT_ADVANCE)
+				-- aviso no canto da tela (data/scripts/lib/toast.lua), não mais no meio
+				p:sendToast(data.shiny and "Captura brilhante!" or "Pokémon capturado!",
+					string.format("%s%s, nível %d, com a %s.", Tamer.speciesName(speciesName),
+						data.shiny and " brilhante" or "", level, ball.name),
+					"capture", data.shiny and "#ffcb05" or "#ff3c48")
 				Tamer.sendParty(p)
 				-- missões "capturar" do Battle Pass (creaturescripts/battlepass.lua)
 				if BattlePass then
@@ -1329,8 +1403,8 @@ function Tamer.throwBall(player, item, target)
 			to:sendMagicEffect(CONST_ME_POFF)
 			if p then
 				local hints = { "Escapou na hora!", "Quase!", "Por pouco!" }
-				Tamer.message(p, string.format("%s escapou da esfera. %s%s", Tamer.speciesName(speciesName), hints[shakes + 1] or "",
-					corpse and " Tente de novo." or ""))
+				p:sendToast("Escapou!", string.format("%s escapou da esfera. %s%s", Tamer.speciesName(speciesName),
+					hints[shakes + 1] or "", corpse and " Tente de novo." or ""), "warning")
 			end
 		end
 	end
@@ -1706,13 +1780,77 @@ local function castPassive(summonId, otherId, moveId)
 end
 
 -- sorteia as passivas do gatilho (no máximo uma por evento); o disparo vai para depois do dano atual
+-- passiva de status de uma peça de set (golpe sem dano): cura ou buff na própria criatura, como se ela usasse o golpe
+local function castPassiveSelf(summon, entry, move)
+	local pos = summon:getPosition()
+	if move.heal then
+		summon:addHealth(math.floor(summon:getMaxHealth() * move.heal / 100))
+	elseif move.buff then
+		local buffMult = specProduct(Tamer.abilitySpecs(entry.data), "buffMult")
+		entry.buffs[move.buff.stat] = { value = 1 + (move.buff.value - 1) * buffMult, untilTime = os.mtime() + move.buff.duration }
+	else
+		return
+	end
+	pos:sendMagicEffect(move.effect or (move.heal and CONST_ME_MAGIC_GREEN or CONST_ME_MAGIC_BLUE))
+	summon:say(Tamer.ascii(move.name):upper() .. "!", TALKTYPE_MONSTER_SAY)
+end
+
+-- passivas das peças de set equipadas (TAMER_EQUIP_ITEMS[item].passiveCast, lib/tamer_sets.lua): chance e recarga de
+-- cada peça; golpe de dano vai pelo castPassive, golpe de status (cura/buff) é aplicado na hora
+local function triggerEquipPassives(entry, summon, trigger, other, now)
+	if not TAMER_EQUIP_ITEMS or not TAMER_BUILD then
+		return false
+	end
+	for _, slot in ipairs(TAMER_BUILD.slots) do
+		local itemId = entry.data["eq_" .. slot] or 0
+		local piece = TAMER_EQUIP_ITEMS[itemId]
+		local cast = piece and piece.passiveCast
+		local key = "eq" .. itemId
+		if cast and cast.trigger == trigger and (entry.passiveReady[key] or 0) <= now and math.random(100) <= cast.chance then
+			local moveId = cast.moves[math.random(#cast.moves)]
+			local move = TAMER_MOVES[moveId]
+			if move then
+				-- Random Beam: um tipo sorteado a cada disparo
+				if move.randomType then
+					local types = {}
+					for typeId in pairs(TAMER_TYPES) do
+						types[#types + 1] = typeId
+					end
+					move.type = types[math.random(#types)]
+				end
+				entry.passiveReady[key] = now + (cast.cooldown or TAMER.passiveCooldown)
+				-- /passivas: aviso no console (azul) para testar
+				local owner = summon:getMaster()
+				if owner and owner:isPlayer() and owner:getStorageValue(TAMER_BUILD.debugStorage) == 1 then
+					owner:sendTextMessage(MESSAGE_STATUS_CONSOLE_BLUE, string.format("[Passiva] %s -> %s (%s, %d%%, recarga %.1fs)",
+						piece.name, move.name, trigger == "attack" and "ao causar dano" or "ao receber dano", cast.chance,
+						(cast.cooldown or TAMER.passiveCooldown) / 1000))
+				end
+				if move.power then
+					addEvent(castPassive, 100, summon:getId(), other and other:getId() or nil, moveId)
+				else
+					castPassiveSelf(summon, entry, move)
+				end
+				return true
+			end
+		end
+	end
+	return false
+end
+
 function Tamer.triggerPassives(entry, summon, trigger, other)
-	local species = Tamer.getSpecies(entry.data.species)
-	if not species or not species.passives or entry.inPassive then
+	if entry.inPassive then
 		return
 	end
 	local now = os.mtime()
 	entry.passiveReady = entry.passiveReady or {}
+	if triggerEquipPassives(entry, summon, trigger, other, now) then
+		return
+	end
+	local species = Tamer.getSpecies(entry.data.species)
+	if not species or not species.passives then
+		return
+	end
 	for _, passive in ipairs(species.passives) do
 		if passive.trigger == trigger and (entry.passiveReady[passive.move] or 0) <= now
 				and math.random(100) <= (passive.chance or 15) then
@@ -2001,6 +2139,10 @@ function Tamer.onHealthChange(creature, attacker, primaryDamage, primaryType, se
 		end
 
 		mult = mult * (physical and attackerEntry.mult.atk or attackerEntry.mult.spatk) * buffValue(attackerEntry, "dmg")
+		-- set completo com bônus no tipo do golpe (lib/tamer_build.lua)
+		if moveType and Tamer.equipDamageMult then
+			mult = mult * Tamer.equipDamageMult(data, moveType, effect)
+		end
 		mult = mult * specProduct(attackerSpecs, "dmg") * specProduct(attackerSpecs, physical and "physical" or "special")
 		if creature:getHealth() < creature:getMaxHealth() then
 			mult = mult * specProduct(attackerSpecs, "analytic")
@@ -2052,6 +2194,10 @@ function Tamer.onHealthChange(creature, attacker, primaryDamage, primaryType, se
 		local data = targetEntry.data
 		local defBuff = specAny(attackerSpecs, "ignoreBuffs") and 1 or buffValue(targetEntry, "def")
 		mult = mult / (physical and targetEntry.mult.def or targetEntry.mult.spdef) * defBuff
+		-- set completo que reduz o dano recebido (lib/tamer_build.lua)
+		if Tamer.equipGuardMult then
+			mult = mult * Tamer.equipGuardMult(targetEntry.data, physical)
+		end
 		local inType = incomingType(attacker, attackerEntry, primaryType)
 		if attackerEntry and moveType then
 			inType = moveType
@@ -2136,8 +2282,14 @@ function Tamer.onHealthChange(creature, attacker, primaryDamage, primaryType, se
 	end
 
 	if mult ~= 1 then
+		-- um acerto que causava dano continua causando pelo menos 1 (defesa alta não zera golpe fraco; o retorno do
+		-- Boneco de Treino, de 1, precisa chegar para disparar o que vale ao receber dano)
+		local sign = primaryDamage < 0 and -1 or (primaryDamage > 0 and 1 or 0)
 		primaryDamage = math.floor(primaryDamage * mult + 0.5)
 		secondaryDamage = math.floor(secondaryDamage * mult + 0.5)
+		if sign ~= 0 and mult > 0 and primaryDamage == 0 then
+			primaryDamage = sign
+		end
 	end
 	-- Sturdy: com a vida cheia, um golpe não derruba
 	if targetEntry and not indirect and specAny(targetSpecs, "sturdy") and creature:getHealth() >= creature:getMaxHealth() then
@@ -2177,6 +2329,13 @@ function Tamer.onHealthChange(creature, attacker, primaryDamage, primaryType, se
 		end
 		if attackerEntry then
 			Tamer.triggerPassives(attackerEntry, attacker, "attack", creature)
+		end
+	end
+	-- set completo que reflete parte do dano recebido (lib/tamer_build.lua)
+	if targetEntry and attacker and attacker ~= creature and not indirect and dealt > 0 and Tamer.equipReflect then
+		local reflected = math.floor(dealt * Tamer.equipReflect(targetEntry.data) / 100)
+		if reflected > 0 then
+			attacker:addHealth(-reflected)
 		end
 	end
 	-- habilidades de contato: quem a ataca corpo a corpo leva dano ou status
@@ -2231,6 +2390,10 @@ function Tamer.onDeath(creature, corpse)
 	if yieldSpecies and corpse and corpse:isItem() then
 		corpse:setCustomAttribute(PREFIX .. "corpse", creature:getName():lower())
 		corpse:setCustomAttribute(PREFIX .. "died", os.time())
+		-- peças de set que caem pelo tier (lib/tamer_build.lua)
+		if Tamer.rollSetDrop then
+			Tamer.rollSetDrop(creature, corpse, yieldSpecies)
+		end
 	end
 	local experience = (mtype and mtype:experience() or 0) * TAMER.expRate
 	for attackerId in pairs(creature:getDamageMap() or {}) do
@@ -2384,7 +2547,7 @@ function Tamer.useItem(player, item, target)
 
 	if info.kind == "heal" then
 		if data.hp <= 0 then
-			Tamer.message(player, string.format("%s está desmaiada; cure com uma Essencia Revigorante.", name))
+			Tamer.message(player, string.format("%s está desmaiada; cure com um Revive.", name))
 			return false
 		end
 		if summon then
@@ -2673,5 +2836,6 @@ function Tamer.sendParty(player)
 	local summon = entry and Creature(entry.cid)
 	Tamer.send(player, { action = "party", creatures = creatures, active = entry and entry.data.uid or "",
 		activeCid = summon and summon:getId() or 0, useWith = Tamer.useWithClientIds(), filledIds = Tamer.filledClientIds(),
+		directUse = Tamer.directUseClientIds and Tamer.directUseClientIds() or {},
 		auto = Tamer.isAuto(player), autoMega = Tamer.isAutoMega(player), autoTarget = Tamer.isAutoTarget(player), hold = summon and summon:isHoldingPosition() or false })
 end

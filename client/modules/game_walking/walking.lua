@@ -157,7 +157,11 @@ end
 function bindTurnKey(key, dir)
   turnKeys[key] = dir
   local gameRootPanel = modules.game_interface.getRootPanel()
-  g_keyboard.bindKeyDown(key, function() turn(dir, false) end, gameRootPanel)
+  g_keyboard.bindKeyDown(key, function()
+    -- um atalho por tecla: o Ctrl+W daqui substitui o de apagar os textos, então apaga junto
+    if key == 'Ctrl+W' then modules.game_interface.clearTexts() end
+    turn(dir, false)
+  end, gameRootPanel)
   g_keyboard.bindKeyPress(key, function() turn(dir, true) end, gameRootPanel)
   g_keyboard.bindKeyUp(key, function() local player = g_game.getLocalPlayer() if player then player:lockWalk(200) end end, gameRootPanel)
 end
@@ -168,6 +172,9 @@ function unbindTurnKey(key)
   g_keyboard.unbindKeyDown(key, gameRootPanel)
   g_keyboard.unbindKeyPress(key, gameRootPanel)
   g_keyboard.unbindKeyUp(key, gameRootPanel)
+  if key == 'Ctrl+W' then
+    modules.game_interface.bindClearTexts()
+  end
 end
 
 function stopSmartWalk()

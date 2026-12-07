@@ -332,29 +332,23 @@ local function forceTopRarity(banner, list)
 	end
 end
 
--- esfera cheia na mochila; sem espaço vai para o depot da cidade e depois para o inbox
+-- esfera cheia na mochila; com a equipe cheia (6) ou sem espaço vai para o PC (Tamer.giveBall, lib/tamer_pc.lua) e,
+-- em último caso, para o inbox
 local function deliver(player, species, rarityId)
 	local reward = EGG_BANNER.reward[rarityId]
 	local ball = Tamer.ballByKey(reward.ball)
 	local data = Tamer.newCreature(species, math.random(reward.level[1], reward.level[2]), ball.id, player:getName())
-	local where = "bag"
-	local item = player:addItem(ball.filled, 1, false)
+	local item, where = Tamer.giveBall(player, ball.filled, data)
 	if not item then
-		local town = player:getTown()
-		local depot = town and player:getDepotChest(town:getId(), true)
-		item = depot and depot:addItem(ball.filled, 1, -1, FLAG_NOLIMIT)
-		where = "depot"
+		local inbox = player:getInbox()
+		item = inbox and inbox:addItem(ball.filled, 1, -1, FLAG_NOLIMIT)
+		where = "inbox"
 		if not item then
-			local inbox = player:getInbox()
-			item = inbox and inbox:addItem(ball.filled, 1, -1, FLAG_NOLIMIT)
-			where = "inbox"
+			return nil, "lost"
 		end
+		Tamer.write(item, data)
 	end
-	if not item then
-		return nil, "lost"
-	end
-	Tamer.write(item, data)
-	return data, where
+	return data, where == "team" and "bag" or (where == "pc" and "depot" or where)
 end
 
 local function updateBest(player, species, rarityId)

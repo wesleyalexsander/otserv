@@ -1,0 +1,253 @@
+-- Build do Pokémon (módulo game_pokebuild no client, opcode TAMER_BUILD.opcode em creaturescripts/pokebuild.lua):
+--   * IV: sortear de novo gasta 1 IV Reroll Ticket (TAMER_BUILD.ticket)
+--   * EV: o Pokémon ganha TAMER_BUILD.evPerLevel pontos por nível (até TAMER.maxEvTotal) e o jogador distribui; as
+--     vitaminas e os EVs de batalha continuam entrando direto (tudo divide o mesmo limite de 510 / 252 por atributo)
+--   * Set: 5 slots (helmet, armor, weapon, shield, boots). Os sets e tesouros são os do PKMD, com os status reais,
+--     gerados em lib/tamer_sets.lua (TAMER_SETS, TAMER_EQUIP_ITEMS, TAMER_SET_PIECES) por tools/pkmd/generate_equipments.py
+-- Os itens equipados ficam guardados na esfera (campos eq_<slot>, lidos por Tamer.read) e saem da mochila.
+
+TAMER_BUILD = {
+	opcode = 221,
+	ticket = 25377,      -- IV Reroll Ticket (gold token do Tibia, empilhável)
+	evPerLevel = 5,
+	debugStorage = 47150, -- /passivas: avisa no console cada passiva de peça que dispara
+	-- chance de cair uma peça do set ao derrotar um Pokémon que o solta, em %, pelo tier do set
+	dropChance = { [1] = 2, [2] = 1, [3] = 0.5, [4] = 0.25, [5] = 2, [6] = 1 },
+	slots = { "helmet", "armor", "weapon", "shield", "boots" },
+	slotNames = { helmet = "Helmet", armor = "Armor", weapon = "Weapon", shield = "Shield", boots = "Boots" },
+	-- status do PKMD -> atributos do Domador (os valores são %)
+	statTargets = { atk = { "atk", "spatk" }, def = { "def", "spdef" }, hp = { "hp" }, speed = { "speed" } },
+	statLabels = { atk = "ATK", def = "DEF", hp = "HP", speed = "Speed" },
+	statOrder = { "atk", "def", "hp", "speed" },
+}
+
+-- ids do client das peças: o client usa direto no clique direito, sem a mira de "usar com"
+-- (vai no party, Tamer.sendParty -> game_interface.setDirectUseIds)
+function Tamer.directUseClientIds()
+	if not TAMER_BUILD.clientIds then
+		local ids = {}
+		for itemId in pairs(TAMER_SET_PIECES) do
+			ids[#ids + 1] = ItemType(itemId):getClientId()
+		end
+		TAMER_BUILD.clientIds = ids
+	end
+	return TAMER_BUILD.clientIds
+end
+
+-- nome da peça ("Articuno Helmet")
+function Tamer.pieceName(itemId)
+	local piece = TAMER_EQUIP_ITEMS[itemId]
+	return piece and piece.name or ItemType(itemId):getName()
+end
+
+-- status da peça como no PKMD: { atk = %, def = %, hp = %, speed = % }
+function Tamer.pieceStats(itemId)
+	local piece = TAMER_EQUIP_ITEMS[itemId]
+	return piece and piece.stats or {}
+end
+
+-- bônus da peça nos atributos do Domador: { stat = % }
+function Tamer.pieceBonus(itemId)
+	local out = {}
+	for key, value in pairs(Tamer.pieceStats(itemId)) do
+		for _, stat in ipairs(TAMER_BUILD.statTargets[key] or {}) do
+			out[stat] = (out[stat] or 0) + value
+		end
+	end
+	return out
+end
+
+-- set completo vestido: um set (não tesouro) com uma peça dele em cada slot que o set tem; ou nil
+function Tamer.fullSet(data)
+	local candidates = {}
+	for _, slot in ipairs(TAMER_BUILD.slots) do
+		local info = TAMER_SET_PIECES[data["eq_" .. slot] or 0]
+		if info and info.set.category == "set" then
+			candidates[info.set] = true
+		end
+	end
+	for set in pairs(candidates) do
+		local complete = true
+		local needed = {}
+		for _, itemId in ipairs(set.pieces) do
+			needed[TAMER_EQUIP_ITEMS[itemId].slot] = true
+		end
+		for slot in pairs(needed) do
+			local info = TAMER_SET_PIECES[data["eq_" .. slot] or 0]
+			if not info or info.set ~= set then
+				complete = false
+				break
+			end
+		end
+		if complete then
+			return set
+		end
+	end
+	return nil
+end
+
+-- soma dos status das peças equipadas, como no PKMD: { atk = %, def = %, hp = %, speed = % }
+function Tamer.equipStats(data)
+	local total = {}
+	for _, slot in ipairs(TAMER_BUILD.slots) do
+		for key, value in pairs(Tamer.pieceStats(data["eq_" .. slot] or 0)) do
+			total[key] = (total[key] or 0) + value
+		end
+	end
+	return total
+end
+
+-- soma dos bônus de atributo do equipamento: { stat = % } (Tamer.calcStats aplica)
+function Tamer.equipBonus(data)
+	local total = {}
+	for _, slot in ipairs(TAMER_BUILD.slots) do
+		for stat, value in pairs(Tamer.pieceBonus(data["eq_" .. slot] or 0)) do
+			total[stat] = (total[stat] or 0) + value
+		end
+	end
+	return total
+end
+
+-- bônus elemental das peças equipadas: { type = % }
+function Tamer.equipElemental(data)
+	local total = {}
+	for _, slot in ipairs(TAMER_BUILD.slots) do
+		local piece = TAMER_EQUIP_ITEMS[data["eq_" .. slot] or 0]
+		if piece and piece.elemental then
+			total[piece.elemental.type] = (total[piece.elemental.type] or 0) + piece.elemental.value
+		end
+	end
+	return total
+end
+
+-- multiplicador de dano do golpe: elemental das peças no tipo do golpe e, com o set completo, "type" e
+-- "superEffective" (effect = efetividade do golpe no alvo)
+function Tamer.equipDamageMult(data, moveType, effect)
+	local mult = 1 + (Tamer.equipElemental(data)[moveType] or 0) / 100
+	local set = Tamer.fullSet(data)
+	for _, full in ipairs(set and set.full or {}) do
+		if full.kind == "type" and full.type == moveType then
+			mult = mult * (1 + full.value / 100)
+		elseif full.kind == "superEffective" and (effect or 1) > 1 then
+			mult = mult * (1 + full.value / 100)
+		end
+	end
+	return mult
+end
+
+-- multiplicador do dano recebido pelo set completo ("guard" físico ou especial)
+function Tamer.equipGuardMult(data, physical)
+	local set = Tamer.fullSet(data)
+	local mult = 1
+	for _, full in ipairs(set and set.full or {}) do
+		if full.kind == "guard" and (full.category == "physical") == (physical and true or false) then
+			mult = mult * (1 - full.value / 100)
+		end
+	end
+	return mult
+end
+
+-- % do dano recebido que volta para quem atacou (nenhum set do PKMD tem isso em número; fica 0)
+function Tamer.equipReflect(data)
+	return 0
+end
+
+-- pontos de EV livres: os ganhos por nível menos os já distribuídos, sem passar do que ainda cabe no total
+function Tamer.evFree(data)
+	local total = 0
+	for _, stat in ipairs(TAMER_STATS) do
+		total = total + data.ev[stat]
+	end
+	local earned = math.min(data.level * TAMER_BUILD.evPerLevel, TAMER.maxEvTotal)
+	return math.max(0, math.min(earned - (data.evSpent or 0), TAMER.maxEvTotal - total))
+end
+
+-- equipa a peça item (um item da mochila do jogador) no Pokémon uid; a peça que estava no slot volta para a mochila.
+-- Usado pela janela (creaturescripts/pokebuild.lua) e pelo clique direito na peça (actions, mesmo arquivo).
+-- Devolve true ou nil e o motivo
+function Tamer.equipPiece(player, uid, item)
+	local itemId = item:getId()
+	local info = TAMER_SET_PIECES[itemId]
+	if not info then
+		return nil, "Isso não é uma peça de set."
+	end
+	local slot = info.slot
+	local old
+	local ok, err = Tamer.modify(player, uid, function(data)
+		old = data["eq_" .. slot] or 0
+		data["eq_" .. slot] = itemId
+		return true
+	end)
+	if not ok then
+		return nil, err or "Não foi possível equipar."
+	end
+	item:remove(1)
+	if old and old ~= 0 then
+		player:addItem(old, 1)
+	end
+	player:sendToast("Equipado", Tamer.pieceName(itemId) .. " foi equipado.", "success")
+	return true
+end
+
+function Tamer.setTier(set)
+	return TAMER_TIERS[set.tier] or TAMER_TIERS[1]
+end
+
+-- chance de drop em %: a do set (chance) ou a do tier (TAMER_BUILD.dropChance)
+function Tamer.setChance(set)
+	return set.chance or TAMER_BUILD.dropChance[set.tier] or 0
+end
+
+-- sets que um Pokémon selvagem pode soltar (pelo tipo dele ou pela espécie); os de evento, loja e raid não caem
+local function dropsFrom(set, species, name)
+	if not set.drop then
+		return false
+	end
+	for _, wanted in ipairs(set.drop.species or {}) do
+		if wanted == name then
+			return true
+		end
+	end
+	for _, wanted in ipairs(set.drop.types or {}) do
+		for _, t in ipairs(species.types or {}) do
+			if t == wanted then
+				return true
+			end
+		end
+	end
+	return false
+end
+
+-- quem derrotou: o dono da criatura (ou o jogador) que mais causou dano
+local function killerOf(creature)
+	local best, bestDamage
+	for attackerId, info in pairs(creature:getDamageMap() or {}) do
+		local ownerId = Tamer.bySummon[attackerId]
+		local player = Player(ownerId or attackerId)
+		local total = type(info) == "table" and (info.total or 0) or 0
+		if player and (not bestDamage or total > bestDamage) then
+			best, bestDamage = player, total
+		end
+	end
+	return best
+end
+
+-- ao derrotar um Pokémon selvagem: cada set que ele solta tem a chance do tier de cair uma peça (sorteada) no corpo
+function Tamer.rollSetDrop(creature, corpse, species)
+	if not corpse or not corpse:isContainer() then
+		return
+	end
+	for _, set in ipairs(TAMER_SETS) do
+		local chance = Tamer.setChance(set)
+		if chance > 0 and dropsFrom(set, species, creature:getName():lower()) and math.random() * 100 < chance then
+			local itemId = set.pieces[math.random(#set.pieces)]
+			corpse:addItem(itemId, 1)
+			local tier = Tamer.setTier(set)
+			local player = killerOf(creature)
+			if player then
+				player:sendToast("Drop: " .. Tamer.pieceName(itemId),
+					string.format("[%s] caiu de %s.", tier.name, Tamer.speciesName(creature:getName())), "success", tier.color)
+			end
+		end
+	end
+end

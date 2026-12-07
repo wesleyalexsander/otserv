@@ -89,7 +89,47 @@ function bindKeys()
   g_keyboard.bindKeyPress('Ctrl+-', function() if g_game.getFeature(GameNoDebug) then return end gameMapPanel:zoomOut() end, gameRootPanel)
   g_keyboard.bindKeyDown('Ctrl+Q', function() tryLogout(false) end, gameRootPanel)
   g_keyboard.bindKeyDown('Ctrl+L', function() tryLogout(false) end, gameRootPanel)
-  g_keyboard.bindKeyDown('Ctrl+W', function() g_map.cleanTexts() modules.game_textmessage.clearMessages() end, gameRootPanel)
+  bindClearTexts()
+end
+
+-- Ctrl+W apaga os textos do mapa e as mensagens da tela. O game_walking também usa Ctrl+W (virar para o norte no
+-- modo WASD): ele chama clearTexts junto e, ao sair do WASD, devolve o atalho com bindClearTexts
+function clearTexts()
+  g_map.cleanTexts()
+  modules.game_textmessage.clearMessages()
+end
+
+function bindClearTexts()
+  g_keyboard.bindKeyDown('Ctrl+W', clearTexts, gameRootPanel)
+end
+
+-- itens que o clique direito usa direto, sem a mira (as peças de set do Build, algumas são armas "usar com" do Tibia):
+-- o servidor manda os ids e a criatura que está fora no party do Domador (game_tamer). Como o servidor não aceita
+-- "usar" simples num item "usar com", o client faz o "usar com" sozinho no Pokémon (ou no próprio personagem)
+local directUseIds = {}
+local directTargetId = 0
+
+function setDirectUseIds(list, activeCid)
+  directUseIds = {}
+  for _, id in ipairs(list or {}) do
+    directUseIds[tonumber(id)] = true
+  end
+  directTargetId = tonumber(activeCid) or 0
+end
+
+function isUseWith(thing)
+  return thing:isMultiUse() and not directUseIds[thing:getId()]
+end
+
+-- "usar" de um item: as peças de set que são "usar com" (armas) vão direto no Pokémon que está fora; as outras peças
+-- já são "usar" normal (o servidor só aceita "usar com" em item "usar com", e "usar" no resto)
+function useItem(thing)
+  if directUseIds[thing:getId()] and thing:isMultiUse() then
+    local target = directTargetId > 0 and g_map.getCreatureById(directTargetId) or g_game.getLocalPlayer()
+    g_game.useWith(thing, target)
+  else
+    g_game.use(thing)
+  end
 end
 
 function terminate()
@@ -418,10 +458,10 @@ function createThingMenu(menuPosition, lookThing, useThing, creatureThing)
         menu:addOption(tr('Open'), function() g_game.open(useThing) end, shortcut)
       end
     else
-      if useThing:isMultiUse() then
+      if isUseWith(useThing) then
         menu:addOption(tr('Use with ...'), function() startUseWith(useThing) end, shortcut)
       else
-        menu:addOption(tr('Use'), function() g_game.use(useThing) end, shortcut)
+        menu:addOption(tr('Use'), function() useItem(useThing) end, shortcut)
       end
     end
 
@@ -595,11 +635,11 @@ function processMouseAction(menuPosition, mouseButton, autoWalkPos, lookThing, u
             g_game.open(useThing)
           end
           return true
-        elseif useThing:isMultiUse() then
+        elseif isUseWith(useThing) then
           startUseWith(useThing)
           return true
         else
-          g_game.use(useThing)
+          useItem(useThing)
           return true
         end
       end
@@ -645,11 +685,11 @@ function processMouseAction(menuPosition, mouseButton, autoWalkPos, lookThing, u
           g_game.open(useThing)
         end
         return true
-      elseif useThing:isMultiUse() then
+      elseif isUseWith(useThing) then
         startUseWith(useThing)
         return true
       else
-        g_game.use(useThing)
+        useItem(useThing)
         return true
       end
       return true
@@ -677,11 +717,11 @@ function processMouseAction(menuPosition, mouseButton, autoWalkPos, lookThing, u
           g_game.open(useThing)
           return true
         end
-      elseif useThing:isMultiUse() then
+      elseif isUseWith(useThing) then
         startUseWith(useThing)
         return true
       else
-        g_game.use(useThing)
+        useItem(useThing)
         return true
       end
       return true

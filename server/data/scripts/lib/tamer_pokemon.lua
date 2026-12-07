@@ -268,7 +268,7 @@ local POKEMON = {
 		catchRate = 120, genderRate = 8, wildLevel = { 10, 20 }, abilities = { "poison-point", "rivalry" }, hiddenAbility = "hustle", evYield = { hp = 2 },
 		moves = { { 1, "pk_poison_sting" }, { 1, "pk_scratch" }, { 15, "pk_fury_swipes" }, { 29, "pk_double_kick" }, { 36, "pk_bite" }, { 50, "pk_toxic" }, { 64, "pk_crunch" }, { 71, "pk_earth_power" } },
 		passives = { { move = "pk_sludge_bomb", trigger = "hit", chance = 20 }, { move = "pk_poison_jab", trigger = "attack", chance = 12 } },
-		evolutions = { { to = "nidoqueen", item = 9941 } },
+		evolutions = { { to = "nidoqueen", item = 2150 } },
 	},
 	-- #031 Nidoqueen (poison/ground)
 	["nidoqueen"] = {
@@ -294,7 +294,7 @@ local POKEMON = {
 		catchRate = 120, genderRate = 0, wildLevel = { 10, 20 }, abilities = { "poison-point", "rivalry" }, hiddenAbility = "hustle", evYield = { atk = 2 },
 		moves = { { 1, "pk_peck" }, { 1, "pk_poison_sting" }, { 15, "pk_fury_attack" }, { 29, "pk_double_kick" }, { 36, "pk_horn_attack" }, { 50, "pk_toxic" }, { 64, "pk_poison_jab" }, { 71, "pk_earth_power" } },
 		passives = { { move = "pk_sludge_bomb", trigger = "hit", chance = 20 }, { move = "pk_venoshock", trigger = "attack", chance = 12 } },
-		evolutions = { { to = "nidoking", item = 9941 } },
+		evolutions = { { to = "nidoking", item = 2150 } },
 	},
 	-- #034 Nidoking (poison/ground)
 	["nidoking"] = {
@@ -311,7 +311,7 @@ local POKEMON = {
 		catchRate = 150, genderRate = 6, wildLevel = { 10, 20 }, abilities = { "cute-charm", "magic-guard" }, hiddenAbility = "friend-guard", evYield = { hp = 2 },
 		moves = { { 1, "pk_defense_curl" }, { 1, "pk_disarming_voice" }, { 1, "pk_pound" }, { 1, "pk_sing" }, { 1, "pk_sweet_kiss" }, { 4, "pk_stored_power" }, { 16, "pk_life_dew" }, { 24, "pk_moonlight" }, { 32, "pk_meteor_mash" }, { 40, "pk_cosmic_power" }, { 44, "pk_moonblast" } },
 		passives = { { move = "pk_misty_explosion", trigger = "hit", chance = 20 }, { move = "pk_play_rough", trigger = "attack", chance = 12 } },
-		evolutions = { { to = "clefable", item = 9941 } },
+		evolutions = { { to = "clefable", item = 2150 } },
 	},
 	-- #036 Clefable (fairy)
 	["clefable"] = {
@@ -346,7 +346,7 @@ local POKEMON = {
 		catchRate = 170, genderRate = 6, wildLevel = { 3, 10 }, abilities = { "cute-charm", "competitive" }, hiddenAbility = "friend-guard", evYield = { hp = 2 },
 		moves = { { 1, "pk_defense_curl" }, { 1, "pk_disarming_voice" }, { 1, "pk_sing" }, { 1, "pk_sweet_kiss" }, { 4, "pk_echoed_voice" }, { 8, "pk_covet" }, { 12, "pk_spit_up" }, { 12, "pk_swallow" }, { 16, "pk_round" }, { 24, "pk_body_slam" }, { 32, "pk_gyro_ball" }, { 36, "pk_hyper_voice" }, { 44, "pk_double_edge" } },
 		passives = { { move = "pk_self_destruct", trigger = "hit", chance = 20 }, { move = "pk_misty_explosion", trigger = "attack", chance = 12 } },
-		evolutions = { { to = "wigglytuff", item = 9941 } },
+		evolutions = { { to = "wigglytuff", item = 2150 } },
 	},
 	-- #040 Wigglytuff (normal/fairy)
 	["wigglytuff"] = {
@@ -389,7 +389,7 @@ local POKEMON = {
 		catchRate = 120, genderRate = 4, wildLevel = { 10, 20 }, abilities = { "chlorophyll" }, hiddenAbility = "stench", evYield = { spatk = 2 },
 		moves = { { 1, "pk_absorb" }, { 1, "pk_acid" }, { 1, "pk_growth" }, { 12, "pk_mega_drain" }, { 14, "pk_poison_powder" }, { 16, "pk_stun_spore" }, { 18, "pk_sleep_powder" }, { 20, "pk_giga_drain" }, { 26, "pk_toxic" }, { 32, "pk_moonblast" }, { 44, "pk_moonlight" }, { 50, "pk_petal_dance" } },
 		passives = { { move = "pk_petal_blizzard", trigger = "hit", chance = 20 }, { move = "pk_leaf_storm", trigger = "attack", chance = 12 } },
-		evolutions = { { to = "vileplume", item = 9942 } },
+		evolutions = { { to = "vileplume", item = 2155 }, { to = "bellossom", item = 9970 } },
 	},
 	-- #045 Vileplume (grass/poison)
 	["vileplume"] = {
@@ -613,7 +613,7 @@ local POKEMON = {
 		catchRate = 120, genderRate = 4, wildLevel = { 10, 20 }, abilities = { "chlorophyll" }, hiddenAbility = "gluttony", evYield = { atk = 2 },
 		moves = { { 1, "pk_growth" }, { 1, "pk_vine_whip" }, { 1, "pk_wrap" }, { 13, "pk_sleep_powder" }, { 15, "pk_poison_powder" }, { 17, "pk_stun_spore" }, { 24, "pk_acid" }, { 29, "pk_knock_off" }, { 44, "pk_razor_leaf" }, { 47, "pk_poison_jab" }, { 54, "pk_slam" }, { 58, "pk_power_whip" } },
 		passives = { { move = "pk_sludge_wave", trigger = "hit", chance = 20 }, { move = "pk_leaf_storm", trigger = "attack", chance = 12 } },
-		evolutions = { { to = "victreebel", item = 9942 } },
+		evolutions = { { to = "victreebel", item = 2155 } },
 	},
 	-- #071 Victreebel (grass/poison)
 	["victreebel"] = {
@@ -890,7 +890,7 @@ local POKEMON = {
 		catchRate = 90, genderRate = 4, wildLevel = { 10, 20 }, abilities = { "chlorophyll" }, hiddenAbility = "harvest", evYield = { def = 1 },
 		moves = { { 1, "pk_absorb" }, { 1, "pk_hypnosis" }, { 15, "pk_mega_drain" }, { 20, "pk_confusion" }, { 25, "pk_synthesis" }, { 30, "pk_bullet_seed" }, { 35, "pk_giga_drain" }, { 40, "pk_extrasensory" }, { 45, "pk_uproar" }, { 55, "pk_solar_beam" } },
 		passives = { { move = "pk_leaf_storm", trigger = "hit", chance = 20 }, { move = "pk_dream_eater", trigger = "attack", chance = 12 } },
-		evolutions = { { to = "exeggutor", item = 9942 } },
+		evolutions = { { to = "exeggutor", item = 2155 } },
 	},
 	-- #103 Exeggutor (grass/psychic)
 	["exeggutor"] = {
@@ -1156,7 +1156,7 @@ local POKEMON = {
 		moves = { { 1, "pk_covet" }, { 1, "pk_tackle" }, { 10, "pk_quick_attack" }, { 20, "pk_swift" }, { 25, "pk_bite" }, { 40, "pk_take_down" }, { 50, "pk_double_edge" }, { 55, "pk_last_resort" } },
 		megas = { "mega eevee" },
 		passives = { { move = "pk_skull_bash", trigger = "hit", chance = 20 }, { move = "pk_hyper_voice", trigger = "attack", chance = 12 } },
-		evolutions = { { to = "vaporeon", item = 9942 }, { to = "jolteon", item = 9941 }, { to = "flareon", item = 9980 }, { to = "leafeon", item = 9942 } },
+		evolutions = { { to = "vaporeon", item = 9942 }, { to = "jolteon", item = 9941 }, { to = "flareon", item = 9980 }, { to = "leafeon", item = 2155 }, { to = "glaceon", item = 2146 } },
 	},
 	-- #134 Vaporeon (water)
 	["vaporeon"] = {
@@ -1524,6 +1524,7 @@ local POKEMON = {
 		catchRate = 75, genderRate = 1, wildLevel = { 20, 32 }, abilities = { "hustle", "serene-grace" }, hiddenAbility = "super-luck", evYield = { spdef = 2 },
 		moves = { { 1, "pk_fairy_wind" }, { 1, "pk_life_dew" }, { 1, "pk_pound" }, { 1, "pk_sweet_kiss" }, { 16, "pk_ancient_power" }, { 20, "pk_yawn" }, { 32, "pk_double_edge" }, { 48, "pk_last_resort" } },
 		passives = { { move = "pk_sky_attack", trigger = "hit", chance = 20 }, { move = "pk_moonblast", trigger = "attack", chance = 12 } },
+		evolutions = { { to = "togekiss", item = 2145 } },
 	},
 	-- #177 Natu (psychic/flying)
 	["natu"] = {
@@ -1651,6 +1652,7 @@ local POKEMON = {
 		catchRate = 235, genderRate = 4, wildLevel = { 3, 10 }, abilities = { "chlorophyll", "solar-power" }, hiddenAbility = "early-bird", evYield = { spatk = 1 },
 		moves = { { 1, "pk_growth" }, { 1, "pk_tackle" }, { 7, "pk_absorb" }, { 10, "pk_mega_drain" }, { 16, "pk_razor_leaf" }, { 22, "pk_giga_drain" }, { 25, "pk_endeavor" }, { 28, "pk_synthesis" }, { 31, "pk_solar_beam" }, { 34, "pk_double_edge" }, { 39, "pk_seed_bomb" } },
 		passives = { { move = "pk_leaf_storm", trigger = "hit", chance = 20 }, { move = "pk_energy_ball", trigger = "attack", chance = 12 } },
+		evolutions = { { to = "sunflora", item = 9970 } },
 	},
 	-- #192 Sunflora (grass)
 	["sunflora"] = {
@@ -1710,6 +1712,7 @@ local POKEMON = {
 		catchRate = 30, genderRate = 4, wildLevel = { 20, 32 }, abilities = { "insomnia", "super-luck" }, hiddenAbility = "prankster", evYield = { speed = 1 },
 		moves = { { 1, "pk_astonish" }, { 1, "pk_peck" }, { 5, "pk_gust" }, { 15, "pk_wing_attack" }, { 21, "pk_night_shade" }, { 25, "pk_assurance" }, { 40, "pk_foul_play" }, { 50, "pk_sucker_punch" } },
 		passives = { { move = "pk_sky_attack", trigger = "hit", chance = 20 }, { move = "pk_brave_bird", trigger = "attack", chance = 12 } },
+		evolutions = { { to = "honchkrow", item = 2153 } },
 	},
 	-- #199 Slowking (water/psychic)
 	["slowking"] = {
@@ -1726,6 +1729,7 @@ local POKEMON = {
 		catchRate = 45, genderRate = 4, wildLevel = { 20, 32 }, abilities = { "levitate" }, evYield = { spdef = 1 },
 		moves = { { 1, "pk_confusion" }, { 10, "pk_astonish" }, { 14, "pk_confuse_ray" }, { 23, "pk_hex" }, { 28, "pk_psybeam" }, { 37, "pk_payback" }, { 41, "pk_shadow_ball" }, { 46, "pk_perish_song" }, { 50, "pk_power_gem" } },
 		passives = { { move = "pk_poltergeist", trigger = "hit", chance = 20 }, { move = "pk_phantom_force", trigger = "attack", chance = 12 } },
+		evolutions = { { to = "mismagius", item = 2153 } },
 	},
 	-- #201 Unown (psychic)
 	["unown"] = {
@@ -2356,7 +2360,7 @@ local POKEMON = {
 		catchRate = 120, genderRate = 4, wildLevel = { 10, 20 }, abilities = { "chlorophyll", "early-bird" }, hiddenAbility = "pickpocket", evYield = { atk = 2 },
 		moves = { { 1, "pk_absorb" }, { 1, "pk_air_cutter" }, { 1, "pk_harden" }, { 1, "pk_razor_leaf" }, { 1, "pk_tackle" }, { 9, "pk_growth" }, { 12, "pk_rollout" }, { 18, "pk_mega_drain" }, { 24, "pk_payback" }, { 30, "pk_synthesis" }, { 43, "pk_extrasensory" }, { 50, "pk_sucker_punch" }, { 57, "pk_leaf_blade" } },
 		passives = { { move = "pk_leaf_storm", trigger = "hit", chance = 20 }, { move = "pk_solar_blade", trigger = "attack", chance = 12 } },
-		evolutions = { { to = "shiftry", item = 9942 } },
+		evolutions = { { to = "shiftry", item = 2155 } },
 	},
 	-- #275 Shiftry (grass/dark)
 	["shiftry"] = {
@@ -2416,7 +2420,7 @@ local POKEMON = {
 		catchRate = 120, genderRate = 4, wildLevel = { 3, 10 }, abilities = { "synchronize", "trace" }, hiddenAbility = "telepathy", evYield = { spatk = 2 },
 		moves = { { 1, "pk_confusion" }, { 1, "pk_disarming_voice" }, { 1, "pk_double_team" }, { 9, "pk_hypnosis" }, { 12, "pk_draining_kiss" }, { 18, "pk_psybeam" }, { 23, "pk_life_dew" }, { 33, "pk_calm_mind" }, { 38, "pk_psychic" }, { 43, "pk_heal_pulse" }, { 48, "pk_dream_eater" }, { 53, "pk_future_sight" } },
 		passives = { { move = "pk_zen_headbutt", trigger = "hit", chance = 20 }, { move = "pk_psyshock", trigger = "attack", chance = 12 } },
-		evolutions = { { to = "gardevoir", level = 30 } },
+		evolutions = { { to = "gardevoir", level = 30 }, { to = "gallade", item = 2158 } },
 	},
 	-- #282 Gardevoir (psychic/fairy)
 	["gardevoir"] = {
@@ -2579,7 +2583,7 @@ local POKEMON = {
 		catchRate = 255, genderRate = 6, wildLevel = { 3, 10 }, abilities = { "cute-charm", "normalize" }, hiddenAbility = "wonder-skin", evYield = { speed = 1 },
 		moves = { { 1, "pk_fake_out" }, { 1, "pk_tackle" }, { 7, "pk_sing" }, { 10, "pk_attract" }, { 13, "pk_disarming_voice" }, { 16, "pk_double_slap" }, { 22, "pk_feint_attack" }, { 28, "pk_wake_up_slap" }, { 34, "pk_covet" }, { 40, "pk_double_edge" }, { 46, "pk_play_rough" } },
 		passives = { { move = "pk_last_resort", trigger = "hit", chance = 20 }, { move = "pk_uproar", trigger = "attack", chance = 12 } },
-		evolutions = { { to = "delcatty", item = 9941 } },
+		evolutions = { { to = "delcatty", item = 2150 } },
 	},
 	-- #301 Delcatty (normal)
 	["delcatty"] = {
@@ -2709,6 +2713,7 @@ local POKEMON = {
 		catchRate = 150, genderRate = 4, wildLevel = { 20, 32 }, abilities = { "natural-cure", "poison-point" }, hiddenAbility = "leaf-guard", evYield = { spatk = 2 },
 		moves = { { 1, "pk_absorb" }, { 1, "pk_growth" }, { 1, "pk_poison_sting" }, { 1, "pk_stun_spore" }, { 5, "pk_mega_drain" }, { 15, "pk_magical_leaf" }, { 30, "pk_giga_drain" }, { 35, "pk_synthesis" }, { 40, "pk_toxic" }, { 45, "pk_petal_blizzard" }, { 60, "pk_petal_dance" } },
 		passives = { { move = "pk_leaf_storm", trigger = "hit", chance = 20 }, { move = "pk_solar_beam", trigger = "attack", chance = 12 } },
+		evolutions = { { to = "roserade", item = 2145 } },
 	},
 	-- #316 Gulpin (poison)
 	["gulpin"] = {
@@ -3102,7 +3107,7 @@ local POKEMON = {
 		catchRate = 190, genderRate = 4, wildLevel = { 10, 20 }, abilities = { "inner-focus", "ice-body" }, hiddenAbility = "moody", evYield = { hp = 1 },
 		moves = { { 1, "pk_astonish" }, { 1, "pk_headbutt" }, { 1, "pk_powder_snow" }, { 10, "pk_double_team" }, { 15, "pk_ice_shard" }, { 25, "pk_icy_wind" }, { 30, "pk_frost_breath" }, { 35, "pk_bite" }, { 40, "pk_ice_fang" }, { 50, "pk_weather_ball" }, { 55, "pk_crunch" }, { 60, "pk_blizzard" } },
 		passives = { { move = "pk_ice_beam", trigger = "hit", chance = 20 }, { move = "pk_icicle_crash", trigger = "attack", chance = 12 } },
-		evolutions = { { to = "glalie", level = 42 } },
+		evolutions = { { to = "glalie", level = 42 }, { to = "froslass", item = 2158 } },
 	},
 	-- #362 Glalie (ice)
 	["glalie"] = {

@@ -1,0 +1,9 @@
+Module
+  name: game_pokebuild
+  description: Build do Pokémon (sortear IVs, distribuir EVs e equipar o set) com botão no menu do topo
+  author: Klauszera
+  sandboxed: true
+  scripts: [ pokebuild ]
+  dependencies: [ client_topmenu, game_interface ]
+  @onLoad: init()
+  @onUnload: terminate()

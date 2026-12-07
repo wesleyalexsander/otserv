@@ -1,0 +1,806 @@
+[
+ {
+  "name": "Articuno Helmet",
+  "serverId": 30001,
+  "clientId": 23726,
+  "pkmdItemId": 32009
+ },
+ {
+  "name": "Articuno Armor",
+  "serverId": 30002,
+  "clientId": 23727,
+  "pkmdItemId": 32010
+ },
+ {
+  "name": "Articuno Boots",
+  "serverId": 30003,
+  "clientId": 23728,
+  "pkmdItemId": 32011
+ },
+ {
+  "name": "Articuno Scythe",
+  "serverId": 30004,
+  "clientId": 23729,
+  "pkmdItemId": 32012
+ },
+ {
+  "name": "Mew Helmet",
+  "serverId": 30005,
+  "clientId": 23730,
+  "pkmdItemId": 42082
+ },
+ {
+  "name": "Mew Armor",
+  "serverId": 30006,
+  "clientId": 23731,
+  "pkmdItemId": 42083
+ },
+ {
+  "name": "Mew Boots",
+  "serverId": 30007,
+  "clientId": 23732,
+  "pkmdItemId": 42084
+ },
+ {
+  "name": "Mew Wand",
+  "serverId": 30008,
+  "clientId": 23733,
+  "pkmdItemId": 42085
+ },
+ {
+  "name": "Mewtwo Helmet",
+  "serverId": 30009,
+  "clientId": 23734,
+  "pkmdItemId": 32000
+ },
+ {
+  "name": "Mewtwo Armor",
+  "serverId": 30010,
+  "clientId": 23735,
+  "pkmdItemId": 32001
+ },
+ {
+  "name": "Mewtwo Boots",
+  "serverId": 30011,
+  "clientId": 23736,
+  "pkmdItemId": 32002
+ },
+ {
+  "name": "Mewtwo Sword",
+  "serverId": 30012,
+  "clientId": 23737,
+  "pkmdItemId": 32003
+ },
+ {
+  "name": "Moltres Helmet",
+  "serverId": 30013,
+  "clientId": 23738,
+  "pkmdItemId": 32005
+ },
+ {
+  "name": "Moltres Armor",
+  "serverId": 30014,
+  "clientId": 23739,
+  "pkmdItemId": 32006
+ },
+ {
+  "name": "Moltres Boots",
+  "serverId": 30015,
+  "clientId": 23740,
+  "pkmdItemId": 32007
+ },
+ {
+  "name": "Moltres Sword",
+  "serverId": 30016,
+  "clientId": 23741,
+  "pkmdItemId": 32008
+ },
+ {
+  "name": "Zapdos Helmet",
+  "serverId": 30017,
+  "clientId": 23742,
+  "pkmdItemId": 32013
+ },
+ {
+  "name": "Zapdos Armor",
+  "serverId": 30018,
+  "clientId": 23743,
+  "pkmdItemId": 32014
+ },
+ {
+  "name": "Zapdos Boots",
+  "serverId": 30019,
+  "clientId": 23744,
+  "pkmdItemId": 32015
+ },
+ {
+  "name": "Zapdos Staff",
+  "serverId": 30020,
+  "clientId": 23745,
+  "pkmdItemId": 32016
+ },
+ {
+  "name": "Cerberution Helmet",
+  "serverId": 30021,
+  "clientId": 23746,
+  "pkmdItemId": 27406
+ },
+ {
+  "name": "Cerberution Armor",
+  "serverId": 30022,
+  "clientId": 23747,
+  "pkmdItemId": 27407
+ },
+ {
+  "name": "Cerberution Boots",
+  "serverId": 30023,
+  "clientId": 23748,
+  "pkmdItemId": 27408
+ },
+ {
+  "name": "Cerberution Club",
+  "serverId": 30024,
+  "clientId": 23749,
+  "pkmdItemId": 27409
+ },
+ {
+  "name": "falinks helmet",
+  "serverId": 30025,
+  "clientId": 23750,
+  "pkmdItemId": 42058
+ },
+ {
+  "name": "falinks armor",
+  "serverId": 30026,
+  "clientId": 23751,
+  "pkmdItemId": 42059
+ },
+ {
+  "name": "falinks boots",
+  "serverId": 30027,
+  "clientId": 23752,
+  "pkmdItemId": 42060
+ },
+ {
+  "name": "falinks shield",
+  "serverId": 30028,
+  "clientId": 23753,
+  "pkmdItemId": 42061
+ },
+ {
+  "name": "falinks sword",
+  "serverId": 30029,
+  "clientId": 23754,
+  "pkmdItemId": 42062
+ },
+ {
+  "name": "Dragonite Helmet",
+  "serverId": 30030,
+  "clientId": 23755,
+  "pkmdItemId": 32026
+ },
+ {
+  "name": "Dragonite Armor",
+  "serverId": 30031,
+  "clientId": 23756,
+  "pkmdItemId": 32027
+ },
+ {
+  "name": "Dragonite Boots",
+  "serverId": 30032,
+  "clientId": 23757,
+  "pkmdItemId": 32028
+ },
+ {
+  "name": "Dragonite Sword",
+  "serverId": 30033,
+  "clientId": 23758,
+  "pkmdItemId": 32029
+ },
+ {
+  "name": "Viking Boots",
+  "serverId": 30034,
+  "clientId": 23759,
+  "pkmdItemId": 40004
+ },
+ {
+  "name": "viking armor",
+  "serverId": 30035,
+  "clientId": 23760,
+  "pkmdItemId": 40005
+ },
+ {
+  "name": "viking helmet",
+  "serverId": 30036,
+  "clientId": 23761,
+  "pkmdItemId": 40006
+ },
+ {
+  "name": "viking axe",
+  "serverId": 30037,
+  "clientId": 23762,
+  "pkmdItemId": 40007
+ },
+ {
+  "name": "viking shield",
+  "serverId": 30038,
+  "clientId": 23763,
+  "pkmdItemId": 40008
+ },
+ {
+  "name": "Santa Hat",
+  "serverId": 30039,
+  "clientId": 23764,
+  "pkmdItemId": 36414
+ },
+ {
+  "name": "Santa Armor",
+  "serverId": 30040,
+  "clientId": 23765,
+  "pkmdItemId": 36415
+ },
+ {
+  "name": "Santa Boots",
+  "serverId": 30041,
+  "clientId": 23766,
+  "pkmdItemId": 36416
+ },
+ {
+  "name": "Santa Sword",
+  "serverId": 30042,
+  "clientId": 23767,
+  "pkmdItemId": 36434
+ },
+ {
+  "name": "Electabuzz Helmet",
+  "serverId": 30043,
+  "clientId": 23768,
+  "pkmdItemId": 32030
+ },
+ {
+  "name": "Electabuzz Armor",
+  "serverId": 30044,
+  "clientId": 23769,
+  "pkmdItemId": 32031
+ },
+ {
+  "name": "Electabuzz Boots",
+  "serverId": 30045,
+  "clientId": 23770,
+  "pkmdItemId": 32032
+ },
+ {
+  "name": "Electabuzz Sword",
+  "serverId": 30046,
+  "clientId": 23771,
+  "pkmdItemId": 32033
+ },
+ {
+  "name": "Hitmonchan Helmet",
+  "serverId": 30047,
+  "clientId": 23772,
+  "pkmdItemId": 32034
+ },
+ {
+  "name": "Hitmonlee Robe",
+  "serverId": 30048,
+  "clientId": 23773,
+  "pkmdItemId": 32035
+ },
+ {
+  "name": "Hitmontop Boots",
+  "serverId": 30049,
+  "clientId": 23774,
+  "pkmdItemId": 32036
+ },
+ {
+  "name": "Hitmonchan Gloves",
+  "serverId": 30050,
+  "clientId": 23775,
+  "pkmdItemId": 32037
+ },
+ {
+  "name": "Lapras Helmet",
+  "serverId": 30051,
+  "clientId": 23776,
+  "pkmdItemId": 32042
+ },
+ {
+  "name": "Lapras Armor",
+  "serverId": 30052,
+  "clientId": 23777,
+  "pkmdItemId": 32043
+ },
+ {
+  "name": "Lapras Boots",
+  "serverId": 30053,
+  "clientId": 23778,
+  "pkmdItemId": 32044
+ },
+ {
+  "name": "Lapras Shield",
+  "serverId": 30054,
+  "clientId": 23779,
+  "pkmdItemId": 32045
+ },
+ {
+  "name": "Lapras Wand",
+  "serverId": 30055,
+  "clientId": 23780,
+  "pkmdItemId": 32046
+ },
+ {
+  "name": "diamond sword",
+  "serverId": 30056,
+  "clientId": 23781,
+  "pkmdItemId": 39824
+ },
+ {
+  "name": "diamond boots",
+  "serverId": 30057,
+  "clientId": 23782,
+  "pkmdItemId": 39826
+ },
+ {
+  "name": "diamond armor",
+  "serverId": 30058,
+  "clientId": 23783,
+  "pkmdItemId": 39828
+ },
+ {
+  "name": "diamond helmet",
+  "serverId": 30059,
+  "clientId": 23784,
+  "pkmdItemId": 39830
+ },
+ {
+  "name": "diamond shield",
+  "serverId": 30060,
+  "clientId": 23785,
+  "pkmdItemId": 39931
+ },
+ {
+  "name": "netherite sword",
+  "serverId": 30061,
+  "clientId": 23786,
+  "pkmdItemId": 39889
+ },
+ {
+  "name": "netherite boots",
+  "serverId": 30062,
+  "clientId": 23787,
+  "pkmdItemId": 39891
+ },
+ {
+  "name": "netherite armor",
+  "serverId": 30063,
+  "clientId": 23788,
+  "pkmdItemId": 39893
+ },
+ {
+  "name": "netherite helmet",
+  "serverId": 30064,
+  "clientId": 23789,
+  "pkmdItemId": 39895
+ },
+ {
+  "name": "netherite shield",
+  "serverId": 30065,
+  "clientId": 23790,
+  "pkmdItemId": 39932
+ },
+ {
+  "name": "Snorlax Helmet",
+  "serverId": 30066,
+  "clientId": 23791,
+  "pkmdItemId": 32038
+ },
+ {
+  "name": "Snorlax Armor",
+  "serverId": 30067,
+  "clientId": 23792,
+  "pkmdItemId": 32039
+ },
+ {
+  "name": "Snorlax Boots",
+  "serverId": 30068,
+  "clientId": 23793,
+  "pkmdItemId": 32040
+ },
+ {
+  "name": "Snorlax Shield",
+  "serverId": 30069,
+  "clientId": 23794,
+  "pkmdItemId": 32041
+ },
+ {
+  "name": "Blastoise Helmet",
+  "serverId": 30070,
+  "clientId": 23795,
+  "pkmdItemId": 31987
+ },
+ {
+  "name": "Blastoise Armor",
+  "serverId": 30071,
+  "clientId": 23796,
+  "pkmdItemId": 31988
+ },
+ {
+  "name": "Blastoise Boots",
+  "serverId": 30072,
+  "clientId": 23797,
+  "pkmdItemId": 31989
+ },
+ {
+  "name": "Blastoise Gun",
+  "serverId": 30073,
+  "clientId": 23798,
+  "pkmdItemId": 31990
+ },
+ {
+  "name": "Charizard Helmet",
+  "serverId": 30074,
+  "clientId": 23799,
+  "pkmdItemId": 31992
+ },
+ {
+  "name": "Charizard Armor",
+  "serverId": 30075,
+  "clientId": 23800,
+  "pkmdItemId": 31993
+ },
+ {
+  "name": "Charizard Boots",
+  "serverId": 30076,
+  "clientId": 23801,
+  "pkmdItemId": 31994
+ },
+ {
+  "name": "Charizard Sword",
+  "serverId": 30077,
+  "clientId": 23802,
+  "pkmdItemId": 31995
+ },
+ {
+  "name": "Venusaur Helmet",
+  "serverId": 30078,
+  "clientId": 23803,
+  "pkmdItemId": 31996
+ },
+ {
+  "name": "Venusaur Armor",
+  "serverId": 30079,
+  "clientId": 23804,
+  "pkmdItemId": 31997
+ },
+ {
+  "name": "Venusaur Boots",
+  "serverId": 30080,
+  "clientId": 23805,
+  "pkmdItemId": 31998
+ },
+ {
+  "name": "Venusaur Wand",
+  "serverId": 30081,
+  "clientId": 23806,
+  "pkmdItemId": 31999
+ },
+ {
+  "name": "Marowak Helmet",
+  "serverId": 30082,
+  "clientId": 23807,
+  "pkmdItemId": 32025
+ },
+ {
+  "name": "Wobbuffet Helmet",
+  "serverId": 30083,
+  "clientId": 23808,
+  "pkmdItemId": 31978
+ },
+ {
+  "name": "Wobbuffet Armor",
+  "serverId": 30084,
+  "clientId": 23809,
+  "pkmdItemId": 31979
+ },
+ {
+  "name": "Monster Wobbuffet Gloves",
+  "serverId": 30085,
+  "clientId": 23810,
+  "pkmdItemId": 31980
+ },
+ {
+  "name": "Wobbuffet Boots",
+  "serverId": 30086,
+  "clientId": 23811,
+  "pkmdItemId": 31981
+ },
+ {
+  "name": "Wobbuffet Shield",
+  "serverId": 30087,
+  "clientId": 23812,
+  "pkmdItemId": 31982
+ },
+ {
+  "name": "Caterpie Helmet",
+  "serverId": 30088,
+  "clientId": 23813,
+  "pkmdItemId": 32017
+ },
+ {
+  "name": "Caterpie Armor",
+  "serverId": 30089,
+  "clientId": 23814,
+  "pkmdItemId": 32018
+ },
+ {
+  "name": "Caterpie Boots",
+  "serverId": 30090,
+  "clientId": 23815,
+  "pkmdItemId": 32019
+ },
+ {
+  "name": "Caterpie Shield",
+  "serverId": 30091,
+  "clientId": 23816,
+  "pkmdItemId": 32020
+ },
+ {
+  "name": "PKMD Sword",
+  "serverId": 30092,
+  "clientId": 23817,
+  "pkmdItemId": 39969
+ },
+ {
+  "name": "Bastiodon Shield",
+  "serverId": 30093,
+  "clientId": 23818,
+  "pkmdItemId": 27405
+ },
+ {
+  "name": "God Champion Belt",
+  "serverId": 30094,
+  "clientId": 23819,
+  "pkmdItemId": 41684
+ },
+ {
+  "name": "Godzilla Helmet",
+  "serverId": 30095,
+  "clientId": 23820,
+  "pkmdItemId": 41682
+ },
+ {
+  "name": "Raikage Helmet",
+  "serverId": 30096,
+  "clientId": 23821,
+  "pkmdItemId": 41679
+ },
+ {
+  "name": "Rikudou Staff",
+  "serverId": 30097,
+  "clientId": 23822,
+  "pkmdItemId": 25689
+ },
+ {
+  "name": "Twin Blades",
+  "serverId": 30098,
+  "clientId": 23823,
+  "pkmdItemId": 41674
+ },
+ {
+  "name": "Cryo Shield",
+  "serverId": 30099,
+  "clientId": 23824,
+  "pkmdItemId": 41677
+ },
+ {
+  "name": "Death Scythe",
+  "serverId": 30100,
+  "clientId": 23825,
+  "pkmdItemId": 41678
+ },
+ {
+  "name": "God Scythe (R) Sword",
+  "serverId": 30101,
+  "clientId": 23826,
+  "pkmdItemId": 41687
+ },
+ {
+  "name": "God Spoon",
+  "serverId": 30102,
+  "clientId": 23827,
+  "pkmdItemId": 41676
+ },
+ {
+  "name": "Golden Shield",
+  "serverId": 30103,
+  "clientId": 23828,
+  "pkmdItemId": 41681
+ },
+ {
+  "name": "Kabutops Helmet",
+  "serverId": 30104,
+  "clientId": 23829,
+  "pkmdItemId": 27400
+ },
+ {
+  "name": "Kabutops Armor",
+  "serverId": 30105,
+  "clientId": 23830,
+  "pkmdItemId": 27401
+ },
+ {
+  "name": "Kabutops Boots",
+  "serverId": 30106,
+  "clientId": 23831,
+  "pkmdItemId": 27402
+ },
+ {
+  "name": "Kabutops Scythe",
+  "serverId": 30107,
+  "clientId": 23832,
+  "pkmdItemId": 27403
+ },
+ {
+  "name": "Kleavor Axe",
+  "serverId": 30108,
+  "clientId": 23833,
+  "pkmdItemId": 38342
+ },
+ {
+  "name": "Scyther Sword",
+  "serverId": 30109,
+  "clientId": 23834,
+  "pkmdItemId": 33704
+ },
+ {
+  "name": "Alola Marowak Bone",
+  "serverId": 30110,
+  "clientId": 23835,
+  "pkmdItemId": 43842
+ },
+ {
+  "name": "Royal Exeggutor Helmet",
+  "serverId": 30111,
+  "clientId": 23836,
+  "pkmdItemId": 43844
+ },
+ {
+  "name": "Alola Golem Boots",
+  "serverId": 30112,
+  "clientId": 23837,
+  "pkmdItemId": 44879
+ },
+ {
+  "name": "Alola Sandslash Armor",
+  "serverId": 30113,
+  "clientId": 23838,
+  "pkmdItemId": 44883
+ },
+ {
+  "name": "abada armor",
+  "serverId": 30114,
+  "clientId": 23839,
+  "pkmdItemId": 42049
+ },
+ {
+  "name": "Alakazam Helmet",
+  "serverId": 30115,
+  "clientId": 23840,
+  "pkmdItemId": 35390
+ },
+ {
+  "name": "Atreus Bow",
+  "serverId": 30116,
+  "clientId": 23841,
+  "pkmdItemId": 40751
+ },
+ {
+  "name": "Blade of Chaos",
+  "serverId": 30117,
+  "clientId": 23842,
+  "pkmdItemId": 40752
+ },
+ {
+  "name": "Candly Sword",
+  "serverId": 30118,
+  "clientId": 23843,
+  "pkmdItemId": 43530
+ },
+ {
+  "name": "Cell Armor",
+  "serverId": 30119,
+  "clientId": 23844,
+  "pkmdItemId": 39967
+ },
+ {
+  "name": "chinela",
+  "serverId": 30120,
+  "clientId": 23845,
+  "pkmdItemId": 39947
+ },
+ {
+  "name": "cristiano boots",
+  "serverId": 30121,
+  "clientId": 23846,
+  "pkmdItemId": 44011
+ },
+ {
+  "name": "Finn Sword",
+  "serverId": 30122,
+  "clientId": 23847,
+  "pkmdItemId": 39953
+ },
+ {
+  "name": "Mimic Helmet",
+  "serverId": 30123,
+  "clientId": 23848,
+  "pkmdItemId": 41934
+ },
+ {
+  "name": "Rengoku Cape",
+  "serverId": 30124,
+  "clientId": 23849,
+  "pkmdItemId": 40359
+ },
+ {
+  "name": "magic sword",
+  "serverId": 30125,
+  "clientId": 23850,
+  "pkmdItemId": 3288
+ },
+ {
+  "name": "stonecutter axe",
+  "serverId": 30126,
+  "clientId": 23851,
+  "pkmdItemId": 3319
+ },
+ {
+  "name": "boots of haste",
+  "serverId": 30127,
+  "clientId": 23852,
+  "pkmdItemId": 3287
+ },
+ {
+  "name": "demon armor",
+  "serverId": 30128,
+  "clientId": 23853,
+  "pkmdItemId": 3388
+ },
+ {
+  "name": "demon helmet",
+  "serverId": 30129,
+  "clientId": 23854,
+  "pkmdItemId": 3365
+ },
+ {
+  "name": "mastermind shield",
+  "serverId": 30130,
+  "clientId": 23855,
+  "pkmdItemId": 3364
+ },
+ {
+  "name": "magic plate armor",
+  "serverId": 30131,
+  "clientId": 23856,
+  "pkmdItemId": 3366
+ },
+ {
+  "name": "Birthday Hat",
+  "serverId": 30132,
+  "clientId": 23857,
+  "pkmdItemId": 35210
+ },
+ {
+  "name": "Enchanted Christmas Hat",
+  "serverId": 30133,
+  "clientId": 23858,
+  "pkmdItemId": 29100
+ },
+ {
+  "name": "kings crown",
+  "serverId": 30134,
+  "clientId": 23859,
+  "pkmdItemId": 27433
+ }
+]

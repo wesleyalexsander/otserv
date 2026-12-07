@@ -8,56 +8,53 @@ MinimapCross < UIWidget
   image-source: /images/game/party/dot_small
   size: 8 8
 
-MinimapFloorUpButton < Button
+MinimapToolButton < UIButton
   size: 20 20
+  anchors.right: parent.right
+  anchors.bottom: parent.bottom
+  image-source: /images/game/minimap/btn
+  icon-color: #c9d1e2
+  change-cursor-image: true
+  cursor: pointer
+  $hover:
+    image-source: /images/game/minimap/btn_hover
+    icon-color: #ffffff
+  $pressed:
+    image-source: /images/game/minimap/btn_down
+    icon-color: #9aa3b8
+
+MinimapFloorUpButton < MinimapToolButton
   margin-right: 28
   margin-bottom: 28
-  anchors.right: parent.right
-  anchors.bottom: parent.bottom
-  icon-source: /images/game/minimap/floor_up
-  icon-clip: 0 32 16 16
-  $pressed:
-    icon-clip: 0 0 16 16
-  $hover !pressed:
-    icon-clip: 0 16 16 16
+  icon: /images/game/minimap/icon_up_s
+  tooltip: Subir um andar
 
-MinimapFloorDownButton < Button
-  size: 20 20
+MinimapFloorDownButton < MinimapToolButton
   margin-right: 28
   margin-bottom: 4
-  anchors.right: parent.right
-  anchors.bottom: parent.bottom
-  icon-source: /images/game/minimap/floor_down
-  icon-clip: 0 32 16 16
-  $pressed:
-    icon-clip: 0 0 16 16
-  $hover !pressed:
-    icon-clip: 0 16 16 16
+  icon: /images/game/minimap/icon_down_s
+  tooltip: Descer um andar
 
-MinimapZoomInButton < Button
-  text: +
-  size: 20 20
+MinimapZoomInButton < MinimapToolButton
   margin-right: 4
   margin-bottom: 28
-  anchors.right: parent.right
-  anchors.bottom: parent.bottom
-  //icon-source: /images/game/minimap/zoom_in
+  icon: /images/game/minimap/icon_zoom_in_s
+  tooltip: Aproximar
 
-MinimapZoomOutButton < Button
-  text: -
-  size: 20 20
+MinimapZoomOutButton < MinimapToolButton
   margin-right: 4
   margin-bottom: 4
-  anchors.right: parent.right
-  anchors.bottom: parent.bottom
-  //icon-source: /images/game/minimap/zoom_out
+  icon: /images/game/minimap/icon_zoom_out_s
+  tooltip: Afastar
 
-MinimapResetButton < Button
-  !text: tr('Center')
-  size: 44 20
+MinimapResetButton < MinimapToolButton
   anchors.left: parent.left
   anchors.top: parent.top
+  anchors.right: none
+  anchors.bottom: none
   margin: 4
+  icon: /images/game/minimap/icon_center_s
+  tooltip: Centralizar em mim
 
 Minimap < UIMinimap
   draggable: true
@@ -243,14 +240,32 @@ MinimapFlagWindow < MainWindow
     anchors.right: parent.right
     anchors.bottom: parent.bottom
 
+MinimapCoordKey < Label
+  phantom: true
+  font: gacha-small
+  color: #6f7890
+  text-align: left
+  text-offset: 0 1
+  text-horizontal-auto-resize: true
+  margin-left: 6
+
+MinimapCoordValue < Label
+  phantom: true
+  font: gacha-small
+  color: #f1f3f8
+  text-align: left
+  text-offset: 0 1
+  text-horizontal-auto-resize: true
+  margin-left: 3
+
 MinimapWindow < MiniWindow
-  height: 150
+  height: 160
 
   Label
     text: ?
     text-align: center
     phantom: false
-    !tooltip: tr('Hold left mouse button to navigate\nScroll mouse middle button to zoom\nRight mouse button to create map marks\nPress Ctrl+Shift+M to view the entire game map')
+    !tooltip: 'Segure o botão esquerdo para mover o mapa\nRoda do mouse: zoom\nBotão direito: criar marcação\nCtrl+M: abrir o mapa grande'
     anchors.top: lockButton.top
     anchors.right: lockButton.left
     margin-right: 3
@@ -260,6 +275,52 @@ MinimapWindow < MiniWindow
     Minimap
       id: minimap
       anchors.fill: parent
+
+      UIWidget
+        id: coords
+        anchors.left: parent.left
+        anchors.bottom: parent.bottom
+        margin-left: 4
+        margin-bottom: 4
+        height: 20
+        image-source: /images/game/minimap/coords
+        image-border: 6
+        padding-left: 1
+        padding-right: 7
+        tooltip: Clique para copiar a sua posição
+        change-cursor-image: true
+        cursor: pointer
+        @onClick: modules.game_minimap.copyPosition()
+        layout:
+          type: horizontalBox
+          fit-children: true
+
+        MinimapCoordKey
+          text: X
+        MinimapCoordValue
+          id: x
+          text: -
+        MinimapCoordKey
+          text: Y
+          margin-left: 7
+        MinimapCoordValue
+          id: y
+          text: -
+        MinimapCoordKey
+          text: Z
+          margin-left: 7
+        MinimapCoordValue
+          id: z
+          text: -
+
+      MinimapToolButton
+        id: fullMapButton
+        anchors.top: parent.top
+        anchors.bottom: none
+        margin: 4
+        icon: /images/game/minimap/icon_expand_s
+        tooltip: Abrir o mapa grande (Ctrl+M)
+        @onClick: modules.game_minimap.toggleFullMap()
 
   ResizeBorder
     anchors.right: parent.right

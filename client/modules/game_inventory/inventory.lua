@@ -49,6 +49,11 @@ soulLabel = nil
 capLabel = nil
 conditionPanel = nil
 
+-- o inventário do treinador não é usado (o jogo é pelo Pokémon e pelo Poke Inventário): a janela fica escondida,
+-- sem botão no menu do topo nem Ctrl+I. O módulo continua carregado porque cuida dos modos de combate (chase,
+-- safe fight, PvP) e do outfit do personagem. Mude para true para voltar a mostrar
+SHOW_TRAINER_INVENTORY = false
+
 function init()
   connect(LocalPlayer, {
     onInventoryChange = onInventoryChange,
@@ -56,13 +61,15 @@ function init()
   })
   connect(g_game, { onGameStart = refresh })
 
-  g_keyboard.bindKeyDown('Ctrl+I', toggle)
+  if SHOW_TRAINER_INVENTORY then
+    g_keyboard.bindKeyDown('Ctrl+I', toggle)
+  end
 
 
   inventoryWindow = g_ui.loadUI('inventory', modules.game_interface.getRightPanel())
   inventoryWindow:disableResize()
   inventoryPanel = inventoryWindow:getChildById('contentsPanel'):getChildById('inventoryPanel')
-  if not inventoryWindow.forceOpen then
+  if SHOW_TRAINER_INVENTORY and not inventoryWindow.forceOpen then
     inventoryButton = modules.client_topmenu.addRightGameToggleButton('inventoryButton', tr('Inventory') .. ' (Ctrl+I)', '/images/topbuttons/inventory', toggle)
     inventoryButton:setOn(true)
   end
@@ -134,6 +141,9 @@ function init()
   
   refresh()
   inventoryWindow:setup()
+  if not SHOW_TRAINER_INVENTORY then
+    inventoryWindow:hide()
+  end
 end
 
 function terminate()
@@ -143,7 +153,9 @@ function terminate()
   })
   disconnect(g_game, { onGameStart = refresh })
 
-  g_keyboard.unbindKeyDown('Ctrl+I')
+  if SHOW_TRAINER_INVENTORY then
+    g_keyboard.unbindKeyDown('Ctrl+I')
+  end
 
   -- controls
   if g_game.isOnline() then

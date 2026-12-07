@@ -1,11 +1,15 @@
--- Poke Inventário: só a interface (pokeinventory.otui), sem back-end, no modelo do inventário do PKMD. Os valores são
--- de exemplo; quem ligar no servidor preenche pelos ids do otui:
+-- Poke Inventário, no modelo do inventário do PKMD. Funciona com o party do Domador (game_tamer chama onParty): o
+-- cartão mostra o Pokémon que está fora (vida, EXP), a equipe tem um slot por esfera carregada (máximo 6; clicar chama
+-- ou troca), o AVG é o nível médio da equipe, o PC abre perto da Enfermeira Joy e a pokébola recolhe. O que ainda é de
+-- exemplo (clima, TM, Pokédex...) continua pelos ids do otui:
 --   hero (image-source hero_day / hero_night pelo horário), name, level, portrait.creature, portrait.sleep (Zz),
 --   hpValue, hpMax, hpBar.fill, mpBar.fill (energia), clock, avg
 --   barra de atalhos (tools): climatic (ícone weather_<clima>), mochilaCap, avgInfo, tmButton, evolveButton, up, down
 --   equipe (team): cada slot tem creature, a barrinha de vida (fill, bar_mini_hp ou bar_mini_low), o selo assist (P2)
 --   e o desmaiado: creature com opacity 0.35, barra sem fill e o selo fainted (KO)
---   ações: slots de chave, cabeça, mochila, pokébola e autoball (item de exemplo); Pokédex, PokéStop e Order
+--   ações: slots de chave, cabeça, pokébola e autoball (item de exemplo); Pokédex, PokéStop e Order. O slot da mochila
+--   (bagSlot) é de verdade: mostra a mochila do personagem e abre ela no clique (o inventário do treinador,
+--   game_inventory, fica escondido). Sem depender desta janela: a mochila abre sozinha ao entrar no jogo e no Alt+B
 -- Layout do card: tudo preso ao topo e à esquerda do próprio card (sem âncora entre irmãos que volte), barras com
 -- o preenchimento em "fill" (largura = valor), chips desenham o próprio texto (text-offset com o ícone à esquerda).
 
@@ -36,6 +40,164 @@ local function applyExampleOutfits()
   end
 end
 
+local TEAM_MAX = 6
+local MINI_BAR = 40
+local party = nil
+
+local function setFill(bar, ratio, width)
+  local fill = bar:getChildById('fill')
+  if not fill then return end
+  local w = math.floor((width or bar:getWidth()) * math.max(0, math.min(1, ratio)))
+  fill:setWidth(w)
+  fill:setVisible(w >= 4)
+end
+
+local function activeCreature()
+  for _, creature in ipairs(party and party.creatures or {}) do
+    if creature.out then return creature end
+  end
+  return nil
+end
+
+-- cartão do alto: o Pokémon que está fora; sem nenhum, o próprio treinador
+local function updateHero()
+  if not window then return end
+  local hero = window:recursiveGetChildById('hero')
+  if not hero then return end
+  local creature = activeCreature()
+  local player = g_game.getLocalPlayer()
+  local hpBar, mpBar = hero:getChildById('hpBar'), hero:getChildById('mpBar')
+  if creature then
+    hero.name:setText((creature.shiny and 'Shiny ' or '') .. creature.name)
+    hero.level:setText('Nv. ' .. creature.level)
+    hero.portrait.creature:setOutfit({type = creature.lookType})
+    OutfitCenter.apply(hero.portrait.creature, creature.lookType)
+    local health, maxHealth = creature.health or 0, math.max(1, creature.maxHealth or 1)
+    hero.hpValue:setText(tostring(health))
+    hero.hpMax:setText('/ ' .. maxHealth)
+    setFill(hpBar, health / maxHealth, 85)
+    hpBar:setTooltip(string.format('Vida: %d / %d', health, maxHealth))
+    local span = math.max(1, (creature.expNext or 0) - (creature.expLevel or 0))
+    local ratio = ((creature.exp or 0) - (creature.expLevel or 0)) / span
+    setFill(mpBar, ratio, 85)
+    mpBar:setTooltip(string.format('EXP: %d%% do nível %d', math.floor(ratio * 100), creature.level))
+  elseif player then
+    hero.name:setText(player:getName())
+    hero.level:setText('Nv. ' .. player:getLevel())
+    hero.portrait.creature:setOutfit(player:getOutfit())
+    OutfitCenter.apply(hero.portrait.creature, 0)
+    hero.hpValue:setText(tostring(player:getHealth()))
+    hero.hpMax:setText('/ ' .. player:getMaxHealth())
+    setFill(hpBar, player:getHealth() / math.max(1, player:getMaxHealth()), 85)
+    hpBar:setTooltip('Nenhum Pokémon fora')
+    setFill(mpBar, 0, 85)
+    mpBar:setTooltip('Chame um Pokémon da equipe')
+  end
+end
+
+-- equipe: um slot por esfera carregada (até 6), o que está fora com a moldura vermelha; clicar chama ou troca
+local function updateTeam()
+  if not window then return end
+  local team = window:recursiveGetChildById('team')
+  if not team then return end
+  team:destroyChildren()
+  local creatures = party and party.creatures or {}
+  local total = 0
+  for i = 1, TEAM_MAX do
+    local creature = creatures[i]
+    local slot = g_ui.createWidget('PokeInvTeamSlot', team)
+    if creature then
+      total = total + creature.level
+      slot.creature:setOutfit({type = creature.lookType})
+      -- corpo no centro mesmo com lança/cauda de um lado só (gamelib/outfitcenter.lua)
+      OutfitCenter.apply(slot.creature, creature.lookType)
+      slot.creature:setOpacity(creature.fainted and 0.35 or 1)
+      if creature.out then slot:setImageSource('/images/game/pokeinventory/slot_active') end
+      local ratio = (creature.health or 0) / math.max(1, creature.maxHealth or 1)
+      local fill = slot.bar:getChildById('fill')
+      fill:setImageSource(ratio < 0.3 and '/images/game/pokeinventory/bar_mini_low' or '/images/game/pokeinventory/bar_mini_hp')
+      setFill(slot.bar, creature.fainted and 0 or ratio, MINI_BAR)
+      slot.fainted:setVisible(creature.fainted and true or false)
+      slot:setTooltip(string.format('%s  Nv. %d\n%s\n%s', creature.name, creature.level,
+        creature.fainted and 'Desmaiado' or string.format('Vida %d%%', math.floor(ratio * 100)),
+        creature.out and 'Clique para recolher' or 'Clique para chamar'))
+      slot.onClick = function()
+        if modules.game_tamer and modules.game_tamer.send then
+          modules.game_tamer.send('release', {uid = creature.uid})
+        end
+      end
+    else
+      slot.creature:hide()
+      slot.bar:hide()
+      slot:setOpacity(0.45)
+      slot:setTooltip('Vazio')
+    end
+  end
+  local count = math.min(#creatures, TEAM_MAX)
+  local teamCount = window:recursiveGetChildById('teamCount')
+  if teamCount then teamCount:setText(string.format('%d/%d', count, TEAM_MAX)) end
+  local avg = window:recursiveGetChildById('avg')
+  if avg then
+    local value = count > 0 and math.floor(total / count + 0.5) or 0
+    avg:setText('AVG ' .. value)
+    avg:setTooltip(string.format('Nível médio da equipe: %d', value))
+  end
+end
+
+-- chamado pelo game_tamer a cada party (o servidor manda ao entrar, ao chamar/recolher e quando a vida muda)
+function onParty(data)
+  party = data
+  updateHero()
+  updateTeam()
+end
+
+-- slot da mochila: a mochila que o personagem carrega (slot de costas) e abrir no clique
+local function updateBag()
+  if not window then return end
+  local slot = window:recursiveGetChildById('bagSlot')
+  if not slot then return end
+  local player = g_game.getLocalPlayer()
+  local bag = player and player:getInventoryItem(InventorySlotBack)
+  slot.item:setItemId(bag and bag:getId() or 0)
+end
+
+local function openBag()
+  local player = g_game.getLocalPlayer()
+  local bag = player and player:getInventoryItem(InventorySlotBack)
+  if bag then
+    g_game.open(bag)
+  end
+end
+
+-- ao entrar no jogo a mochila abre sozinha (se nenhum container estiver aberto): o inventário do treinador, que era o
+-- jeito de abrir, está escondido
+local bagOpenedOnLogin = false
+
+local function openBagOnLogin()
+  if bagOpenedOnLogin then return end
+  local player = g_game.getLocalPlayer()
+  local bag = player and player:getInventoryItem(InventorySlotBack)
+  if not bag then return end
+  bagOpenedOnLogin = true
+  if next(g_game.getContainers()) == nil then
+    g_game.open(bag)
+  end
+end
+
+local function onInventoryChange(player, slot)
+  if slot == InventorySlotBack then
+    updateBag()
+    openBagOnLogin()
+  end
+end
+
+local function onGameStart()
+  bagOpenedOnLogin = false
+  applyExampleOutfits()
+  updateBag()
+  scheduleEvent(openBagOnLogin, 300)
+end
+
 function onMiniWindowOpen()
   if button then button:setOn(true) end
 end
@@ -53,14 +215,24 @@ function init()
     '/images/game/pokeinventory/ball_icon', toggle)
   window:setup()
   button:setOn(window:isVisible())
-  connect(g_game, {onGameStart = applyExampleOutfits})
+  local bagSlot = window:recursiveGetChildById('bagSlot')
+  if bagSlot then bagSlot.onClick = openBag end
+  local pcButton = window:recursiveGetChildById('pcButton')
+  if pcButton then pcButton.onClick = function() if modules.game_pokepc then modules.game_pokepc.open() end end end
+  local recallButton = window:recursiveGetChildById('recallButton')
+  if recallButton then recallButton.onClick = function() if modules.game_tamer then modules.game_tamer.recall() end end end
+  connect(g_game, {onGameStart = onGameStart})
+  connect(LocalPlayer, {onInventoryChange = onInventoryChange})
+  g_keyboard.bindKeyDown('Alt+B', openBag, modules.game_interface.getRootPanel())
   if g_game.isOnline() then
-    applyExampleOutfits()
+    onGameStart()
   end
 end
 
 function terminate()
-  disconnect(g_game, {onGameStart = applyExampleOutfits})
+  disconnect(g_game, {onGameStart = onGameStart})
+  disconnect(LocalPlayer, {onInventoryChange = onInventoryChange})
+  g_keyboard.unbindKeyDown('Alt+B', modules.game_interface.getRootPanel())
   if window then
     window:destroy()
     window = nil

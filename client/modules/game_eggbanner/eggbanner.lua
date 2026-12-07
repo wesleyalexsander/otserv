@@ -195,7 +195,7 @@ local function setNotice(text)
 end
 
 local function deliveryText(where)
-  return ({bag = 'na mochila', depot = 'no depot', inbox = 'no inbox'})[where] or 'sem espaço: não entregue'
+  return ({bag = 'na mochila', depot = 'no PC', inbox = 'no inbox'})[where] or 'sem espaço: não entregue'
 end
 
 -- ---------- janela principal ----------
@@ -573,7 +573,7 @@ local function finishSpin()
     hint = 'Celebi voltou no tempo!  ·  ' .. hint
   end
   if stored > 0 then
-    hint = hint .. string.format('  ·  %d enviado(s) ao depot (mochila cheia)', stored)
+    hint = hint .. string.format('  ·  %d enviado(s) ao PC (equipe cheia)', stored)
   end
   if lost > 0 then
     setMessage(string.format('Sem espaço: %d não foram entregues!', lost), '#ff5a5a', hint)
@@ -907,7 +907,7 @@ local function refreshDetails(m)
       .. 'por um mítico.', formatNumber(info.pityGoal), info.pityChance)
   end
   rules[#rules + 1] = '• Loja de pontos: troque pontos por um Pokémon do banner (1 por banner).'
-  rules[#rules + 1] = '• Os Pokémon chegam numa esfera na mochila; com ela cheia, vão para o depot.'
+  rules[#rules + 1] = '• Os Pokémon chegam numa esfera na mochila; com a equipe cheia (6), vão para o PC.'
   c.rules:setText(table.concat(rules, '\n'))
   c.ok:setText('Entendi')
 end

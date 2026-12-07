@@ -53,28 +53,35 @@ TAMER = {
 
 	-- esferas vazias (empilhaveis); ao capturar, viram a esfera cheia (nao empilhavel)
 	balls = {
-		[2143] = { id = "simples", name = "Esfera Simples", bonus = 1, filled = 12508, effect = CONST_ANI_SMALLHOLY },
-		[2144] = { id = "superior", name = "Esfera Superior", bonus = 1.5, filled = 2178, effect = CONST_ANI_ENERGYBALL },
-		[5022] = { id = "suprema", name = "Esfera Suprema", bonus = 2, filled = 2192, effect = CONST_ANI_REDSTAR },
-		[12410] = { id = "absoluta", name = "Esfera Absoluta", bonus = 0, guaranteed = true, filled = 2176, effect = CONST_ANI_GREENSTAR },
+		[2143] = { id = "simples", alias = "poke", name = "Poké Ball", bonus = 1, filled = 12508, effect = CONST_ANI_SMALLHOLY },
+		[2144] = { id = "superior", alias = "great", name = "Great Ball", bonus = 1.5, filled = 2178, effect = CONST_ANI_ENERGYBALL },
+		[5022] = { id = "suprema", alias = "ultra", name = "Ultra Ball", bonus = 2, filled = 2192, effect = CONST_ANI_REDSTAR },
+		[12410] = { id = "absoluta", alias = "master", name = "Master Ball", bonus = 0, guaranteed = true, filled = 2176, effect = CONST_ANI_GREENSTAR },
 	},
 
 	-- itens usados na esfera cheia ou na criatura que esta fora
 	items = {
-		[4839] = { kind = "heal", percent = 50, name = "Tonico de Cura" },
-		[5885] = { kind = "revive", percent = 50, name = "Essencia Revigorante" },
-		[7281] = { kind = "level", name = "Cristal da Experiencia" },
+		[4839] = { kind = "heal", percent = 50, name = "Potion" },
+		[5885] = { kind = "revive", percent = 50, name = "Revive" },
+		[7281] = { kind = "level", name = "Rare Candy" },
 		-- vitaminas: +10 EV no atributo (respeita os limites de EV)
-		[6550] = { kind = "vitamin", stat = "hp", amount = 10, name = "Po Vital" },
-		[6547] = { kind = "vitamin", stat = "atk", amount = 10, name = "Po da Forca" },
-		[6551] = { kind = "vitamin", stat = "def", amount = 10, name = "Po da Resistencia" },
-		[6548] = { kind = "vitamin", stat = "spatk", amount = 10, name = "Po Arcano" },
-		[6549] = { kind = "vitamin", stat = "spdef", amount = 10, name = "Po da Mente" },
-		[4849] = { kind = "vitamin", stat = "speed", amount = 10, name = "Po do Vento" },
-		-- pedras de evolucao (a especie diz qual pedra usa)
-		[9941] = { kind = "stone", name = "Cristal do Foco" },
-		[9942] = { kind = "stone", name = "Cristal do Equilibrio" },
-		[9980] = { kind = "stone", name = "Cristal do Poder" },
+		[6550] = { kind = "vitamin", stat = "hp", amount = 10, name = "HP Up" },
+		[6547] = { kind = "vitamin", stat = "atk", amount = 10, name = "Protein" },
+		[6551] = { kind = "vitamin", stat = "def", amount = 10, name = "Iron" },
+		[6548] = { kind = "vitamin", stat = "spatk", amount = 10, name = "Calcium" },
+		[6549] = { kind = "vitamin", stat = "spdef", amount = 10, name = "Zinc" },
+		[4849] = { kind = "vitamin", stat = "speed", amount = 10, name = "Carbos" },
+		-- pedras de evolucao (a especie diz qual pedra usa; o mapa pedra -> item fica em tools/pokeapi/generate_pokemon.py)
+		[9980] = { kind = "stone", name = "Fire Stone" },
+		[9941] = { kind = "stone", name = "Thunder Stone" },
+		[9942] = { kind = "stone", name = "Water Stone" },
+		[2155] = { kind = "stone", name = "Leaf Stone" },
+		[2150] = { kind = "stone", name = "Moon Stone" },
+		[9970] = { kind = "stone", name = "Sun Stone" },
+		[2145] = { kind = "stone", name = "Shiny Stone" },
+		[2153] = { kind = "stone", name = "Dusk Stone" },
+		[2158] = { kind = "stone", name = "Dawn Stone" },
+		[2146] = { kind = "stone", name = "Ice Stone" },
 	},
 
 	-- precos de quem vende esferas e itens (NPC Curandeira Lia)
@@ -84,6 +91,7 @@ TAMER = {
 		{ id = 5022, price = 1200 },
 		{ id = 4839, price = 150 },
 		{ id = 5885, price = 600 },
+		{ id = 25377, price = 5000 }, -- IV Reroll Ticket (lib/tamer_build.lua)
 	},
 }
 

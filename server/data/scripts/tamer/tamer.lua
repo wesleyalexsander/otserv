@@ -241,6 +241,32 @@ creatureItem:register()
 
 local lookCallback = EventCallback
 
+-- o olhar mostra uma informação por linha, logo depois da primeira ("You see a poke ball.") e antes do peso
+local function withLines(description, lines, firstLine)
+	local first, rest = description:match("^([^\n]*)(.*)$")
+	return (firstLine or first) .. "\n" .. table.concat(lines, "\n") .. rest
+end
+
+-- "You see a poke ball." pelo nome do items.xml (esferas antigas ainda têm o nome trocado para o do Pokémon)
+local function itemTypeLine(item)
+	local itemType = ItemType(item:getId())
+	local article = itemType:getArticle()
+	return string.format("You see %s%s.", article ~= "" and (article .. " ") or "", itemType:getName())
+end
+
+-- "Shiny Mew [Mítico] [Level 100]": "Shiny" antes do nome, o tier e o nível entre colchetes depois dele
+local function creatureLines(data, lines)
+	lines[#lines + 1] = string.format("%s%s [%s] [Level %d]", data.shiny and "Shiny " or "", Tamer.speciesName(data.species),
+		Tamer.getTier(data).name, data.level)
+	return lines
+end
+
+-- nome da esfera sem acento, como o nome do item no items.xml ("Poke Ball")
+local function ballName(data)
+	local ball = Tamer.ballByKey(data.ball)
+	return ball and Tamer.ascii(ball.name) or nil
+end
+
 lookCallback.onLook = function(player, thing, position, distance, description)
 	if thing:isItem() then
 		local data = Tamer.read(thing)
@@ -255,11 +281,15 @@ lookCallback.onLook = function(player, thing, position, distance, description)
 					Tamer.speciesName(corpseSpecies), best and best.chance or 0, best and best.name or "-")
 			end
 		elseif data then
-			local stats = Tamer.calcStats(data)
-			local status = data.hp <= 0 and "desmaiada" or string.format("%d%% de vida", math.floor(data.hp * 100 + 0.5))
-			description = string.format("%s\n%s%s, nível %d (%s). Habilidade %s.\nPV %d | Atq %d | Def %d | AtE %d | DfE %d | Vel %d",
-				description, data.shiny and "Brilhante! " or "", Tamer.speciesName(data.species), data.level, status,
-				Tamer.abilityNames(data), stats.hp, stats.atk, stats.def, stats.spatk, stats.spdef, stats.speed)
+			-- a primeira linha já é a esfera ("You see a poke ball."); embaixo, o Pokémon e as mesmas linhas do tooltip
+			-- (Tamer.creatureRows), sem vida nem peso; tier e nível já estão em "Mew [Mítico] [Level 100]"
+			local lines = creatureLines(data, {})
+			for _, r in ipairs(Tamer.creatureRows(data)) do
+				if r[1] ~= "Level" and r[1] ~= "Tier" then
+					lines[#lines + 1] = r[1] .. ": " .. r[2]
+				end
+			end
+			description = withLines(description, lines, itemTypeLine(thing)):gsub("\nIt weighs[^\n]*", "")
 		elseif TAMER.balls[thing:getId()] then
 			local ball = TAMER.balls[thing:getId()]
 			description = string.format("%s\n%s: use em uma criatura selvagem para capturar%s.", description, ball.name,
@@ -278,7 +308,10 @@ lookCallback.onLook = function(player, thing, position, distance, description)
 	elseif thing:isCreature() and thing:isMonster() then
 		local entry = Tamer.entryBySummon(thing:getId())
 		if entry then
-			description = string.format("%s\n%s, nível %d.", description, Tamer.speciesName(entry.data.species), entry.data.level)
+			-- a esfera vem antes do Pokémon, como no olhar da esfera
+			local lines = {}
+			lines[#lines + 1] = ballName(entry.data)
+			description = withLines(description, creatureLines(entry.data, lines))
 		elseif not thing:getMaster() then
 			local species = Tamer.getSpecies(thing:getName())
 			if species then

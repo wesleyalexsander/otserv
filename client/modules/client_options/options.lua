@@ -22,6 +22,12 @@ local defaultOptions = {
   showPrivateMessagesInConsole = true,
   showPrivateMessagesOnScreen = true,
   npcDialogAnimation = true, -- fala do NPC aparecendo letra por letra (game_npcdialog)
+  -- avisos no canto da tela (game_toast)
+  toastEnabled = true,
+  toastMax = 3,
+  toastDuration = 5,
+  toastPosition = 1,
+  toastInConsole = true,
   rightPanels = 1,
   leftPanels = g_app.isMobile() and 1 or 2,
   containerPanel = 8,
@@ -93,6 +99,7 @@ local VALUE_FORMAT = {
   walkStairsDelay = ms,
   walkTeleportDelay = ms,
   floorFading = ms,
+  toastDuration = function(value) return value .. ' s' end,
   ambientLight = percent,
   musicSoundVolume = percent,
   botSoundVolume = percent,
@@ -212,6 +219,19 @@ local PAGES = {
       }},
       { title = 'Na tela', rows = {
         { type = 'check', id = 'showPrivateMessagesOnScreen', text = 'Mensagens privadas no meio da tela' },
+      }},
+      { title = 'Avisos no canto', rows = {
+        { type = 'check', id = 'toastEnabled', text = 'Mostrar avisos no canto da tela',
+          tooltip = 'Missões, níveis do passe e outros avisos. Desligado, eles vão só para o Server Log' },
+        { type = 'combo', id = 'toastMax', text = 'Avisos ao mesmo tempo', options = {'1', '2', '3', '4', '5', '6'},
+          tooltip = 'Quando chega um a mais, o mais antigo sai' },
+        { type = 'slider', id = 'toastDuration', text = 'Tempo na tela', min = 2, max = 15 },
+        { type = 'combo', id = 'toastPosition', text = 'Posição',
+          options = {'Em cima, à direita', 'Embaixo, à direita', 'Em cima, à esquerda'} },
+        { type = 'check', id = 'toastInConsole', text = 'Também guardar os avisos no Server Log' },
+        { type = 'button', text = 'Testar aviso', onClick = function()
+          if modules.game_toast then modules.game_toast.preview() end
+        end },
       }},
       { title = 'Conversa com NPC', rows = {
         { type = 'check', id = 'npcDialogAnimation', text = 'Animar a fala dos NPCs', tooltip = 'A fala aparece letra por letra; desligado, aparece inteira na hora' },
@@ -770,6 +790,13 @@ function setOption(key, value, force)
     modules.game_interface.refreshViewMode()
   elseif key:find("actionbar") then
     modules.game_actionbar.show()
+  elseif key:find('^toast') then
+    for _, id in ipairs({'toastMax', 'toastDuration', 'toastPosition', 'toastInConsole'}) do
+      setRowEnabled(id, options['toastEnabled'])
+    end
+    if modules.game_toast and modules.game_toast.onOptionChange then
+      modules.game_toast.onOptionChange(key)
+    end
   end
 end
 

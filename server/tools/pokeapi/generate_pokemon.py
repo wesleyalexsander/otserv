@@ -86,13 +86,18 @@ ABILITY_BY_STAT = {
     'spatk': 'olho_critico', 'spdef': 'carapaca', 'speed': 'pes_ligeiros',
 }
 
-# pedras da PokeAPI -> pedras do Domador (TAMER.items, kind = "stone"); as do Eevee ficam distintas
+# pedras da PokeAPI -> itens do Domador (TAMER.items, kind = "stone"), uma por pedra real
 STONES = {
-    'fire-stone': 9980,     # Cristal do Poder
-    'thunder-stone': 9941,  # Cristal do Foco
-    'moon-stone': 9941,
-    'water-stone': 9942,    # Cristal do Equilíbrio
-    'leaf-stone': 9942,
+    'fire-stone': 9980,     # Fire Stone (crystal of power)
+    'thunder-stone': 9941,  # Thunder Stone (crystal of focus)
+    'water-stone': 9942,    # Water Stone (crystal of balance)
+    'leaf-stone': 2155,     # Leaf Stone (green gem)
+    'moon-stone': 2150,     # Moon Stone (small amethyst)
+    'sun-stone': 9970,      # Sun Stone (small topaz)
+    'shiny-stone': 2145,    # Shiny Stone (small diamond)
+    'dusk-stone': 2153,     # Dusk Stone (violet gem)
+    'dawn-stone': 2158,     # Dawn Stone (blue gem)
+    'ice-stone': 2146,      # Ice Stone (small sapphire)
 }
 TRADE_LEVEL = 38  # evolução por troca vira evolução por nível
 

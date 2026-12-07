@@ -124,13 +124,16 @@ local function category(item, itemType)
 	local id = item:getId()
 	if TAMER then
 		if Tamer.read(item) then
-			return "Criatura"
+			return "Pokémon"
 		elseif TAMER.balls[id] then
 			return "Esfera de captura"
 		elseif TAMER.items[id] then
 			return TAMER_KINDS[TAMER.items[id].kind] or "Item do Domador"
 		elseif Tamer.corpseSpecies(item) then
-			return "Criatura derrotada"
+			return "Pokémon derrotado"
+		elseif TAMER_SET_PIECES and TAMER_SET_PIECES[id] then
+			local slot = TAMER_SET_PIECES[id].slot
+			return "Equipamento de Pokémon · " .. (TAMER_BUILD.slotNames[slot] or slot)
 		end
 	end
 	if COIN_VALUES[id] then
@@ -165,21 +168,47 @@ local function details(item, itemType)
 		rows[#rows + 1] = { label, tostring(value), color }
 	end
 
+	-- peça de set do Build (lib/tamer_sets.lua): tier, set, status do PKMD, elemental e, nas notas, passiva e origem
+	local setInfo = TAMER_SET_PIECES and TAMER_SET_PIECES[item:getId()]
+	if setInfo then
+		local piece, set = setInfo.piece, setInfo.set
+		local tier = Tamer.setTier(set)
+		row("Tier", tier.name, tier.color)
+		row(set.category == "set" and "Set" or "Tesouro", set.name)
+		for _, key in ipairs(TAMER_BUILD.statOrder) do
+			local value = piece.stats[key]
+			if value and value > 0 then
+				row(TAMER_BUILD.statLabels[key], string.format("+%d%%", value), "#4cd964")
+			end
+		end
+		if piece.elementalText then
+			row("Elemental", piece.elementalText, "#9cc2ff")
+		end
+		local chance = Tamer.setChance(set)
+		if set.drop and chance > 0 then
+			row("Drop", (string.format("%s%%", tostring(chance)):gsub("%.", ",")))
+		end
+		if piece.passive then
+			local cast = piece.passiveCast and piece.passiveCast.moves[1] and TAMER_MOVES[piece.passiveCast.moves[1]]
+			notes[#notes + 1] = "Passiva: " .. piece.passive .. (cast and (" → " .. cast.name) or "")
+		end
+		if set.fullText then
+			notes[#notes + 1] = "Set completo: " .. set.fullText
+		end
+		if set.source then
+			notes[#notes + 1] = "Onde conseguir: " .. set.source
+		end
+		notes[#notes + 1] = "Botão direito: equipa no Pokémon que está fora."
+		return rows, notes
+	end
+
 	local data = TAMER and Tamer.read(item)
 	if data then
-		-- esfera com criatura: nível, IV de cada atributo com o EV ganho entre parênteses e a perfeição (soma dos IVs
-		-- sobre o máximo). Espécie, vida, natureza e passivas ficam de fora (a barra do Domador mostra)
-		local tier = Tamer.getTier(data)
-		row("Tier", tier.name, tier.color)
-		row("Nível", data.level)
-		row("Sexo", TAMER_GENDER_NAMES[data.gender] or "Sem sexo")
-		row("Habilidade", Tamer.abilityNames(data))
-		local ivTotal = 0
-		for _, stat in ipairs(TAMER_STATS) do
-			ivTotal = ivTotal + data.iv[stat]
-			row(TAMER_STAT_NAMES[stat], string.format("%d (+%d)", data.iv[stat], data.ev[stat]))
+		-- esfera com criatura: as mesmas linhas do olhar (Tamer.creatureRows). Espécie, vida, natureza e passivas ficam
+		-- de fora (a barra do Domador mostra)
+		for _, r in ipairs(Tamer.creatureRows(data)) do
+			row(r[1], r[2], r[3])
 		end
-		row("Perfeição", string.format("%d%%", math.floor(ivTotal * 100 / (#TAMER_STATS * TAMER.maxIv) + 0.5)))
 		return rows, notes
 	elseif TAMER and TAMER.balls[item:getId()] then
 		local ball = TAMER.balls[item:getId()]
@@ -253,6 +282,8 @@ local function itemName(item)
 		return TAMER.balls[id].name
 	elseif TAMER and TAMER.items[id] then
 		return TAMER.items[id].name
+	elseif TAMER_EQUIP_ITEMS and TAMER_EQUIP_ITEMS[id] then
+		return TAMER_EQUIP_ITEMS[id].name
 	end
 	return capitalize(item:getName())
 end

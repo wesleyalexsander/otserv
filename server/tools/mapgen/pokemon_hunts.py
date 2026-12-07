@@ -13,7 +13,8 @@ O terreno de cada hunt segue o tipo do Pokémon: grama (normal, voador, lutador,
 areia com lagos (água, gelo, dragão).
 
 O forgotten.otbm fica só com isso: o resto do mapa, as casas (forgotten-house.xml) e os spawns (forgotten-spawn.xml)
-são apagados. Pode rodar de novo. No fim, refaz o minimapa do client (minimap.py).
+são apagados. Pode rodar de novo. Os spawns que caem em sqm bloqueado pelas bordas e árvores do rme.py são movidos
+(fix_spawns.py). No fim, refaz o minimapa do client (minimap.py).
 
 Uso (na pasta server/, com o servidor desligado):  python tools/mapgen/pokemon_hunts.py
 """
@@ -26,6 +27,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 import otbm  # noqa: E402
+import fix_spawns  # noqa: E402
 import minimap  # noqa: E402
 import rme  # noqa: E402
 from common import (BIG_ROCKS, BUSHES, COUNTER, DIRT, GRASS, GRASS_DECOR, HOUSES, LAMP, MAP, SAND, SERVER,  # noqa: E402
@@ -385,6 +387,7 @@ def main():
     spawns = pick_spawns(g, rng, hunts)
     apply_map(g)
     write_spawns(spawns, npcs)
+    fix_spawns.fix()  # move os que caíram em borda de água ou árvore colocada depois (rme.py)
     write_houses()
     write_portals()
     minimap.build()  # minimapa do client com o mapa novo

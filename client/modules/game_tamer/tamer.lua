@@ -545,7 +545,15 @@ local function onExtendedJSONOpcode(protocol, opcode, data)
     local hadIds = next(filledIds) ~= nil
     filledIds = {}
     for _, id in ipairs(data.filledIds or {}) do filledIds[tonumber(id)] = true end
+    -- peças de set do Build: clique direito usa direto (game_interface)
+    if modules.game_interface.setDirectUseIds then
+      modules.game_interface.setDirectUseIds(data.directUse or {}, data.activeCid)
+    end
     onParty(data)
+    -- Poke Inventário mostra a mesma equipe
+    if modules.game_pokeinventory and modules.game_pokeinventory.onParty then
+      modules.game_pokeinventory.onParty(data)
+    end
     if not hadIds then refreshAllBallLooks() end
   elseif data.action == 'passivecd' then
     local ms = tonumber(data.ms) or 0

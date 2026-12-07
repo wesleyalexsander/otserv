@@ -1735,9 +1735,8 @@ void Player::addExperience(Creature* source, uint64_t exp, bool sendText/* = fal
 			party->updateSharedExperience();
 		}
 
+		// o aviso de nível vai como toast no canto da tela (data/scripts/creaturescripts/levelup_toast.lua)
 		g_creatureEvents->playerAdvance(this, SKILL_LEVEL, prevLevel, level);
-
-		sendTextMessage(MESSAGE_EVENT_ADVANCE, fmt::format("You advanced from Level {:d} to Level {:d}.", prevLevel, level));
 	}
 
 	if (nextLevelExp > currLevelExp) {
@@ -2678,7 +2677,9 @@ Cylinder* Player::queryDestination(int32_t& index, const Thing& thing, Item** de
 				} else if (Container* subContainer = inventoryItem->getContainer()) {
 					containers.push_back(subContainer);
 				}
-			} else if (queryAdd(slotIndex, *item, item->getItemCount(), flags) == RETURNVALUE_NOERROR) { //empty slot
+			} else if (slotIndex == CONST_SLOT_BACKPACK && queryAdd(slotIndex, *item, item->getItemCount(), flags) == RETURNVALUE_NOERROR) { //empty slot
+				// o treinador não usa equipamento (o inventário dele fica escondido no client): item novo não vai para
+				// slot vazio de equipamento, só para a mochila; o slot vazio aceito é o da própria mochila
 				index = slotIndex;
 				*destItem = nullptr;
 				return this;

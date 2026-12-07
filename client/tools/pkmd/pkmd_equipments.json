@@ -1,0 +1,2398 @@
+[
+ {
+  "category": "Sets completos",
+  "set": "Articuno",
+  "level": 280,
+  "pieceCount": 4,
+  "detailsSeen": true,
+  "source": "World Boss Articuno",
+  "fullSetBonus": "?",
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "Articuno Helmet",
+    "slot": "Capacete",
+    "level": 280,
+    "stats": {
+     "DEF": 72
+    },
+    "elemental": "+11% Ice",
+    "passive": null,
+    "pkmdItemId": 32009
+   },
+   {
+    "name": "Articuno Armor",
+    "slot": "Armadura",
+    "level": 280,
+    "stats": {
+     "DEF": 72
+    },
+    "elemental": "+11% Ice",
+    "passive": null,
+    "pkmdItemId": 32010
+   },
+   {
+    "name": "Articuno Boots",
+    "slot": "Botas",
+    "level": 280,
+    "stats": {
+     "ATK": 80,
+     "HP": 9
+    },
+    "elemental": "+11% Ice",
+    "passive": null,
+    "pkmdItemId": 32011
+   },
+   {
+    "name": "Articuno Scythe",
+    "slot": "Arma",
+    "level": 280,
+    "stats": {
+     "ATK": 80
+    },
+    "elemental": "+16% Ice",
+    "passive": "Articuno Glacie (28% ao causar dano, recarga 2s)",
+    "pkmdItemId": 32012
+   }
+  ]
+ },
+ {
+  "category": "Sets completos",
+  "set": "Mew",
+  "level": 280,
+  "pieceCount": 4,
+  "detailsSeen": true,
+  "source": "Mew Blackzone",
+  "fullSetBonus": "?",
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "Mew Helmet",
+    "slot": "Capacete",
+    "level": 280,
+    "stats": {
+     "DEF": 65
+    },
+    "elemental": "+15% Psychic",
+    "passive": null,
+    "pkmdItemId": 42082
+   },
+   {
+    "name": "Mew Armor",
+    "slot": "Armadura",
+    "level": 280,
+    "stats": {
+     "DEF": 65
+    },
+    "elemental": "+15% Psychic",
+    "passive": "Movez (30% ao receber dano, recarga 3s)",
+    "pkmdItemId": 42083
+   },
+   {
+    "name": "Mew Boots",
+    "slot": "Botas",
+    "level": 280,
+    "stats": {
+     "ATK": 85,
+     "HP": 19
+    },
+    "elemental": "+11% Psychic",
+    "passive": null,
+    "pkmdItemId": 42084
+   },
+   {
+    "name": "Mew Wand",
+    "slot": "Arma",
+    "level": 280,
+    "stats": {
+     "ATK": 85
+    },
+    "elemental": "+19% Psychic",
+    "passive": "Random Beam (30% ao causar dano, recarga 3s)",
+    "pkmdItemId": 42085
+   }
+  ]
+ },
+ {
+  "category": "Sets completos",
+  "set": "Mewtwo",
+  "level": 280,
+  "pieceCount": 4,
+  "detailsSeen": true,
+  "source": "Daily Mewtwo",
+  "fullSetBonus": "?",
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "Mewtwo Helmet",
+    "slot": "Capacete",
+    "level": 280,
+    "stats": {
+     "DEF": 69
+    },
+    "elemental": "+15% Psychic",
+    "passive": null,
+    "pkmdItemId": 32000
+   },
+   {
+    "name": "Mewtwo Armor",
+    "slot": "Armadura",
+    "level": 280,
+    "stats": {
+     "DEF": 70
+    },
+    "elemental": "+15% Psychic",
+    "passive": "Reflect (35% ao receber dano, recarga 2s)",
+    "pkmdItemId": 32001
+   },
+   {
+    "name": "Mewtwo Boots",
+    "slot": "Botas",
+    "level": 280,
+    "stats": {
+     "ATK": 83,
+     "HP": 15
+    },
+    "elemental": "+11% Psychic",
+    "passive": null,
+    "pkmdItemId": 32002
+   },
+   {
+    "name": "Mewtwo Sword",
+    "slot": "Arma",
+    "level": 280,
+    "stats": {
+     "ATK": 83
+    },
+    "elemental": "+19% Psychic",
+    "passive": "Hakai (21% ao causar dano, recarga 2s)",
+    "pkmdItemId": 32003
+   }
+  ]
+ },
+ {
+  "category": "Sets completos",
+  "set": "Moltres",
+  "level": 280,
+  "pieceCount": 4,
+  "detailsSeen": true,
+  "source": "World Boss Moltres",
+  "fullSetBonus": "?",
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "Moltres Helmet",
+    "slot": "Capacete",
+    "level": 280,
+    "stats": {
+     "DEF": 72
+    },
+    "elemental": "+11% Fire",
+    "passive": null,
+    "pkmdItemId": 32005
+   },
+   {
+    "name": "Moltres Armor",
+    "slot": "Armadura",
+    "level": 280,
+    "stats": {
+     "DEF": 72
+    },
+    "elemental": "+11% Fire",
+    "passive": null,
+    "pkmdItemId": 32006
+   },
+   {
+    "name": "Moltres Boots",
+    "slot": "Botas",
+    "level": 280,
+    "stats": {
+     "ATK": 80,
+     "HP": 9
+    },
+    "elemental": "+11% Fire",
+    "passive": null,
+    "pkmdItemId": 32007
+   },
+   {
+    "name": "Moltres Sword",
+    "slot": "Arma",
+    "level": 280,
+    "stats": {
+     "ATK": 80
+    },
+    "elemental": "+16% Fire",
+    "passive": "Moltres Incinerate (28% ao causar dano, recarga 2s)",
+    "pkmdItemId": 32008
+   }
+  ]
+ },
+ {
+  "category": "Sets completos",
+  "set": "Zapdos",
+  "level": 280,
+  "pieceCount": 4,
+  "detailsSeen": true,
+  "source": "World Boss Zapdos",
+  "fullSetBonus": "?",
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "Zapdos Helmet",
+    "slot": "Capacete",
+    "level": 280,
+    "stats": {
+     "DEF": 72
+    },
+    "elemental": "+11% Electric",
+    "passive": null,
+    "pkmdItemId": 32013
+   },
+   {
+    "name": "Zapdos Armor",
+    "slot": "Armadura",
+    "level": 280,
+    "stats": {
+     "DEF": 72
+    },
+    "elemental": "+11% Electric",
+    "passive": null,
+    "pkmdItemId": 32014
+   },
+   {
+    "name": "Zapdos Boots",
+    "slot": "Botas",
+    "level": 280,
+    "stats": {
+     "ATK": 80,
+     "HP": 9
+    },
+    "elemental": "+11% Electric",
+    "passive": null,
+    "pkmdItemId": 32015
+   },
+   {
+    "name": "Zapdos Staff",
+    "slot": "Arma",
+    "level": 280,
+    "stats": {
+     "ATK": 80
+    },
+    "elemental": "+16% Electric",
+    "passive": "Zapdos Electron (28% ao causar dano, recarga 2s)",
+    "pkmdItemId": 32016
+   }
+  ]
+ },
+ {
+  "category": "Sets completos",
+  "set": "Cerberution",
+  "level": 220,
+  "pieceCount": 4,
+  "detailsSeen": true,
+  "source": "Adquirido no Indication Shop",
+  "fullSetBonus": "Concede Magma Armor Subcategory (Retorno de Dano)",
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "Cerberution Helmet",
+    "slot": "Capacete",
+    "level": 220,
+    "stats": {
+     "DEF": 28
+    },
+    "elemental": "+6% Fire",
+    "passive": null,
+    "extra": [
+     "Retorna 3% do dano recebido."
+    ],
+    "pkmdItemId": 27406
+   },
+   {
+    "name": "Cerberution Armor",
+    "slot": "Armadura",
+    "level": 220,
+    "stats": {
+     "DEF": 28
+    },
+    "elemental": "+6% Electric",
+    "passive": null,
+    "extra": [
+     "Retorna 3% do dano recebido."
+    ],
+    "pkmdItemId": 27407
+   },
+   {
+    "name": "Cerberution Boots",
+    "slot": "Botas",
+    "level": 220,
+    "stats": {
+     "ATK": 26,
+     "HP": 7
+    },
+    "elemental": "+6% Water",
+    "passive": null,
+    "extra": [
+     "Retorna 3% do dano recebido."
+    ],
+    "pkmdItemId": 27408
+   },
+   {
+    "name": "Cerberution Club",
+    "slot": "Arma",
+    "level": 220,
+    "stats": {
+     "ATK": 26
+    },
+    "elemental": "+6% Fire",
+    "passive": "Cerberus Claw (25% ao causar dano, recarga 2s)",
+    "extra": [
+     "Retorna 3% do dano recebido."
+    ],
+    "pkmdItemId": 27409
+   }
+  ]
+ },
+ {
+  "category": "Sets completos",
+  "set": "Falinks",
+  "level": 200,
+  "pieceCount": 5,
+  "detailsSeen": true,
+  "source": "Adquirido em Arena Shop",
+  "fullSetBonus": "25%+ DMG em golpes Super Efetivos.",
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "falinks helmet",
+    "slot": "Capacete",
+    "level": 200,
+    "stats": {
+     "DEF": 32,
+     "HP": 4
+    },
+    "elemental": "+8% Fight",
+    "passive": null,
+    "pkmdItemId": 42058
+   },
+   {
+    "name": "falinks armor",
+    "slot": "Armadura",
+    "level": 200,
+    "stats": {
+     "DEF": 35
+    },
+    "elemental": "+8% Fight",
+    "passive": null,
+    "pkmdItemId": 42059
+   },
+   {
+    "name": "falinks boots",
+    "slot": "Botas",
+    "level": 200,
+    "stats": {
+     "ATK": 28,
+     "HP": 5
+    },
+    "elemental": "+8% Fight",
+    "passive": null,
+    "pkmdItemId": 42060
+   },
+   {
+    "name": "falinks shield",
+    "slot": "Escudo",
+    "level": 200,
+    "stats": {
+     "DEF": 32
+    },
+    "elemental": "+8% Fight",
+    "passive": "Counter (35% ao receber dano, recarga 2s)",
+    "pkmdItemId": 42061
+   },
+   {
+    "name": "falinks sword",
+    "slot": "Arma",
+    "level": 200,
+    "stats": {
+     "ATK": 29
+    },
+    "elemental": "+9% Fight",
+    "passive": "Superpower (35% ao causar dano, recarga 1s)",
+    "pkmdItemId": 42062
+   }
+  ]
+ },
+ {
+  "category": "Sets completos",
+  "set": "Dragonite",
+  "level": 170,
+  "pieceCount": 4,
+  "detailsSeen": true,
+  "source": "Pokémon do tipo Dragon",
+  "fullSetBonus": "Concede uma chance adicional de 25% Evade\nConcede 5% DMG Dragão",
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "Dragonite Helmet",
+    "slot": "Capacete",
+    "level": 170,
+    "stats": {
+     "DEF": 23
+    },
+    "elemental": "+5% Dragon",
+    "passive": null,
+    "pkmdItemId": 32026
+   },
+   {
+    "name": "Dragonite Armor",
+    "slot": "Armadura",
+    "level": 170,
+    "stats": {
+     "DEF": 23
+    },
+    "elemental": "+5% Dragon",
+    "passive": null,
+    "pkmdItemId": 32027
+   },
+   {
+    "name": "Dragonite Boots",
+    "slot": "Botas",
+    "level": 170,
+    "stats": {
+     "ATK": 25,
+     "HP": 4
+    },
+    "elemental": "+5% Dragon",
+    "passive": null,
+    "pkmdItemId": 32028
+   },
+   {
+    "name": "Dragonite Sword",
+    "slot": "Arma",
+    "level": 170,
+    "stats": {
+     "ATK": 25
+    },
+    "elemental": "+5% Dragon",
+    "passive": "Passiva sorteada entre: Dragon Claw, Electron",
+    "pkmdItemId": 32029
+   }
+  ]
+ },
+ {
+  "category": "Sets completos",
+  "set": "Viking",
+  "level": 170,
+  "pieceCount": 5,
+  "detailsSeen": true,
+  "source": "Adquirido em Viking Valent",
+  "fullSetBonus": "Concede 20% de Dano DRAGON",
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "Viking Boots",
+    "slot": "Botas",
+    "level": 170,
+    "stats": {
+     "ATK": 26,
+     "HP": 4
+    },
+    "elemental": "+8% Dragon",
+    "passive": null,
+    "pkmdItemId": 40004,
+    "notes": "nome cortado no print; sprite 40004 confirmada pela sequência do set"
+   },
+   {
+    "name": "viking armor",
+    "slot": "Armadura",
+    "level": 170,
+    "stats": {
+     "DEF": 24
+    },
+    "elemental": "+8% Dragon",
+    "passive": null,
+    "pkmdItemId": 40005
+   },
+   {
+    "name": "viking helmet",
+    "slot": "Capacete",
+    "level": 170,
+    "stats": {
+     "DEF": 24
+    },
+    "elemental": "+8% Dragon",
+    "passive": null,
+    "pkmdItemId": 40006
+   },
+   {
+    "name": "viking axe",
+    "slot": "Arma",
+    "level": 170,
+    "stats": {
+     "ATK": 26
+    },
+    "elemental": "+8% Dragon",
+    "passive": "Outrage (25% ao causar dano, recarga 9s)",
+    "pkmdItemId": 40007
+   },
+   {
+    "name": "viking shield",
+    "slot": "Escudo",
+    "level": 170,
+    "stats": {
+     "DEF": 28
+    },
+    "elemental": "+8% Dragon",
+    "passive": "Dragon Dance (25% ao receber dano, recarga 2s)",
+    "pkmdItemId": 40008
+   }
+  ],
+  "notes": "Nome das botas (primeiro card) cortado no topo do scroll; chips 'Botas' e 'Nível 170' parcialmente visíveis. Sem passiva visível nas botas."
+ },
+ {
+  "category": "Sets completos",
+  "set": "Christmas",
+  "level": 165,
+  "pieceCount": 4,
+  "detailsSeen": true,
+  "source": "Adquirido no Natal de 2024",
+  "fullSetBonus": "Concede 5% de Dano ICE",
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "Santa Hat",
+    "slot": "Capacete",
+    "level": 165,
+    "stats": {
+     "DEF": 24
+    },
+    "elemental": "+8% Ice",
+    "passive": null,
+    "extra": [
+     "Reliquias do Natal 2024",
+     "+3% DMG Return",
+     "Retorna 3% do dano recebido."
+    ],
+    "pkmdItemId": 36414
+   },
+   {
+    "name": "Santa Armor",
+    "slot": "Armadura",
+    "level": 165,
+    "stats": {
+     "DEF": 25
+    },
+    "elemental": "+8% Ice",
+    "passive": "Avalanche (10% ao receber dano, recarga 5s)",
+    "extra": [
+     "Reliquias do Natal 2024",
+     "+3% DMG Return",
+     "Retorna 3% do dano recebido."
+    ],
+    "pkmdItemId": 36415
+   },
+   {
+    "name": "Santa Boots",
+    "slot": "Botas",
+    "level": 165,
+    "stats": {
+     "ATK": 27,
+     "HP": 6,
+     "Atk Speed": 4
+    },
+    "elemental": "+9% Ice",
+    "passive": null,
+    "extra": [
+     "Reliquias do Natal 2024",
+     "+3% DMG Return",
+     "Retorna 3% do dano recebido."
+    ],
+    "pkmdItemId": 36416
+   },
+   {
+    "name": "Santa Sword",
+    "slot": "Arma",
+    "level": 165,
+    "stats": {
+     "ATK": 26,
+     "Atk Speed": 2
+    },
+    "elemental": "+9% Ice",
+    "passive": "Icicle Spear (21% ao causar dano, recarga 2s)",
+    "extra": [
+     "Reliquias do Natal 2024",
+     "+4% DMG Return",
+     "Retorna 4% do dano recebido. Não quebra."
+    ],
+    "pkmdItemId": 36434
+   }
+  ]
+ },
+ {
+  "category": "Sets completos",
+  "set": "Electabuzz",
+  "level": 165,
+  "pieceCount": 4,
+  "detailsSeen": true,
+  "source": "Pokémon do tipo Electric",
+  "fullSetBonus": "Concede um retorno de 15% de Paralyze\nConcede 5% DMG Electric",
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "Electabuzz Helmet",
+    "slot": "Capacete",
+    "level": 165,
+    "stats": {
+     "DEF": 22
+    },
+    "elemental": "+5% Electric",
+    "passive": null,
+    "pkmdItemId": 32030
+   },
+   {
+    "name": "Electabuzz Armor",
+    "slot": "Armadura",
+    "level": 165,
+    "stats": {
+     "DEF": 22
+    },
+    "elemental": "+5% Electric",
+    "passive": null,
+    "pkmdItemId": 32031
+   },
+   {
+    "name": "Electabuzz Boots",
+    "slot": "Botas",
+    "level": 165,
+    "stats": {
+     "ATK": 24,
+     "HP": 4
+    },
+    "elemental": "+5% Electric",
+    "passive": null,
+    "pkmdItemId": 32032
+   },
+   {
+    "name": "Electabuzz Sword",
+    "slot": "Arma",
+    "level": 165,
+    "stats": {
+     "ATK": 24
+    },
+    "elemental": "+5% Electric",
+    "passive": "Thunderbolt (25% ao causar dano, recarga 2s)",
+    "pkmdItemId": 32033
+   }
+  ]
+ },
+ {
+  "category": "Sets completos",
+  "set": "Gengar",
+  "level": 165,
+  "pieceCount": 4,
+  "detailsSeen": false,
+  "source": null,
+  "fullSetBonus": null,
+  "pieces": [],
+  "notes": "Detalhes nunca abertos nos prints (só na lista lateral)."
+ },
+ {
+  "category": "Sets completos",
+  "set": "Hitmonchan",
+  "level": 165,
+  "pieceCount": 4,
+  "detailsSeen": true,
+  "source": "Pokémon do tipo Fight",
+  "fullSetBonus": "Aumento de 16% de Critical DMG",
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "Hitmonchan Helmet",
+    "slot": "Capacete",
+    "level": 165,
+    "stats": {
+     "DEF": 22
+    },
+    "elemental": "+5% Fight",
+    "passive": null,
+    "pkmdItemId": 32034
+   },
+   {
+    "name": "Hitmonlee Robe",
+    "slot": "Armadura",
+    "level": 165,
+    "stats": {
+     "DEF": 22
+    },
+    "elemental": "+5% Fight",
+    "passive": null,
+    "pkmdItemId": 32035
+   },
+   {
+    "name": "Hitmontop Boots",
+    "slot": "Botas",
+    "level": 165,
+    "stats": {
+     "ATK": 24,
+     "HP": 4
+    },
+    "elemental": "+5% Fight",
+    "passive": null,
+    "pkmdItemId": 32036
+   },
+   {
+    "name": "Hitmonchan Gloves",
+    "slot": "Arma",
+    "level": 165,
+    "stats": {
+     "ATK": 24
+    },
+    "elemental": "+5% Fight",
+    "passive": "Brick Break (29% ao causar dano, recarga 2s)",
+    "pkmdItemId": 32037
+   }
+  ]
+ },
+ {
+  "category": "Sets completos",
+  "set": "Lapras",
+  "level": 165,
+  "pieceCount": 5,
+  "detailsSeen": true,
+  "source": "Pokémon do tipo Ice",
+  "fullSetBonus": "35% de Freezed Resist\n+6% de chance de retorno de Freezed\nConcede 5% DMG Ice",
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "Lapras Helmet",
+    "slot": "Capacete",
+    "level": 165,
+    "stats": {
+     "DEF": 22
+    },
+    "elemental": "+5% Ice",
+    "passive": null,
+    "pkmdItemId": 32042
+   },
+   {
+    "name": "Lapras Armor",
+    "slot": "Armadura",
+    "level": 165,
+    "stats": {
+     "DEF": 22
+    },
+    "elemental": "+5% Ice",
+    "passive": null,
+    "pkmdItemId": 32043
+   },
+   {
+    "name": "Lapras Boots",
+    "slot": "Botas",
+    "level": 165,
+    "stats": {
+     "ATK": 24,
+     "HP": 4
+    },
+    "elemental": "+5% Ice",
+    "passive": null,
+    "pkmdItemId": 32044
+   },
+   {
+    "name": "Lapras Shield",
+    "slot": "Escudo",
+    "level": 165,
+    "stats": {
+     "DEF": 22
+    },
+    "elemental": "+5% Ice",
+    "passive": "Powder Snow (21% ao receber dano, recarga 3s)",
+    "pkmdItemId": 32045
+   },
+   {
+    "name": "Lapras Wand",
+    "slot": "Arma",
+    "level": 165,
+    "stats": null,
+    "elemental": null,
+    "passive": null,
+    "pkmdItemId": 32046
+   }
+  ],
+  "notes": "Lapras Wand: só nome, slot e nível visíveis; stats, bônus elemental e passiva cortados (o set nunca foi rolado)."
+ },
+ {
+  "category": "Sets completos",
+  "set": "Minecraft",
+  "level": 165,
+  "pieceCount": 5,
+  "detailsSeen": true,
+  "source": "Adquirido em Minecraft Raid",
+  "fullSetBonus": "Concede 19% Redução de Dano Special",
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "diamond sword",
+    "slot": "Arma",
+    "level": 165,
+    "stats": {
+     "ATK": 26
+    },
+    "elemental": "+6% Steel",
+    "passive": "Metal Claw (25% ao causar dano, recarga 2s)",
+    "extra": [
+     "Reliquias do Minecraft"
+    ],
+    "pkmdItemId": 39824
+   },
+   {
+    "name": "diamond boots",
+    "slot": "Botas",
+    "level": 165,
+    "stats": {
+     "ATK": 26,
+     "HP": 7
+    },
+    "elemental": "+7% Steel",
+    "passive": null,
+    "extra": [
+     "Reliquias do Minecraft"
+    ],
+    "pkmdItemId": 39826
+   },
+   {
+    "name": "diamond armor",
+    "slot": "Armadura",
+    "level": 165,
+    "stats": {
+     "DEF": 26
+    },
+    "elemental": "+6% Steel",
+    "passive": "Reflect (35% ao receber dano, recarga 2s)",
+    "extra": [
+     "Reliquias do Minecraft"
+    ],
+    "pkmdItemId": 39828
+   },
+   {
+    "name": "diamond helmet",
+    "slot": "Capacete",
+    "level": 165,
+    "stats": {
+     "DEF": 26
+    },
+    "elemental": "+6% Steel",
+    "passive": "Harden (35% ao receber dano, recarga 4s)",
+    "extra": [
+     "Reliquias do Minecraft"
+    ],
+    "pkmdItemId": 39830
+   },
+   {
+    "name": "diamond shield",
+    "slot": "Escudo",
+    "level": 165,
+    "stats": {
+     "DEF": 28,
+     "HP": 5
+    },
+    "elemental": "+5% Steel",
+    "passive": null,
+    "extra": [
+     "Reliquias do Minecraft",
+     "+ Imunidade a alteração elemental",
+     "Onde conseguir: Forge. Não obrigatorio para o bônus do set completo."
+    ],
+    "pkmdItemId": 39931
+   }
+  ]
+ },
+ {
+  "category": "Sets completos",
+  "set": "Netherite",
+  "level": 165,
+  "pieceCount": 5,
+  "detailsSeen": true,
+  "source": "Adquirido em Battle for the End",
+  "fullSetBonus": "Concede 19% Redução de Dano Physical",
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "netherite sword",
+    "slot": "Arma",
+    "level": 165,
+    "stats": {
+     "ATK": 27
+    },
+    "elemental": "+6% Dark",
+    "passive": "Shadow Claw (24% ao causar dano, recarga 3s)",
+    "extra": [
+     "Reliquias do Minecraft"
+    ],
+    "pkmdItemId": 39889
+   },
+   {
+    "name": "netherite boots",
+    "slot": "Botas",
+    "level": 165,
+    "stats": {
+     "ATK": 26,
+     "HP": 7
+    },
+    "elemental": "+7% Dark",
+    "passive": null,
+    "extra": [
+     "Reliquias do Minecraft"
+    ],
+    "pkmdItemId": 39891
+   },
+   {
+    "name": "netherite armor",
+    "slot": "Armadura",
+    "level": 165,
+    "stats": {
+     "DEF": 26
+    },
+    "elemental": "+6% Dark",
+    "passive": "Reflect (35% ao receber dano, recarga 2s)",
+    "extra": [
+     "Reliquias do Minecraft"
+    ],
+    "pkmdItemId": 39893
+   },
+   {
+    "name": "netherite helmet",
+    "slot": "Capacete",
+    "level": 165,
+    "stats": {
+     "DEF": 26
+    },
+    "elemental": "+6% Dark",
+    "passive": "Dark Charge (35% ao receber dano, recarga 4s)",
+    "extra": [
+     "Reliquias do Minecraft"
+    ],
+    "pkmdItemId": 39895
+   },
+   {
+    "name": "netherite shield",
+    "slot": "Escudo",
+    "level": 165,
+    "stats": {
+     "DEF": 28,
+     "HP": 5
+    },
+    "elemental": "+5% Dark",
+    "passive": null,
+    "extra": [
+     "Reliquias do Minecraft",
+     "+ Imunidade a retorno de dano",
+     "Onde conseguir: Forge. Não obrigatorio para o bônus do set completo."
+    ],
+    "pkmdItemId": 39932
+   }
+  ]
+ },
+ {
+  "category": "Sets completos",
+  "set": "Snorlax",
+  "level": 165,
+  "pieceCount": 4,
+  "detailsSeen": true,
+  "source": "Pokémon do tipo Normal",
+  "fullSetBonus": "Concede um HP Regen de 18.000 por segundo\nConcede 5% DMG Normal",
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "Snorlax Helmet",
+    "slot": "Capacete",
+    "level": 165,
+    "stats": {
+     "DEF": 24
+    },
+    "elemental": "+5% Normal",
+    "passive": null,
+    "pkmdItemId": 32038
+   },
+   {
+    "name": "Snorlax Armor",
+    "slot": "Armadura",
+    "level": 165,
+    "stats": {
+     "DEF": 24
+    },
+    "elemental": "+5% Normal",
+    "passive": null,
+    "pkmdItemId": 32039
+   },
+   {
+    "name": "Snorlax Boots",
+    "slot": "Botas",
+    "level": 165,
+    "stats": {
+     "ATK": 22,
+     "HP": 6
+    },
+    "elemental": "+5% Normal",
+    "passive": null,
+    "pkmdItemId": 32040
+   },
+   {
+    "name": "Snorlax Shield",
+    "slot": "Escudo",
+    "level": 165,
+    "stats": {
+     "DEF": 24
+    },
+    "elemental": "+5% Normal",
+    "passive": "Body Slam (29% ao receber dano, recarga 2s)",
+    "pkmdItemId": 32041
+   }
+  ]
+ },
+ {
+  "category": "Sets completos",
+  "set": "Blastoise",
+  "level": 150,
+  "pieceCount": 4,
+  "detailsSeen": true,
+  "source": "Pokémon do tipo Water",
+  "fullSetBonus": "Concede 5% DMG Water",
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "Blastoise Helmet",
+    "slot": "Capacete",
+    "level": 150,
+    "stats": {
+     "DEF": 16
+    },
+    "elemental": "+4% Water",
+    "passive": null,
+    "pkmdItemId": 31987
+   },
+   {
+    "name": "Blastoise Armor",
+    "slot": "Armadura",
+    "level": 150,
+    "stats": {
+     "DEF": 16
+    },
+    "elemental": "+4% Water",
+    "passive": null,
+    "pkmdItemId": 31988
+   },
+   {
+    "name": "Blastoise Boots",
+    "slot": "Botas",
+    "level": 150,
+    "stats": {
+     "ATK": 19,
+     "HP": 3
+    },
+    "elemental": "+4% Water",
+    "passive": null,
+    "pkmdItemId": 31989
+   },
+   {
+    "name": "Blastoise Gun",
+    "slot": "Arma",
+    "level": 150,
+    "stats": {
+     "ATK": 19
+    },
+    "elemental": "+4% Water",
+    "passive": "Bubble (25% ao causar dano, recarga 2s)",
+    "pkmdItemId": 31990
+   }
+  ]
+ },
+ {
+  "category": "Sets completos",
+  "set": "Charizard",
+  "level": 150,
+  "pieceCount": 4,
+  "detailsSeen": true,
+  "source": "Pokémon do tipo Fire",
+  "fullSetBonus": "Concede 5% DMG Fire",
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "Charizard Helmet",
+    "slot": "Capacete",
+    "level": 150,
+    "stats": {
+     "DEF": 14
+    },
+    "elemental": "+4% Fire",
+    "passive": null,
+    "pkmdItemId": 31992
+   },
+   {
+    "name": "Charizard Armor",
+    "slot": "Armadura",
+    "level": 150,
+    "stats": {
+     "DEF": 14
+    },
+    "elemental": "+4% Fire",
+    "passive": null,
+    "pkmdItemId": 31993
+   },
+   {
+    "name": "Charizard Boots",
+    "slot": "Botas",
+    "level": 150,
+    "stats": {
+     "ATK": 20,
+     "HP": 3
+    },
+    "elemental": "+4% Fire",
+    "passive": null,
+    "pkmdItemId": 31994
+   },
+   {
+    "name": "Charizard Sword",
+    "slot": "Arma",
+    "level": 150,
+    "stats": {
+     "ATK": 20
+    },
+    "elemental": "+4% Fire",
+    "passive": "Fire Fang (28% ao causar dano, recarga 2s)",
+    "pkmdItemId": 31995
+   }
+  ]
+ },
+ {
+  "category": "Sets completos",
+  "set": "Venusaur",
+  "level": 150,
+  "pieceCount": 4,
+  "detailsSeen": true,
+  "source": "Pokémon do tipo Grass",
+  "fullSetBonus": "Concede 5% DMG Grass",
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "Venusaur Helmet",
+    "slot": "Capacete",
+    "level": 150,
+    "stats": {
+     "DEF": 14
+    },
+    "elemental": "+4% Grass",
+    "passive": null,
+    "pkmdItemId": 31996
+   },
+   {
+    "name": "Venusaur Armor",
+    "slot": "Armadura",
+    "level": 150,
+    "stats": {
+     "DEF": 14
+    },
+    "elemental": "+4% Grass",
+    "passive": null,
+    "pkmdItemId": 31997
+   },
+   {
+    "name": "Venusaur Boots",
+    "slot": "Botas",
+    "level": 150,
+    "stats": {
+     "ATK": 19,
+     "HP": 5
+    },
+    "elemental": "+4% Grass",
+    "passive": null,
+    "pkmdItemId": 31998
+   },
+   {
+    "name": "Venusaur Wand",
+    "slot": "Arma",
+    "level": 150,
+    "stats": {
+     "ATK": 19
+    },
+    "elemental": "+4% Grass",
+    "passive": "Magical Leaf (25% ao causar dano, recarga 2s)",
+    "pkmdItemId": 31999
+   }
+  ]
+ },
+ {
+  "category": "Sets completos",
+  "set": "Marowak",
+  "level": 80,
+  "pieceCount": 1,
+  "detailsSeen": true,
+  "source": "Derrotando Marowak",
+  "fullSetBonus": null,
+  "shinyUpgradeHint": false,
+  "pieces": [
+   {
+    "name": "Marowak Helmet",
+    "slot": "Capacete",
+    "level": 80,
+    "stats": {
+     "DEF": 19
+    },
+    "elemental": "+3% Ground",
+    "passive": null,
+    "pkmdItemId": 32025
+   }
+  ],
+  "notes": "Sem linha de bônus de set nem dica de Shiny no cabeçalho."
+ },
+ {
+  "category": "Sets completos",
+  "set": "Wobbuffet",
+  "level": 80,
+  "pieceCount": 5,
+  "detailsSeen": true,
+  "source": "Derrotando Wobbuffet",
+  "fullSetBonus": "Concede 10% DMG Psychic",
+  "shinyUpgradeHint": false,
+  "pieces": [
+   {
+    "name": "Wobbuffet Helmet",
+    "slot": "Capacete",
+    "level": 80,
+    "stats": {
+     "DEF": 9
+    },
+    "elemental": "+3% em elemento aleatório",
+    "passive": null,
+    "pkmdItemId": 31978
+   },
+   {
+    "name": "Wobbuffet Armor",
+    "slot": "Armadura",
+    "level": 80,
+    "stats": {
+     "DEF": 9
+    },
+    "elemental": "+3% em elemento aleatório",
+    "passive": null,
+    "pkmdItemId": 31979
+   },
+   {
+    "name": "Monster Wobbuffet Gloves",
+    "slot": "Arma",
+    "level": 80,
+    "stats": {
+     "ATK": 12
+    },
+    "elemental": "+3% em elemento aleatório",
+    "passive": "Mega Punch (25% ao causar dano, recarga 2s)",
+    "pkmdItemId": 31980
+   },
+   {
+    "name": "Wobbuffet Boots",
+    "slot": "Botas",
+    "level": 80,
+    "stats": {
+     "ATK": 14,
+     "HP": 2
+    },
+    "elemental": "+3% em elemento aleatório",
+    "passive": null,
+    "pkmdItemId": 31981
+   },
+   {
+    "name": "Wobbuffet Shield",
+    "slot": "Escudo",
+    "level": 80,
+    "stats": {
+     "DEF": 9
+    },
+    "elemental": "+3% em elemento aleatório",
+    "passive": "Reflect (35% ao receber dano, recarga 2s)",
+    "pkmdItemId": 31982
+   }
+  ],
+  "notes": "Passiva do Wobbuffet Shield com a linha cortada pela metade na borda inferior; leitura provável. Sem dica de Shiny no cabeçalho."
+ },
+ {
+  "category": "Sets completos",
+  "set": "Caterpie",
+  "level": 40,
+  "pieceCount": 4,
+  "detailsSeen": true,
+  "source": "Pokémon do tipo Bug abaixo do nível 200",
+  "fullSetBonus": "Concede 5% DMG Bug",
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "Caterpie Helmet",
+    "slot": "Capacete",
+    "level": 40,
+    "stats": {
+     "DEF": 5
+    },
+    "elemental": "+3% Bug",
+    "passive": null,
+    "pkmdItemId": 32017
+   },
+   {
+    "name": "Caterpie Armor",
+    "slot": "Armadura",
+    "level": 40,
+    "stats": {
+     "DEF": 5
+    },
+    "elemental": "+3% Bug",
+    "passive": null,
+    "pkmdItemId": 32018
+   },
+   {
+    "name": "Caterpie Boots",
+    "slot": "Botas",
+    "level": 40,
+    "stats": {
+     "ATK": 7,
+     "HP": 2
+    },
+    "elemental": "+3% Bug",
+    "passive": null,
+    "pkmdItemId": 32019
+   },
+   {
+    "name": "Caterpie Shield",
+    "slot": "Escudo",
+    "level": 40,
+    "stats": {
+     "DEF": 5
+    },
+    "elemental": "+3% Bug",
+    "passive": "Passiva sorteada entre: Harden, Absorb, Mega Absorb",
+    "pkmdItemId": 32020
+   }
+  ]
+ },
+ {
+  "category": "Tesouros",
+  "set": "PKMD Sword",
+  "level": 280,
+  "pieceCount": 1,
+  "detailsSeen": true,
+  "source": "Notorious Reward",
+  "fullSetBonus": null,
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "PKMD Sword",
+    "slot": "Arma (R)",
+    "level": 280,
+    "stats": {
+     "ATK": 29
+    },
+    "elemental": "+10% Ouro",
+    "passive": "Golden Cannon (19% ao causar dano, recarga 4s)",
+    "extra": [
+     "Somente jogadores de nível 2000 ou superior podem empunhá-la."
+    ],
+    "pkmdItemId": 39969
+   }
+  ]
+ },
+ {
+  "category": "Tesouros",
+  "set": "Bastiodon",
+  "level": 200,
+  "pieceCount": 1,
+  "detailsSeen": true,
+  "source": "???",
+  "fullSetBonus": null,
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "Bastiodon Shield",
+    "slot": "Escudo",
+    "level": 200,
+    "stats": {
+     "DEF": 33
+    },
+    "elemental": "+5% Rock",
+    "passive": "Camouflage (15% ao receber dano, recarga 4s)",
+    "pkmdItemId": 27405
+   }
+  ]
+ },
+ {
+  "category": "Tesouros",
+  "set": "GOD Armors (Armaduras, Capacetes e Botas)",
+  "level": 200,
+  "pieceCount": 3,
+  "detailsSeen": true,
+  "source": "GOD Banner, Paradox Bosses.\nGod Champion Belt, Godzilla Helmet ou Raikage Helmet.",
+  "fullSetBonus": null,
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "God Champion Belt",
+    "slot": "Armadura",
+    "level": 200,
+    "stats": {
+     "DEF": 60,
+     "HP": 10
+    },
+    "elemental": "+10% Fight",
+    "passive": "Hyper Beam (35% ao receber dano, recarga 5s)",
+    "extra": [
+     "Especial com Shiny Machamp. Hyper Beam Lv.15 / Endure",
+     "Não quebra."
+    ],
+    "tags": [
+     "GOD Weapon"
+    ],
+    "pkmdItemId": 41684
+   },
+   {
+    "name": "Godzilla Helmet",
+    "slot": "Capacete",
+    "level": 200,
+    "stats": {
+     "DEF": 60,
+     "HP": 11
+    },
+    "elemental": "+10% Dragon",
+    "passive": "Dragon Rush (35% ao receber dano, recarga 5s)",
+    "extra": [
+     "Especial com Shiny Haxorus. Thermonuclear / Strafe MAX",
+     "Alpha Dragon Beam / Executioner",
+     "Dragon Rush Lv 15",
+     "Não quebra."
+    ],
+    "tags": [
+     "GOD Weapon"
+    ],
+    "pkmdItemId": 41682
+   },
+   {
+    "name": "Raikage Helmet",
+    "slot": "Capacete",
+    "level": 200,
+    "stats": {
+     "DEF": 60,
+     "HP": 11
+    },
+    "elemental": "+10% Electric",
+    "passive": "Electro Ball (35% ao receber dano, recarga 5s)",
+    "extra": [
+     "Especial com God Electivire. Agility / Electric Armor 50%",
+     "Alpha Ten Thousand Voltz",
+     "Electro Ball Lv 15 / Raikage x2",
+     "Não quebra."
+    ],
+    "tags": [
+     "GOD Weapon"
+    ],
+    "pkmdItemId": 41679
+   }
+  ]
+ },
+ {
+  "category": "Tesouros",
+  "set": "GOD Weapons (Escudos e Armas)",
+  "level": 200,
+  "pieceCount": 7,
+  "detailsSeen": true,
+  "source": "GOD Banner, Paradox Bosses.\nRikudou Staff, Twin Blades, Cryo Shield, Death Scythe, God Scythe (R) Sword, God Spoon ou Golden Shield.",
+  "fullSetBonus": null,
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "Rikudou Staff",
+    "slot": "Arma",
+    "level": 200,
+    "stats": {
+     "ATK": 35
+    },
+    "elemental": "+10% Dark",
+    "passive": "Foul Play (25% ao causar dano, recarga 3s)",
+    "extra": [
+     "Especial com Shiny Roaring Moon. SubCategory Extra: Rinbo Hengoku / Foul Play Lv 15",
+     "Não quebra."
+    ],
+    "tags": [
+     "GOD Weapon"
+    ],
+    "pkmdItemId": 25689
+   },
+   {
+    "name": "Twin Blades",
+    "slot": "Arma",
+    "level": 200,
+    "stats": {
+     "ATK": 60
+    },
+    "elemental": "+10% em elemento aleatório",
+    "passive": "Moonblast (35% ao causar dano, recarga 3s)",
+    "extra": [
+     "Especial com Shiny Iron Valiant. SubCategory Extra: Rogue / Team Lv 15",
+     "Não quebra."
+    ],
+    "tags": [
+     "GOD Weapon"
+    ],
+    "pkmdItemId": 41674
+   },
+   {
+    "name": "Cryo Shield",
+    "slot": "Escudo",
+    "level": 200,
+    "stats": {
+     "DEF": 60,
+     "HP": 10
+    },
+    "elemental": "+10% Ice",
+    "passive": "Ancient Frost (35% ao receber dano, recarga 5s)",
+    "extra": [
+     "Especial com Shiny Cryogonal. Aurora Execution Boosted / Ancient Frost Lv.15 / True DMG em Sheer Cold",
+     "Não quebra."
+    ],
+    "tags": [
+     "GOD Weapon"
+    ],
+    "pkmdItemId": 41677
+   },
+   {
+    "name": "Death Scythe",
+    "slot": "Arma",
+    "level": 200,
+    "stats": {
+     "ATK": 60
+    },
+    "elemental": "+10% Ghost",
+    "passive": "Astonish (35% ao causar dano, recarga 5s)",
+    "extra": [
+     "Especial com Shiny Dusknoir. Invisible Call / Soul Hunter MAX",
+     "Não quebra."
+    ],
+    "tags": [
+     "GOD Weapon"
+    ],
+    "pkmdItemId": 41678
+   },
+   {
+    "name": "God Scythe (R) Sword",
+    "slot": "Arma (R)",
+    "level": 200,
+    "stats": {
+     "ATK": 35
+    },
+    "elemental": "+10% Bug",
+    "passive": "Helice (21% ao causar dano, recarga 2s)",
+    "extra": [
+     "Especial com Shiny Scyther. Helice Boosted / Sharpness",
+     "Não quebra."
+    ],
+    "tags": [
+     "GOD Weapon"
+    ],
+    "pkmdItemId": 41687
+   },
+   {
+    "name": "God Spoon",
+    "slot": "Arma",
+    "level": 200,
+    "stats": {
+     "ATK": 60
+    },
+    "elemental": "+10% Psychic",
+    "passive": "Psybeam (35% ao causar dano, recarga 3s)",
+    "extra": [
+     "Golpes Psychic saem duas vezes.",
+     "Reflect Lv 15 e Reflect ao sair da ball.",
+     "Blink sem recarga.",
+     "Arma de duas mãos: ocupa também o escudo.",
+     "Especial com God Alakazam. Abater um alvo recarrega Psyusion e Divine.",
+     "Psybeam Lv 15, que pode atravessar Sturdy.",
+     "Não quebra."
+    ],
+    "tags": [
+     "GOD Weapon"
+    ],
+    "pkmdItemId": 41676
+   },
+   {
+    "name": "Golden Shield",
+    "slot": "Escudo",
+    "level": 200,
+    "stats": {
+     "DEF": 60,
+     "HP": 10
+    },
+    "elemental": "+10% Ouro",
+    "passive": "Golden (35% ao receber dano, recarga 5s)",
+    "extra": [
+     "Garante SubCategory Intimidate.",
+     "Lança Golden Cannon ao sair da ball.",
+     "Harden Lv 15.",
+     "Especial com Golden Sudowoodo. Defesa Absoluta: O primeiro golpe recebido abre 2s em que 80% do dano é absorvido os 5 primeiros golpes da janela não causam dano, mas também são absorvidos até retornar e lançar Fio Terra e devolvendo todo dano absorvido a cada alvo atingido (bosses não recebem).",
+     "Iron Defense Lv 15."
+    ],
+    "tags": [
+     "GOD Weapon"
+    ],
+    "pkmdItemId": 41681
+   }
+  ],
+  "notes": "Golden Shield: há ao menos mais uma linha depois de 'Iron Defense Lv 15.' cortada na borda inferior (ilegível)."
+ },
+ {
+  "category": "Tesouros",
+  "set": "Kabutops",
+  "level": 200,
+  "pieceCount": 5,
+  "detailsSeen": true,
+  "source": "Ancient Fossil Quest",
+  "fullSetBonus": null,
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "Kabutops Helmet",
+    "slot": "Capacete",
+    "level": 200,
+    "stats": {
+     "DEF": 28
+    },
+    "elemental": "+5% Rock",
+    "passive": null,
+    "pkmdItemId": 27400
+   },
+   {
+    "name": "Kabutops Armor",
+    "slot": "Armadura",
+    "level": 200,
+    "stats": {
+     "DEF": 28
+    },
+    "elemental": "+5% Rock",
+    "passive": null,
+    "pkmdItemId": 27401
+   },
+   {
+    "name": "Kabutops Boots",
+    "slot": "Botas",
+    "level": 200,
+    "stats": {
+     "ATK": 24,
+     "HP": 10
+    },
+    "elemental": "+5% Rock",
+    "passive": null,
+    "pkmdItemId": 27402
+   },
+   {
+    "name": "Kabutops Scythe",
+    "slot": "Arma",
+    "level": 200,
+    "stats": {
+     "ATK": 22
+    },
+    "elemental": "+5% Rock",
+    "passive": "Helice Rock (15% ao causar dano, recarga 2s)",
+    "pkmdItemId": 27403
+   },
+   {
+    "name": "Kabutops Scythe",
+    "slot": "Arma (R)",
+    "level": 200,
+    "stats": {
+     "ATK": 22
+    },
+    "elemental": "+5% Rock",
+    "passive": "Night Slash (15% ao causar dano, recarga 2s)",
+    "pkmdItemId": 27403
+   }
+  ],
+  "notes": "Passiva da Kabutops Scythe (R) com a linha cortada na borda inferior; leitura provável. Pode haver linhas abaixo não vistas."
+ },
+ {
+  "category": "Tesouros",
+  "set": "Kleavor Axe",
+  "level": 200,
+  "pieceCount": 1,
+  "detailsSeen": true,
+  "source": "Kleavor Quest",
+  "fullSetBonus": null,
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "Kleavor Axe",
+    "slot": "Arma",
+    "level": 200,
+    "stats": {
+     "ATK": 30
+    },
+    "elemental": "+9% Rock",
+    "passive": "Helice Rock (15% ao causar dano, recarga 2s)",
+    "extra": [
+     "+5% Armor Penetration",
+     "+2% Dano ROCK Penetrante.",
+     "Kleavor: Stone Axe CD Boosted"
+    ],
+    "pkmdItemId": 38342
+   }
+  ]
+ },
+ {
+  "category": "Tesouros",
+  "set": "Scyther",
+  "level": 200,
+  "pieceCount": 1,
+  "detailsSeen": true,
+  "source": "9st Floor Legendary Tower",
+  "fullSetBonus": null,
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "Scyther Sword",
+    "slot": "Arma",
+    "level": 200,
+    "stats": {
+     "ATK": 30
+    },
+    "elemental": "+10% Bug",
+    "passive": "Helice (21% ao causar dano, recarga 2s)",
+    "pkmdItemId": 33704
+   }
+  ]
+ },
+ {
+  "category": "Tesouros",
+  "set": "Alola Equipments",
+  "level": 190,
+  "pieceCount": 9,
+  "detailsSeen": true,
+  "source": "Bosses e Enforced Hunts de Alola",
+  "fullSetBonus": null,
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "Alola Marowak Bone",
+    "slot": "Arma",
+    "level": 190,
+    "stats": {
+     "ATK": 29
+    },
+    "elemental": "+7% Fire",
+    "passive": "Inferno Wave (35% ao causar dano, recarga 8s)",
+    "extra": [
+     "Especial com Alola Marowak. Inferno Wave potencializado"
+    ],
+    "pkmdItemId": 43842
+   },
+   {
+    "name": "Royal Exeggutor Helmet",
+    "slot": "Capacete",
+    "level": 190,
+    "stats": {
+     "DEF": 28
+    },
+    "elemental": "+7% Grass",
+    "passive": "Ingrain (15% ao causar dano, recarga 20s)",
+    "extra": [
+     "Especial com Alola Exeggutor. Buffs/Heals x2"
+    ],
+    "pkmdItemId": 43844
+   },
+   {
+    "name": "Alola Golem Boots",
+    "slot": "Botas",
+    "level": 190,
+    "stats": {
+     "ATK": 29,
+     "HP": 4
+    },
+    "elemental": "+7% Electric",
+    "passive": "Discharge (35% ao causar dano, recarga 5s)",
+    "extra": [
+     "Especial com Alola Golem. Magnet Rise ao ser chamado"
+    ],
+    "pkmdItemId": 44879
+   },
+   {
+    "name": "Alola Sandslash Armor",
+    "slot": "Armadura",
+    "level": 190,
+    "stats": {
+     "DEF": 30
+    },
+    "elemental": "+7% Ice",
+    "passive": "Iron Defense (15% ao receber dano, recarga 6s)",
+    "extra": [
+     "Especial com Alola Sandslash. Dig ao ser chamado",
+     "+5% DMG Return",
+     "Retorna 5% do dano recebido."
+    ],
+    "pkmdItemId": 44883
+   },
+   {
+    "name": "Alola Raichu Shield",
+    "slot": null,
+    "level": null,
+    "stats": {
+     "DEF": 29
+    },
+    "elemental": "+7% Psychic",
+    "passive": "Light Screen (35% ao receber dano, recarga 5s)",
+    "extra": [
+     "Especial com Alola Raichu. Calm Mind ao ser chamado"
+    ],
+    "pkmdItemId": null
+   },
+   {
+    "name": "Alola Ninetales Tail Boots",
+    "slot": "Botas",
+    "level": 190,
+    "stats": {
+     "ATK": 29,
+     "HP": 4
+    },
+    "elemental": "+7% Fairy",
+    "passive": "Heart Stamp (4% ao receber dano, recarga 9s)",
+    "extra": [
+     "Especial com Alola Ninetales. Mega: Machinicidio"
+    ],
+    "pkmdItemId": null
+   },
+   {
+    "name": "Alola Muk Goo Armor",
+    "slot": "Armadura",
+    "level": 190,
+    "stats": {
+     "DEF": 30
+    },
+    "elemental": "+7% Poison",
+    "passive": "Dark Charge (35% ao receber dano, recarga 4s)",
+    "extra": [
+     "Especial com Alola Muk. Mega: Frisk"
+    ],
+    "pkmdItemId": null
+   },
+   {
+    "name": "Alola Raticate Spike Helmet",
+    "slot": "Capacete",
+    "level": 190,
+    "stats": {
+     "DEF": 28
+    },
+    "elemental": "+7% Dark",
+    "passive": "Spiky Shield (20% ao receber dano, recarga 6s)",
+    "extra": [
+     "Especial com Alola Raticate. Hone Claws ao ser chamado",
+     "Retorna 3% do dano recebido."
+    ],
+    "pkmdItemId": null
+   },
+   {
+    "name": "Mega Alola Dugtrio Cleaver",
+    "slot": "Arma",
+    "level": 190,
+    "stats": {
+     "ATK": 30
+    },
+    "elemental": "+7% Steel",
+    "passive": "Massacration (30% ao causar dano, recarga 6s)",
+    "extra": [
+     "Especial com Alola Dugtrio. Mega: Fissure Potencializado",
+     "30% Forced Execute (Ignore Endure/Sash/Sturdy) / +2 Weaken"
+    ],
+    "pkmdItemId": null
+   }
+  ],
+  "notes": "Alola Raichu Shield: chips de slot e nível nunca apareceram (card cortado entre scrolls); provavelmente Escudo / Nível 190, não confirmado. Mega Alola Dugtrio Cleaver é o último card e pode ter linhas abaixo não vistas."
+ },
+ {
+  "category": "Tesouros",
+  "set": "Abada Armor",
+  "level": 165,
+  "pieceCount": 1,
+  "detailsSeen": true,
+  "source": "Evento de Carnaval",
+  "fullSetBonus": null,
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "abada armor",
+    "slot": "Armadura",
+    "level": 165,
+    "stats": {
+     "DEF": 26
+    },
+    "elemental": "+8% Normal",
+    "passive": "Harden (35% ao receber dano, recarga 4s)",
+    "extra": [
+     "Reliquia do Carnaval",
+     "Evade: 1%"
+    ],
+    "pkmdItemId": 42049
+   }
+  ]
+ },
+ {
+  "category": "Tesouros",
+  "set": "Alakazam Helmet",
+  "level": 165,
+  "pieceCount": 1,
+  "detailsSeen": true,
+  "source": "Hidden Combo Quest",
+  "fullSetBonus": null,
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "Alakazam Helmet",
+    "slot": "Capacete",
+    "level": 165,
+    "stats": {
+     "DEF": 25,
+     "HP": 4
+    },
+    "elemental": "+10% Psychic",
+    "passive": "Calm Mind (10% ao causar dano, recarga 8s)",
+    "pkmdItemId": 35390
+   }
+  ]
+ },
+ {
+  "category": "Tesouros",
+  "set": "Atreus Bow",
+  "level": 165,
+  "pieceCount": 1,
+  "detailsSeen": true,
+  "source": "Evento de Dia dos Pais",
+  "fullSetBonus": null,
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "Atreus Bow",
+    "slot": "Arma",
+    "level": 165,
+    "stats": {
+     "ATK": 38
+    },
+    "elemental": "+6% Ice",
+    "passive": "Icicle Spear (21% ao causar dano, recarga 2s)",
+    "extra": [
+     "Especial Dia dos Pais",
+     "+2% Male DMG",
+     "Não quebra."
+    ],
+    "pkmdItemId": 40751
+   }
+  ]
+ },
+ {
+  "category": "Tesouros",
+  "set": "Blade of Chaos",
+  "level": 165,
+  "pieceCount": 1,
+  "detailsSeen": true,
+  "source": "God of War Challenge",
+  "fullSetBonus": null,
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "Blade of Chaos",
+    "slot": "Arma",
+    "level": 165,
+    "stats": {
+     "ATK": 45
+    },
+    "elemental": "+7% Fight",
+    "passive": "Kratos Slash (24% ao causar dano, recarga 4s)",
+    "extra": [
+     "God Of War Challenge",
+     "Dual Elemental",
+     "Não quebra."
+    ],
+    "pkmdItemId": 40752
+   }
+  ]
+ },
+ {
+  "category": "Tesouros",
+  "set": "Candly Sword",
+  "level": 165,
+  "pieceCount": 1,
+  "detailsSeen": true,
+  "source": "Birthday 2026 Challenge",
+  "fullSetBonus": null,
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "Candly Sword",
+    "slot": "Arma",
+    "level": 165,
+    "stats": {
+     "ATK": 29
+    },
+    "elemental": "+8% Fairy",
+    "passive": "Surprise Present (5% ao causar dano, recarga 9s)",
+    "extra": [
+     "Birthday 2026 Challenge",
+     "Não quebra."
+    ],
+    "pkmdItemId": 43530
+   }
+  ]
+ },
+ {
+  "category": "Tesouros",
+  "set": "Cell Armor",
+  "level": 165,
+  "pieceCount": 1,
+  "detailsSeen": true,
+  "source": "Cell Games Challenge",
+  "fullSetBonus": null,
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "Cell Armor",
+    "slot": "Armadura",
+    "level": 165,
+    "stats": {
+     "DEF": 27
+    },
+    "elemental": "+7% Bug",
+    "passive": "Swords Dance (35% ao receber dano, recarga 9s)",
+    "extra": [
+     "Cell Games Challenge",
+     "Não quebra."
+    ],
+    "pkmdItemId": 39967
+   }
+  ]
+ },
+ {
+  "category": "Tesouros",
+  "set": "Chinela",
+  "level": 165,
+  "pieceCount": 1,
+  "detailsSeen": true,
+  "source": "Carnaval Raid",
+  "fullSetBonus": null,
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "chinela",
+    "slot": "Arma",
+    "level": 165,
+    "stats": {
+     "ATK": 27
+    },
+    "elemental": "+6% Normal",
+    "passive": "Hyper Voice (7% ao causar dano, recarga 6s)",
+    "extra": [
+     "Especial Dia das Maes",
+     "+2% Female DMG"
+    ],
+    "pkmdItemId": 39947
+   }
+  ]
+ },
+ {
+  "category": "Tesouros",
+  "set": "Cristiano Boots",
+  "level": 165,
+  "pieceCount": 1,
+  "detailsSeen": true,
+  "source": "Cristiano Challenge",
+  "fullSetBonus": null,
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "cristiano boots",
+    "slot": "Botas",
+    "level": 165,
+    "stats": {
+     "ATK": 26,
+     "Atk Speed": 8
+    },
+    "elemental": "+7% Fight",
+    "passive": "Detect (35% ao receber dano, recarga 9s)",
+    "extra": [
+     "CR7 Challenge",
+     "Não quebra."
+    ],
+    "pkmdItemId": 44011
+   }
+  ]
+ },
+ {
+  "category": "Tesouros",
+  "set": "Finn Sword",
+  "level": 165,
+  "pieceCount": 1,
+  "detailsSeen": true,
+  "source": "Adventure Time Challenge",
+  "fullSetBonus": null,
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "Finn Sword",
+    "slot": "Arma",
+    "level": 165,
+    "stats": {
+     "ATK": 27
+    },
+    "elemental": "+7% Fight",
+    "passive": "Knock Off (21% ao causar dano, recarga 4s)",
+    "extra": [
+     "Adventure Time Challenge",
+     "Não quebra."
+    ],
+    "pkmdItemId": 39953
+   }
+  ]
+ },
+ {
+  "category": "Tesouros",
+  "set": "Mimic Helmet",
+  "level": 165,
+  "pieceCount": 1,
+  "detailsSeen": true,
+  "source": "Mimic Present Event",
+  "fullSetBonus": null,
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "Mimic Helmet",
+    "slot": "Capacete",
+    "level": 165,
+    "stats": {
+     "DEF": 24
+    },
+    "elemental": "+8% Ice",
+    "passive": null,
+    "extra": [
+     "Uma relíquia amaldiçoada do Natal de 2025 que recompensa a ganância. Enquanto equipada, concede +20% de Drop Rate para o Pokémon, mas consome continuamente a vida do alvo durante o uso."
+    ],
+    "pkmdItemId": 41934
+   }
+  ]
+ },
+ {
+  "category": "Tesouros",
+  "set": "Rengoku Cape",
+  "level": 165,
+  "pieceCount": 1,
+  "detailsSeen": true,
+  "source": "Rengoku Challenge",
+  "fullSetBonus": null,
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "Rengoku Cape",
+    "slot": "Armadura",
+    "level": 165,
+    "stats": {
+     "DEF": 26
+    },
+    "elemental": "+7% Fire",
+    "passive": "Flame Charge (35% ao receber dano, recarga 8s)",
+    "extra": [
+     "Rengoku Challenge",
+     "Não quebra."
+    ],
+    "pkmdItemId": 40359
+   }
+  ]
+ },
+ {
+  "category": "Tesouros",
+  "set": "Tibia",
+  "level": 165,
+  "pieceCount": 7,
+  "detailsSeen": true,
+  "source": "Tibia Collab Raid",
+  "fullSetBonus": null,
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "magic sword",
+    "slot": "Arma",
+    "level": 165,
+    "stats": {
+     "ATK": 27
+    },
+    "elemental": "+6% Normal",
+    "passive": "Exevo Gran Mas Vis (25% ao causar dano, recarga 8s)",
+    "extra": [
+     "Reliquias do Tibia Collab"
+    ],
+    "pkmdItemId": 3288
+   },
+   {
+    "name": "stonecutter axe",
+    "slot": "Arma",
+    "level": 165,
+    "stats": {
+     "ATK": 28
+    },
+    "elemental": "+7% Steel",
+    "passive": "Exevo Gran Mas Flam (25% ao causar dano, recarga 8s)",
+    "extra": [
+     "Reliquias do Tibia Collab"
+    ],
+    "pkmdItemId": 3319
+   },
+   {
+    "name": "boots of haste",
+    "slot": "Botas",
+    "level": 165,
+    "stats": {
+     "ATK": 27,
+     "HP": 6,
+     "Atk Speed": 25
+    },
+    "elemental": "+7% Steel",
+    "passive": null,
+    "extra": [
+     "Reliquias do Tibia Collab"
+    ],
+    "pkmdItemId": 3287
+   },
+   {
+    "name": "demon armor",
+    "slot": "Armadura",
+    "level": 165,
+    "stats": {
+     "DEF": 25
+    },
+    "elemental": "+6% Fire",
+    "passive": "Exori (12% ao receber dano, recarga 3s)",
+    "extra": [
+     "Reliquias do Tibia Collab"
+    ],
+    "pkmdItemId": 3388
+   },
+   {
+    "name": "demon helmet",
+    "slot": "Capacete",
+    "level": 165,
+    "stats": {
+     "DEF": 25,
+     "HP": 5
+    },
+    "elemental": "+7% Steel",
+    "passive": null,
+    "extra": [
+     "Reliquias do Tibia Collab",
+     "Não quebra."
+    ],
+    "pkmdItemId": 3365
+   },
+   {
+    "name": "mastermind shield",
+    "slot": "Escudo",
+    "level": 165,
+    "stats": {
+     "DEF": 35
+    },
+    "elemental": "+5% Psychic",
+    "passive": "Reflect (35% ao receber dano, recarga 2s)",
+    "extra": [
+     "Reliquias do Tibia Collab"
+    ],
+    "pkmdItemId": 3364
+   },
+   {
+    "name": "magic plate armor",
+    "slot": "Armadura",
+    "level": 165,
+    "stats": {
+     "DEF": 31
+    },
+    "elemental": "+6% Steel",
+    "passive": "Glalie (10% ao receber dano, recarga 5s)",
+    "extra": [
+     "Reliquias do Tibia Collab"
+    ],
+    "pkmdItemId": 3366
+   }
+  ],
+  "notes": "magic plate armor é o último card; pode haver linhas abaixo não vistas."
+ },
+ {
+  "category": "Tesouros",
+  "set": "Birthday Hat",
+  "level": 150,
+  "pieceCount": 1,
+  "detailsSeen": true,
+  "source": "Birthday Raid 2024",
+  "fullSetBonus": null,
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "Birthday Hat",
+    "slot": "Capacete",
+    "level": 150,
+    "stats": {
+     "DEF": 24
+    },
+    "elemental": "+8% Fairy",
+    "passive": "Passiva sorteada entre: Ancient Fury, Focus Energy, Softboiled, Bulk Up",
+    "extra": [
+     "Especial do Aniversário 2024"
+    ],
+    "pkmdItemId": 35210
+   }
+  ],
+  "notes": "Transcrito de uma segunda captura (fornecida pelo coordenador)."
+ },
+ {
+  "category": "Tesouros",
+  "set": "Christmas 2024",
+  "level": 150,
+  "pieceCount": 1,
+  "detailsSeen": true,
+  "source": "Item Perdido",
+  "fullSetBonus": null,
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "Enchanted Christmas Hat",
+    "slot": "Capacete",
+    "level": 150,
+    "stats": {
+     "DEF": 25
+    },
+    "elemental": "+8% Ice",
+    "passive": "Heal Bell (7% ao receber dano, recarga 9s)",
+    "extra": [
+     "Especial de Natal"
+    ],
+    "pkmdItemId": 29100
+   }
+  ],
+  "notes": "Transcrito de uma segunda captura (fornecida pelo coordenador)."
+ },
+ {
+  "category": "Tesouros",
+  "set": "Kings Crown",
+  "level": 150,
+  "pieceCount": 1,
+  "detailsSeen": true,
+  "source": "King Raid",
+  "fullSetBonus": null,
+  "shinyUpgradeHint": true,
+  "pieces": [
+   {
+    "name": "kings crown",
+    "slot": "Capacete",
+    "level": 150,
+    "stats": {
+     "DEF": 25
+    },
+    "elemental": "+10% Fire",
+    "passive": null,
+    "pkmdItemId": 27433
+   }
+  ],
+  "notes": "Transcrito de uma segunda captura (fornecida pelo coordenador)."
+ }
+]

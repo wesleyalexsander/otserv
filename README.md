@@ -90,13 +90,14 @@ no nível 50, com IV médio e sem EV, a criatura domada tem a força do monstro 
 
 | Item | ID | Efeito |
 |---|---|---|
-| Esfera Simples / Superior / Suprema / Absoluta | 2143 / 2144 / 5022 / 12410 | captura (×1 / ×1,5 / ×2 / garantida) |
-| Tônico de Cura / Essência Revigorante | 4839 / 5885 | cura 50% / reanima desmaiada |
-| Cristal da Experiência | 7281 | +1 nível |
-| Pós (vitaminas) | 6550, 6547, 6551, 6548, 6549, 4849 | +10 EV em PV, Atq, Def, AtE, DfE, Vel |
-| Cristal do Foco / Equilíbrio / Poder | 9941 / 9942 / 9980 | evolução por pedra |
+| Poké Ball / Great Ball / Ultra Ball / Master Ball | 2143 / 2144 / 5022 / 12410 | captura (×1 / ×1,5 / ×2 / garantida) |
+| Potion / Revive | 4839 / 5885 | cura 50% / reanima desmaiada |
+| Rare Candy | 7281 | +1 nível |
+| HP Up / Protein / Iron / Calcium / Zinc / Carbos | 6550 / 6547 / 6551 / 6548 / 6549 / 4849 | +10 EV em PV, Atq, Def, AtE, DfE, Vel |
+| Fire / Thunder / Water / Leaf / Moon Stone | 9980 / 9941 / 9942 / 2155 / 2150 | evolução por pedra |
+| Sun / Shiny / Dusk / Dawn / Ice Stone | 9970 / 2145 / 2153 / 2158 / 2146 | evolução por pedra |
 
-Os itens são do Tibia (os nomes deles continuam no `items.xml`); trocar IDs e preços é só no
+Os itens usam sprites do Tibia, com os nomes oficiais no `items.xml`; trocar IDs e preços é só no
 `tamer_data.lua`. A lógica fica em `server/data/scripts/lib/tamer.lua`.
 
 ## Liberar para outras pessoas

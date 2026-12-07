@@ -1,0 +1,207 @@
+PcSmall < Label
+  font: gacha-small
+  color: #8a91a3
+  text-auto-resize: true
+
+PcSection < UIWidget
+  image-source: /images/game/pokebuild/section
+  image-border: 8
+
+PcButton < UIButton
+  size: 84 26
+  font: gacha-bold
+  color: #c9d1e2
+  text-offset: 0 1
+  image-source: /images/game/pokebuild/tab
+  image-border: 8
+  change-cursor-image: true
+  cursor: pointer
+  $hover !disabled:
+    image-source: /images/game/pokebuild/tab_hover
+    color: #ffffff
+  $pressed:
+    image-source: /images/game/pokebuild/tab_on
+  $disabled:
+    color: #5a6072
+
+PcRow < UIWidget
+  height: 50
+  image-source: /images/game/pokebuild/row
+  image-border: 8
+
+  UIWidget
+    id: frame
+    size: 42 42
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 4
+    image-source: /images/game/pokebuild/slot
+    image-border: 9
+    phantom: true
+
+    UICreature
+      id: creature
+      size: 40 40
+      anchors.centerIn: parent
+      creature-fit: true
+      phantom: true
+
+  Label
+    id: name
+    anchors.left: frame.right
+    anchors.right: button.left
+    anchors.top: parent.top
+    margin-left: 10
+    margin-right: 8
+    margin-top: 8
+    font: gacha-body
+    color: #f1f3f8
+
+  Label
+    id: info
+    anchors.left: name.left
+    anchors.right: name.right
+    anchors.top: name.bottom
+    margin-top: 1
+    font: gacha-small
+    color: #8a91a3
+
+  PcButton
+    id: button
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 8
+
+UIWindow
+  id: pokePcWindow
+  size: 760 540
+  anchors.centerIn: parent
+  image-source: /images/game/pokebuild/window
+  image-border: 10
+  visible: false
+
+  Label
+    id: title
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 16
+    margin-left: 20
+    font: gacha-title
+    color: #f1f3f8
+    text: PC Pokémon
+    text-auto-resize: true
+
+  PcSmall
+    id: subtitle
+    anchors.top: title.bottom
+    anchors.left: title.left
+    margin-top: 1
+    text: Guarde os Pokémon que não cabem na equipe. O PC é o mesmo em todos os Centros Pokémon.
+
+  UIButton
+    id: closeButton
+    size: 30 30
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 14
+    margin-right: 16
+    image-source: /images/game/eggbanner/iconbutton
+    image-border: 8
+    icon: /images/game/eggbanner/icon_close
+    change-cursor-image: true
+    cursor: pointer
+    @onClick: modules.game_pokepc.hide()
+    $hover:
+      image-source: /images/game/eggbanner/iconbutton_hover
+
+  PcSection
+    id: teamPanel
+    anchors.top: subtitle.bottom
+    anchors.left: parent.left
+    anchors.bottom: parent.bottom
+    width: 340
+    margin-top: 16
+    margin-left: 20
+    margin-bottom: 20
+    padding: 12
+
+    PcSmall
+      id: teamTitle
+      anchors.top: parent.top
+      anchors.left: parent.left
+      text: EQUIPE
+
+    PcSmall
+      id: teamCount
+      anchors.top: teamTitle.top
+      anchors.right: parent.right
+
+    UIWidget
+      id: team
+      anchors.top: teamTitle.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 8
+      layout:
+        type: verticalBox
+        spacing: 4
+        fit-children: true
+
+  PcSection
+    id: storedPanel
+    anchors.top: teamPanel.top
+    anchors.left: teamPanel.right
+    anchors.right: parent.right
+    anchors.bottom: teamPanel.bottom
+    margin-left: 12
+    margin-right: 20
+    padding: 12
+
+    PcSmall
+      id: storedTitle
+      anchors.top: parent.top
+      anchors.left: parent.left
+      text: NO PC
+
+    PcSmall
+      id: storedCount
+      anchors.top: storedTitle.top
+      anchors.right: parent.right
+
+    TextEdit
+      id: search
+      anchors.top: storedTitle.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 8
+      height: 26
+
+    ScrollablePanel
+      id: stored
+      anchors.top: search.bottom
+      anchors.left: parent.left
+      anchors.right: storedScroll.left
+      anchors.bottom: parent.bottom
+      margin-top: 8
+      margin-right: 4
+      vertical-scrollbar: storedScroll
+      layout:
+        type: verticalBox
+        spacing: 4
+
+    ModernVScrollBar
+      id: storedScroll
+      anchors.top: search.bottom
+      anchors.bottom: parent.bottom
+      anchors.right: parent.right
+      margin-top: 8
+      step: 54
+      pixels-scroll: true
+
+    PcSmall
+      id: emptyStored
+      anchors.top: search.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 40
+      text: Nenhum Pokémon guardado.
+      visible: false

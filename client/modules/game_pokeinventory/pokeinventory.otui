@@ -109,11 +109,30 @@ PokeInvBadge < UIWidget
 
 PokeInvSlotCreature < UICreature
   id: creature
-  size: 50 50
-  anchors.horizontalCenter: parent.horizontalCenter
-  anchors.top: parent.top
-  margin-top: 1
+  size: 44 44
+  anchors.centerIn: parent
+  margin-bottom: 4
+  creature-fit: true
   phantom: true
+
+PokeInvTeamSlot < PokeInvSlot
+
+  PokeInvSlotCreature
+
+  PokeInvMiniBar
+    id: bar
+
+    PokeInvMiniFill
+
+  PokeInvBadge
+    id: fainted
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 3
+    margin-right: 3
+    color: #ff6b6b
+    text: KO
+    visible: false
 
 PokeInvActionDim < PokeInvAction
   icon-color: #646c80
@@ -186,8 +205,8 @@ MiniWindow
           id: creature
           size: 64 64
           anchors.centerIn: parent
+          creature-fit: true
           phantom: true
-          &exampleOutfit: 1473
 
         PokeInvBadge
           id: sleep
@@ -342,68 +361,6 @@ MiniWindow
         num-columns: 3
         flow: true
 
-      PokeInvActiveSlot
-        tooltip: Greninja (ativo) - Vida 80%
-        PokeInvSlotCreature
-          &exampleOutfit: 1473
-        PokeInvMiniBar
-          PokeInvMiniFill
-            width: 32
-            image-source: /images/game/pokeinventory/bar_mini_hp
-      PokeInvSlot
-        tooltip: Pikachu (assistente) - Vida 100%
-        PokeInvSlotCreature
-          &exampleOutfit: 2176
-        PokeInvMiniBar
-          PokeInvMiniFill
-            width: 40
-            image-source: /images/game/pokeinventory/bar_mini_hp
-        PokeInvBadge
-          id: assist
-          anchors.top: parent.top
-          anchors.right: parent.right
-          margin-top: 3
-          margin-right: 3
-          text: P2
-          tooltip: Assistente
-      PokeInvSlot
-        tooltip: Charizard - Vida 60%
-        PokeInvSlotCreature
-          &exampleOutfit: 1064
-        PokeInvMiniBar
-          PokeInvMiniFill
-            width: 24
-            image-source: /images/game/pokeinventory/bar_mini_hp
-      PokeInvSlot
-        tooltip: Bulbasaur - Vida 15%
-        PokeInvSlotCreature
-          &exampleOutfit: 1030
-        PokeInvMiniBar
-          PokeInvMiniFill
-            width: 6
-            image-source: /images/game/pokeinventory/bar_mini_low
-      PokeInvSlot
-        tooltip: Squirtle - Desmaiado
-        PokeInvSlotCreature
-          opacity: 0.35
-          &exampleOutfit: 3025
-        PokeInvMiniBar
-        PokeInvBadge
-          id: fainted
-          anchors.top: parent.top
-          anchors.right: parent.right
-          margin-top: 3
-          margin-right: 3
-          color: #ff6b6b
-          text: KO
-      PokeInvSlot
-        tooltip: Gengar - Vida 100%
-        PokeInvSlotCreature
-          &exampleOutfit: 1394
-        PokeInvMiniBar
-          PokeInvMiniFill
-            width: 40
-            image-source: /images/game/pokeinventory/bar_mini_hp
 
     PokeInvSection
       id: actionsLabel
@@ -434,17 +391,19 @@ MiniWindow
         icon: /images/game/pokeinventory/icon_sprout
         tooltip: Slot de cabeça
       PokeInvAction
+        id: pcButton
         icon: /images/game/pokeinventory/icon_console
-        tooltip: Pokédex
+        tooltip: PC Pokémon (perto da Enfermeira Joy)
       PokeInvAction
         icon: /images/game/pokeinventory/icon_glove
         tooltip: PokéStop
       PokeInvItemAction
-        tooltip: Mochila
-        &exampleItem: 9601
+        id: bagSlot
+        tooltip: Mochila (clique ou Alt+B para abrir)
       PokeInvActionDim
+        id: recallButton
         icon: /images/game/pokeinventory/icon_ball
-        tooltip: Pokébola do Pokémon
+        tooltip: Recolher o Pokémon que está fora
 
         UIWidget
           size: 5 5

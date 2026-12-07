@@ -1,0 +1,9 @@
+Module
+  name: game_toast
+  description: Avisos no canto do mapa (ícone, título e texto) no lugar das mensagens no meio da tela
+  author: Klauszera
+  sandboxed: true
+  scripts: [ toast ]
+  dependencies: [ game_interface ]
+  @onLoad: init()
+  @onUnload: terminate()

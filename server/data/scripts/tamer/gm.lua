@@ -7,7 +7,7 @@
 --   iv=<0-31>           o mesmo IV em todos os atributos
 --   natureza=<nome>     ex.: natureza=Bruta (veja TAMER_NATURES)
 --   apelido=<nome>      so letras e espacos, ate 16
---   esfera=<tipo>       simples, superior, suprema ou absoluta (padrao: suprema)
+--   esfera=<tipo>       poke, great, ultra ou master (padrao: poke; os nomes antigos simples...absoluta tambem valem)
 --   para=<jogador>      entrega para outro jogador online
 -- Exemplo: /criatura dragon, 100, perfeita, brilhante, apelido=Rex
 
@@ -52,7 +52,7 @@ function talk.onSay(player, words, param)
 		end
 		table.sort(names)
 		player:sendTextMessage(MESSAGE_INFO_DESCR, "Uso: /criatura <especie>[, nivel][, perfeita][, brilhante][, iv=31][, natureza=Bruta]"
-			.. "[, habilidade=furia][, apelido=Rex][, esfera=suprema][, para=Jogador]\nEspécies: " .. table.concat(names, ", "))
+			.. "[, habilidade=furia][, apelido=Rex][, esfera=poke][, para=Jogador]\nEspécies: " .. table.concat(names, ", "))
 		return false
 	end
 
@@ -69,10 +69,10 @@ function talk.onSay(player, words, param)
 		end
 	end
 
-	local ballKey = options.esfera and options.esfera:lower() or "suprema"
+	local ballKey = options.esfera and options.esfera:lower() or "poke"
 	local ball = Tamer.ballByKey(ballKey)
 	if not ball then
-		player:sendTextMessage(MESSAGE_INFO_DESCR, "Esfera inválida: use simples, superior, suprema ou absoluta.")
+		player:sendTextMessage(MESSAGE_INFO_DESCR, "Esfera inválida: use poke, great, ultra ou master.")
 		return false
 	end
 
@@ -123,15 +123,18 @@ function talk.onSay(player, words, param)
 		data.nick = nick
 	end
 
-	local item = receiver:addItem(ball.filled, 1)
+	-- equipe cheia (6): vai para o PC (Tamer.giveBall)
+	local item = Tamer.giveBall(receiver, ball.filled, data)
 	if not item then
 		item = Game.createItem(ball.filled, 1, receiver:getPosition())
+		if item then
+			Tamer.write(item, data)
+		end
 	end
 	if not item then
 		player:sendTextMessage(MESSAGE_INFO_DESCR, "Não foi possível criar a esfera.")
 		return false
 	end
-	Tamer.write(item, data)
 	receiver:getPosition():sendMagicEffect(data.shiny and CONST_ME_FIREWORK_YELLOW or CONST_ME_MAGIC_GREEN)
 	Tamer.sendParty(receiver)
 

@@ -23,6 +23,9 @@ local function pkmd(count)
 	return { kind = "pkmd", count = count, name = "pkmd" }
 end
 
+-- cor dos avisos no canto da tela (player:sendToast, data/scripts/lib/toast.lua): o amarelo do passe
+local TOAST_COLOR = "#ffcb05"
+
 local BATTLE_PASS = {
 	opcode = 214,
 	season = { id = 1, tag = "TEMPORADA 1", name = "Despertar do Mew", ends = "2026-12-31 23:59" },
@@ -53,106 +56,106 @@ local BATTLE_PASS = {
 
 	-- um nível por linha: recompensa grátis (em cima no client) e premium (embaixo)
 	levels = {
-		{ free = item(2143, 5, "Esfera Simples"), premium = item(2144, 5, "Esfera Superior") },
-		{ free = item(4839, 2, "Tônico de Cura"), premium = item(2695, 2, "Egg") },
+		{ free = item(2143, 5, "Poké Ball"), premium = item(2144, 5, "Great Ball") },
+		{ free = item(4839, 2, "Potion"), premium = item(2695, 2, "Egg") },
 		{ free = item(2160, 1, "Crystal Coin"), premium = pkmd(3) },
-		{ free = item(2143, 10, "Esfera Simples"), premium = item(5022, 3, "Esfera Suprema") },
-		{ free = item(2695, 1, "Egg"), premium = item(7281, 1, "Cristal da Experiência") },
-		{ free = item(4839, 3, "Tônico de Cura"), premium = item(5885, 2, "Essência Revigorante") },
-		{ free = item(2144, 3, "Esfera Superior"), premium = item(6550, 2, "Pó Vital") },
+		{ free = item(2143, 10, "Poké Ball"), premium = item(5022, 3, "Ultra Ball") },
+		{ free = item(2695, 1, "Egg"), premium = item(7281, 1, "Rare Candy") },
+		{ free = item(4839, 3, "Potion"), premium = item(5885, 2, "Revive") },
+		{ free = item(2144, 3, "Great Ball"), premium = item(6550, 2, "HP Up") },
 		{ free = item(2160, 2, "Crystal Coin"), premium = item(2695, 3, "Egg") },
-		{ free = item(5885, 1, "Essência Revigorante"), premium = item(6547, 2, "Pó da Força") },
+		{ free = item(5885, 1, "Revive"), premium = item(6547, 2, "Protein") },
 		{ free = item(2695, 2, "Egg"), premium = pkmd(5) },
-		{ free = item(2143, 15, "Esfera Simples"), premium = item(5022, 5, "Esfera Suprema") },
-		{ free = item(4839, 4, "Tônico de Cura"), premium = item(6551, 2, "Pó da Resistência") },
-		{ free = item(2160, 3, "Crystal Coin"), premium = item(7281, 2, "Cristal da Experiência") },
-		{ free = item(2144, 5, "Esfera Superior"), premium = item(6548, 2, "Pó Arcano") },
-		{ free = item(2695, 2, "Egg"), premium = item(12410, 1, "Esfera Absoluta") },
-		{ free = item(5885, 2, "Essência Revigorante"), premium = item(6549, 2, "Pó da Mente") },
+		{ free = item(2143, 15, "Poké Ball"), premium = item(5022, 5, "Ultra Ball") },
+		{ free = item(4839, 4, "Potion"), premium = item(6551, 2, "Iron") },
+		{ free = item(2160, 3, "Crystal Coin"), premium = item(7281, 2, "Rare Candy") },
+		{ free = item(2144, 5, "Great Ball"), premium = item(6548, 2, "Calcium") },
+		{ free = item(2695, 2, "Egg"), premium = item(12410, 1, "Master Ball") },
+		{ free = item(5885, 2, "Revive"), premium = item(6549, 2, "Zinc") },
 		{ free = item(2160, 3, "Crystal Coin"), premium = item(2695, 5, "Egg") },
-		{ free = item(2144, 5, "Esfera Superior"), premium = item(4849, 2, "Pó do Vento") },
-		{ free = item(4839, 5, "Tônico de Cura"), premium = item(9941, 1, "Cristal do Foco") },
+		{ free = item(2144, 5, "Great Ball"), premium = item(4849, 2, "Carbos") },
+		{ free = item(4839, 5, "Potion"), premium = item(9941, 1, "Thunder Stone") },
 		{ free = item(2695, 3, "Egg"), premium = pkmd(8) },
-		{ free = item(5022, 2, "Esfera Suprema"), premium = item(9942, 1, "Cristal do Equilíbrio") },
-		{ free = item(2160, 4, "Crystal Coin"), premium = item(7281, 3, "Cristal da Experiência") },
-		{ free = item(5885, 3, "Essência Revigorante"), premium = item(9980, 1, "Cristal do Poder") },
-		{ free = item(2695, 3, "Egg"), premium = item(5022, 10, "Esfera Suprema") },
-		{ free = item(2144, 10, "Esfera Superior"), premium = pkmd(10) },
+		{ free = item(5022, 2, "Ultra Ball"), premium = item(9942, 1, "Water Stone") },
+		{ free = item(2160, 4, "Crystal Coin"), premium = item(7281, 3, "Rare Candy") },
+		{ free = item(5885, 3, "Revive"), premium = item(9980, 1, "Fire Stone") },
+		{ free = item(2695, 3, "Egg"), premium = item(5022, 10, "Ultra Ball") },
+		{ free = item(2144, 10, "Great Ball"), premium = pkmd(10) },
 		{ free = item(2160, 5, "Crystal Coin"), premium = item(2695, 8, "Egg") },
-		{ free = item(4839, 8, "Tônico de Cura"), premium = item(7281, 4, "Cristal da Experiência") },
-		{ free = item(5022, 3, "Esfera Suprema"), premium = item(12410, 1, "Esfera Absoluta") },
+		{ free = item(4839, 8, "Potion"), premium = item(7281, 4, "Rare Candy") },
+		{ free = item(5022, 3, "Ultra Ball"), premium = item(12410, 1, "Master Ball") },
 		{ free = item(2695, 5, "Egg"), premium = pkmd(15) },
-		{ free = item(2160, 10, "Crystal Coin"), premium = item(12410, 2, "Esfera Absoluta") },
-		{ free = item(2143, 15, "Esfera Simples"), premium = item(2144, 8, "Esfera Superior") },
-		{ free = item(4839, 6, "Tônico de Cura"), premium = item(2695, 3, "Egg") },
-		{ free = item(2160, 4, "Crystal Coin"), premium = item(6550, 3, "Pó Vital") },
-		{ free = item(2144, 6, "Esfera Superior"), premium = item(7281, 2, "Cristal da Experiência") },
-		{ free = item(2695, 2, "Egg"), premium = item(5022, 3, "Esfera Suprema") },
-		{ free = item(5885, 2, "Essência Revigorante"), premium = item(6547, 3, "Pó da Força") },
+		{ free = item(2160, 10, "Crystal Coin"), premium = item(12410, 2, "Master Ball") },
+		{ free = item(2143, 15, "Poké Ball"), premium = item(2144, 8, "Great Ball") },
+		{ free = item(4839, 6, "Potion"), premium = item(2695, 3, "Egg") },
+		{ free = item(2160, 4, "Crystal Coin"), premium = item(6550, 3, "HP Up") },
+		{ free = item(2144, 6, "Great Ball"), premium = item(7281, 2, "Rare Candy") },
+		{ free = item(2695, 2, "Egg"), premium = item(5022, 3, "Ultra Ball") },
+		{ free = item(5885, 2, "Revive"), premium = item(6547, 3, "Protein") },
 		{ free = item(2160, 5, "Crystal Coin"), premium = item(2695, 5, "Egg") },
-		{ free = item(5022, 2, "Esfera Suprema"), premium = item(9941, 1, "Cristal do Foco") },
-		{ free = item(4839, 8, "Tônico de Cura"), premium = item(7281, 3, "Cristal da Experiência") },
+		{ free = item(5022, 2, "Ultra Ball"), premium = item(9941, 1, "Thunder Stone") },
+		{ free = item(4839, 8, "Potion"), premium = item(7281, 3, "Rare Candy") },
 		{ free = item(2695, 4, "Egg"), premium = pkmd(12) },
-		{ free = item(2143, 19, "Esfera Simples"), premium = item(2144, 10, "Esfera Superior") },
-		{ free = item(4839, 8, "Tônico de Cura"), premium = item(2695, 4, "Egg") },
-		{ free = item(2160, 5, "Crystal Coin"), premium = item(6551, 4, "Pó da Resistência") },
-		{ free = item(2144, 8, "Esfera Superior"), premium = item(7281, 2, "Cristal da Experiência") },
-		{ free = item(2695, 2, "Egg"), premium = item(5022, 4, "Esfera Suprema") },
-		{ free = item(5885, 2, "Essência Revigorante"), premium = item(6548, 4, "Pó Arcano") },
+		{ free = item(2143, 19, "Poké Ball"), premium = item(2144, 10, "Great Ball") },
+		{ free = item(4839, 8, "Potion"), premium = item(2695, 4, "Egg") },
+		{ free = item(2160, 5, "Crystal Coin"), premium = item(6551, 4, "Iron") },
+		{ free = item(2144, 8, "Great Ball"), premium = item(7281, 2, "Rare Candy") },
+		{ free = item(2695, 2, "Egg"), premium = item(5022, 4, "Ultra Ball") },
+		{ free = item(5885, 2, "Revive"), premium = item(6548, 4, "Calcium") },
 		{ free = item(2160, 6, "Crystal Coin"), premium = item(2695, 6, "Egg") },
-		{ free = item(5022, 2, "Esfera Suprema"), premium = item(9942, 1, "Cristal do Equilíbrio") },
-		{ free = item(4839, 10, "Tônico de Cura"), premium = item(7281, 4, "Cristal da Experiência") },
-		{ free = item(12410, 1, "Esfera Absoluta"), premium = pkmd(25) },
-		{ free = item(2143, 22, "Esfera Simples"), premium = item(2144, 12, "Esfera Superior") },
-		{ free = item(4839, 9, "Tônico de Cura"), premium = item(2695, 4, "Egg") },
-		{ free = item(2160, 6, "Crystal Coin"), premium = item(6549, 4, "Pó da Mente") },
-		{ free = item(2144, 9, "Esfera Superior"), premium = item(7281, 3, "Cristal da Experiência") },
-		{ free = item(2695, 3, "Egg"), premium = item(12410, 1, "Esfera Absoluta") },
-		{ free = item(5885, 3, "Essência Revigorante"), premium = item(4849, 4, "Pó do Vento") },
+		{ free = item(5022, 2, "Ultra Ball"), premium = item(9942, 1, "Water Stone") },
+		{ free = item(4839, 10, "Potion"), premium = item(7281, 4, "Rare Candy") },
+		{ free = item(12410, 1, "Master Ball"), premium = pkmd(25) },
+		{ free = item(2143, 22, "Poké Ball"), premium = item(2144, 12, "Great Ball") },
+		{ free = item(4839, 9, "Potion"), premium = item(2695, 4, "Egg") },
+		{ free = item(2160, 6, "Crystal Coin"), premium = item(6549, 4, "Zinc") },
+		{ free = item(2144, 9, "Great Ball"), premium = item(7281, 3, "Rare Candy") },
+		{ free = item(2695, 3, "Egg"), premium = item(12410, 1, "Master Ball") },
+		{ free = item(5885, 3, "Revive"), premium = item(4849, 4, "Carbos") },
 		{ free = item(2160, 8, "Crystal Coin"), premium = item(2695, 8, "Egg") },
-		{ free = item(5022, 3, "Esfera Suprema"), premium = item(9980, 1, "Cristal do Poder") },
-		{ free = item(4839, 12, "Tônico de Cura"), premium = item(7281, 4, "Cristal da Experiência") },
+		{ free = item(5022, 3, "Ultra Ball"), premium = item(9980, 1, "Fire Stone") },
+		{ free = item(4839, 12, "Potion"), premium = item(7281, 4, "Rare Candy") },
 		{ free = item(2695, 6, "Egg"), premium = pkmd(18) },
-		{ free = item(2143, 26, "Esfera Simples"), premium = item(2144, 14, "Esfera Superior") },
-		{ free = item(4839, 10, "Tônico de Cura"), premium = item(2695, 5, "Egg") },
-		{ free = item(2160, 7, "Crystal Coin"), premium = item(6550, 5, "Pó Vital") },
-		{ free = item(2144, 10, "Esfera Superior"), premium = item(7281, 4, "Cristal da Experiência") },
-		{ free = item(2695, 4, "Egg"), premium = item(5022, 5, "Esfera Suprema") },
-		{ free = item(5885, 4, "Essência Revigorante"), premium = item(6547, 5, "Pó da Força") },
+		{ free = item(2143, 26, "Poké Ball"), premium = item(2144, 14, "Great Ball") },
+		{ free = item(4839, 10, "Potion"), premium = item(2695, 5, "Egg") },
+		{ free = item(2160, 7, "Crystal Coin"), premium = item(6550, 5, "HP Up") },
+		{ free = item(2144, 10, "Great Ball"), premium = item(7281, 4, "Rare Candy") },
+		{ free = item(2695, 4, "Egg"), premium = item(5022, 5, "Ultra Ball") },
+		{ free = item(5885, 4, "Revive"), premium = item(6547, 5, "Protein") },
 		{ free = item(2160, 9, "Crystal Coin"), premium = item(2695, 9, "Egg") },
-		{ free = item(5022, 4, "Esfera Suprema"), premium = item(9941, 2, "Cristal do Foco") },
-		{ free = item(4839, 14, "Tônico de Cura"), premium = item(7281, 5, "Cristal da Experiência") },
+		{ free = item(5022, 4, "Ultra Ball"), premium = item(9941, 2, "Thunder Stone") },
+		{ free = item(4839, 14, "Potion"), premium = item(7281, 5, "Rare Candy") },
 		{ free = item(2695, 7, "Egg"), premium = pkmd(21) },
-		{ free = item(2143, 30, "Esfera Simples"), premium = item(2144, 16, "Esfera Superior") },
-		{ free = item(4839, 12, "Tônico de Cura"), premium = item(2695, 6, "Egg") },
-		{ free = item(2160, 8, "Crystal Coin"), premium = item(6551, 6, "Pó da Resistência") },
-		{ free = item(2144, 12, "Esfera Superior"), premium = item(7281, 4, "Cristal da Experiência") },
-		{ free = item(2695, 4, "Egg"), premium = item(12410, 1, "Esfera Absoluta") },
-		{ free = item(5885, 4, "Essência Revigorante"), premium = item(6548, 6, "Pó Arcano") },
+		{ free = item(2143, 30, "Poké Ball"), premium = item(2144, 16, "Great Ball") },
+		{ free = item(4839, 12, "Potion"), premium = item(2695, 6, "Egg") },
+		{ free = item(2160, 8, "Crystal Coin"), premium = item(6551, 6, "Iron") },
+		{ free = item(2144, 12, "Great Ball"), premium = item(7281, 4, "Rare Candy") },
+		{ free = item(2695, 4, "Egg"), premium = item(12410, 1, "Master Ball") },
+		{ free = item(5885, 4, "Revive"), premium = item(6548, 6, "Calcium") },
 		{ free = item(2160, 10, "Crystal Coin"), premium = item(2695, 10, "Egg") },
-		{ free = item(5022, 4, "Esfera Suprema"), premium = item(9942, 2, "Cristal do Equilíbrio") },
-		{ free = item(4839, 16, "Tônico de Cura"), premium = item(7281, 6, "Cristal da Experiência") },
+		{ free = item(5022, 4, "Ultra Ball"), premium = item(9942, 2, "Water Stone") },
+		{ free = item(4839, 16, "Potion"), premium = item(7281, 6, "Rare Candy") },
 		{ free = item(2695, 8, "Egg"), premium = pkmd(24) },
-		{ free = item(2143, 34, "Esfera Simples"), premium = item(2144, 18, "Esfera Superior") },
-		{ free = item(4839, 14, "Tônico de Cura"), premium = item(2695, 7, "Egg") },
-		{ free = item(2160, 9, "Crystal Coin"), premium = item(6549, 7, "Pó da Mente") },
-		{ free = item(2144, 14, "Esfera Superior"), premium = item(7281, 4, "Cristal da Experiência") },
-		{ free = item(2695, 4, "Egg"), premium = item(5022, 7, "Esfera Suprema") },
-		{ free = item(5885, 4, "Essência Revigorante"), premium = item(4849, 7, "Pó do Vento") },
+		{ free = item(2143, 34, "Poké Ball"), premium = item(2144, 18, "Great Ball") },
+		{ free = item(4839, 14, "Potion"), premium = item(2695, 7, "Egg") },
+		{ free = item(2160, 9, "Crystal Coin"), premium = item(6549, 7, "Zinc") },
+		{ free = item(2144, 14, "Great Ball"), premium = item(7281, 4, "Rare Candy") },
+		{ free = item(2695, 4, "Egg"), premium = item(5022, 7, "Ultra Ball") },
+		{ free = item(5885, 4, "Revive"), premium = item(4849, 7, "Carbos") },
 		{ free = item(2160, 11, "Crystal Coin"), premium = item(2695, 11, "Egg") },
-		{ free = item(5022, 4, "Esfera Suprema"), premium = item(9980, 2, "Cristal do Poder") },
-		{ free = item(4839, 18, "Tônico de Cura"), premium = item(7281, 7, "Cristal da Experiência") },
+		{ free = item(5022, 4, "Ultra Ball"), premium = item(9980, 2, "Fire Stone") },
+		{ free = item(4839, 18, "Potion"), premium = item(7281, 7, "Rare Candy") },
 		{ free = item(2695, 9, "Egg"), premium = pkmd(27) },
-		{ free = item(2143, 38, "Esfera Simples"), premium = item(2144, 20, "Esfera Superior") },
-		{ free = item(4839, 15, "Tônico de Cura"), premium = item(2695, 8, "Egg") },
-		{ free = item(2160, 10, "Crystal Coin"), premium = item(6550, 8, "Pó Vital") },
-		{ free = item(2144, 15, "Esfera Superior"), premium = item(7281, 5, "Cristal da Experiência") },
-		{ free = item(2695, 5, "Egg"), premium = item(12410, 1, "Esfera Absoluta") },
-		{ free = item(5885, 5, "Essência Revigorante"), premium = item(6547, 8, "Pó da Força") },
+		{ free = item(2143, 38, "Poké Ball"), premium = item(2144, 20, "Great Ball") },
+		{ free = item(4839, 15, "Potion"), premium = item(2695, 8, "Egg") },
+		{ free = item(2160, 10, "Crystal Coin"), premium = item(6550, 8, "HP Up") },
+		{ free = item(2144, 15, "Great Ball"), premium = item(7281, 5, "Rare Candy") },
+		{ free = item(2695, 5, "Egg"), premium = item(12410, 1, "Master Ball") },
+		{ free = item(5885, 5, "Revive"), premium = item(6547, 8, "Protein") },
 		{ free = item(2160, 12, "Crystal Coin"), premium = item(2695, 12, "Egg") },
-		{ free = item(5022, 5, "Esfera Suprema"), premium = item(9941, 2, "Cristal do Foco") },
-		{ free = item(4839, 20, "Tônico de Cura"), premium = item(7281, 8, "Cristal da Experiência") },
-		{ free = item(12410, 2, "Esfera Absoluta"), premium = pkmd(50) },
+		{ free = item(5022, 5, "Ultra Ball"), premium = item(9941, 2, "Thunder Stone") },
+		{ free = item(4839, 20, "Potion"), premium = item(7281, 8, "Rare Candy") },
+		{ free = item(12410, 2, "Master Ball"), premium = pkmd(50) },
 	},
 
 	-- type: "kill" | "capture" | "egg" | "donate" (donate conta kk; 1 pkmd = 35kk no Altar)
@@ -360,7 +363,8 @@ local function addXp(player, amount)
 	player:setStorageValue(BATTLE_PASS.storageXp, after)
 	local level = passLevel(after)
 	if level > passLevel(before) then
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("Battle Pass: você chegou ao nível %d!", level))
+		player:sendToast(string.format("Battle Pass: nível %d!", level), "Novas recompensas para coletar na janela do passe.",
+			"battlepass", TOAST_COLOR)
 		player:getPosition():sendMagicEffect(CONST_ME_FIREWORK_YELLOW)
 	end
 end
@@ -554,8 +558,8 @@ local function gift(player, tierId, name)
 		end
 		apply = function()
 			applyTier(target, tier, bonus)
-			target:sendTextMessage(MESSAGE_EVENT_ADVANCE,
-				string.format("%s te deu o Passe %s do Battle Pass de presente!", player:getName(), tier.name))
+			target:sendToast("Presente recebido!",
+				string.format("%s te deu o Passe %s do Battle Pass.", player:getName(), tier.name), "battlepass", TOAST_COLOR)
 			sendInfo(target)
 		end
 	else
@@ -629,8 +633,8 @@ function BattlePass.addProgress(player, kind, amount)
 					player:setStorageValue(base + i, after)
 					if after >= mission.target then
 						addXp(player, mission.xp)
-						player:sendTextMessage(MESSAGE_EVENT_ADVANCE,
-							string.format("Battle Pass: missão completa (%s) +%d XP.", mission.text, mission.xp))
+						player:sendToast("Missão completa!", string.format("%s  ·  +%d XP", mission.text, mission.xp),
+							"battlepass", TOAST_COLOR)
 					end
 				end
 			end
@@ -702,7 +706,15 @@ function loginEvent.onLogin(player)
 	local tier = tierById(player:getStorageValue(BATTLE_PASS.storageGiftNotice))
 	if tier then
 		player:setStorageValue(BATTLE_PASS.storageGiftNotice, 0)
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("Você ganhou o Passe %s do Battle Pass de presente!", tier.name))
+		-- espera o client terminar de entrar no jogo para o aviso não se perder
+		local playerId = player:getId()
+		addEvent(function()
+			local target = Player(playerId)
+			if target then
+				target:sendToast("Presente recebido!", string.format("Você ganhou o Passe %s do Battle Pass.", tier.name),
+					"battlepass", TOAST_COLOR)
+			end
+		end, 1500)
 	end
 	return true
 end
@@ -748,7 +760,8 @@ function gm.onSay(player, words, param)
 				return false
 			end
 			dbSetStorage(playerId, BATTLE_PASS.storageSeason, -1)
-			player:sendTextMessage(MESSAGE_INFO_DESCR, "Battle Pass de " .. playerName .. " resetado (vale no próximo login).")
+			player:sendToast("Battle Pass (GM)", "Passe de " .. playerName .. " resetado (vale no próximo login).",
+				"battlepass", TOAST_COLOR)
 			return false
 		end
 	end
@@ -763,11 +776,11 @@ function gm.onSay(player, words, param)
 		refresh(target)
 	end
 	if other then
-		target:sendTextMessage(MESSAGE_INFO_DESCR, "Seu Battle Pass foi alterado por um GM (" .. cmd .. ").")
+		target:sendToast("Battle Pass", "Seu passe foi alterado por um GM (" .. cmd .. ").", "battlepass", TOAST_COLOR)
 		sendInfo(target)
 	end
-	player:sendTextMessage(MESSAGE_INFO_DESCR, "Battle Pass: " .. cmd .. " ok" ..
-		(other and (" em " .. target:getName()) or "") .. ".")
+	player:sendToast("Battle Pass (GM)", "/bp " .. cmd .. (value and value ~= "" and (" " .. value) or "") .. " aplicado" ..
+		(other and (" em " .. target:getName()) or "") .. ".", "battlepass", TOAST_COLOR)
 	sendInfo(player)
 	return false
 end

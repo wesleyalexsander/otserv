@@ -1,0 +1,91 @@
+Toast < UIWidget
+  width: 290
+  height: 58
+  image-source: /images/game/toast/toast
+  image-border: 10
+  phantom: true
+  focusable: false
+
+  UIWidget
+    id: iconFrame
+    size: 44 44
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 8
+    margin-top: 6
+    phantom: true
+
+    UIWidget
+      id: icon
+      image-auto-resize: true
+      anchors.centerIn: parent
+      phantom: true
+
+  Label
+    id: title
+    anchors.left: iconFrame.right
+    anchors.right: parent.right
+    anchors.top: parent.top
+    margin-left: 8
+    margin-right: 12
+    margin-top: 9
+    height: 18
+    font: gacha-bold
+    color: #f1f3f8
+    text-align: left
+    phantom: true
+
+  Label
+    id: text
+    anchors.left: title.left
+    anchors.right: title.right
+    anchors.top: title.bottom
+    font: gacha-small
+    color: #a9b1c3
+    text-align: topLeft
+    text-wrap: true
+    text-auto-resize: true
+    phantom: true
+
+  UIWidget
+    id: timerTrack
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    height: 5
+    image-source: /images/game/toast/timer_track
+    image-border-left: 8
+    image-border-right: 8
+    phantom: true
+
+  UIWidget
+    id: timer
+    anchors.left: parent.left
+    anchors.bottom: parent.bottom
+    height: 5
+    clipping: true
+    phantom: true
+
+    UIWidget
+      id: fill
+      anchors.left: parent.left
+      anchors.top: parent.top
+      height: 5
+      image-source: /images/game/toast/timer
+      image-border-left: 8
+      image-border-right: 8
+      phantom: true
+
+UIWidget
+  id: toastContainer
+  width: 290
+  anchors.top: parent.top
+  anchors.right: gameRightActionPanel.left
+  margin-top: 8
+  margin-right: 8
+  phantom: true
+  focusable: false
+  layout:
+    type: verticalBox
+    spacing: 6
+    fit-children: true
