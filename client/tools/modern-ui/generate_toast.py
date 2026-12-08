@@ -70,7 +70,7 @@ ART_SIZE = 26        # lado maior dos desenhos (caveira, info, success...) em px
 FACE_LIGHT = 0.45    # quanto a face clareia no topo (degradê de cima para baixo em cada ícone)
 
 
-def render_blocks(blocks, grid_w, grid_h, face, side, max_block, slope=BLOCK_SLOPE, size=ICON_SIZE, ss=8):
+def render_blocks(blocks, grid_w, grid_h, face, side, max_block, slope=BLOCK_SLOPE, size=ICON_SIZE, ss=8, face_light=None):
     """Desenha blocos (coordenadas de grade) com relevo e, com slope, inclinados em perspectiva: cada bloco é um
     paralelogramo (x igual, y sobe com x) e o relevo é a cópia escura deslocada para baixo/direita."""
     depth = 0.55  # relevo, em blocos
@@ -92,8 +92,10 @@ def render_blocks(blocks, grid_w, grid_h, face, side, max_block, slope=BLOCK_SLO
     # cada bloco pode trazer as próprias cores: (gx, gy) ou (gx, gy, face, side)
     blocks = [b4 if len(b4) == 4 else (b4[0], b4[1], face, side) for b4 in blocks]
 
+    amount = FACE_LIGHT if face_light is None else face_light
+
     def lit(color, gy):
-        light = tuple(round(v + (255 - v) * FACE_LIGHT) for v in color[:3])
+        light = tuple(round(v + (255 - v) * amount) for v in color[:3])
         t = gy / max(1, grid_h - 1)
         return tuple(round(light[i] + (color[i] - light[i]) * t) for i in range(3)) + (255,)
 
@@ -136,7 +138,7 @@ def block_text_icon(lines, face, side):
     return render_blocks(blocks, grid_w, 5 + line_step * (len(lines) - 1), face, side, BLOCK_MAX)
 
 
-def block_art_icon(rows, face, side, palette=None):
+def block_art_icon(rows, face, side, palette=None, face_light=None):
     """Desenho em blocos (cada linha uma string; "1" é bloco na cor face/side e, com palette, cada letra é um bloco
     com as cores dela): mesmo relevo das letras, reto (a inclinação só combina com texto)."""
     palette = palette or {}
@@ -148,7 +150,8 @@ def block_art_icon(rows, face, side, palette=None):
             elif ch in palette:
                 blocks.append((x, y) + palette[ch])
     grid = max(max(len(r) for r in rows), len(rows))
-    return render_blocks(blocks, max(len(r) for r in rows), len(rows), face, side, ART_SIZE / grid, slope=0)
+    return render_blocks(blocks, max(len(r) for r in rows), len(rows), face, side, ART_SIZE / grid, slope=0,
+                         face_light=face_light)
 
 
 SKULL = [
@@ -202,22 +205,25 @@ WARNING = carved(12, 11, triangle_shape(), [[(5.5, 3.3), (5.5, 5.8)], [(5.5, 8.5
 # esfera: metade de cima vermelha, faixa escura com o botão branco no meio, metade de baixo branca
 BALL = [
     '....rrrr....',
-    '..rrrrrrrr..',
-    '.rrrrrrrrrr.',
+    '..rhhrrrrr..',
+    '.rhhrrrrrrr.',
     '.rrrrrrrrrr.',
     'rrrrrkkrrrrr',
-    'kkkkkwwkkkkk',
-    'kkkkkwwkkkkk',
+    'kkkkkbbkkkkk',
+    'kkkkkbbkkkkk',
     'wwwwwkkwwwww',
     '.wwwwwwwwww.',
     '.wwwwwwwwww.',
     '..wwwwwwww..',
     '....wwww....',
 ]
+# cores vivas de Poké Ball: vermelho com brilho (h), faixa quase preta, branco de verdade e o botão bem branco
 BALL_COLORS = {
-    'r': ((255, 52, 60, 255), (150, 14, 28, 255)),
-    'w': ((226, 232, 244, 255), (118, 128, 152, 255)),
-    'k': ((44, 48, 60, 255), (14, 16, 22, 255)),
+    'r': ((232, 20, 28, 255), (120, 0, 8, 255)),
+    'h': ((255, 96, 96, 255), (160, 10, 18, 255)),
+    'w': ((252, 252, 255, 255), (150, 158, 178, 255)),
+    'k': ((16, 16, 20, 255), (0, 0, 0, 255)),
+    'b': ((255, 255, 255, 255), (170, 176, 196, 255)),
 }
 
 
@@ -240,7 +246,8 @@ def icon_info():
 
 
 def icon_capture():
-    return block_art_icon(BALL, None, None, BALL_COLORS)
+    # luz fraca: a luz padrão das faces (FACE_LIGHT) mistura branco e deixava o vermelho de cima rosado
+    return block_art_icon(BALL, None, None, BALL_COLORS, face_light=0.12)
 
 
 def icon_success():
