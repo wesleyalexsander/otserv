@@ -18,6 +18,8 @@ function updateFeatures(version)
     --g_game.enableFeature(GameMinimapLimitedToSingleFloor) -- it will generate minimap only for current floor
     -- o Tibia.spr tem canal alpha (os Pokémon importados da base de origem usam transparência parcial; tools/pokesprites)
     g_game.enableFeature(GameSpritesAlphaChannel)
+    -- nome dos NPCs em azul
+    g_game.enableFeature(GameBlueNpcNameColor)
     
     if(version >= 770) then
         g_game.enableFeature(GameLooktypeU16)
