@@ -1,0 +1,262 @@
+OsCard < UIButton
+  size: 110 132
+  image-source: /images/game/pokebuild/row
+  image-border: 8
+  change-cursor-image: true
+  cursor: pointer
+  $hover !on:
+    image-source: /images/game/pokebuild/row_hover
+  $on:
+    image-source: /images/game/pokebuild/row_on
+
+  UIWidget
+    id: frame
+    size: 88 88
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 8
+    image-source: /images/game/pokebuild/slot
+    image-border: 9
+    phantom: true
+
+  UICreature
+    id: creature
+    size: 64 64
+    anchors.centerIn: frame
+    creature-fit: true
+    animate: true
+    phantom: true
+
+  Label
+    id: name
+    anchors.top: frame.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 7
+    font: gacha-body
+    color: #f1f3f8
+    text-align: center
+    phantom: true
+
+  UIWidget
+    id: badge
+    height: 18
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 4
+    margin-right: 4
+    image-source: /images/game/pokebuild/chip
+    image-border: 7
+    font: gacha-small
+    color: #4cd964
+    text-align: center
+    text-offset: 0 1
+    visible: false
+    phantom: true
+
+UIWindow
+  id: outfitShadersWindow
+  size: 820 600
+  anchors.centerIn: parent
+  image-source: /images/game/pokebuild/window
+  image-border: 10
+  visible: false
+
+  Label
+    id: title
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 16
+    margin-left: 20
+    font: gacha-title
+    color: #f1f3f8
+    text: Shaders
+    text-auto-resize: true
+
+  Label
+    id: subtitle
+    anchors.top: title.bottom
+    anchors.left: title.left
+    margin-top: 1
+    font: gacha-small
+    color: #8a91a3
+    text-auto-resize: true
+    text: Dê um efeito de cor e brilho ao seu personagem e ao seu Pokémon. Todos veem.
+
+  UIButton
+    id: closeButton
+    size: 30 30
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 14
+    margin-right: 16
+    image-source: /images/game/eggbanner/iconbutton
+    image-border: 8
+    icon: /images/game/eggbanner/icon_close
+    change-cursor-image: true
+    cursor: pointer
+    @onClick: modules.game_outfitshaders.hide()
+    $hover:
+      image-source: /images/game/eggbanner/iconbutton_hover
+
+  PbTab
+    id: playerTab
+    anchors.top: subtitle.bottom
+    anchors.left: title.left
+    margin-top: 16
+    text: Personagem
+    @onClick: modules.game_outfitshaders.showTarget('player')
+
+  PbTab
+    id: pokemonTab
+    anchors.top: playerTab.top
+    anchors.left: playerTab.right
+    margin-left: 6
+    text: Pokémon
+    @onClick: modules.game_outfitshaders.showTarget('pokemon')
+
+  PbSection
+    id: preview
+    anchors.top: playerTab.bottom
+    anchors.left: parent.left
+    anchors.bottom: parent.bottom
+    width: 250
+    margin-top: 10
+    margin-left: 20
+    margin-bottom: 20
+
+    Label
+      id: previewTitle
+      anchors.top: parent.top
+      anchors.left: parent.left
+      margin-top: 14
+      margin-left: 16
+      font: gacha-small
+      color: #8a91a3
+      text-auto-resize: true
+      text: PRÉVIA
+
+    UIWidget
+      id: stage
+      size: 218 218
+      anchors.top: previewTitle.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 8
+      image-source: /images/game/pokebuild/slot
+      image-border: 9
+
+    UICreature
+      id: creature
+      size: 150 150
+      anchors.centerIn: stage
+      creature-fit: true
+      animate: true
+      phantom: true
+
+    Label
+      id: emptyText
+      anchors.centerIn: stage
+      width: 180
+      font: gacha-body
+      color: #8a91a3
+      text-align: center
+      text-wrap: true
+      text-auto-resize: true
+      text: Solte um Pokémon da esfera para escolher o shader dele.
+      visible: false
+
+    Label
+      id: targetName
+      anchors.top: stage.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 12
+      margin-left: 16
+      margin-right: 16
+      font: eggbanner-16
+      color: #f1f3f8
+      text-align: center
+
+    Label
+      id: shaderName
+      anchors.top: targetName.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 4
+      margin-left: 16
+      margin-right: 16
+      font: gacha-body
+      color: #9cc2ff
+      text-align: center
+
+    Label
+      id: shaderDesc
+      anchors.top: shaderName.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 2
+      margin-left: 16
+      margin-right: 16
+      font: gacha-small
+      color: #8a91a3
+      text-align: center
+      text-wrap: true
+      text-auto-resize: true
+
+    PbButton
+      id: applyButton
+      anchors.bottom: parent.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-bottom: 16
+      text: Aplicar
+      @onClick: modules.game_outfitshaders.apply()
+
+  PbSection
+    id: gallery
+    anchors.top: preview.top
+    anchors.left: preview.right
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-left: 12
+    margin-right: 20
+    margin-bottom: 20
+
+    Label
+      id: galleryTitle
+      anchors.top: parent.top
+      anchors.left: parent.left
+      margin-top: 14
+      margin-left: 16
+      font: gacha-small
+      color: #8a91a3
+      text-auto-resize: true
+      text: EFEITOS
+
+    ScrollablePanel
+      id: list
+      anchors.top: galleryTitle.bottom
+      anchors.left: parent.left
+      anchors.right: listScroll.left
+      anchors.bottom: parent.bottom
+      margin-top: 8
+      margin-left: 14
+      margin-right: 6
+      margin-bottom: 14
+      vertical-scrollbar: listScroll
+      layout:
+        type: grid
+        cell-size: 110 132
+        cell-spacing: 8
+        num-columns: 4
+        flow: true
+
+    ModernVScrollBar
+      id: listScroll
+      anchors.top: galleryTitle.bottom
+      anchors.bottom: parent.bottom
+      anchors.right: parent.right
+      margin-top: 8
+      margin-right: 10
+      margin-bottom: 14
+      step: 140
+      pixels-scroll: true

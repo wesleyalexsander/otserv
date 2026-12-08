@@ -6,7 +6,8 @@
 -- Protocolo: opcode estendido OPCODE com JSON.
 --   client -> servidor: {"action":"get","data":{"cids":[n,...]}} (criaturas que apareceram na tela)
 --   servidor -> client: {"action":"forms","list":[{"cid":n,"baby":bool,"aura":"ssj"},...]} (resposta e mudanças;
---   aura "" = sem aura. "ultra":true, do formato antigo, vale como aura "ultra")
+--   aura "" = sem aura. "ultra":true, do formato antigo, vale como aura "ultra"; shader = id escolhido no
+--   modules/game_outfitshaders, desenhado como "outfit_" .. id quando não há aura, "" = nenhum)
 
 local OPCODE = 218
 local BABY_SCALE = 0.8
@@ -63,8 +64,26 @@ local function applyShader(creature, shader, force)
   creature.applyingForm = nil
 end
 
-local function auraShader(form)
-  return form and auraShaderName(form.aura) or nil
+-- shaders com uma variante por direção (modules/game_shaders): "outfit_<id>_<direção>". Nas diagonais o client
+-- desenha a criatura de lado (leste/oeste), então a variante também é a de lado
+local DIRECTIONAL_SHADERS = { flash = true, reverseflash = true, zoom = true, savitar = true }
+local DIRECTION_NAMES = {
+  [North] = 'north', [East] = 'east', [South] = 'south', [West] = 'west',
+  [NorthEast] = 'east', [SouthEast] = 'east', [SouthWest] = 'west', [NorthWest] = 'west',
+}
+
+-- a aura ocupa o shader do outfit: com aura o shader escolhido fica guardado e volta quando ela acaba
+local function auraShader(form, creature)
+  if not form then return nil end
+  local aura = auraShaderName(form.aura)
+  if aura then return aura end
+  if type(form.shader) == 'string' and form.shader:match('^[a-z]+$') then
+    if DIRECTIONAL_SHADERS[form.shader] and creature then
+      return 'outfit_' .. form.shader .. '_' .. (DIRECTION_NAMES[creature:getDirection()] or 'south')
+    end
+    return 'outfit_' .. form.shader
+  end
+  return nil
 end
 
 -- a criatura é um boss (o servidor marca; usado pela barra de boss, modules/game_bossbar)
@@ -77,7 +96,15 @@ local function apply(creature)
   local form = forms[creature:getId()]
   creature:setScale(form and form.baby and BABY_SCALE or 1)
   creature:setOpacity(form and form.ghost and GHOST_OPACITY or 1)
-  applyShader(creature, auraShader(form))
+  applyShader(creature, auraShader(form, creature))
+end
+
+-- virou ou começou a andar para outro lado: troca a variante do shader por direção (só quando muda, porque o
+-- setOutfit zera o passo da animação de andar)
+local function onDirection(creature)
+  local form = forms[creature:getId()]
+  if not form or not DIRECTIONAL_SHADERS[form.shader] then return end
+  applyShader(creature, auraShader(form, creature))
 end
 
 local function flush()
@@ -109,7 +136,7 @@ end
 -- o servidor manda o outfit sem o shader quando ele muda (troca de roupa, transformação): põe de volta
 local function onOutfitChange(creature)
   if creature.applyingForm then return end
-  local shader = auraShader(forms[creature:getId()])
+  local shader = auraShader(forms[creature:getId()], creature)
   if shader then
     applyShader(creature, shader, true)
   else
@@ -124,8 +151,10 @@ local function onExtendedJSONOpcode(protocol, opcode, data)
     if cid then
       local aura = auraShaderName(entry.aura) and entry.aura or nil
       if not aura and entry.ultra == true then aura = 'ultra' end
-      if entry.baby or aura or entry.ghost or entry.boss then
-        forms[cid] = {baby = entry.baby == true, aura = aura, ghost = entry.ghost == true, boss = entry.boss == true}
+      local shader = type(entry.shader) == 'string' and entry.shader ~= '' and entry.shader or nil
+      if entry.baby or aura or shader or entry.ghost or entry.boss then
+        forms[cid] = {baby = entry.baby == true, aura = aura, shader = shader, ghost = entry.ghost == true,
+          boss = entry.boss == true}
       else
         forms[cid] = nil
       end
@@ -155,16 +184,16 @@ end
 
 function init()
   ProtocolGame.registerExtendedJSONOpcode(OPCODE, onExtendedJSONOpcode)
-  connect(Creature, {onAppear = onAppear, onOutfitChange = onOutfitChange})
+  connect(Creature, {onAppear = onAppear, onOutfitChange = onOutfitChange, onTurn = onDirection, onWalk = onDirection})
   -- o game_inventory liga o onOutfitChange no LocalPlayer, que esconde o do Creature para o próprio personagem
-  connect(LocalPlayer, {onOutfitChange = onOutfitChange})
+  connect(LocalPlayer, {onOutfitChange = onOutfitChange, onTurn = onDirection, onWalk = onDirection})
   connect(g_game, {onGameStart = onGameStart, onGameEnd = clear})
 end
 
 function terminate()
   ProtocolGame.unregisterExtendedJSONOpcode(OPCODE)
-  disconnect(Creature, {onAppear = onAppear, onOutfitChange = onOutfitChange})
-  disconnect(LocalPlayer, {onOutfitChange = onOutfitChange})
+  disconnect(Creature, {onAppear = onAppear, onOutfitChange = onOutfitChange, onTurn = onDirection, onWalk = onDirection})
+  disconnect(LocalPlayer, {onOutfitChange = onOutfitChange, onTurn = onDirection, onWalk = onDirection})
   disconnect(g_game, {onGameStart = onGameStart, onGameEnd = clear})
   clear()
 end

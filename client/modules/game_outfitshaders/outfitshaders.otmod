@@ -1,0 +1,9 @@
+Module
+  name: game_outfitshaders
+  description: Shaders do personagem e do Pokémon (efeitos de cor e brilho) com botão no menu do topo
+  author: Klauszera
+  sandboxed: true
+  scripts: [ outfitshaders ]
+  dependencies: [ client_topmenu, game_interface, game_pokebuild ]
+  @onLoad: init()
+  @onUnload: terminate()

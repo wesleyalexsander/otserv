@@ -25,6 +25,22 @@ function init()
   -- aura com a cor por parametro: o outfit usa "outfit_aura#rrggbb..." (ver game_creatureforms)
   g_shaders.createOutfitShader("outfit_aura", "/shaders/outfit_outline_ultra", "/shaders/outfit_aura")
 
+  -- shaders que o jogador escolhe para o personagem e o Pokémon (modules/game_outfitshaders); o nome é "outfit_" + id
+  for _, id in ipairs({ "gold", "chrome", "shadow", "frost", "spectral", "prism", "stardust", "glitch", "stone", "neon",
+      "kyuubi", "susanoo", "gearfive", "geartwo", "hollow", "blackflash", "waterbreath", "thunderbreath",
+      "flash", "reverseflash", "zoom", "savitar",
+      "sage", "sharingan", "rinnegan", "chidori", "rasengan", "eightgates", "cursemark", "amaterasu",
+      "ssjtwo", "ssjfour", "ssjgod", "ssjblue", "ultrainstinct", "ultraego", "legendary", "kamehameha" }) do
+    g_shaders.createOutfitShader("outfit_" .. id, "/shaders/outfit_outline_ultra", "/shaders/outfit_" .. id)
+  end
+  -- variantes por direção (o rastro fica atrás de quem anda): o game_creatureforms usa "outfit_<id>_<direção>"
+  for _, id in ipairs({ "flash", "reverseflash", "zoom", "savitar" }) do
+    for _, dir in ipairs({ "north", "east", "south", "west" }) do
+      local name = "outfit_" .. id .. "_" .. dir
+      g_shaders.createOutfitShader(name, "/shaders/outfit_outline_ultra", "/shaders/" .. name)
+    end
+  end
+
   -- you can use creature:setOutfitShader("outfit_rainbow") to set shader
 
 end

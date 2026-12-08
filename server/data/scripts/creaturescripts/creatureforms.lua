@@ -2,11 +2,13 @@
 -- criatura: um dos nomes de CREATURE_FORMS.auras ou uma cor livre, ver CreatureForms.isAura). As duas podem estar juntas.
 -- Protocolo: opcode estendido CREATURE_FORMS.opcode com JSON.
 --   client -> servidor: {"action":"get","data":{"cids":[n,...]}} (criaturas que apareceram na tela do jogador)
---   servidor -> client: {"action":"forms","list":[{"cid":n,"baby":bool,"aura":"ssj","ghost":bool,"boss":bool},...]}
---   (aura "" = sem aura; ghost = Pokémon do tipo fantasma, translúcido no client; boss = barra de boss no client)
+--   servidor -> client: {"action":"forms","list":[{"cid":n,"baby":bool,"aura":"ssj","shader":"gold","ghost":bool,
+--   "boss":bool},...]} (aura "" = sem aura; shader = escolhido pelo jogador em outfitshaders.lua, "" = nenhum, e o
+--   client só desenha quando não há aura; ghost = Pokémon do tipo fantasma, translúcido no client; boss = barra de boss)
 --
 -- Outros sistemas ligam a forma com CreatureForms.set(creature, {baby = true, aura = "kaioken"}) e desligam com
 -- CreatureForms.set(creature, nil). {ultra = true}, do formato antigo, ainda vale como aura "ultra".
+-- O shader é separado (CreatureForms.setShader, quem salva é o outfitshaders.lua): CreatureForms.set não mexe nele.
 -- Quem está vendo a criatura recebe na hora; quem chegar depois pergunta ao ver.
 -- A forma de um player fica salva (storage CREATURE_FORMS.storage) e volta no login; a da criatura do Domador fica na
 -- esfera (campo form do Tamer) e volta quando ela sai.
@@ -72,8 +74,21 @@ local function isBoss(cid)
 end
 
 local function entry(cid, form)
-	return {cid = cid, baby = form and form.baby or false, aura = form and form.aura or "", ghost = isGhost(cid),
-		boss = isBoss(cid)}
+	return {cid = cid, baby = form and form.baby or false, aura = form and form.aura or "",
+		shader = form and form.shader or "", ghost = isGhost(cid), boss = isBoss(cid)}
+end
+
+-- sem baby, aura nem shader a criatura volta a não ter forma
+local function isEmpty(form)
+	return not form.baby and not form.aura and not form.shader
+end
+
+local function broadcast(creature)
+	local buffer = encodeList({entry(creature:getId(), forms[creature:getId()])})
+	local range = CREATURE_FORMS.range
+	for _, spectator in ipairs(Game.getSpectators(creature:getPosition(), false, true, range.x, range.x, range.y, range.y)) do
+		spectator:sendExtendedOpcode(CREATURE_FORMS.opcode, buffer)
+	end
 end
 
 function CreatureForms.get(creature)
@@ -147,11 +162,9 @@ function CreatureForms.set(creature, form)
 	if aura and not CreatureForms.isAura(aura) then
 		aura = nil
 	end
-	if form and (form.baby or aura) then
-		forms[cid] = {baby = form.baby == true, aura = aura}
-	else
-		forms[cid] = nil
-	end
+	local old = forms[cid]
+	local kept = {baby = form and form.baby == true or false, aura = aura, shader = old and old.shader}
+	forms[cid] = not isEmpty(kept) and kept or nil
 	if creature:isPlayer() then
 		creature:setStorageValue(CREATURE_FORMS.storage, encodeForm(forms[cid]))
 	elseif Tamer and Tamer.entryBySummon then
@@ -163,11 +176,24 @@ function CreatureForms.set(creature, form)
 			Tamer.save(master, tamerEntry)
 		end
 	end
-	local buffer = encodeList({entry(cid, forms[cid])})
-	local range = CREATURE_FORMS.range
-	for _, spectator in ipairs(Game.getSpectators(creature:getPosition(), false, true, range.x, range.x, range.y, range.y)) do
-		spectator:sendExtendedOpcode(CREATURE_FORMS.opcode, buffer)
+	broadcast(creature)
+end
+
+-- campo separado da forma (shader): muda só o que os clients desenham, sem salvar
+local function setField(creature, key, value)
+	local cid = creature:getId()
+	if value == "" then
+		value = nil
 	end
+	local form = forms[cid] or {baby = false}
+	form[key] = value
+	forms[cid] = not isEmpty(form) and form or nil
+	broadcast(creature)
+end
+
+-- shader escolhido (id da lista de outfitshaders.lua) ou nil
+function CreatureForms.setShader(creature, shader)
+	setField(creature, "shader", shader)
 end
 
 -- ---------------------------------------------------------------- eventos
@@ -217,6 +243,9 @@ function loginEvent.onLogin(player)
 	player:registerEvent("CreatureFormsOpcode")
 	-- a forma salva volta: o client de quem vê o player (e o dele) pergunta ao ver a criatura aparecer
 	forms[player:getId()] = decodeForm(player:getStorageValue(CREATURE_FORMS.storage))
+	local form = forms[player:getId()] or {baby = false}
+	form.shader = OutfitShaders and OutfitShaders.saved(player) or nil
+	forms[player:getId()] = not isEmpty(form) and form or nil
 	return true
 end
 

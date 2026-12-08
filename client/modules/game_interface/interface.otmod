@@ -39,6 +39,7 @@ Module
     - game_battlepass
     - game_pokebuild
     - game_pokepc
+    - game_outfitshaders
     - game_party
     - game_npcdialog
     - game_creatureforms

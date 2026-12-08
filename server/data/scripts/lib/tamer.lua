@@ -15,9 +15,10 @@ local PREFIX = "t_"
 -- gender: TAMER_GENDER (1 macho, 2 fêmea, 3 sem sexo; 0 = esfera antiga, sorteado na primeira leitura)
 -- tier: posição em TAMER_TIERS (0 = esfera antiga, vale como o primeiro)
 -- eq_<slot> e evSpent: equipamento e EV distribuído no módulo de build (lib/tamer_build.lua)
+-- shader: shader escolhido para a criatura (creaturescripts/outfitshaders.lua; "" = nenhum)
 local FIELDS_NUMBER = { "level", "exp", "hp", "nature", "abilitySlot", "recall", "form", "addon", "gender", "tier",
 	"eq_helmet", "eq_armor", "eq_weapon", "eq_shield", "eq_boots", "evSpent", "mpUsed" }
-local FIELDS_STRING = { "uid", "species", "nick", "ball", "ot" }
+local FIELDS_STRING = { "uid", "species", "nick", "ball", "ot", "shader" }
 
 -- ---------------------------------------------------------------- utilidades
 
@@ -939,6 +940,9 @@ local function spawnSummon(player, data, position, ratio)
 	end
 	if CreatureForms and (data.form or 0) > 0 then
 		CreatureForms.set(summon, CreatureForms.decode(data.form))
+	end
+	if OutfitShaders and data.shader ~= "" then
+		OutfitShaders.restore(summon, data.shader)
 	end
 	return summon, entry
 end
