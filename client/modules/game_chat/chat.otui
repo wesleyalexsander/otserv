@@ -235,11 +235,19 @@ ChatWindow < UIWindow
   ChatIconButton
     id: closeChannelButton
     anchors.top: parent.top
-    anchors.right: resetButton.left
+    anchors.right: lockButton.left
     margin-top: 8
     margin-right: 4
     enabled: false
     @onClick: modules.game_chat.removeCurrentTab()
+
+  ChatIconButton
+    id: lockButton
+    anchors.top: parent.top
+    anchors.right: resetButton.left
+    margin-top: 8
+    margin-right: 4
+    @onClick: modules.game_chat.toggleLock()
 
   ChatIconButton
     id: resetButton

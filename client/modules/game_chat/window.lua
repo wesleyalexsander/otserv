@@ -100,7 +100,11 @@ local function clampValue(value, low, high)
 end
 
 -- mover: a janela segue o mouse e gruda pelas bordas (esquerda/direita, cima/baixo) nas linhas do snapLines
+-- cadeado do cabeçalho: travado, a janela não move nem muda de tamanho; fica salvo em g_settings 'game_chat'.locked
+chatLocked = false
+
 local function onMoveStart(self, mousePos)
+  if chatLocked then return false end
   consolePanel:breakAnchors()
   consolePanel.moveReference = {x = mousePos.x - consolePanel:getX(), y = mousePos.y - consolePanel:getY()}
   consolePanel.snapX, consolePanel.snapY = snapLines()
@@ -140,6 +144,7 @@ local ZONES = {
 }
 
 local function onResizeStart(zone, mousePos)
+  if chatLocked then return false end
   zone.startMouse = mousePos
   zone.startRect = consolePanel:getRect()
   zone.snapX, zone.snapY = snapLines()
@@ -241,6 +246,7 @@ function setupWindow()
   setIcon('closeChannelButton', '/images/game/chat/icon_close'):setTooltip('Fechar esta aba (Ctrl+E)')
   setIcon('collapseButton', '/images/game/chat/icon_collapse'):setTooltip('Recolher o chat')
   setIcon('resetButton', '/images/game/chat/icon_reset'):setTooltip('Voltar o chat para a posição e o tamanho padrão')
+  updateLockButton()
   local emojiButton = setIcon('emojiButton', '/images/game/chat/icon_emoji')
   emojiButton:setTooltip('Emojis')
   emojiButton.icon:setSize({width = 16, height = 16})
@@ -254,8 +260,9 @@ function setupWindow()
   edit:setPaddingTop(math.floor((edit:getHeight() - edit:getTextSize().height) / 2))
   edit:setText(text)
 
-  -- mover: pelo fundo da janela, pelo espaço vazio da barra de abas e pelas mensagens (chat.lua); redimensionar:
-  -- pelas bordas e cantos
+  -- mover: pelo cabeçalho e pelo espaço vazio da barra de abas; a área das mensagens não move (arrastar ali seleciona
+  -- texto, chat.lua). Redimensionar: pelas bordas e cantos
+  consolePanel:getChildById('consoleContentPanel').onDragEnter = function() return true end
   consolePanel.onDragEnter = onMoveStart
   consolePanel.onDragMove = onMove
   consolePanel.onDragLeave = onMoveEnd
@@ -279,6 +286,31 @@ function setupWindow()
   connect(consolePanel:getParent(), {onGeometryChange = onParentGeometryChange})
 end
 
+function isChatLocked()
+  return chatLocked
+end
+
+function updateLockButton()
+  local button = consolePanel and consolePanel:getChildById('lockButton')
+  if not button then return end
+  button.icon:setImageSource(chatLocked and '/images/game/actionbar/icon_lock' or '/images/game/actionbar/icon_unlock')
+  button.icon:setImageColor(chatLocked and '#4aa3ff' or '#b5bdcf')
+  button:setTooltip(chatLocked and 'Chat travado: não move nem muda de tamanho (clique para destravar)'
+    or 'Travar o chat na posição e no tamanho')
+  -- travado, as bordas de redimensionar nem mudam o cursor
+  for _, spec in ipairs(ZONES) do
+    local zone = consolePanel:getChildById(spec.id)
+    -- (recolhido, a borda de cima continua escondida como no toggleCollapse)
+    if zone then zone:setVisible(not chatLocked and not (collapsed and spec.id == 'resizeTop')) end
+  end
+end
+
+function toggleLock()
+  chatLocked = not chatLocked
+  updateLockButton()
+  saveWindow()
+end
+
 function teardownWindow()
   if consolePanel and consolePanel:getParent() then
     disconnect(consolePanel:getParent(), {onGeometryChange = onParentGeometryChange})
@@ -295,6 +327,8 @@ function toggleCollapse()
   for _, id in ipairs(content) do
     consolePanel:getChildById(id):setVisible(not collapsed)
   end
+  -- travado, a borda de cima não volta ao abrir
+  if chatLocked then consolePanel:getChildById('resizeTop'):hide() end
   -- recolhido o chat fica desligado: o campo some, o WASD anda e o botão de ligar não funciona; ao abrir, o campo
   -- volta se estava ligado (no modo WASD ele continua escondido)
   consoleToggleChat:setEnabled(not collapsed)
@@ -353,6 +387,7 @@ function saveWindow()
     width = consolePanel:getWidth(),
     height = collapsed and (expandedHeight or DEFAULT_HEIGHT) or consolePanel:getHeight(),
     collapsed = collapsed,
+    locked = chatLocked,
   })
 end
 
@@ -370,6 +405,8 @@ local function applyWindowSettings()
   consolePanel:resize(tonumber(settings.width) or DEFAULT_WIDTH, tonumber(settings.height) or DEFAULT_HEIGHT)
   consolePanel:setPosition({x = parent.x + (tonumber(settings.x) or 0), y = parent.y + (tonumber(settings.y) or 0)})
   clampWindow()
+  chatLocked = settings.locked == true or settings.locked == 'true'
+  updateLockButton()
   local wantCollapsed = settings.collapsed == true or settings.collapsed == 'true'
   if wantCollapsed ~= collapsed then
     toggleCollapse()

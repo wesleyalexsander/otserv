@@ -130,8 +130,7 @@ function init()
     local selection = tab.tabPanel:getChildById('consoleBuffer').selectionText
     if not selection then return false end
 
-    g_window.setClipboardText(selection)
-    return true
+    return copyText(selection)
   end
 
   g_keyboard.bindKeyPress('Shift+Up', function() navigateMessageHistory(1) end, consolePanel)
@@ -171,6 +170,16 @@ function init()
   if g_game.isOnline() then
     online()
   end
+end
+
+-- copia para a área de transferência e avisa com um toast (sem aviso o jogador não sabia se tinha copiado)
+function copyText(text)
+  if not text or #text == 0 then return false end
+  g_window.setClipboardText(text)
+  if modules.game_toast and modules.game_toast.show then
+    modules.game_toast.show({title = 'Chat', text = 'Texto copiado.', icon = 'success', duration = 2})
+  end
+  return true
 end
 
 function clearSelection(consoleBuffer)
@@ -453,6 +462,26 @@ function addTab(name, focus)
     if not focus then focus = true end
   else
     tab = consoleTabBar:addTab(name, nil, processChannelTabMenu)
+    -- o verticalBox alinhado embaixo só reposiciona as mensagens quando o layout roda: refaz sempre que a área das
+    -- mensagens muda de tamanho (esticar o chat para cima deixava as mensagens no meio)
+    local buffer = tab.tabPanel and tab.tabPanel:getChildById('consoleBuffer')
+    if buffer then
+      buffer.onGeometryChange = function(self, oldRect, newRect)
+        if oldRect.height == newRect.height or not self:getLayout() then return end
+        self:getLayout():update()
+        -- as mensagens são UITextEdit: depois de reposicionadas, o texto continuava desenhado no lugar antigo até ser
+        -- refeito; setTextVirtualOffset força o redesenho das letras (setText com o mesmo texto não força). De novo
+        -- 50 ms depois, quando as âncoras já se acomodaram
+        local buffer = self
+        local function redrawText()
+          for _, child in ipairs(buffer:getChildren()) do
+            if child.setTextVirtualOffset then child:setTextVirtualOffset({x = 0, y = 0}) end
+          end
+        end
+        redrawText()
+        scheduleEvent(redrawText, 50)
+      end
+    end
   end
   if focus then
     consoleTabBar:selectTab(tab)
@@ -650,22 +679,22 @@ function addTabText(text, speaktype, tab, creatureName)
   label.onMousePress = function(self, mousePos, button)
     if button == MouseLeftButton then clearSelection(consoleBuffer) end
   end
-  -- as linhas ocupam a largura toda e são arrastáveis (seleção): arrastar uma linha move a janela, como no fundo vazio;
-  -- com Shift, arrastar seleciona o texto
+  -- duplo clique seleciona a mensagem inteira (Ctrl+C ou o menu copiam)
+  label.onDoubleClick = function(self)
+    clearSelection(consoleBuffer)
+    self:selectAll()
+    local index = self:getParent():getChildIndex(self)
+    consoleBuffer.selection = { first = index, last = index }
+    consoleBuffer.selectionText = self:getSelection()
+    return true
+  end
+  -- arrastar numa mensagem sempre seleciona o texto (a janela move pelo cabeçalho e pela barra de abas)
   label.onDragEnter = function(self, mousePos)
     clearSelection(consoleBuffer)
-    self.movingWindow = not g_keyboard.isShiftPressed()
-    if self.movingWindow then
-      return consolePanel:onDragEnter(mousePos)
-    end
     return true
   end
   label.onDragLeave = function(self, droppedWidget, mousePos)
-    if self.movingWindow then
-      self.movingWindow = false
-      signalcall(consolePanel.onDragLeave, consolePanel, droppedWidget, mousePos)
-      return true
-    end
+    if not consoleBuffer.selection then return true end
     local text = {}
     for selectionChild = consoleBuffer.selection.first, consoleBuffer.selection.last do
       local label = self:getParent():getChildByIndex(selectionChild)
@@ -675,10 +704,6 @@ function addTabText(text, speaktype, tab, creatureName)
     return true
   end
   label.onDragMove = function(self, mousePos, mouseMoved)
-    if self.movingWindow then
-      consolePanel:onDragMove(mousePos, mouseMoved)
-      return true
-    end
     local parent = self:getParent()
     local parentRect = parent:getPaddingRect()
     local selfIndex = parent:getChildIndex(self)
@@ -806,37 +831,37 @@ function processMessageMenu(mousePos, mouseButton, creatureName, text, label, ta
     menu:setGameMenu(true)
     if creatureName and #creatureName > 0 then
       if creatureName ~= g_game.getCharacterName() then
-        menu:addOption(tr('Message to ' .. creatureName), function () g_game.openPrivateChannel(creatureName) end)
+        menu:addOption('Mensagem para ' .. creatureName, function () g_game.openPrivateChannel(creatureName) end)
         if not g_game.getLocalPlayer():hasVip(creatureName) then
-          menu:addOption(tr('Add to VIP list'), function () g_game.addVip(creatureName) end)
+          menu:addOption('Adicionar à lista VIP', function () g_game.addVip(creatureName) end)
         end
         if getOwnPrivateTab() then
           menu:addSeparator()
-          menu:addOption(tr('Invite to private chat'), function() g_game.inviteToOwnChannel(creatureName) end)
-          menu:addOption(tr('Exclude from private chat'), function() g_game.excludeFromOwnChannel(creatureName) end)
+          menu:addOption('Convidar para conversa privada', function() g_game.inviteToOwnChannel(creatureName) end)
+          menu:addOption('Tirar da conversa privada', function() g_game.excludeFromOwnChannel(creatureName) end)
         end
         if isIgnored(creatureName) then
-          menu:addOption(tr('Unignore') .. ' ' .. creatureName, function() removeIgnoredPlayer(creatureName) end)
+          menu:addOption('Deixar de ignorar ' .. creatureName, function() removeIgnoredPlayer(creatureName) end)
         else
-          menu:addOption(tr('Ignore') .. ' ' .. creatureName, function() addIgnoredPlayer(creatureName) end)
+          menu:addOption('Ignorar ' .. creatureName, function() addIgnoredPlayer(creatureName) end)
         end
         menu:addSeparator()
       end
       if modules.game_ruleviolation.hasWindowAccess() then
-        menu:addOption(tr('Rule Violation'), function() modules.game_ruleviolation.show(creatureName, text:match('.+%:%s(.+)')) end)
+        menu:addOption('Denunciar', function() modules.game_ruleviolation.show(creatureName, text:match('.+%:%s(.+)')) end)
         menu:addSeparator()
       end
 
-      menu:addOption(tr('Copy name'), function () g_window.setClipboardText(creatureName) end)
+      menu:addOption('Copiar nome', function () copyText(creatureName) end)
     end
     local selection = tab.tabPanel:getChildById('consoleBuffer').selectionText
     if selection and #selection > 0 then
-      menu:addOption(tr('Copy'), function() g_window.setClipboardText(selection) end, '(Ctrl+C)')
+      menu:addOption('Copiar seleção', function() copyText(selection) end, 'Ctrl+C')
     end
     if text then
-      menu:addOption(tr('Copy message'), function() g_window.setClipboardText(text) end)
+      menu:addOption('Copiar mensagem', function() copyText(text) end)
     end
-    menu:addOption(tr('Select all'), function() selectAll(tab.tabPanel:getChildById('consoleBuffer')) end)
+    menu:addOption('Selecionar tudo', function() selectAll(tab.tabPanel:getChildById('consoleBuffer')) end)
     if tab.violations and creatureName then
       menu:addSeparator()
       menu:addOption(tr('Process') .. ' ' .. creatureName, function() processViolation(creatureName, text) end)

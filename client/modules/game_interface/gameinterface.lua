@@ -461,50 +461,50 @@ function createThingMenu(menuPosition, lookThing, useThing, creatureThing)
 
   if not classic and not g_app.isMobile() then shortcut = '(Shift)' else shortcut = nil end
   if lookThing then
-    menu:addOption(tr('Look'), function() g_game.look(lookThing) end, shortcut)
+    menu:addOption(tr('Olhar'), function() g_game.look(lookThing) end, shortcut)
   end
 
   if not classic and not g_app.isMobile() then shortcut = '(Ctrl)' else shortcut = nil end
   if useThing then
     if useThing:isContainer() then
       if useThing:getParentContainer() then
-        menu:addOption(tr('Open'), function() g_game.open(useThing, useThing:getParentContainer()) end, shortcut)
-        menu:addOption(tr('Open in new window'), function() g_game.open(useThing) end)
+        menu:addOption(tr('Abrir'), function() g_game.open(useThing, useThing:getParentContainer()) end, shortcut)
+        menu:addOption(tr('Abrir em nova janela'), function() g_game.open(useThing) end)
       else
-        menu:addOption(tr('Open'), function() g_game.open(useThing) end, shortcut)
+        menu:addOption(tr('Abrir'), function() g_game.open(useThing) end, shortcut)
       end
     else
       if isUseWith(useThing) then
-        menu:addOption(tr('Use with ...'), function() startUseWith(useThing) end, shortcut)
+        menu:addOption(tr('Usar com…'), function() startUseWith(useThing) end, shortcut)
       else
-        menu:addOption(tr('Use'), function() useItem(useThing) end, shortcut)
+        menu:addOption(tr('Usar'), function() useItem(useThing) end, shortcut)
       end
     end
 
     if useThing:isRotateable() then
-      menu:addOption(tr('Rotate'), function() g_game.rotate(useThing) end)
+      menu:addOption(tr('Girar'), function() g_game.rotate(useThing) end)
     end
     if useThing:isWrapable() then
-      menu:addOption(tr('Wrap'), function() g_game.wrap(useThing) end)
+      menu:addOption(tr('Embrulhar'), function() g_game.wrap(useThing) end)
     end
     if useThing:isUnwrapable() then
-      menu:addOption(tr('Unwrap'), function() g_game.wrap(useThing) end)
+      menu:addOption(tr('Desembrulhar'), function() g_game.wrap(useThing) end)
     end
 
     if g_game.getFeature(GameBrowseField) and useThing:getPosition().x ~= 0xffff then
-      menu:addOption(tr('Browse Field'), function() g_game.browseField(useThing:getPosition()) end)
+      menu:addOption(tr('Ver o que tem no chão'), function() g_game.browseField(useThing:getPosition()) end)
     end
   end
 
   if lookThing and not lookThing:isCreature() and not lookThing:isNotMoveable() and lookThing:isPickupable() then
     menu:addSeparator()
-    menu:addOption(tr('Trade with ...'), function() startTradeWith(lookThing) end)
+    menu:addOption(tr('Trocar com…'), function() startTradeWith(lookThing) end)
   end
 
   if lookThing then
     local parentContainer = lookThing:getParentContainer()
     if parentContainer and parentContainer:hasParent() then
-      menu:addOption(tr('Move up'), function() g_game.moveToParentContainer(lookThing, lookThing:getCount()) end)
+      menu:addOption(tr('Subir'), function() g_game.moveToParentContainer(lookThing, lookThing:getCount()) end)
     end
   end
 
@@ -517,18 +517,18 @@ function createThingMenu(menuPosition, lookThing, useThing, creatureThing)
     menu:addSeparator()
 
     if creatureThing:isLocalPlayer() then
-      menu:addOption(tr('Set Outfit'), function() g_game.requestOutfit() end)
+      menu:addOption(tr('Trocar roupa'), function() g_game.requestOutfit() end)
 
       if g_game.getFeature(GamePlayerMounts) then
         if not localPlayer:isMounted() then
-          menu:addOption(tr('Mount'), function() localPlayer:mount() end)
+          menu:addOption(tr('Montar'), function() localPlayer:mount() end)
         else
-          menu:addOption(tr('Dismount'), function() localPlayer:dismount() end)
+          menu:addOption(tr('Desmontar'), function() localPlayer:dismount() end)
         end
       end
       
       if g_game.getFeature(GamePrey) and modules.game_prey then
-        menu:addOption(tr('Open Prey Dialog'), function() modules.game_prey.show() end)
+        menu:addOption(tr('Abrir Prey'), function() modules.game_prey.show() end)
       end
       
       -- a party é a do módulo game_party (a nativa fica desligada no servidor)
@@ -544,34 +544,34 @@ function createThingMenu(menuPosition, lookThing, useThing, creatureThing)
       if not classic and not g_app.isMobile() then shortcut = '(Alt)' else shortcut = nil end
       if creatureThing:getPosition().z == localPosition.z then
         if g_game.getAttackingCreature() ~= creatureThing then
-          menu:addOption(tr('Attack'), function() g_game.attack(creatureThing) end, shortcut)
+          menu:addOption(tr('Atacar'), function() g_game.attack(creatureThing) end, shortcut)
         else
-          menu:addOption(tr('Stop Attack'), function() g_game.cancelAttack() end, shortcut)
+          menu:addOption(tr('Parar de atacar'), function() g_game.cancelAttack() end, shortcut)
         end
 
         if g_game.getFollowingCreature() ~= creatureThing then
-          menu:addOption(tr('Follow'), function() g_game.follow(creatureThing) end)
+          menu:addOption(tr('Seguir'), function() g_game.follow(creatureThing) end)
         else
-          menu:addOption(tr('Stop Follow'), function() g_game.cancelFollow() end)
+          menu:addOption(tr('Parar de seguir'), function() g_game.cancelFollow() end)
         end
       end
 
       if creatureThing:isPlayer() then
         menu:addSeparator()
         local creatureName = creatureThing:getName()
-        menu:addOption(tr('Message to %s', creatureName), function() g_game.openPrivateChannel(creatureName) end)
+        menu:addOption(tr('Mensagem para %s', creatureName), function() g_game.openPrivateChannel(creatureName) end)
         if modules.game_chat.getOwnPrivateTab() then
-          menu:addOption(tr('Invite to private chat'), function() g_game.inviteToOwnChannel(creatureName) end)
-          menu:addOption(tr('Exclude from private chat'), function() g_game.excludeFromOwnChannel(creatureName) end) -- [TODO] must be removed after message's popup labels been implemented
+          menu:addOption(tr('Convidar para conversa privada'), function() g_game.inviteToOwnChannel(creatureName) end)
+          menu:addOption(tr('Tirar da conversa privada'), function() g_game.excludeFromOwnChannel(creatureName) end) -- [TODO] must be removed after message's popup labels been implemented
         end
         if not localPlayer:hasVip(creatureName) then
-          menu:addOption(tr('Add to VIP list'), function() g_game.addVip(creatureName) end)
+          menu:addOption(tr('Adicionar à lista VIP'), function() g_game.addVip(creatureName) end)
         end
 
         if modules.game_chat.isIgnored(creatureName) then
-          menu:addOption(tr('Unignore') .. ' ' .. creatureName, function() modules.game_chat.removeIgnoredPlayer(creatureName) end)
+          menu:addOption(tr('Deixar de ignorar') .. ' ' .. creatureName, function() modules.game_chat.removeIgnoredPlayer(creatureName) end)
         else
-          menu:addOption(tr('Ignore') .. ' ' .. creatureName, function() modules.game_chat.addIgnoredPlayer(creatureName) end)
+          menu:addOption(tr('Ignorar') .. ' ' .. creatureName, function() modules.game_chat.addIgnoredPlayer(creatureName) end)
         end
 
         if modules.game_party then
@@ -582,22 +582,28 @@ function createThingMenu(menuPosition, lookThing, useThing, creatureThing)
 
     if modules.game_ruleviolation.hasWindowAccess() and creatureThing:isPlayer() then
       menu:addSeparator()
-      menu:addOption(tr('Rule Violation'), function() modules.game_ruleviolation.show(creatureThing:getName()) end)
+      menu:addOption(tr('Denunciar'), function() modules.game_ruleviolation.show(creatureThing:getName()) end)
     end
 
     menu:addSeparator()
-    menu:addOption(tr('Copy Name'), function() g_window.setClipboardText(creatureThing:getName()) end)
+    menu:addOption(tr('Copiar nome'), function() g_window.setClipboardText(creatureThing:getName()) end)
   end
 
-  -- hooked menu options
+  -- hooked menu options: a linha separadora só entra quando a categoria tem alguma opção que vale para este clique
+  -- (antes cada categoria punha a linha mesmo sem opção, e sobravam linhas seguidas embaixo de Copy Name)
   for _,category in pairs(hookedMenuOptions) do
-    if not isMenuHookCategoryEmpty(category) then
+    local visible = {}
+    for name,opt in pairs(category) do
+      if opt and opt.condition(menuPosition, lookThing, useThing, creatureThing) then
+        visible[#visible + 1] = {name = name, opt = opt}
+      end
+    end
+    if #visible > 0 then
       menu:addSeparator()
-      for name,opt in pairs(category) do
-        if opt and opt.condition(menuPosition, lookThing, useThing, creatureThing) then
-          menu:addOption(name, function() opt.callback(menuPosition, 
-            lookThing, useThing, creatureThing) end, opt.shortcut)
-        end
+      for _, entry in ipairs(visible) do
+        local opt = entry.opt
+        menu:addOption(entry.name, function() opt.callback(menuPosition,
+          lookThing, useThing, creatureThing) end, opt.shortcut)
       end
     end
   end
