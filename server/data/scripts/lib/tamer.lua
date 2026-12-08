@@ -639,6 +639,19 @@ function Tamer.listBalls(player)
 	return balls
 end
 
+-- alguma esfera da equipe (inventário e mochilas) guarda essa espécie? Lê só o atributo da espécie (é chamado a cada
+-- ciclo dos status do jogador, playerstatus.lua)
+function Tamer.hasSpecies(player, species)
+	species = species:lower()
+	for _, ball in ipairs(Tamer.listBalls(player)) do
+		local value = ball:getCustomAttribute(PREFIX .. "species")
+		if value and tostring(value):lower() == species then
+			return true
+		end
+	end
+	return false
+end
+
 function Tamer.findBall(player, uid)
 	for _, item in ipairs(Tamer.listBalls(player)) do
 		if item:getCustomAttribute(PREFIX .. "uid") == uid then
@@ -1535,6 +1548,18 @@ function Tamer.syncConditions(player, entry, summon)
 			end
 		end
 	end
+	-- em combate: o mesmo tempo do treinador (Tamer.markInFight), que não desloga enquanto durar
+	local fight = player:getCondition(CONDITION_INFIGHT)
+	local fightMs = fight and fight.getRemainingTime and fight:getRemainingTime() or 0
+	if fightMs ~= 0 then
+		local finish = fightMs < 0 and -1 or now + fightMs
+		current.combat = finish
+		list[#list + 1] = { id = "combat", ms = fightMs }
+		local before = sent.combat
+		if not before or (finish < 0) ~= (before < 0) or (finish > 0 and math.abs(finish - before) > 1500) then
+			changed = true
+		end
+	end
 	for id in pairs(sent) do
 		if not current[id] then
 			changed = true
@@ -1851,10 +1876,10 @@ function Tamer.useMove(player, slot, auto)
 
 	entry.pendingMoveType = nil
 	entry.pendingMove = nil
-	summon:say(Tamer.ascii(move.name):upper() .. "!", TALKTYPE_MONSTER_SAY)
+	Tamer.moveText(summon, move)
 	entry.lastMove = now
 	local specs = Tamer.abilitySpecs(data)
-	local cooldown = move.cooldown * specProduct(specs, "cooldownMult")
+	local cooldown = move.cooldown * TAMER.moveCooldownMult * specProduct(specs, "cooldownMult")
 	if move.heal or move.buff then
 		cooldown = cooldown * specProduct(specs, "supportCooldown")
 	end
@@ -1866,6 +1891,16 @@ function Tamer.useMove(player, slot, auto)
 		Tamer.sendMp(player, entry)
 	end
 	return true
+end
+
+-- nome do golpe subindo em cima da criatura, na cor do tipo, para quem estiver vendo (client: game_tamer, texto
+-- flutuante; dá para desligar nas opções). Antes era uma fala em maiúsculas que empilhava
+function Tamer.moveText(summon, move)
+	local info = TAMER_TYPES[move.type] or TAMER_TYPES.normal
+	local message = { action = "movetext", cid = summon:getId(), name = move.name, color = info and info.color or "#ffffff" }
+	for _, spectator in ipairs(Game.getSpectators(summon:getPosition(), false, true, 9, 9, 7, 7)) do
+		Tamer.send(spectator, message)
+	end
 end
 
 -- MP da criatura que está fora para o client (barra do Poke Inventário, golpes sem MP na barra e a barra de MP embaixo
@@ -1917,7 +1952,7 @@ local function castPassive(summonId, otherId, moveId)
 	entry.pendingMoveType = nil
 	entry.pendingMove = nil
 	entry.inPassive = false
-	summon:say(Tamer.ascii(move.name):upper() .. "!", TALKTYPE_MONSTER_SAY)
+	Tamer.moveText(summon, move)
 end
 
 -- sorteia as passivas do gatilho (no máximo uma por evento); o disparo vai para depois do dano atual
@@ -1933,7 +1968,7 @@ local function castPassiveSelf(summon, entry, move)
 		return
 	end
 	pos:sendMagicEffect(move.effect or (move.heal and CONST_ME_MAGIC_GREEN or CONST_ME_MAGIC_BLUE))
-	summon:say(Tamer.ascii(move.name):upper() .. "!", TALKTYPE_MONSTER_SAY)
+	Tamer.moveText(summon, move)
 end
 
 -- passivas das peças de set equipadas (TAMER_EQUIP_ITEMS[item].passiveCast, lib/tamer_sets.lua): chance e recarga de
@@ -2112,17 +2147,18 @@ function Tamer.combatThink()
 				Tamer.autoMega(player, entry)
 			end
 			if Tamer.isAuto(player) then
-				-- do golpe mais forte para o mais fraco; cura primeiro (so usa com a vida baixa). Sem alvo, saem só os que
-				-- não precisam dele (cura, reforço e área em volta/à frente da criatura, mesmo sem inimigo perto): os de
-				-- alvo falham em silêncio no modo automático
-				local order = {}
-				for slot, id in ipairs(Tamer.getMoves(entry.data)) do
-					local move = TAMER_MOVES[id]
-					order[#order + 1] = { slot = slot, power = move.heal and 10000 or (move.power or 0) }
+				-- em sequência, m1 -> m13 e volta ao m1: tenta a partir do golpe seguinte ao último que saiu; o que está
+				-- em recarga ou não pode sair agora (cura com a vida cheia, golpe de alvo sem alvo: falham em silêncio no
+				-- modo automático) é pulado
+				local count = #Tamer.getMoves(entry.data)
+				local start = entry.autoNextSlot or 1
+				if start > count then
+					start = 1
 				end
-				table.sort(order, function(a, b) return a.power > b.power end)
-				for _, option in ipairs(order) do
-					if Tamer.useMove(player, option.slot, true) then
+				for i = 0, count - 1 do
+					local slot = (start - 1 + i) % count + 1
+					if Tamer.useMove(player, slot, true) then
+						entry.autoNextSlot = slot + 1
 						break
 					end
 				end
@@ -2171,6 +2207,23 @@ local function blocked(creature, effect, primaryType, secondaryType)
 	return 0, primaryType, 0, secondaryType
 end
 
+-- treinador em combate pelo tempo do pzLocked do config.lua, como quando ele mesmo luta: o client mostra as espadas e o
+-- servidor não deixa deslogar (Player::canLogout) enquanto durar
+function Tamer.markInFight(player)
+	if not player or not player:isPlayer() then
+		return
+	end
+	local condition = Condition(CONDITION_INFIGHT)
+	condition:setParameter(CONDITION_PARAM_TICKS, configManager.getNumber(configKeys.PZ_LOCKED))
+	player:addCondition(condition)
+end
+
+-- o dono da criatura está com o Despertar da Floresta (status do jogador, scripts/creaturescripts/playerstatus.lua:
+-- liga com um Shiny Torterra na equipe)
+local function forestActive(player)
+	return player and player:isPlayer() and PlayerStatus and PlayerStatus.has(player, "forest")
+end
+
 function Tamer.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
 	if primaryType == COMBAT_HEALING then
 		return primaryDamage, primaryType, secondaryDamage, secondaryType
@@ -2182,7 +2235,18 @@ function Tamer.onHealthChange(creature, attacker, primaryDamage, primaryType, se
 
 	local attackerEntry = attacker and Tamer.entryBySummon(attacker:getId())
 	local targetEntry = Tamer.entryBySummon(creature:getId())
+	-- criatura domada em batalha (batendo ou apanhando): o treinador fica em combate (ícone de espadas e não desloga)
+	if attacker and attacker:getId() ~= creature:getId() then
+		if attackerEntry then
+			Tamer.markInFight(attacker:getMaster())
+		end
+		if targetEntry then
+			Tamer.markInFight(creature:getMaster())
+		end
+	end
 	local attackerSpecs = attackerEntry and Tamer.abilitySpecs(attackerEntry.data) or NO_SPECS
+	-- Despertar da Floresta do dono: golpes precisos (a esquiva do alvo não funciona)
+	local attackerForest = attackerEntry and forestActive(attacker:getMaster())
 	local targetSpecs = targetEntry and Tamer.abilitySpecs(targetEntry.data) or NO_SPECS
 	-- Mold Breaker e parecidas: as habilidades de defesa do alvo não valem
 	if specAny(attackerSpecs, "ignoreAbilities") then
@@ -2394,7 +2458,7 @@ function Tamer.onHealthChange(creature, attacker, primaryDamage, primaryType, se
 				targetEntry.firstHitUsed = true
 				return blocked(creature, CONST_ME_BLOCKHIT, primaryType, secondaryType)
 			end
-			if not specAny(attackerSpecs, "ignoreEvasion") and math.random(100) <= specSum(targetSpecs, "evasion") then
+			if not specAny(attackerSpecs, "ignoreEvasion") and not attackerForest and math.random(100) <= specSum(targetSpecs, "evasion") then
 				return blocked(creature, CONST_ME_BLOCKHIT, primaryType, secondaryType)
 			end
 			if incomingEffect > 1 then
@@ -2572,6 +2636,13 @@ function Tamer.abilityThink(player, entry, summon)
 			regen = regen + (spec.regen < 0 and TAMER.regenAbilityPercent or spec.regen)
 		end
 	end
+	-- Despertar da Floresta do dono: a criatura e o treinador regeneram vida
+	if forestActive(player) then
+		regen = regen + TAMER.forestHpRegenPercent
+		if player:getHealth() < player:getMaxHealth() then
+			player:addHealth(math.max(1, math.floor(player:getMaxHealth() * TAMER.forestHpRegenPercent / 100)))
+		end
+	end
 	if regen > 0 and summon:getHealth() < maxHealth then
 		summon:addHealth(math.max(1, math.floor(maxHealth * regen / 100)))
 	end
@@ -2651,7 +2722,8 @@ function Tamer.think()
 					entry.mp = maxMp
 				end
 				local before = math.floor(entry.mp or 0)
-				entry.mp = math.min(maxMp, (entry.mp or 0) + maxMp * TAMER.mpRegenPercent / 100 * TAMER.thinkInterval / 1000)
+				local mpRegen = TAMER.mpRegenPercent + (forestActive(player) and TAMER.forestMpRegenPercent or 0)
+				entry.mp = math.min(maxMp, (entry.mp or 0) + maxMp * mpRegen / 100 * TAMER.thinkInterval / 1000)
 				syncMpUsed(entry)
 				ball:setCustomAttribute(PREFIX .. "mpUsed", entry.data.mpUsed)
 				if math.floor(entry.mp) ~= before then
@@ -2816,7 +2888,8 @@ local function moveInfo(id, slot)
 	local typeInfo = TAMER_TYPES[move.type] or TAMER_TYPES.normal
 	return {
 		slot = slot, id = id, name = move.name, type = typeInfo.name, color = typeInfo.color, icon = move.icon or "",
-		power = move.power or 0, range = move.range or 0, area = move.area or 0, cooldown = move.cooldown,
+		power = move.power or 0, range = move.range or 0, area = move.area or 0,
+		cooldown = math.floor((move.cooldown or 0) * TAMER.moveCooldownMult),
 		shape = move.shape or "", length = move.length or 0, radius = move.radius or 0,
 		heal = move.heal or 0, drain = move.drain or 0,
 		buff = move.buff and (move.buff.stat == "def" and "Defesa" or "Dano") or "",

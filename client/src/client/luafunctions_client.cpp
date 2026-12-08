@@ -726,6 +726,11 @@ void Client::registerLuaFunctions()
     g_lua.bindClassMemberFunction<AnimatedText>("getText", &AnimatedText::getText);
     g_lua.bindClassMemberFunction<AnimatedText>("getOffset", &AnimatedText::getOffset);
     g_lua.bindClassMemberFunction<AnimatedText>("getColor", &AnimatedText::getColor);
+    // criado pelo Lua: nome do golpe subindo na cor do tipo (game_tamer)
+    g_lua.bindClassStaticFunction<AnimatedText>("create", []{ return AnimatedTextPtr(new AnimatedText); });
+    g_lua.bindClassMemberFunction<AnimatedText>("setText", &AnimatedText::setText);
+    g_lua.bindClassMemberFunction<AnimatedText>("setFont", &AnimatedText::setFont);
+    g_lua.bindClassMemberFunction<AnimatedText>("setRGBColor", &AnimatedText::setRGBColor);
 
     g_lua.registerClass<Player, Creature>();
     g_lua.registerClass<Npc, Creature>();

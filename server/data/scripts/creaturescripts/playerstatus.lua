@@ -21,6 +21,41 @@ local CONDITIONS = {
 	{ id = "bleeding", type = CONDITION_BLEEDING },
 }
 
+-- status próprios do jogo (não são condições do Tibia), que o client mostra pelo id (game_actionbar/playerstatus.lua,
+-- entradas custom). Ligam pela storage (fim em os.time(), 1 = sem fim; PlayerStatus.set) ou pela
+-- regra check (sem fim enquanto valer)
+PlayerStatus = PlayerStatus or {}
+PlayerStatus.CUSTOM = {
+	-- Despertar da Floresta: com um Shiny Torterra na equipe (bônus em lib/tamer.lua, valores em lib/tamer_data.lua)
+	{ id = "forest", storage = 47200, check = function(player)
+		return Tamer and Tamer.hasSpecies and Tamer.hasSpecies(player, "shiny torterra")
+	end },
+}
+
+function PlayerStatus.set(player, id, seconds)
+	for _, info in ipairs(PlayerStatus.CUSTOM) do
+		if info.id == id then
+			if seconds == false then
+				player:setStorageValue(info.storage, -1)
+			else
+				player:setStorageValue(info.storage, (seconds and seconds > 0) and os.time() + seconds or 1)
+			end
+			return true
+		end
+	end
+	return false
+end
+
+function PlayerStatus.has(player, id)
+	for _, info in ipairs(PlayerStatus.CUSTOM) do
+		if info.id == id then
+			local value = player:getStorageValue(info.storage)
+			return value == 1 or value > os.time() or (info.check ~= nil and info.check(player) and true or false)
+		end
+	end
+	return false
+end
+
 local sent = {} -- [playerId] = { [id] = fim em ms (-1 sem fim) }
 
 local function sync(player)
@@ -39,6 +74,28 @@ local function sync(player)
 				if not old or (finish < 0) ~= (old < 0) or (finish > 0 and math.abs(finish - old) > 1500) then
 					changed = true
 				end
+			end
+		end
+	end
+	for _, info in ipairs(PlayerStatus.CUSTOM) do
+		local value = player:getStorageValue(info.storage)
+		local ms
+		if value == 1 or (info.check and info.check(player)) then
+			ms = -1
+		elseif value > 1 then
+			ms = (value - os.time()) * 1000
+			if ms <= 0 then
+				player:setStorageValue(info.storage, -1)
+				ms = nil
+			end
+		end
+		if ms then
+			local finish = ms < 0 and -1 or now + ms
+			current[info.id] = finish
+			parts[#parts + 1] = string.format('{"id":"%s","ms":%d}', info.id, ms)
+			local old = before[info.id]
+			if not old or (finish < 0) ~= (old < 0) or (finish > 0 and math.abs(finish - old) > 1500) then
+				changed = true
 			end
 		end
 	end

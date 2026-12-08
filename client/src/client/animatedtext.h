@@ -37,6 +37,8 @@ public:
     void drawText(const Point& dest, const Rect& visibleRect);
 
     void setColor(int color);
+    // cor livre (texto do golpe na cor do tipo, game_tamer); setColor usa a paleta de 8 bits
+    void setRGBColor(const Color& color) { m_color = color; }
     void setText(const std::string& text);
     void setOffset(const Point& offset) { m_offset = offset; }
     void setFont(const std::string& fontName);

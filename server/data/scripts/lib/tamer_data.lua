@@ -26,10 +26,10 @@ TAMER = {
 	shinyChance = 1 / 500, -- criatura rara (brilhante): so visual, como manda a tradicao
 	captureRange = 6,
 	corpseTime = 120, -- segundos em que o corpo do monstro derrotado ainda pode ser capturado
-	moveGlobalCooldown = 1000, -- ms entre dois golpes quaisquer
+	moveGlobalCooldown = 0, -- ms entre dois golpes quaisquer (0 = sem recarga global: cada golpe só tem a sua)
 	passivePower = 0.6, -- passiva (golpe que dispara sozinho, species.passives) causa esta fração do golpe normal
 	passiveCooldown = 6000, -- ms entre dois disparos da mesma passiva
-	combatInterval = 500, -- ms do ciclo que manda a criatura atacar e solta os golpes automaticos
+	combatInterval = 50, -- ms do ciclo que manda a criatura atacar e solta os golpes automaticos
 	followSpeedBonus = 20, -- fora de combate a criatura anda na velocidade do jogador + isto
 	-- seguindo o jogador, a criatura só aparece do lado dele quando sai da tela (ou vai para outro andar)
 	viewRange = { x = 8, y = 6 }, -- sqm visíveis do centro da tela para cada lado
@@ -58,6 +58,11 @@ TAMER = {
 	mpRefillStorage = 45104, -- storage do jogador: os.time() da última cura na Enfermeira Joy
 	thinkInterval = 2000, -- ms do ciclo que salva a vida, aplica regeneracao e confere a esfera
 	regenAbilityPercent = 3, -- habilidade Regeneracao: % da vida a cada ciclo
+	moveCooldownMult = 0.9, -- recarga de todos os golpes das criaturas (0.9 = 10% menor)
+	-- Despertar da Floresta (status do jogador: liga com um Shiny Torterra na equipe): a criatura que está fora
+	-- regenera mais vida e MP, o treinador regenera vida e os golpes dela ficam precisos (a esquiva do alvo não funciona)
+	forestHpRegenPercent = 2, -- % da vida da criatura e do treinador a cada ciclo
+	forestMpRegenPercent = 5, -- % do MP por segundo, somado ao mpRegenPercent
 
 	-- esferas vazias (empilhaveis); ao capturar, viram a esfera cheia (nao empilhavel)
 	balls = {

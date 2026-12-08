@@ -24,11 +24,19 @@ local STATES = {
   {state = PlayerStates.PzBlock, id = 'pzblock', icon = 'protection_zone_block', name = 'Não pode entrar em zona de proteção'},
   {state = PlayerStates.Pz, id = 'pz', icon = 'protection_zone', name = 'Zona de proteção'},
   {state = PlayerStates.Hungry, id = 'hungry', icon = 'hungry', name = 'Com fome'},
+  -- status próprios do jogo (não são PlayerStates): aparecem quando o servidor manda o id na lista
+  -- description: os bônus passivos, na linha de baixo do tooltip (valores em server/data/scripts/lib/tamer_data.lua)
+  {custom = true, id = 'forest', icon = 'forest_awakening', name = 'Despertar da Floresta',
+   description = 'Com um Shiny Torterra na equipe:\n' ..
+                 '+2% de vida a cada 2s (Pokémon e treinador)\n' ..
+                 '+5% de MP por segundo do Pokémon\n' ..
+                 'Golpes precisos: o alvo não esquiva'},
 }
 
 local statusRow = nil
 local statusWidgets = {}
 local finishes = {} -- [id] = g_clock.millis() em que acaba (do servidor)
+local customActive = {} -- [id] = true para os status próprios que o servidor mandou
 local tickEvent = nil
 
 -- em cima da barra de ações de baixo mais alta, começando da borda esquerda dela (os novos entram à direita); sem
@@ -52,14 +60,25 @@ local function update()
   local now = g_clock.millis()
   local wanted, count, timed = {}, 0, false
   for _, info in ipairs(STATES) do
-    if bit32.band(states, info.state) > 0 then
+    local active
+    if info.custom then
+      active = customActive[info.id]
+    else
+      active = bit32.band(states, info.state) > 0
+    end
+    -- com um Pokémon fora, o "em combate" aparece nos status dele (game_tamer), não aqui
+    if active and info.id == 'swords' and modules.game_tamer and modules.game_tamer.getActive
+       and modules.game_tamer.getActive() then
+      active = false
+    end
+    if active then
       wanted[info.id] = true
       count = count + 1
       local widget = statusWidgets[info.id]
       if not widget then
         widget = g_ui.createWidget('PlayerStatus', statusRow)
         widget.icon:setImageSource('/images/game/states/' .. info.icon)
-        widget:setTooltip(info.name)
+        widget:setTooltip(info.description and (info.name .. '\n' .. info.description) or info.name)
         statusWidgets[info.id] = widget
       end
       -- a fileira segue a ordem de STATES mesmo quando um ícone aparece depois
@@ -96,9 +115,11 @@ local function onStatusTimes(protocol, opcode, data)
   if type(data) ~= 'table' then return end
   local now = g_clock.millis()
   finishes = {}
+  customActive = {}
   for _, entry in ipairs(data.list or {}) do
     local ms = tonumber(entry.ms) or 0
     if ms > 0 then finishes[entry.id] = now + ms end
+    customActive[entry.id] = true
   end
   removeEvent(tickEvent)
   update()
@@ -106,6 +127,7 @@ end
 
 local function onGameEnd()
   finishes = {}
+  customActive = {}
   removeEvent(tickEvent)
   tickEvent = nil
   if statusRow then

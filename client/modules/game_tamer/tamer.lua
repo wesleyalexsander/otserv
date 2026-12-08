@@ -463,6 +463,8 @@ local STATUS_INFO = {
   burn = {icon = '/images/game/states/burning', name = 'Queimado'},
   poison = {icon = '/images/game/states/poisoned', name = 'Envenenado'},
   slow = {icon = '/images/game/states/slowed', name = 'Lento'},
+  -- em combate (o servidor manda junto com o tempo do treinador, que não desloga enquanto durar)
+  combat = {icon = '/images/game/states/logout_block', name = 'Em combate'},
 }
 local statusRow = nil
 local statusList = {}
@@ -696,6 +698,18 @@ local function onExtendedJSONOpcode(protocol, opcode, data)
     end
     if modules.game_pokeinventory and modules.game_pokeinventory.onMp then
       modules.game_pokeinventory.onMp(data)
+    end
+  elseif data.action == 'movetext' then
+    -- nome do golpe subindo em cima da criatura, na cor do tipo (desliga nas opções: showMoveNames)
+    local options = modules.client_options
+    if options and options.getOption and options.getOption('showMoveNames') == false then return end
+    local creature = data.cid and g_map.getCreatureById(tonumber(data.cid))
+    if creature and AnimatedText then
+      local text = AnimatedText.create()
+      text:setFont('creature-name')
+      text:setText(tostring(data.name or ''))
+      text:setRGBColor(data.color or '#ffffff')
+      g_map.addThing(text, creature:getPosition(), -1)
     end
   elseif data.action == 'balllooks' then
     onBallLooks(data.list)

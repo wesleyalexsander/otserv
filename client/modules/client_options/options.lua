@@ -50,6 +50,7 @@ local defaultOptions = {
   hidePlayerBars = false,
   highlightThingsUnderCursor = true,
   displayText = true,
+  showMoveNames = true, -- nome do golpe subindo em cima do Pokémon (game_tamer)
   dontStretchShrink = false,
   turnDelay = 30,
   hotkeyDelay = 30,
@@ -199,6 +200,8 @@ local PAGES = {
       }},
       { title = 'Mapa', rows = {
         { type = 'check', id = 'displayText', text = 'Mensagens de texto sobre o mapa' },
+        { type = 'check', id = 'showMoveNames', text = 'Nome dos golpes em cima do Pokémon',
+          tooltip = 'O nome do golpe sobe na cor do tipo quando um Pokémon usa um golpe' },
         { type = 'check', id = 'highlightThingsUnderCursor', text = 'Destacar o que estiver sob o cursor' },
         { type = 'combo', id = 'crosshair', text = 'Mira', options = {'Nenhuma', 'Padrão', 'Completa'} },
       }},
