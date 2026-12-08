@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#305 Lairon); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#305 Lairon); aparência: sprite importada -->
 <monster name="Lairon" nameDescription="a Lairon" race="blood" experience="302" speed="140">
 	<health now="696" max="696" />
 	<look type="1600" corpse="9801" />

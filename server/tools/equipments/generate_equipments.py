@@ -1,16 +1,16 @@
-"""Gera os equipamentos de Pokémon (sets e tesouros do PKMD) como ITENS NOVOS no servidor.
+"""Gera os equipamentos de Pokémon (sets e tesouros da base de origem) como ITENS NOVOS no servidor.
 
-Fonte: client/tools/pkmd/pkmd_equipments.json (transcrito da janela Equipamentos do PKMD; pkmdItemId = id do item
-no .dat do PKMD, achado comparando o ícone com as sprites). Cada peça com pkmdItemId vira um item novo:
+Fonte: client/tools/pokesprites/equipments.json (transcrito da janela Equipamentos da base de origem; sourceItemId = id do item
+no .dat da base de origem, achado comparando o ícone com as sprites). Cada peça com sourceItemId vira um item novo:
   - data/items/items.otb   nó novo no fim (server id a partir de SERVER_BASE, client id logo depois dos itens do .dat)
-  - data/items/items.xml   bloco entre os marcadores PKMD-EQUIP (nome, peso)
+  - data/items/items.xml   bloco entre os marcadores EQUIP-ITEMS (nome, peso)
   - data/scripts/lib/tamer_sets.lua   TAMER_SETS (sets, peças, status, drop) e TAMER_SET_PIECES (item -> peça)
-  - client/tools/pkmd/pkmd_equipment_items.json   server id, client id e item do PKMD de cada peça, para o
-    client/tools/pkmd/import_pkmd_equipments.py colocar as sprites no .dat/.spr do client
+  - client/tools/pokesprites/equipment_items.json   server id, client id e item da base de origem de cada peça, para o
+    client/tools/pokesprites/import_equipments.py colocar as sprites no .dat/.spr do client
 A primeira execução guarda items.antes-equip.otb e todas partem dele (e o client parte do Tibia.antes-equip.dat), então
 dá para rodar de novo sem duplicar nada.
 
-Uso (na pasta server/):  python tools/pkmd/generate_equipments.py
+Uso (na pasta server/):  python tools/equipments/generate_equipments.py
 """
 import json
 import os
@@ -25,8 +25,8 @@ CLIENT = os.path.abspath(os.path.join(SERVER, '..', 'client'))
 sys.path.insert(0, os.path.join(SERVER, 'tools', 'mapgen'))
 import otbm  # noqa: E402
 
-SOURCE = os.path.join(CLIENT, 'tools', 'pkmd', 'pkmd_equipments.json')
-OUT_ITEMS = os.path.join(CLIENT, 'tools', 'pkmd', 'pkmd_equipment_items.json')
+SOURCE = os.path.join(CLIENT, 'tools', 'pokesprites', 'equipments.json')
+OUT_ITEMS = os.path.join(CLIENT, 'tools', 'pokesprites', 'equipment_items.json')
 OTB = os.path.join(SERVER, 'data', 'items', 'items.otb')
 OTB_BASE = os.path.join(SERVER, 'data', 'items', 'items.antes-equip.otb')
 ITEMS_XML = os.path.join(SERVER, 'data', 'items', 'items.xml')
@@ -36,8 +36,8 @@ DAT_BASE = os.path.join(CLIENT, 'data', 'things', '1098', 'Tibia.antes-equip.dat
 
 SERVER_BASE = 30001
 WEIGHT = 20
-MARK_BEGIN = '\t<!-- PKMD-EQUIP: gerado por tools/pkmd/generate_equipments.py, não edite à mão -->\n'
-MARK_END = '\t<!-- PKMD-EQUIP fim -->\n'
+MARK_BEGIN = '\t<!-- EQUIP-ITEMS: gerado por tools/equipments/generate_equipments.py, não edite à mão -->\n'
+MARK_END = '\t<!-- EQUIP-ITEMS fim -->\n'
 
 OTB_ATTR_SERVERID, OTB_ATTR_CLIENTID = 0x10, 0x11
 FLAG_USEABLE, FLAG_PICKUPABLE, FLAG_MOVEABLE, FLAG_STACKABLE = 1 << 4, 1 << 5, 1 << 6, 1 << 7
@@ -45,8 +45,8 @@ FLAG_ANIMATION, FLAG_FORCEUSE = 1 << 24, 1 << 26
 # atributos do .dat (enum do client, ThingAttr) que mudam o protocolo e precisam bater com as flags do items.otb:
 # item animado (mais de uma fase) manda 1 byte de fase; empilhável manda a quantidade; "usar com" muda o uso
 ATTR_FORCEUSE, ATTR_STACKABLE, ATTR_MULTIUSE = 6, 5, 7
-sys.path.insert(0, os.path.join(CLIENT, 'tools', 'pkmd'))
-import import_pkmd_equipments as client_tool  # noqa: E402  (lê o .dat do PKMD)
+sys.path.insert(0, os.path.join(CLIENT, 'tools', 'pokesprites'))
+import import_equipments as client_tool  # noqa: E402  (lê o .dat da base de origem)
 
 SLOTS = {'capacete': 'helmet', 'armadura': 'armor', 'botas': 'boots', 'arma': 'weapon', 'arma (r)': 'weapon',
          'escudo': 'shield'}
@@ -57,12 +57,12 @@ TYPES = {'ice': 'ice', 'fire': 'fire', 'water': 'water', 'grass': 'grass', 'elec
          'ground': 'ground', 'poison': 'poison', 'flying': 'flying', 'flyng': 'flying'}
 
 
-# passivas do PKMD: cada nome vira o golpe de mesmo nome em tamer_moves_pokemon.lua ou em tamer_moves_equip.lua (os
+# passivas da base de origem: cada nome vira o golpe de mesmo nome em tamer_moves_pokemon.lua ou em tamer_moves_equip.lua (os
 # golpes próprios das peças: Hakai, Articuno Glacie, Reflect...); os que sobram usam um golpe parecido daqui
 PASSIVE_ALIASES = {
     'mega absorb': 'pk_absorb', 'softboiled': 'pk_recover', 'focus energy': 'pk_bulk_up',
 }
-# chance e recarga das passivas "sorteada entre" (o PKMD não mostra)
+# chance e recarga das passivas "sorteada entre" (a base de origem não mostra)
 RANDOM_PASSIVE = {'trigger': 'attack', 'chance': 10, 'cooldown': 4000}
 MOVES_FILES = [os.path.join(SERVER, 'data', 'scripts', 'lib', name)
                for name in ('tamer_moves_pokemon.lua', 'tamer_moves_equip.lua')]
@@ -103,7 +103,7 @@ def parse_passive(text, move_names):
 
 
 def tier_of(level):
-    # nível do set no PKMD -> tier (TAMER_TIERS: Comum, Incomum, Raro, Épico, Lendário, Mítico)
+    # nível do set na base de origem -> tier (TAMER_TIERS: Comum, Incomum, Raro, Épico, Lendário, Mítico)
     if level is None or level <= 80:
         return 1
     if level <= 150:
@@ -181,8 +181,8 @@ def slug(text):
 def main():
     data = json.load(open(SOURCE, encoding='utf-8'))
     move_names = load_move_names()
-    print('lendo o dat do PKMD...')
-    pk_items = client_tool.load_pkmd_items()
+    print('lendo o dat da base de origem...')
+    pk_items = client_tool.load_source_items()
     no_passive = []
     if not os.path.exists(OTB_BASE):
         shutil.copyfile(OTB, OTB_BASE)
@@ -190,7 +190,7 @@ def main():
     dat_path = DAT_BASE if os.path.exists(DAT_BASE) else DAT
     client_base = struct.unpack_from('<H', open(dat_path, 'rb').read(6), 4)[0]
 
-    # uma entrada por peça (nome) com sprite no PKMD
+    # uma entrada por peça (nome) com sprite na base de origem
     pieces, by_name, skipped = [], {}, []
     sets = []
     for entry in data:
@@ -198,13 +198,13 @@ def main():
         for p in entry.get('pieces') or []:
             name = p.get('name')
             slot = SLOTS.get((p.get('slot') or '').lower())
-            if not name or not slot or not p.get('pkmdItemId'):
+            if not name or not slot or not p.get('sourceItemId'):
                 skipped.append('%s / %s' % (entry['set'], name))
                 continue
             key = name.lower()
             if key not in by_name:
                 item = {
-                    'name': name, 'slot': slot, 'pkmdItemId': p['pkmdItemId'],
+                    'name': name, 'slot': slot, 'sourceItemId': p['sourceItemId'],
                     'serverId': SERVER_BASE + len(pieces), 'clientId': client_base + 1 + len(pieces),
                     'stats': {STATS[k]: v for k, v in (p.get('stats') or {}).items() if k in STATS},
                     'elemental': parse_elemental(p.get('elemental')), 'elementalText': p.get('elemental'),
@@ -231,7 +231,7 @@ def main():
     # items.otb: os itens novos no fim
     ident, root = otbm.read(OTB_BASE)
     for p in pieces:
-        attrs, frames, _ = pk_items[p['pkmdItemId']]
+        attrs, frames, _ = pk_items[p['sourceItemId']]
         enums = {e for e, _ in attrs}
         flags = FLAG_PICKUPABLE | FLAG_MOVEABLE
         if frames['phases'] > 1:
@@ -267,10 +267,10 @@ def main():
     open(ITEMS_XML, 'wb').write(xml.encode('latin-1'))
 
     # lib/tamer_sets.lua
-    out = ['-- Sets e tesouros de equipamento do Pokémon (do PKMD). GERADO por tools/pkmd/generate_equipments.py a partir de',
-           '-- client/tools/pkmd/pkmd_equipments.json: não edite à mão, mude o JSON ou o gerador e rode de novo.',
+    out = ['-- Sets e tesouros de equipamento do Pokémon (da base de origem). GERADO por tools/equipments/generate_equipments.py a partir de',
+           '-- client/tools/pokesprites/equipments.json: não edite à mão, mude o JSON ou o gerador e rode de novo.',
            '-- stats em % (atk = Atk e Sp. Atk, def = Def e Sp. Def, hp, speed); elemental = % a mais nos golpes do tipo;',
-           '-- full = efeitos do set completo (type, superEffective, guard) e fullText o texto do PKMD; drop = de quem cai.',
+           '-- full = efeitos do set completo (type, superEffective, guard) e fullText o texto da base de origem; drop = de quem cai.',
            '-- As regras ficam em lib/tamer_build.lua.', '', 'TAMER_EQUIP_ITEMS = {']
     for p in pieces:
         out.append('\t[%d] = %s,' % (p['serverId'], lua({
@@ -296,7 +296,7 @@ def main():
     open(LUA, 'w', encoding='utf-8', newline='\n').write('\n'.join(out) + '\n')
 
     json.dump([{'name': p['name'], 'serverId': p['serverId'], 'clientId': p['clientId'],
-                'pkmdItemId': p['pkmdItemId']} for p in pieces], open(OUT_ITEMS, 'w', encoding='utf-8'),
+                'sourceItemId': p['sourceItemId']} for p in pieces], open(OUT_ITEMS, 'w', encoding='utf-8'),
               ensure_ascii=False, indent=1)
     print('%d itens novos (server %d-%d, client %d-%d), %d sets/tesouros' % (
         len(pieces), pieces[0]['serverId'], pieces[-1]['serverId'], pieces[0]['clientId'], pieces[-1]['clientId'],
@@ -304,7 +304,7 @@ def main():
     if no_passive:
         print('passivas sem golpe (ficam só no texto): ' + ', '.join(no_passive))
     if skipped:
-        print('sem sprite do PKMD (ficaram de fora): ' + ', '.join(skipped))
+        print('sem sprite importada (ficaram de fora): ' + ', '.join(skipped))
 
 
 if __name__ == '__main__':

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#147 Shiny Dratini); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#147 Shiny Dratini); aparência: sprite importada -->
 <monster name="Shiny Dratini" nameDescription="a Shiny Dratini" race="blood" experience="120" speed="150">
 	<health now="483" max="483" />
 	<look type="2398" corpse="2817" />

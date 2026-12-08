@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#193 Yanma); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#193 Yanma); aparência: sprite importada -->
 <monster name="Yanma" nameDescription="a Yanma" race="blood" experience="156" speed="195">
 	<health now="663" max="663" />
 	<look type="3139" corpse="5989" />

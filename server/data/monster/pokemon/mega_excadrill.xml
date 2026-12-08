@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#530 Mega Excadrill); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#530 Mega Excadrill); aparência: sprite importada -->
 <monster name="Mega Excadrill" nameDescription="a Mega Excadrill" race="blood" experience="120" speed="203">
 	<health now="1060" max="1060" />
 	<look type="1802" corpse="6024" />

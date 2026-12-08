@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#460 Abomasnow); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#460 Abomasnow); aparência: sprite importada -->
 <monster name="Abomasnow" nameDescription="an Abomasnow" race="blood" experience="346" speed="160">
 	<health now="863" max="863" />
 	<look type="904" corpse="9867" />

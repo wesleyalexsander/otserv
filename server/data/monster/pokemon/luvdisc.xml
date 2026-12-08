@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#370 Luvdisc); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#370 Luvdisc); aparência: sprite importada -->
 <monster name="Luvdisc" nameDescription="a Luvdisc" race="blood" experience="232" speed="197">
 	<health now="525" max="525" />
 	<look type="1630" corpse="6077" />

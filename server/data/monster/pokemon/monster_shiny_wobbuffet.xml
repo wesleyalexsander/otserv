@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#202 Monster Shiny Wobbuffet); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#202 Monster Shiny Wobbuffet); aparência: sprite importada -->
 <monster name="Monster Shiny Wobbuffet" nameDescription="a Monster Shiny Wobbuffet" race="blood" experience="284" speed="133">
 	<health now="1056" max="1056" />
 	<look type="2091" corpse="6044" />

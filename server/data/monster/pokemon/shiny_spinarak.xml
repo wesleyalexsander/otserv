@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#167 Shiny Spinarak); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#167 Shiny Spinarak); aparência: sprite importada -->
 <monster name="Shiny Spinarak" nameDescription="a Shiny Spinarak" race="blood" experience="100" speed="130">
 	<health now="420" max="420" />
 	<look type="2865" corpse="6023" />

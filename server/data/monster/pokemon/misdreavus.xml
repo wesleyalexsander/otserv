@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#200 Misdreavus); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#200 Misdreavus); aparência: sprite importada -->
 <monster name="Misdreavus" nameDescription="a Misdreavus" race="blood" experience="174" speed="185">
 	<health now="702" max="702" />
 	<look type="2052" corpse="5993" />

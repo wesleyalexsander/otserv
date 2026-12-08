@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#322 Numel); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#322 Numel); aparência: sprite importada -->
 <monster name="Numel" nameDescription="a Numel" race="blood" experience="122" speed="135">
 	<health now="546" max="546" />
 	<look type="2130" corpse="7621" />

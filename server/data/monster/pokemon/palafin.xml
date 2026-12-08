@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#964 Palafin); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#964 Palafin); aparência: sprite importada -->
 <monster name="Palafin" nameDescription="a Palafin" race="blood" experience="320" speed="200">
 	<health now="848" max="848" />
 	<look type="2148" corpse="6066" />

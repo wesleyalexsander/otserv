@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#174 Igglybuff); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#174 Igglybuff); aparência: sprite importada -->
 <monster name="Igglybuff" nameDescription="an Igglybuff" race="blood" experience="84" speed="115">
 	<health now="522" max="522" />
 	<look type="1521" corpse="6017" />

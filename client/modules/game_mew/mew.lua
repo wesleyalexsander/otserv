@@ -4,7 +4,7 @@ local OPCODE = 213
 local COIN_ICON = '/images/game/mew/coin'
 local KK_ICON = '/images/game/gacha/coin'
 -- ícones dos chips do cabeçalho no tamanho nativo de cada imagem
-local CHIP_PKMD = {COIN_ICON, 20}
+local CHIP_COINS = {COIN_ICON, 20}
 local CHIP_KK = {KK_ICON, 16}
 local WAIT_TIMEOUT = 5000
 
@@ -64,9 +64,9 @@ local function formatKk(value)
   return s .. 'kk'
 end
 
--- valor em kk mostrado em pkmd, com até duas casas (1kk = 0,02 pkmd). Arredonda para baixo, assim o progresso
+-- valor em kk mostrado em coins, com até duas casas (1kk = 0,02 coins). Arredonda para baixo, assim o progresso
 -- só mostra 70 com a meta completa; up = true arredonda para cima (o que falta nunca aparece como 0)
-local function pkmdNumber(kkValue, up)
+local function coinNumber(kkValue, up)
   local hundredths = kkValue * 100 / info.kkPerCoin
   hundredths = up and math.ceil(hundredths - 1e-9) or math.floor(hundredths + 1e-9)
   local s = formatNumber(math.floor(hundredths / 100))
@@ -77,8 +77,8 @@ local function pkmdNumber(kkValue, up)
   return s
 end
 
-local function formatPkmd(kkValue, up)
-  return pkmdNumber(kkValue, up) .. ' pkmd'
+local function formatCoins(kkValue, up)
+  return coinNumber(kkValue, up) .. ' coins'
 end
 
 -- contagem regressiva dos bônus: 23:59:59
@@ -163,7 +163,7 @@ local function canDonate()
 end
 
 local function coinsText(amount)
-  return formatNumber(amount) .. ' pkmd'
+  return formatNumber(amount) .. ' coins'
 end
 
 local function amountText(kind, amount)
@@ -188,10 +188,10 @@ local function refreshDonate()
     m.summary:setColor('#8a91a3')
   elseif amount <= 0 then
     m.summary:setText(currency == 'kks' and 'Digite quantos kks quer doar.'
-      or string.format('Digite quantos pkmd quer doar (1 pkmd = %s).', formatKk(info.kkPerCoin)))
+      or string.format('Digite quantas coins quer doar (1 coin = %s).', formatKk(info.kkPerCoin)))
     m.summary:setColor('#8a91a3')
   elseif amount > balanceOf(currency) then
-    m.summary:setText(currency == 'kks' and 'Você não tem isso na mochila.' or 'Você não tem esse tanto de pkmd.')
+    m.summary:setText(currency == 'kks' and 'Você não tem isso na mochila.' or 'Você não tem tantas coins.')
     m.summary:setColor('#ff6b6b')
     ok = false
   elseif amount > missingIn(currency) then
@@ -200,7 +200,7 @@ local function refreshDonate()
     ok = false
   else
     local percent = math.floor(value / info.goal * 1000) / 10
-    m.summary:setText(string.format('Vale %s na meta (%s%%).', formatPkmd(value), (tostring(percent):gsub("%.", ","))))
+    m.summary:setText(string.format('Vale %s na meta (%s%%).', formatCoins(value), (tostring(percent):gsub("%.", ","))))
     m.summary:setColor('#4ec9a0')
   end
   m.confirm:setEnabled(ok)
@@ -214,7 +214,7 @@ end
 
 local function refreshGoal()
   local goal = mewWindow.goal
-  goal.bar.value:setText(string.format('%s / %s', pkmdNumber(info.progress), pkmdNumber(info.goal)))
+  goal.bar.value:setText(string.format('%s / %s', coinNumber(info.progress), coinNumber(info.goal)))
   setBar(goal.bar.bar, info.progress / info.goal)
   -- arredonda para baixo: só mostra 100% com a meta completa
   goal.bar.percent:setText(math.min(100, math.floor(info.progress / info.goal * 100)) .. '%')
@@ -224,9 +224,9 @@ local function refreshGoal()
     goal.status:setFont('gacha-bold')
     goal.status:setColor('#4ec9a0')
   else
-    goal.bar.label:setText('Pague com kks ou pkmd')
+    goal.bar.label:setText('Pague com kks ou coins')
     goal.status:setFont('gacha-small')
-    goal.status:setText(string.format('Faltam %s · 1 pkmd = %s', formatPkmd(info.goal - info.progress, true),
+    goal.status:setText(string.format('Faltam %s · 1 coin = %s', formatCoins(info.goal - info.progress, true),
       formatKk(info.kkPerCoin)))
     goal.status:setColor('#8a91a3')
   end
@@ -261,7 +261,7 @@ local function onInfo(data)
   if bonusEnd then
     countdownEvent = scheduleEvent(tickCountdown, 1000)
   end
-  setChip(mewWindow.header.coinsChip, CHIP_PKMD, 'Seus pkmd', formatNumber(info.balance.coins), 'PKMD')
+  setChip(mewWindow.header.coinsChip, CHIP_COINS, 'Suas coins', formatNumber(info.balance.coins), 'Coins')
   local gold, unit = goldParts(info.balance.gold, info.kk)
   setChip(mewWindow.header.kksChip, CHIP_KK, 'Seus kks na mochila', gold, unit)
   refreshGoal()
@@ -343,7 +343,7 @@ local function setPodium(card, place, entry)
   card.crown:setVisible(place == 1 and entry ~= nil)
   card.name:setText(entry and entry.name or '-')
   card.name:setColor(entry and '#f1f3f8' or '#6f7689')
-  card.value:setText(entry and pkmdNumber(entry.value) or '')
+  card.value:setText(entry and coinNumber(entry.value) or '')
   card.coin:setVisible(entry ~= nil)
 end
 
@@ -359,7 +359,7 @@ local function setMe(me)
   row.name:setText(player and player:getName() or 'Você')
   row.tag:setText('Você')
   row.tag:setWidth(row.tag:getTextSize().width + 12)
-  row.value:setText(me and pkmdNumber(me.value or 0) or '')
+  row.value:setText(me and coinNumber(me.value or 0) or '')
   row.coin:setVisible(me ~= nil)
 
   local hint, hintColor = '', '#8a91a3'
@@ -370,7 +370,7 @@ local function setMe(me)
   elseif me.ahead then
     -- empate não passa: precisa de um pouco mais que o da frente
     local missing = me.ahead.value - (me.value or 0) + 1
-    hint = string.format('Faltam %s para passar %s (%dº)', formatPkmd(missing, true), me.ahead.name, me.ahead.position)
+    hint = string.format('Faltam %s para passar %s (%dº)', formatCoins(missing, true), me.ahead.name, me.ahead.position)
   else
     hint = 'Doe qualquer valor para entrar no ranking'
   end
@@ -390,7 +390,7 @@ local function onRanking(data)
     row.position:setText(i .. 'º')
     row.position:setColor('#8a91a3')
     row.name:setText(top[i].name)
-    row.value:setText(pkmdNumber(top[i].value))
+    row.value:setText(coinNumber(top[i].value))
   end
   m.empty:setText(#top == 0 and 'Ninguém doou ainda. Seja o primeiro!' or '')
   setMe(data.me or {position = 0, value = 0})
@@ -452,12 +452,12 @@ local function applyStaticTexts()
   local header = mewWindow.header
   header.infoButton:setTooltip('Bônus')
   header.closeButton:setTooltip('Fechar')
-  setChip(header.coinsChip, CHIP_PKMD, 'Seus pkmd', '-', 'PKMD')
+  setChip(header.coinsChip, CHIP_COINS, 'Suas coins', '-', 'Coins')
   setChip(header.kksChip, CHIP_KK, 'Seus kks na mochila', '-', 'KK')
 
   local goal = mewWindow.goal
   goal.title:setText('Meta da comunidade')
-  goal.bar.label:setText('Pague com kks ou pkmd')
+  goal.bar.label:setText('Pague com kks ou coins')
 
   mewWindow.donateButton:setText('Doar')
   mewWindow.rankingButton:setText('Ranking')
@@ -465,7 +465,7 @@ local function applyStaticTexts()
 
   local ranking = mewWindow.overlay.ranking
   ranking.header.title:setText('Ranking de doações')
-  ranking.header.subtitle:setText('Doações desta meta, em pkmd: zera quando a meta recomeça')
+  ranking.header.subtitle:setText('Doações desta meta, em coins: zera quando a meta recomeça')
 
   local donate = mewWindow.overlay.donate
   donate.header.title:setText('Doar para o altar')
@@ -477,7 +477,7 @@ local function applyStaticTexts()
   donate.coins.icon:setSize({width = 20, height = 20})
   donate.kks.name:setText('KKs')
   donate.coins.icon:setImageSource(COIN_ICON)
-  donate.coins.name:setText('PKMD')
+  donate.coins.name:setText('Coins')
   donate.amountLabel:setText('Quantidade')
   donate.maxButton:setText('Máx')
   donate.maxButton:setTooltip('Tudo o que você tem, até completar a meta')

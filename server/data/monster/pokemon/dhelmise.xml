@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#781 Dhelmise); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#781 Dhelmise); aparência: sprite importada -->
 <monster name="Dhelmise" nameDescription="a Dhelmise" race="blood" experience="362" speed="140">
 	<health now="830" max="830" />
 	<look type="1171" corpse="6344" />

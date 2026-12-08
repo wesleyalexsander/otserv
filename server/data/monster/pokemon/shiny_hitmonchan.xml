@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#107 Shiny Hitmonchan); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#107 Shiny Hitmonchan); aparência: sprite importada -->
 <monster name="Shiny Hitmonchan" nameDescription="a Shiny Hitmonchan" race="blood" experience="318" speed="176">
 	<health now="696" max="696" />
 	<look type="2516" corpse="20371" />

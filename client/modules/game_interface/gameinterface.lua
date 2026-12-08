@@ -324,6 +324,12 @@ function onMouseGrabberRelease(self, mousePosition, mouseButton)
         onUseWith(clickedWidget, mousePosition)
       elseif selectedType == 'trade' then
         onTradeWith(clickedWidget, mousePosition)
+      elseif selectedType == 'position' then
+        -- mira de posição (startPositionTarget): devolve a posição do sqm clicado no mapa
+        if clickedWidget:getClassName() == 'UIGameMap' then
+          local tile = clickedWidget:getTile(mousePosition)
+          if tile and selectedThing then selectedThing(tile:getPosition()) end
+        end
       end
     end
   end
@@ -387,6 +393,16 @@ function startUseWith(thing, subType)
   selectedType = 'use'
   selectedThing = thing
   selectedSubtype = subType or 0
+  mouseGrabberWidget:grabMouse()
+  g_mouse.pushCursor('target')
+end
+
+-- cursor de mira até o próximo clique no mapa: callback(posição do sqm). Usado pelo Order do Poke Inventário
+function startPositionTarget(callback)
+  if not callback or g_ui.isMouseGrabbed() then return end
+  gameMapPanel:blockNextMouseRelease()
+  selectedType = 'position'
+  selectedThing = callback
   mouseGrabberWidget:grabMouse()
   g_mouse.pushCursor('target')
 end

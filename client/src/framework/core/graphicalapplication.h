@@ -62,7 +62,11 @@ public:
     void scaleDown();
     void scale(float value);
     void setSmooth(bool value);
+    bool m_mapSmooth = true; // filtro do framebuffer do mapa, guardado para quando ele for criado
     void setHdMode(bool value);
+    // DrawQueue::MapQuality: filtro do framebuffer do mapa e shader xBR
+    void setMapQuality(int quality);
+    int getMapQuality();
 
     void doMapScreenshot(std::string fileName);
 

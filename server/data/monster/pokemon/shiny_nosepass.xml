@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#299 Shiny Nosepass); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#299 Shiny Nosepass); aparência: sprite importada -->
 <monster name="Shiny Nosepass" nameDescription="a Shiny Nosepass" race="blood" experience="150" speed="130">
 	<health now="540" max="540" />
 	<look type="2724" corpse="6005" />

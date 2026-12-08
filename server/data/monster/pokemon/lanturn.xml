@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#171 Lanturn); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#171 Lanturn); aparência: sprite importada -->
 <monster name="Lanturn" nameDescription="a Lanturn" race="blood" experience="322" speed="167">
 	<health now="927" max="927" />
 	<look type="1601" corpse="6066" />

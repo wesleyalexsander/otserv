@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#122 Shiny Mr. Mime); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#122 Shiny Mr. Mime); aparência: sprite importada -->
 <monster name="Shiny Mr. Mime" nameDescription="a Shiny Mr. Mime" race="blood" experience="322" speed="190">
 	<health now="672" max="672" />
 	<look type="2702" corpse="6044" />

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#329 Shiny Vibrava); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#329 Shiny Vibrava); aparência: sprite importada -->
 <monster name="Shiny Vibrava" nameDescription="a Shiny Vibrava" race="blood" experience="238" speed="170">
 	<health now="558" max="558" />
 	<look type="2940" corpse="6024" />

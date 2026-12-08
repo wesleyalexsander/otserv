@@ -1,13 +1,13 @@
-"""Coloca no nosso .dat/.spr (10.98) os itens novos de equipamento de Pokémon, com as sprites do PKMD (8.54).
+"""Coloca no nosso .dat/.spr (10.98) os itens novos de equipamento de Pokémon, com as sprites importadas (8.54).
 
-Entrada: tools/pkmd/pkmd_equipment_items.json, gerado por server/tools/pkmd/generate_equipments.py: para cada peça, o
-client id novo (logo depois dos itens que o .dat já tem) e o item do PKMD de onde vêm sprite, animação e atributos.
+Entrada: tools/pokesprites/equipment_items.json, gerado por server/tools/equipments/generate_equipments.py: para cada peça, o
+client id novo (logo depois dos itens que o .dat já tem) e o item da base de origem de onde vêm sprite, animação e atributos.
 Os itens novos entram no fim da lista de itens do .dat (o cabeçalho passa a contar com eles) e as sprites no fim do .spr.
 
 A primeira execução guarda Tibia.antes-equip.dat|spr e todas partem deles, então dá para rodar de novo sem duplicar
 nada. O resultado sai em Tibia.dat.novo|spr.novo; com o client fechado, use --trocar para colocar no lugar.
 
-Uso (na raiz do client):  python tools/pkmd/import_pkmd_equipments.py [--trocar]
+Uso (na raiz do client):  python tools/pokesprites/import_equipments.py [--trocar]
 """
 import json
 import os
@@ -16,19 +16,19 @@ import struct
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-import import_pkmd_outfits as pk  # noqa: E402  (leitura do .dat/.spr do PKMD e do nosso)
+import import_outfits as pk  # noqa: E402  (leitura do .dat/.spr da base de origem e do nosso)
 
 THINGS = pk.THINGS
 BASE_DAT = os.path.join(THINGS, 'Tibia.antes-equip.dat')
 BASE_SPR = os.path.join(THINGS, 'Tibia.antes-equip.spr')
 OUT_DAT = os.path.join(THINGS, 'Tibia.dat.novo')
 OUT_SPR = os.path.join(THINGS, 'Tibia.spr.novo')
-ITEMS_JSON = os.path.join(os.path.dirname(__file__), 'pkmd_equipment_items.json')
-ITEM_DURATION = 150  # ms por quadro dos itens animados (o .dat 8.54 do PKMD não guarda a duração; 500 ficava lento)
+ITEMS_JSON = os.path.join(os.path.dirname(__file__), 'equipment_items.json')
+ITEM_DURATION = 150  # ms por quadro dos itens animados (o .dat 8.54 da base de origem não guarda a duração; 500 ficava lento)
 CHUNK = 1 << 20
 
 
-def load_pkmd_items():
+def load_source_items():
     r = pk.Reader(open(pk.PK_DAT, 'rb').read())
     r.u32()
     nitems = r.u16()
@@ -81,13 +81,13 @@ def main():
         print('originais guardados em Tibia.antes-equip.dat|spr')
     wanted = sorted(json.load(open(ITEMS_JSON, encoding='utf-8')), key=lambda e: e['clientId'])
 
-    print('lendo o dat do PKMD...')
-    pk_items = load_pkmd_items()
+    print('lendo o dat da base de origem...')
+    pk_items = load_source_items()
     base_dat = open(BASE_DAT, 'rb').read()
     nitems, end, animator = items_end(base_dat)
     if wanted[0]['clientId'] != nitems + 1:
         sys.exit('o json espera o primeiro item novo no client id %d, mas o .dat base tem %d itens: rode de novo o '
-                 'server/tools/pkmd/generate_equipments.py' % (wanted[0]['clientId'], nitems))
+                 'server/tools/equipments/generate_equipments.py' % (wanted[0]['clientId'], nitems))
 
     with open(BASE_SPR, 'rb') as f:
         sig, count = struct.unpack('<II', f.read(8))
@@ -98,7 +98,7 @@ def main():
     for i, entry in enumerate(wanted):
         if entry['clientId'] != nitems + 1 + i:
             sys.exit('client ids fora de sequência no json')
-        attrs, frames, sprites = pk_items[entry['pkmdItemId']]
+        attrs, frames, sprites = pk_items[entry['sourceItemId']]
         for s in sprites:
             if s and s not in sprite_map:
                 sprite_map[s] = count + len(new_sprites) + 1

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#615 Cryogonal); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#615 Cryogonal); aparência: sprite importada -->
 <monster name="Cryogonal" nameDescription="a Cryogonal" race="blood" experience="360" speed="205">
 	<health now="858" max="858" />
 	<look type="1137" corpse="5997" />

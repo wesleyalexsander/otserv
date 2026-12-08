@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#95 Haunix); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#95 Haunix); aparência: sprite importada -->
 <monster name="Haunix" nameDescription="a Haunix" race="blood" experience="154" speed="170">
 	<health now="567" max="567" />
 	<look type="1489" corpse="6061" />

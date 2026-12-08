@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#289 Ghostly Slaking); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#289 Ghostly Slaking); aparência: sprite importada -->
 <monster name="Ghostly Slaking" nameDescription="a Ghostly Slaking" race="blood" experience="504" speed="200">
 	<health now="1254" max="1254" />
 	<look type="1406" corpse="5975" />

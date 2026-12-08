@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#567 Archeops); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#567 Archeops); aparência: sprite importada -->
 <monster name="Archeops" nameDescription="an Archeops" race="blood" experience="354" speed="210">
 	<health now="905" max="905" />
 	<look type="956" corpse="6005" />

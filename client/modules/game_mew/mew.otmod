@@ -1,6 +1,6 @@
 Module
   name: game_mew
-  description: Altar do Mew (meta da comunidade paga com kks ou pkmd, ranking de doações e bônus) com botão no menu do topo
+  description: Altar do Mew (meta da comunidade paga com kks ou coins, ranking de doações e bônus) com botão no menu do topo
   author: Klauszera
   sandboxed: true
   scripts: [ mew ]

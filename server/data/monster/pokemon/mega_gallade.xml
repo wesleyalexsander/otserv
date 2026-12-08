@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#475 Mega Gallade); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#475 Mega Gallade); aparência: sprite importada -->
 <monster name="Mega Gallade" nameDescription="a Mega Gallade" race="blood" experience="556" speed="210">
 	<health now="946" max="946" />
 	<look type="1811" corpse="5969" />

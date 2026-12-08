@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#141 Kabutops); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#141 Kabutops); aparência: sprite importada -->
 <monster name="Kabutops" nameDescription="a Kabutops" race="blood" experience="346" speed="180">
 	<health now="774" max="774" />
 	<look type="1560" corpse="6005" />

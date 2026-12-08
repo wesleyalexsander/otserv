@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#405 Elder Luxray); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#405 Elder Luxray); aparência: sprite importada -->
 <monster name="Elder Luxray" nameDescription="an Elder Luxray" race="blood" experience="470" speed="170">
 	<health now="868" max="868" />
 	<look type="1282" corpse="8966" />

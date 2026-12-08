@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#118 Goldeen); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#118 Goldeen); aparência: sprite importada -->
 <monster name="Goldeen" nameDescription="a Goldeen" race="blood" experience="128" speed="163">
 	<health now="519" max="519" />
 	<look type="1444" corpse="6077" />

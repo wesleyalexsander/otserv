@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#159 Croconaw); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#159 Croconaw); aparência: sprite importada -->
 <monster name="Croconaw" nameDescription="a Croconaw" race="blood" experience="284" speed="158">
 	<health now="681" max="681" />
 	<look type="1136" corpse="6066" />

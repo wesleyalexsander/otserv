@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#49 Shiny Venomoth); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#49 Shiny Venomoth); aparência: sprite importada -->
 <monster name="Shiny Venomoth" nameDescription="a Shiny Venomoth" race="blood" experience="316" speed="190">
 	<health now="750" max="750" />
 	<look type="2937" corpse="5989" />

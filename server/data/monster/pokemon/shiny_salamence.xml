@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#373 Shiny Salamence); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#373 Shiny Salamence); aparência: sprite importada -->
 <monster name="Shiny Salamence" nameDescription="a Shiny Salamence" race="blood" experience="540" speed="200">
 	<health now="1005" max="1005" />
 	<look type="2791" corpse="6302" />

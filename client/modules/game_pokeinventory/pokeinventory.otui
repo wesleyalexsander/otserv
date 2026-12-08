@@ -395,12 +395,13 @@ MiniWindow
         icon: /images/game/pokeinventory/icon_console
         tooltip: PC Pokémon (perto da Enfermeira Joy)
       PokeInvAction
+        id: stopButton
         icon: /images/game/pokeinventory/icon_glove
-        tooltip: PokéStop
+        tooltip: Stop: o Pokémon fica parado no lugar (de novo: volta a seguir)
       PokeInvItemAction
         id: bagSlot
         tooltip: Mochila (clique ou Alt+B para abrir)
-      PokeInvActionDim
+      PokeInvAction
         id: recallButton
         icon: /images/game/pokeinventory/icon_ball
         tooltip: Recolher o Pokémon que está fora
@@ -426,5 +427,6 @@ MiniWindow
           background-color: #d43a3a
           phantom: true
       PokeInvAction
+        id: orderButton
         icon: /images/game/pokeinventory/icon_point_down
-        tooltip: Order
+        tooltip: Order: clique num sqm (anda e fica parado), num selvagem (ataca) ou em você (volta a seguir)

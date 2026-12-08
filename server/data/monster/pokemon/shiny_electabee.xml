@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#125 Shiny Electabee); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#125 Shiny Electabee); aparência: sprite importada -->
 <monster name="Shiny Electabee" nameDescription="a Shiny Electabee" race="blood" experience="344" speed="205">
 	<health now="783" max="783" />
 	<look type="2416" corpse="8966" />

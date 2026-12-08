@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#39 Shiny Jigglypuff); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#39 Shiny Jigglypuff); aparência: sprite importada -->
 <monster name="Shiny Jigglypuff" nameDescription="a Shiny Jigglypuff" race="blood" experience="190" speed="120">
 	<health now="669" max="669" />
 	<look type="2545" corpse="6017" />

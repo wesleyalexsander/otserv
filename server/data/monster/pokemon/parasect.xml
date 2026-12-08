@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#47 Parasect); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#47 Parasect); aparência: sprite importada -->
 <monster name="Parasect" nameDescription="a Parasect" race="blood" experience="284" speed="130">
 	<health now="666" max="666" />
 	<look type="2162" corpse="5989" />

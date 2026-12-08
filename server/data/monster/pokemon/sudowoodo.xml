@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#185 Sudowoodo); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#185 Sudowoodo); aparência: sprite importada -->
 <monster name="Sudowoodo" nameDescription="a Sudowoodo" race="blood" experience="288" speed="130">
 	<health now="702" max="702" />
 	<look type="3032" corpse="6005" />

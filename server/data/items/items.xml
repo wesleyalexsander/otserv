@@ -37358,7 +37358,7 @@
 	<item id="26379" article="a" name="golden dragon tapestry" />
 	<item id="26380" article="a" name="sword tapestry" />
 	<item id="26381" article="a" name="brocade tapestry" />
-	<!-- PKMD-EQUIP: gerado por tools/pkmd/generate_equipments.py, não edite à mão -->
+	<!-- EQUIP-ITEMS: gerado por tools/equipments/generate_equipments.py, não edite à mão -->
 	<item id="30001" article="a" name="articuno helmet">
 		<attribute key="weight" value="20" />
 	</item>
@@ -37632,7 +37632,7 @@
 	<item id="30091" article="a" name="caterpie shield">
 		<attribute key="weight" value="20" />
 	</item>
-	<item id="30092" article="a" name="pkmd sword">
+	<item id="30092" article="a" name="golden sword">
 		<attribute key="weight" value="20" />
 	</item>
 	<item id="30093" article="a" name="bastiodon shield">
@@ -37761,5 +37761,5 @@
 	<item id="30134" article="a" name="kings crown">
 		<attribute key="weight" value="20" />
 	</item>
-	<!-- PKMD-EQUIP fim -->
+	<!-- EQUIP-ITEMS fim -->
 </items>

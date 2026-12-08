@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#323 Mega Camerupt); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#323 Mega Camerupt); aparência: sprite importada -->
 <monster name="Mega Camerupt" nameDescription="a Mega Camerupt" race="blood" experience="392" speed="120">
 	<health now="882" max="882" />
 	<look type="1758" corpse="5973" />

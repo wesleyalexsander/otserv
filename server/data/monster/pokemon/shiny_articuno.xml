@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#144 Shiny Articuno); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#144 Shiny Articuno); aparência: sprite importada -->
 <monster name="Shiny Articuno" nameDescription="a Shiny Articuno" race="blood" experience="5220" speed="185">
 	<health now="24150" max="24150" />
 	<look type="963" corpse="7091" />

@@ -16,7 +16,7 @@ function updateFeatures(version)
     g_game.enableFeature(GameBot)
     --g_game.enableFeature(GameExtendedOpcode)
     --g_game.enableFeature(GameMinimapLimitedToSingleFloor) -- it will generate minimap only for current floor
-    -- o Tibia.spr tem canal alpha (os Pokémon importados do PKMD usam transparência parcial; tools/pkmd)
+    -- o Tibia.spr tem canal alpha (os Pokémon importados da base de origem usam transparência parcial; tools/pokesprites)
     g_game.enableFeature(GameSpritesAlphaChannel)
     
     if(version >= 770) then

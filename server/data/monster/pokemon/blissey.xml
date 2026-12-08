@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#242 Blissey); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#242 Blissey); aparência: sprite importada -->
 <monster name="Blissey" nameDescription="a Blissey" race="blood" experience="1216" speed="155">
 	<health now="1413" max="1413" />
 	<look type="1017" corpse="5971" />

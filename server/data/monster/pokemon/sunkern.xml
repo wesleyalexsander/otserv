@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#191 Sunkern); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#191 Sunkern); aparência: sprite importada -->
 <monster name="Sunkern" nameDescription="a Sunkern" race="blood" experience="72" speed="130">
 	<health now="306" max="306" />
 	<look type="3035" corpse="6062" />

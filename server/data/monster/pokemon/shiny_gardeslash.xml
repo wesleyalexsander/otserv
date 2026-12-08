@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#475 Shiny Gardeslash); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#475 Shiny Gardeslash); aparência: sprite importada -->
 <monster name="Shiny Gardeslash" nameDescription="a Shiny Gardeslash" race="blood" experience="466" speed="180">
 	<health now="826" max="826" />
 	<look type="2463" corpse="6340" />

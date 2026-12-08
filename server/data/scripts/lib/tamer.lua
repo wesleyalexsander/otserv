@@ -763,6 +763,18 @@ local function canEngage(summon, target)
 	return tile ~= nil and not tile:hasFlag(TILESTATE_PROTECTIONZONE)
 end
 
+-- sqm visíveis do centro da tela para cada lado: o client manda os dele ({"action":"view"}, muda com o tamanho da
+-- janela); sem isso, TAMER.viewRange. Limitado à área que o servidor manda ao client (Map::maxClientViewport 16 x 9)
+Tamer.views = Tamer.views or {}
+
+function Tamer.setViewRange(player, x, y)
+	Tamer.views[player:getId()] = { x = clamp(x, 1, 16), y = clamp(y, 1, 9) }
+end
+
+function Tamer.viewRange(player)
+	return Tamer.views[player:getId()] or TAMER.viewRange
+end
+
 -- fora de combate a criatura acompanha o jogador: anda pelo menos tao rapido quanto ele e, se ficar
 -- longe demais ou em outro andar, aparece do lado dele
 local function followMaster(player, summon, entry, fighting)
@@ -776,17 +788,15 @@ local function followMaster(player, summon, entry, fighting)
 	end
 	local playerPos, summonPos = player:getPosition(), summon:getPosition()
 	local far
-	if holding then
-		far = playerPos:getDistance(summonPos) > TAMER.holdMaxDistance
-	else
-		-- seguindo: só volta se sair da tela do jogador (enquanto aparece na tela, vai andando até ele)
-		far = math.abs(playerPos.x - summonPos.x) > TAMER.viewRange.x or math.abs(playerPos.y - summonPos.y) > TAMER.viewRange.y
-	end
+	-- parado ou seguindo: saiu da tela do jogador, volta para o lado dele (enquanto aparece na tela, fica ou vai andando)
+	local view = Tamer.viewRange(player)
+	far = math.abs(playerPos.x - summonPos.x) > view.x or math.abs(playerPos.y - summonPos.y) > view.y
 	if playerPos.z ~= summonPos.z or far then
-		-- fora da tela (ou outro andar): volta para o lado do jogador e deixa de ficar parada
+		-- fora da tela (ou outro andar): volta para o lado do jogador; se estava parada (Stop), continua parada ali
+		-- (desligar e ligar de novo limpa o caminho de uma ordem que ainda estivesse andando)
 		if holding then
 			summon:setHoldPosition(false)
-			Tamer.sendParty(player)
+			summon:setHoldPosition(true)
 		end
 		summon:teleportTo(playerPos, true)
 		summon:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
@@ -804,8 +814,8 @@ function Tamer.toggleStop(player)
 	local hold = not summon:isHoldingPosition()
 	summon:setHoldPosition(hold)
 	summon:getPosition():sendMagicEffect(hold and CONST_ME_BLOCKHIT or CONST_ME_MAGIC_BLUE)
-	player:sendCancelMessage(hold and string.format("%s vai ficar parada aqui.", Tamer.displayName(entry.data))
-		or string.format("%s voltou a seguir você.", Tamer.displayName(entry.data)))
+	player:sendToast("Stop", hold and string.format("%s vai ficar parado aqui.", Tamer.displayName(entry.data))
+		or string.format("%s voltou a seguir você.", Tamer.displayName(entry.data)), "info")
 	Tamer.sendParty(player)
 	return true
 end
@@ -820,8 +830,11 @@ function Tamer.order(player, position)
 		return false
 	end
 	local playerPos = player:getPosition()
-	if position.z ~= playerPos.z or playerPos:getDistance(position) > TAMER.orderRange then
-		player:sendCancelMessage("Longe demais para dar essa ordem.")
+	-- só dentro da tela: parada fora dela, a criatura seria puxada de volta (followMaster)
+	local view = Tamer.viewRange(player)
+	if position.z ~= playerPos.z or math.abs(position.x - playerPos.x) > view.x
+			or math.abs(position.y - playerPos.y) > view.y then
+		player:sendToast("Order", "Longe demais para dar essa ordem.", "warning")
 		return false
 	end
 	local tile = Tile(position)
@@ -832,10 +845,10 @@ function Tamer.order(player, position)
 	local creature = tile:getTopCreature()
 	if creature and creature:getId() == player:getId() then
 		summon:setHoldPosition(false)
-		player:sendCancelMessage(string.format("%s voltou a seguir você.", name))
+		player:sendToast("Order", string.format("%s voltou a seguir você.", name), "info")
 	elseif creature and creature:getId() ~= summon:getId() then
 		if not creature:isMonster() or Tamer.bySummon[creature:getId()] == player:getId() or not canEngage(summon, creature) then
-			player:sendCancelMessage(string.format("%s não pode atacar isso.", name))
+			player:sendToast("Order", string.format("%s não pode atacar isso.", name), "warning")
 			return false
 		end
 		summon:setHoldPosition(false)
@@ -844,11 +857,11 @@ function Tamer.order(player, position)
 			summon:setFollowCreature(creature)
 		end
 		creature:getPosition():sendMagicEffect(CONST_ME_HITAREA)
-		player:sendCancelMessage(string.format("%s vai atacar %s.", name, creature:getName()))
+		player:sendToast("Order", string.format("%s vai atacar %s.", name, creature:getName()), "info")
 	else
 		summon:setHoldPosition(true)
 		if not summon:walkTo(position) then
-			player:sendCancelMessage(string.format("%s não encontrou caminho até lá.", name))
+			player:sendToast("Order", string.format("%s não encontrou caminho até lá.", name), "warning")
 		else
 			position:sendMagicEffect(CONST_ME_TUTORIALARROW)
 		end

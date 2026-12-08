@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#85 Dodrio); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#85 Dodrio); aparência: sprite importada -->
 <monster name="Dodrio" nameDescription="a Dodrio" race="blood" experience="330" speed="210">
 	<health now="744" max="744" />
 	<look type="1180" corpse="6057" />

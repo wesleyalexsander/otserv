@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#142 Shiny Aerokops); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#142 Shiny Aerokops); aparência: sprite importada -->
 <monster name="Shiny Aerokops" nameDescription="a Shiny Aerokops" race="blood" experience="360" speed="230">
 	<health now="858" max="858" />
 	<look type="2298" corpse="5999" />

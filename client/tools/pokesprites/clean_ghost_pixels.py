@@ -1,6 +1,6 @@
-"""Limpa pixels "fantasmas" das outfits importadas do PKMD (looktype >= 900) no Tibia.spr.
+"""Limpa pixels "fantasmas" das outfits importadas da base de origem (looktype >= 900) no Tibia.spr.
 
-Algumas sprites do PKMD trazem manchas quase transparentes (alpha <= GHOST_ALPHA) soltas nas bordas do frame, sobra do
+Algumas sprites importadas trazem manchas quase transparentes (alpha <= GHOST_ALPHA) soltas nas bordas do frame, sobra do
 recorte da folha de sprites. Não aparecem no jogo, mas o client recorta a outfit pelos pixels com alpha > 0
 (ThingType::getTexture) e centraliza a criatura na UI por esse retângulo (DrawQueue::correctOutfit com creature-fit):
 a mancha puxa o centro e o Pokémon fica torto no slot (ex.: Shiny Haxorus, looktype 2509).
@@ -23,14 +23,14 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
-from import_pkmd_outfits import Reader, PAY_FILE_1098, skip_attrs_1098, skip_frames_1098  # noqa: E402
+from import_outfits import Reader, PAY_FILE_1098, skip_attrs_1098, skip_frames_1098  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 THINGS = os.path.join(ROOT, 'data', 'things', '1098')
 DAT = os.path.join(THINGS, 'Tibia.dat')
 SPR = os.path.join(THINGS, 'Tibia.spr')
 BACKUP = os.path.join(THINGS, 'Tibia.spr.antes-fantasmas')
-FIRST_PKMD = 900
+FIRST_IMPORTED = 900
 GHOST_ALPHA = 40
 
 
@@ -64,7 +64,7 @@ def outfit_frames(dat):
                 r.skip(6 + 8 * phases)
             n = w * h * layers * px * py * pz * phases
             sprites = struct.unpack_from('<%dI' % n, r.d, r.p); r.skip(4 * n)
-            if look >= FIRST_PKMD and (w > 1 or h > 1):
+            if look >= FIRST_IMPORTED and (w > 1 or h > 1):
                 for k in range(0, n, w * h):
                     out.append((look, w, h, sprites[k:k + w * h]))
     return out

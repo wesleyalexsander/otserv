@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#217 Shiny Ursaring); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#217 Shiny Ursaring); aparência: sprite importada -->
 <monster name="Shiny Ursaring" nameDescription="a Shiny Ursaring" race="blood" experience="350" speed="155">
 	<health now="870" max="870" />
 	<look type="2933" corpse="5975" />

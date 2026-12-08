@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#267 Shiny Beautifly); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#267 Shiny Beautifly); aparência: sprite importada -->
 <monster name="Shiny Beautifly" nameDescription="a Shiny Beautifly" race="blood" experience="356" speed="165">
 	<health now="654" max="654" />
 	<look type="2322" corpse="5989" />

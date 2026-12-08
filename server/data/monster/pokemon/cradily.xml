@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#346 Cradily); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#346 Cradily); aparência: sprite importada -->
 <monster name="Cradily" nameDescription="a Cradily" race="blood" experience="346" speed="143">
 	<health now="852" max="852" />
 	<look type="1133" corpse="6005" />

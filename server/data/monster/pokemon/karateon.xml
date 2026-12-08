@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#106 Karateon); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#106 Karateon); aparência: sprite importada -->
 <monster name="Karateon" nameDescription="a Karateon" race="blood" experience="318" speed="187">
 	<health now="696" max="696" />
 	<look type="1567" corpse="20371" />

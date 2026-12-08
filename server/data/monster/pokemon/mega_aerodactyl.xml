@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#142 Mega Aerodactyl); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#142 Mega Aerodactyl); aparência: sprite importada -->
 <monster name="Mega Aerodactyl" nameDescription="a Mega Aerodactyl" race="blood" experience="430" speed="250">
 	<health now="978" max="978" />
 	<look type="1691" corpse="5999" />

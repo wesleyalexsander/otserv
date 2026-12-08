@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#192 Sunflora); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#192 Sunflora); aparência: sprite importada -->
 <monster name="Sunflora" nameDescription="a Sunflora" race="blood" experience="298" speed="130">
 	<health now="735" max="735" />
 	<look type="3034" corpse="6047" />

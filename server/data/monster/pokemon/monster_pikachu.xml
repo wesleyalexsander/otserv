@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#25 Monster Pikachu); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#25 Monster Pikachu); aparência: sprite importada -->
 <monster name="Monster Pikachu" nameDescription="a Monster Pikachu" race="blood" experience="224" speed="190">
 	<health now="489" max="489" />
 	<look type="2082" corpse="7338" />

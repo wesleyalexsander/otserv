@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#514 Simisear); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#514 Simisear); aparência: sprite importada -->
 <monster name="Simisear" nameDescription="a Simisear" race="blood" experience="348" speed="201">
 	<health now="823" max="823" />
 	<look type="2991" corpse="13859" />

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#207 Gligar); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#207 Gligar); aparência: sprite importada -->
 <monster name="Gligar" nameDescription="a Gligar" race="blood" experience="172" speed="185">
 	<health now="711" max="711" />
 	<look type="1422" corpse="6024" />

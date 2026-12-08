@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#37 Shiny Vulpix); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#37 Shiny Vulpix); aparência: sprite importada -->
 <monster name="Shiny Vulpix" nameDescription="a Shiny Vulpix" race="blood" experience="120" speed="165">
 	<health now="473" max="473" />
 	<look type="2950" corpse="7621" />

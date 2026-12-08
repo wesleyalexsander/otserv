@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#156 Quilava); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#156 Quilava); aparência: sprite importada -->
 <monster name="Quilava" nameDescription="a Quilava" race="blood" experience="284" speed="180">
 	<health now="660" max="660" />
 	<look type="2217" corpse="13859" />

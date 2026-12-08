@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#335 Zangoose); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#335 Zangoose); aparência: sprite importada -->
 <monster name="Zangoose" nameDescription="a Zangoose" race="blood" experience="320" speed="190">
 	<health now="769" max="769" />
 	<look type="3141" corpse="5971" />

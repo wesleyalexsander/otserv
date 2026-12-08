@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#187 Shiny Hoppip); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#187 Shiny Hoppip); aparência: sprite importada -->
 <monster name="Shiny Hoppip" nameDescription="a Shiny Hoppip" race="blood" experience="100" speed="150">
 	<health now="405" max="405" />
 	<look type="2526" corpse="6062" />

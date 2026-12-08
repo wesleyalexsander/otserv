@@ -172,31 +172,32 @@ UIWindow
       id: search
       anchors.top: storedTitle.bottom
       anchors.left: parent.left
-      anchors.right: parent.right
+      anchors.right: tierFilter.left
       margin-top: 8
+      margin-right: 6
       height: 26
 
-    ScrollablePanel
+    ComboBox
+      id: tierFilter
+      anchors.top: storedTitle.bottom
+      anchors.right: parent.right
+      margin-top: 8
+      width: 118
+      height: 26
+      menu-scroll: true
+      menu-height: 175
+      menu-scroll-step: 25
+
+    UIWidget
       id: stored
       anchors.top: search.bottom
       anchors.left: parent.left
-      anchors.right: storedScroll.left
-      anchors.bottom: parent.bottom
+      anchors.right: parent.right
       margin-top: 8
-      margin-right: 4
-      vertical-scrollbar: storedScroll
       layout:
         type: verticalBox
         spacing: 4
-
-    ModernVScrollBar
-      id: storedScroll
-      anchors.top: search.bottom
-      anchors.bottom: parent.bottom
-      anchors.right: parent.right
-      margin-top: 8
-      step: 54
-      pixels-scroll: true
+        fit-children: true
 
     PcSmall
       id: emptyStored
@@ -205,3 +206,20 @@ UIWindow
       margin-top: 40
       text: Nenhum Pokémon guardado.
       visible: false
+
+    PcButton
+      id: prevPage
+      anchors.left: parent.left
+      anchors.bottom: parent.bottom
+      text: Anterior
+
+    PcButton
+      id: nextPage
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      text: Próxima
+
+    PcSmall
+      id: pageLabel
+      anchors.verticalCenter: prevPage.verticalCenter
+      anchors.horizontalCenter: parent.horizontalCenter

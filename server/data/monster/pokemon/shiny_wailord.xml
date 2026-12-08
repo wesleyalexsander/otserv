@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#321 Shiny Wailord); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#321 Shiny Wailord); aparência: sprite importada -->
 <monster name="Shiny Wailord" nameDescription="a Shiny Wailord" race="blood" experience="350" speed="160">
 	<health now="1110" max="1110" />
 	<look type="2952" corpse="8307" />

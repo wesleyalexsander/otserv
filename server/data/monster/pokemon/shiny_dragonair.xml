@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#148 Shiny Dragonair); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#148 Shiny Dragonair); aparência: sprite importada -->
 <monster name="Shiny Dragonair" nameDescription="a Shiny Dragonair" race="blood" experience="294" speed="170">
 	<health now="687" max="687" />
 	<look type="2392" corpse="6061" />

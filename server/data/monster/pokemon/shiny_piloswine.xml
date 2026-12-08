@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#221 Shiny Piloswine); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#221 Shiny Piloswine); aparência: sprite importada -->
 <monster name="Shiny Piloswine" nameDescription="a Shiny Piloswine" race="blood" experience="316" speed="150">
 	<health now="840" max="840" />
 	<look type="2748" corpse="5997" />

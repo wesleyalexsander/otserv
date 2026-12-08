@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#327 Shiny Spinda); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#327 Shiny Spinda); aparência: sprite importada -->
 <monster name="Shiny Spinda" nameDescription="a Shiny Spinda" race="blood" experience="252" speed="160">
 	<health now="612" max="612" />
 	<look type="2866" corpse="5971" />

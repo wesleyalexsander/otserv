@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#100 Shiny Voltorb); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#100 Shiny Voltorb); aparência: sprite importada -->
 <monster name="Shiny Voltorb" nameDescription="a Shiny Voltorb" race="blood" experience="132" speed="200">
 	<health now="516" max="516" />
 	<look type="2949" corpse="7338" />

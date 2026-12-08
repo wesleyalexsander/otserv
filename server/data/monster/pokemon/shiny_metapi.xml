@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#11 Shiny Metapi); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#11 Shiny Metapi); aparência: sprite importada -->
 <monster name="Shiny Metapi" nameDescription="a Shiny Metapi" race="blood" experience="144" speed="130">
 	<health now="396" max="396" />
 	<look type="2660" corpse="6023" />

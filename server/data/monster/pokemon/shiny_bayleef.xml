@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#153 Shiny Bayleef); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#153 Shiny Bayleef); aparência: sprite importada -->
 <monster name="Shiny Bayleef" nameDescription="a Shiny Bayleef" race="blood" experience="284" speed="160">
 	<health now="666" max="666" />
 	<look type="2321" corpse="6047" />

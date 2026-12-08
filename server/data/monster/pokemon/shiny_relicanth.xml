@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#369 Shiny Relicanth); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#369 Shiny Relicanth); aparência: sprite importada -->
 <monster name="Shiny Relicanth" nameDescription="a Shiny Relicanth" race="blood" experience="340" speed="155">
 	<health now="882" max="882" />
 	<look type="2776" corpse="6066" />

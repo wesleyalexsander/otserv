@@ -1,5 +1,5 @@
--- Golpes próprios das passivas das peças de set do PKMD (nomes que não existem como golpe Pokémon: Hakai, Articuno
--- Glacie, Reflect do PKMD...). Mesmos campos dos golpes de tamer_moves_pokemon.lua; o tools/pkmd/generate_equipments.py
+-- Golpes próprios das passivas das peças de set da base de origem (nomes que não existem como golpe Pokémon: Hakai, Articuno
+-- Glacie, Reflect da base de origem...). Mesmos campos dos golpes de tamer_moves_pokemon.lua; o tools/equipments/generate_equipments.py
 -- liga cada passiva a eles pelo nome. Disparam sozinhos (Tamer.triggerPassives) com a chance e a recarga da peça; os de
 -- dano causam TAMER.passivePower do golpe, os de status (buff/heal) valem inteiros.
 

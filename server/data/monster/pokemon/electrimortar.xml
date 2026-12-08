@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#466 Electrimortar); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#466 Electrimortar); aparência: sprite importada -->
 <monster name="Electrimortar" nameDescription="an Electrimortar" race="blood" experience="486" speed="195">
 	<health now="873" max="873" />
 	<look type="1304" corpse="5973" />

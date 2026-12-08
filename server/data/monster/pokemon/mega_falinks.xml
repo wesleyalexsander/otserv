@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#870 Mega Falinks); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#870 Mega Falinks); aparência: sprite importada -->
 <monster name="Mega Falinks" nameDescription="a Mega Falinks" race="blood" experience="120" speed="200">
 	<health now="879" max="879" />
 	<look type="1803" corpse="5969" />

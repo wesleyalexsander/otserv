@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#681 Aegislash); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#681 Aegislash); aparência: sprite importada -->
 <monster name="Aegislash" nameDescription="an Aegislash" race="blood" experience="468" speed="160">
 	<health now="780" max="780" />
 	<look type="908" corpse="7282" />

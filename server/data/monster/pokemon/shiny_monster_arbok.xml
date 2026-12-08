@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#24 Shiny Monster Arbok); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#24 Shiny Monster Arbok); aparência: sprite importada -->
 <monster name="Shiny Monster Arbok" nameDescription="a Shiny Monster Arbok" race="blood" experience="314" speed="180">
 	<health now="718" max="718" />
 	<look type="2673" corpse="3007" />

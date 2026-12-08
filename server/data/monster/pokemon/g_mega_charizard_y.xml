@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#6 G Mega Charizard Y); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#6 G Mega Charizard Y); aparência: sprite importada -->
 <monster name="G Mega Charizard Y" nameDescription="a G Mega Charizard Y" race="blood" experience="480" speed="200">
 	<health now="875" max="875" />
 	<look type="1366" corpse="5973" />

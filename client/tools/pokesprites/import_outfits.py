@@ -1,15 +1,16 @@
-"""Importa as outfits dos Pokémon do PKMD (things 8.54) para o nosso .dat/.spr (things 10.98).
+"""Importa as outfits dos Pokémon da base de origem (things 8.54) para o nosso .dat/.spr (things 10.98).
 
 Fonte:
-  PKMD DATA/modules/gamelib/pokelooktypes.lua   ["Nome"] = {forma normal, addons...}
-  PKMD DATA/data/things/854/Tibia.dat|spr       8.54, sprites u32, com canal alpha, sem grupos de quadros
+  $SPRITE_SOURCE_DIR/modules/gamelib/pokelooktypes.lua   ["Nome"] = {forma normal, addons...}
+  $SPRITE_SOURCE_DIR/data/things/854/Tibia.dat|spr       8.54, sprites u32, com canal alpha, sem grupos de quadros
+  (SPRITE_SOURCE_DIR: variável de ambiente com a pasta do client de onde vêm as sprites)
 Destino:
   client/data/things/1098/Tibia.dat|spr         10.98, sprites u32, grupos de quadros e durações
   client/modules/gamelib/pokelooktypes.lua      o mesmo mapa com os looktypes novos (o primeiro é a forma normal)
-  client/tools/pkmd/pkmd_looktypes.json         looktype do PKMD -> looktype novo
+  client/tools/pokesprites/looktypes.json         looktype da base de origem -> looktype novo
 
 O que muda no nosso formato:
-  - o .spr passa a ter canal alpha (os sprites do PKMD usam transparência parcial em sombras e brilhos): os sprites que
+  - o .spr passa a ter canal alpha (os sprites importadas usam transparência parcial em sombras e brilhos): os sprites que
     já existiam são convertidos com alpha 255, sem perda, e o client liga GameSpritesAlphaChannel
     (modules/game_features/features.lua; o Tibia.otfi fica com transparency: true para o Object Builder)
   - as outfits novas entram depois das que já existem (looktype 905 em diante), na ordem do pokelooktypes.lua
@@ -18,11 +19,11 @@ O que muda no nosso formato:
     1000 / fases ms (o que o client 8.54 fazia); os outros ficam com o quadro 0 no grupo "parado" e o resto no
     grupo "andando", como o 8.54 anima o passo (quadro 0 parado, 1..n-1 andando)
 
-A primeira execução guarda os originais em Tibia.antes-pkmd.dat|spr e todas as execuções partem deles, então dá para
+A primeira execução guarda os originais em Tibia.antes-sprites.dat|spr e todas as execuções partem deles, então dá para
 rodar de novo sem duplicar nada. O resultado sai em Tibia.dat.novo|spr.novo; com o client fechado, use --trocar para
 colocar no lugar.
 
-Uso (na raiz do client):  python tools/pkmd/import_pkmd_outfits.py [--trocar]
+Uso (na raiz do client):  python tools/pokesprites/import_outfits.py [--trocar]
 """
 import json
 import os
@@ -32,17 +33,17 @@ import struct
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-PKMD = os.path.abspath(os.path.join(ROOT, '..', '..', 'PKMD DATA'))
+SOURCE = os.path.abspath(os.environ.get('SPRITE_SOURCE_DIR', ''))
 THINGS = os.path.join(ROOT, 'data', 'things', '1098')
-PK_DAT = os.path.join(PKMD, 'data', 'things', '854', 'Tibia.dat')
-PK_SPR = os.path.join(PKMD, 'data', 'things', '854', 'Tibia.spr')
-PK_LOOKS = os.path.join(PKMD, 'modules', 'gamelib', 'pokelooktypes.lua')
-BASE_DAT = os.path.join(THINGS, 'Tibia.antes-pkmd.dat')
-BASE_SPR = os.path.join(THINGS, 'Tibia.antes-pkmd.spr')
+PK_DAT = os.path.join(SOURCE, 'data', 'things', '854', 'Tibia.dat')
+PK_SPR = os.path.join(SOURCE, 'data', 'things', '854', 'Tibia.spr')
+PK_LOOKS = os.path.join(SOURCE, 'modules', 'gamelib', 'pokelooktypes.lua')
+BASE_DAT = os.path.join(THINGS, 'Tibia.antes-sprites.dat')
+BASE_SPR = os.path.join(THINGS, 'Tibia.antes-sprites.spr')
 OUT_DAT = os.path.join(THINGS, 'Tibia.dat.novo')
 OUT_SPR = os.path.join(THINGS, 'Tibia.spr.novo')
 OUT_LUA = os.path.join(ROOT, 'modules', 'gamelib', 'pokelooktypes.lua')
-OUT_JSON = os.path.join(os.path.dirname(__file__), 'pkmd_looktypes.json')
+OUT_JSON = os.path.join(os.path.dirname(__file__), 'looktypes.json')
 
 ATTR_LIGHT, ATTR_DISPLACEMENT, ATTR_ANIMATE_ALWAYS = 21, 24, 27
 FRAME_IDLE, FRAME_MOVING = 0, 1
@@ -66,7 +67,7 @@ class Reader:
         self.p += n
 
 
-# ---------------------------------------------------------------- .dat do PKMD (8.54)
+# ---------------------------------------------------------------- .dat da base de origem (8.54)
 PAY_ENUM = {0: 2, 8: 2, 9: 2, 21: 4, 24: 4, 25: 2, 28: 2, 29: 2, 32: 2, 34: 2, 38: 16}
 
 
@@ -101,7 +102,7 @@ def read_frames_854(r):
     return dict(w=w, h=h, exact=exact, layers=layers, px=px, py=py, pz=pz, phases=phases), sprites
 
 
-def load_pkmd_outfits():
+def load_source_outfits():
     r = Reader(open(PK_DAT, 'rb').read())
     r.u32(); nitems, nout, neff, nmis = r.u16(), r.u16(), r.u16(), r.u16()
     for _ in range(100, nitems + 1):
@@ -113,7 +114,7 @@ def load_pkmd_outfits():
         outfits[i] = (attrs, frames, sprites)
     for _ in range(neff + nmis):
         read_attrs_854(r); read_frames_854(r)
-    assert r.p == len(r.d), 'dat do PKMD não terminou onde devia'
+    assert r.p == len(r.d), 'dat da base de origem não terminou onde devia'
     return outfits
 
 
@@ -219,7 +220,7 @@ def rle_rgb_to_rgba(data):
 
 
 def read_sprite_blob(f, offsets_base, sid):
-    """Bloco cru de um sprite (cor-chave + tamanho + dados) do .spr do PKMD."""
+    """Bloco cru de um sprite (cor-chave + tamanho + dados) do .spr da base de origem."""
     f.seek(offsets_base + (sid - 1) * 4)
     off = struct.unpack('<I', f.read(4))[0]
     if off == 0:
@@ -238,7 +239,7 @@ def main():
     if not os.path.exists(BASE_DAT):
         shutil.copyfile(os.path.join(THINGS, 'Tibia.dat'), BASE_DAT)
         shutil.copyfile(os.path.join(THINGS, 'Tibia.spr'), BASE_SPR)
-        print('originais guardados em Tibia.antes-pkmd.dat|spr')
+        print('originais guardados em Tibia.antes-sprites.dat|spr')
 
     # lista de Pokémon (mantém a ordem do arquivo)
     src = open(PK_LOOKS, encoding='latin-1').read()
@@ -250,8 +251,8 @@ def main():
             if i not in order:
                 order.append(i)
 
-    print('lendo o dat do PKMD...')
-    pk = load_pkmd_outfits()
+    print('lendo o dat da base de origem...')
+    pk = load_source_outfits()
 
     base_dat = open(BASE_DAT, 'rb').read()
     (nitems, nout, neff, nmis), outfits_end, animator_head = scan_our_dat(base_dat)
@@ -286,7 +287,7 @@ def main():
     open(OUT_DAT, 'wb').write(dat)
     print('dat: %d outfits (%d novas), %d sprites novos' % (total_out, len(order), len(new_sprites)))
 
-    # spr: os nossos convertidos para RGBA + os do PKMD (já RGBA)
+    # spr: os nossos convertidos para RGBA + os da base de origem (já RGBA)
     total = our_count + len(new_sprites)
     header = 8 + 4 * total
     offsets = [0] * total
@@ -314,21 +315,21 @@ def main():
             out.write(blob)
             pos += len(blob)
             if n % 20000 == 0:
-                print('  copiando do PKMD: %d/%d' % (n, len(new_sprites)))
+                print('  copiando da base de origem: %d/%d' % (n, len(new_sprites)))
         out.seek(8)
         out.write(struct.pack('<%dI' % total, *offsets))
     print('spr: %d sprites, %.1f MB' % (total, pos / 1048576))
 
     # mapas
     json.dump({str(k): v for k, v in look_map.items()}, open(OUT_JSON, 'w'), indent=0)
-    lines = ['-- Looktypes dos Pokémon no nosso .dat (gerado por tools/pkmd/import_pkmd_outfits.py a partir do',
-             '-- pokelooktypes.lua do PKMD): o primeiro de cada lista é a forma normal, os outros são os addons.',
+    lines = ['-- Looktypes dos Pokémon no nosso .dat (gerado por tools/pokesprites/import_outfits.py a partir do',
+             '-- pokelooktypes.lua da base de origem): o primeiro de cada lista é a forma normal, os outros são os addons.',
              'return {']
     for name, ids in entries:
         lines.append('    ["%s"] = {%s},' % (name, ','.join(str(look_map[i]) for i in ids)))
     lines.append('}')
     open(OUT_LUA, 'w', encoding='utf-8', newline='\n').write('\n'.join(lines) + '\n')
-    print('mapa em modules/gamelib/pokelooktypes.lua e tools/pkmd/pkmd_looktypes.json')
+    print('mapa em modules/gamelib/pokelooktypes.lua e tools/pokesprites/looktypes.json')
 
     if swap:
         os.replace(OUT_DAT, os.path.join(THINGS, 'Tibia.dat'))

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#995 Iron Thorns); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#995 Iron Thorns); aparência: sprite importada -->
 <monster name="Iron Thorns" nameDescription="an Iron Thorns" race="blood" experience="570" speed="172">
 	<health now="984" max="984" />
 	<look type="1543" corpse="5999" />

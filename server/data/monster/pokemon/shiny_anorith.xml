@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#347 Shiny Anorith); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#347 Shiny Anorith); aparência: sprite importada -->
 <monster name="Shiny Anorith" nameDescription="a Shiny Anorith" race="blood" experience="142" speed="175">
 	<health now="561" max="561" />
 	<look type="2305" corpse="8933" />

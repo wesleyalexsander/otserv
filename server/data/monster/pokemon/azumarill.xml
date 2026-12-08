@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#184 Azumarill); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#184 Azumarill); aparência: sprite importada -->
 <monster name="Azumarill" nameDescription="an Azumarill" race="blood" experience="378" speed="150">
 	<health now="804" max="804" />
 	<look type="971" corpse="6066" />

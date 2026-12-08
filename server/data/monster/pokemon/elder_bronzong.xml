@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#437 Elder Bronzong); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#437 Elder Bronzong); aparência: sprite importada -->
 <monster name="Elder Bronzong" nameDescription="an Elder Bronzong" race="blood" experience="350" speed="133">
 	<health now="801" max="801" />
 	<look type="1227" corpse="6044" />

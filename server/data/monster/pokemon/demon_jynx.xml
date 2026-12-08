@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#124 Demon Jynx); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#124 Demon Jynx); aparência: sprite importada -->
 <monster name="Demon Jynx" nameDescription="a Demon Jynx" race="blood" experience="318" speed="195">
 	<health now="741" max="741" />
 	<look type="1161" corpse="5997" />

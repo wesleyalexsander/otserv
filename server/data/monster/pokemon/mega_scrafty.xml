@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#560 Mega Scrafty); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#560 Mega Scrafty); aparência: sprite importada -->
 <monster name="Mega Scrafty" nameDescription="a Mega Scrafty" race="blood" experience="120" speed="168">
 	<health now="901" max="901" />
 	<look type="1959" corpse="11250" />

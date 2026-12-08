@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#117 Seadra); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#117 Seadra); aparência: sprite importada -->
 <monster name="Seadra" nameDescription="a Seadra" race="blood" experience="308" speed="185">
 	<health now="693" max="693" />
 	<look type="2281" corpse="6066" />

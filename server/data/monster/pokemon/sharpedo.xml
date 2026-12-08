@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#319 Sharpedo); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#319 Sharpedo); aparência: sprite importada -->
 <monster name="Sharpedo" nameDescription="a Sharpedo" race="blood" experience="322" speed="195">
 	<health now="762" max="762" />
 	<look type="2290" corpse="8307" />

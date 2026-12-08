@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#183 Marill); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#183 Marill); aparência: sprite importada -->
 <monster name="Marill" nameDescription="a Marill" race="blood" experience="176" speed="140">
 	<health now="510" max="510" />
 	<look type="1673" corpse="6077" />

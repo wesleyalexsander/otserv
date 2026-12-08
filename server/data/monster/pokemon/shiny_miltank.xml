@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#241 Shiny Miltank); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#241 Shiny Miltank); aparência: sprite importada -->
 <monster name="Shiny Miltank" nameDescription="a Shiny Miltank" race="blood" experience="344" speed="200">
 	<health now="873" max="873" />
 	<look type="2666" corpse="5971" />

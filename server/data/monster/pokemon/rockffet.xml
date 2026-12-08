@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#202 Rockffet); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#202 Rockffet); aparência: sprite importada -->
 <monster name="Rockffet" nameDescription="a Rockffet" race="blood" experience="284" speed="133">
 	<health now="1056" max="1056" />
 	<look type="2248" corpse="6044" />

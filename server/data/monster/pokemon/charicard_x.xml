@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#6 Charicard X); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#6 Charicard X); aparência: sprite importada -->
 <monster name="Charicard X" nameDescription="a Charicard X" race="blood" experience="480" speed="200">
 	<health now="875" max="875" />
 	<look type="1060" corpse="5973" />

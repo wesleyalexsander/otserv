@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#989 Sandy Shocks); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#989 Sandy Shocks); aparência: sprite importada -->
 <monster name="Sandy Shocks" nameDescription="a Sandy Shocks" race="blood" experience="570" speed="201">
 	<health now="939" max="939" />
 	<look type="2263" corpse="8966" />

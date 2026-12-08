@@ -364,8 +364,15 @@ public:
 
     // escala do mapa que esta sendo desenhado agora (2 com o mapa em resolucao dobrada; 1 fora do draw)
     static float currentScaling;
-    // modo HD (opcao do client): o mapa e desenhado na resolucao da tela em vez de no maximo em dobro
-    static bool hdMode;
+    // qualidade do mapa (opcao do client, GraphicalApplication::setMapQuality): como o mapa e ampliado para a tela
+    enum MapQuality {
+        MAP_PIXEL = 0,   // pixels duros (sem filtro)
+        MAP_SMOOTH = 1,  // filtro bilinear
+        MAP_SHARP = 2,   // retro nitido: amplia por inteiro sem filtro e so a sobra e suavizada (sharp bilinear)
+        MAP_HD = 3,      // desenha na resolucao da tela (ate 4x) e reduz suave
+        MAP_XBR = 4      // resolucao normal e o shader map_xbr arredonda as bordas do pixel art
+    };
+    static int mapQuality;
 
     void setMark(size_t start, const Color& color)
     {

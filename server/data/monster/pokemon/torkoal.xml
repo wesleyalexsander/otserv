@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#324 Torkoal); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#324 Torkoal); aparência: sprite importada -->
 <monster name="Torkoal" nameDescription="a Torkoal" race="blood" experience="330" speed="120">
 	<health now="774" max="774" />
 	<look type="3064" corpse="7621" />

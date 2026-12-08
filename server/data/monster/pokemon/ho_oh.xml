@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#250 Ho-Oh); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#250 Ho-Oh); aparência: sprite importada -->
 <monster name="Ho-Oh" nameDescription="a Ho-Oh" race="blood" experience="6120" speed="190">
 	<health now="28350" max="28350" />
 	<look type="1508" corpse="5984" />

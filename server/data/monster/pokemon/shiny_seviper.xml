@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#336 Shiny Seviper); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#336 Shiny Seviper); aparência: sprite importada -->
 <monster name="Shiny Seviper" nameDescription="a Shiny Seviper" race="blood" experience="320" speed="165">
 	<health now="769" max="769" />
 	<look type="2824" corpse="6532" />

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#579 Reuniclus); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#579 Reuniclus); aparência: sprite importada -->
 <monster name="Reuniclus" nameDescription="a Reuniclus" race="blood" experience="442" speed="130">
 	<health now="918" max="918" />
 	<look type="2235" corpse="6044" />

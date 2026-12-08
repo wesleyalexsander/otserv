@@ -33,8 +33,6 @@ TAMER = {
 	followSpeedBonus = 20, -- fora de combate a criatura anda na velocidade do jogador + isto
 	-- seguindo o jogador, a criatura só aparece do lado dele quando sai da tela (ou vai para outro andar)
 	viewRange = { x = 8, y = 6 }, -- sqm visíveis do centro da tela para cada lado
-	holdMaxDistance = 20, -- parada (Stop/ordem): mais longe que isso do jogador, volta para o lado dele
-	orderRange = 10, -- distancia maxima do jogador ate o quadro de uma ordem
 	autoHealBelow = 50, -- golpe automatico de cura so com a vida abaixo desta %
 	autoStorage = 45100, -- storage do jogador: golpes automaticos ligados (1) ou nao
 	autoMegaStorage = 45101, -- storage do jogador: Mega Evolução automática ao entrar em combate (1) ou não

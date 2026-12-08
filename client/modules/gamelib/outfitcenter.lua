@@ -1,4 +1,4 @@
--- Gerado por tools/pkmd/outfit_centers.py: outfits do PKMD cujo corpo fica fora do centro do desenho
+-- Gerado por tools/pokesprites/outfit_centers.py: outfits da base de origem cujo corpo fica fora do centro do desenho
 -- (lança, cauda...). [looktype] = {dx, largura, altura} em px do frame; OutfitCenter.apply puxa o widget.
 OutfitCenter = OutfitCenter or {}
 OutfitCenter.data = {

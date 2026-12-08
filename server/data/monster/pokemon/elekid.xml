@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#239 Elekid); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#239 Elekid); aparência: sprite importada -->
 <monster name="Elekid" nameDescription="an Elekid" race="blood" experience="144" speed="195">
 	<health now="567" max="567" />
 	<look type="1308" corpse="7338" />

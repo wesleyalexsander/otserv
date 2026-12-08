@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#306 Shiny Aggron); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#306 Shiny Aggron); aparência: sprite importada -->
 <monster name="Shiny Aggron" nameDescription="a Shiny Aggron" race="blood" experience="478" speed="150">
 	<health now="846" max="846" />
 	<look type="2299" corpse="7282" />

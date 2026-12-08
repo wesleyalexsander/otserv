@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#392 Infernape); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#392 Infernape); aparência: sprite importada -->
 <monster name="Infernape" nameDescription="an Infernape" race="blood" experience="480" speed="208">
 	<health now="869" max="869" />
 	<look type="1529" corpse="13859" />

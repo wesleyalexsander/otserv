@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#223 Remoraid); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#223 Remoraid); aparência: sprite importada -->
 <monster name="Remoraid" nameDescription="a Remoraid" race="blood" experience="120" speed="165">
 	<health now="465" max="465" />
 	<look type="2234" corpse="6077" />

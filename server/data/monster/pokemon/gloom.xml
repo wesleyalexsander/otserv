@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#44 Gloom); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#44 Gloom); aparência: sprite importada -->
 <monster name="Gloom" nameDescription="a Gloom" race="blood" experience="276" speed="140">
 	<health now="654" max="654" />
 	<look type="1425" corpse="6047" />

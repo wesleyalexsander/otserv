@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#354 Banette); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#354 Banette); aparência: sprite importada -->
 <monster name="Banette" nameDescription="a Banette" race="blood" experience="318" speed="165">
 	<health now="738" max="738" />
 	<look type="984" corpse="6019" />

@@ -330,6 +330,8 @@ void Application::registerLuaFunctions()
     g_lua.bindSingletonFunction("g_app", "scale", &GraphicalApplication::scale, &g_app);
     g_lua.bindSingletonFunction("g_app", "setSmooth", &GraphicalApplication::setSmooth, &g_app);
     g_lua.bindSingletonFunction("g_app", "setHdMode", &GraphicalApplication::setHdMode, &g_app);
+    g_lua.bindSingletonFunction("g_app", "setMapQuality", &GraphicalApplication::setMapQuality, &g_app);
+    g_lua.bindSingletonFunction("g_app", "getMapQuality", &GraphicalApplication::getMapQuality, &g_app);
     g_lua.bindSingletonFunction("g_app", "doMapScreenshot", &GraphicalApplication::doMapScreenshot, &g_app);
 
     // AdaptiveRenderer

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#212 Shiny Scizor); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#212 Shiny Scizor); aparência: sprite importada -->
 <monster name="Shiny Scizor" nameDescription="a Shiny Scizor" race="blood" experience="350" speed="165">
 	<health now="810" max="810" />
 	<look type="2795" corpse="6060" />

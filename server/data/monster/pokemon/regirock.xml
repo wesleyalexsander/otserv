@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#377 Regirock); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#377 Regirock); aparência: sprite importada -->
 <monster name="Regirock" nameDescription="a Regirock" race="blood" experience="5220" speed="150">
 	<health now="23400" max="23400" />
 	<look type="2231" corpse="5999" />

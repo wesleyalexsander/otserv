@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#372 Shiny Shelgon); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#372 Shiny Shelgon); aparência: sprite importada -->
 <monster name="Shiny Shelgon" nameDescription="a Shiny Shelgon" race="blood" experience="294" speed="150">
 	<health now="699" max="699" />
 	<look type="2827" corpse="6302" />

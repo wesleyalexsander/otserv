@@ -10,7 +10,7 @@ local EXAMPLES = {
 	info = { "Informação", "O servidor reinicia às 06:00.", "info" },
 	success = { "Pronto!", "Sua esfera foi consertada.", "success" },
 	warning = { "Atenção", "Sua mochila está quase cheia.", "warning" },
-	error = { "Não deu certo", "Você não tem pkmd suficiente.", "error" },
+	error = { "Não deu certo", "Você não tem coins suficientes.", "error" },
 }
 local ORDER = { "battlepass", "levelup", "capture", "pvp", "info", "success", "warning", "error" }
 

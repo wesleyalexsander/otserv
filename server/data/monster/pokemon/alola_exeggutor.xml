@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#103 Alola Exeggutor); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#103 Alola Exeggutor); aparência: sprite importada -->
 <monster name="Alola Exeggutor" nameDescription="an Alola Exeggutor" race="blood" experience="372" speed="145">
 	<health now="921" max="921" />
 	<look type="926" corpse="9867" />

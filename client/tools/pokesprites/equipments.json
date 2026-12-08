@@ -18,7 +18,7 @@
     },
     "elemental": "+11% Ice",
     "passive": null,
-    "pkmdItemId": 32009
+    "sourceItemId": 32009
    },
    {
     "name": "Articuno Armor",
@@ -29,7 +29,7 @@
     },
     "elemental": "+11% Ice",
     "passive": null,
-    "pkmdItemId": 32010
+    "sourceItemId": 32010
    },
    {
     "name": "Articuno Boots",
@@ -41,7 +41,7 @@
     },
     "elemental": "+11% Ice",
     "passive": null,
-    "pkmdItemId": 32011
+    "sourceItemId": 32011
    },
    {
     "name": "Articuno Scythe",
@@ -52,7 +52,7 @@
     },
     "elemental": "+16% Ice",
     "passive": "Articuno Glacie (28% ao causar dano, recarga 2s)",
-    "pkmdItemId": 32012
+    "sourceItemId": 32012
    }
   ]
  },
@@ -75,7 +75,7 @@
     },
     "elemental": "+15% Psychic",
     "passive": null,
-    "pkmdItemId": 42082
+    "sourceItemId": 42082
    },
    {
     "name": "Mew Armor",
@@ -86,7 +86,7 @@
     },
     "elemental": "+15% Psychic",
     "passive": "Movez (30% ao receber dano, recarga 3s)",
-    "pkmdItemId": 42083
+    "sourceItemId": 42083
    },
    {
     "name": "Mew Boots",
@@ -98,7 +98,7 @@
     },
     "elemental": "+11% Psychic",
     "passive": null,
-    "pkmdItemId": 42084
+    "sourceItemId": 42084
    },
    {
     "name": "Mew Wand",
@@ -109,7 +109,7 @@
     },
     "elemental": "+19% Psychic",
     "passive": "Random Beam (30% ao causar dano, recarga 3s)",
-    "pkmdItemId": 42085
+    "sourceItemId": 42085
    }
   ]
  },
@@ -132,7 +132,7 @@
     },
     "elemental": "+15% Psychic",
     "passive": null,
-    "pkmdItemId": 32000
+    "sourceItemId": 32000
    },
    {
     "name": "Mewtwo Armor",
@@ -143,7 +143,7 @@
     },
     "elemental": "+15% Psychic",
     "passive": "Reflect (35% ao receber dano, recarga 2s)",
-    "pkmdItemId": 32001
+    "sourceItemId": 32001
    },
    {
     "name": "Mewtwo Boots",
@@ -155,7 +155,7 @@
     },
     "elemental": "+11% Psychic",
     "passive": null,
-    "pkmdItemId": 32002
+    "sourceItemId": 32002
    },
    {
     "name": "Mewtwo Sword",
@@ -166,7 +166,7 @@
     },
     "elemental": "+19% Psychic",
     "passive": "Hakai (21% ao causar dano, recarga 2s)",
-    "pkmdItemId": 32003
+    "sourceItemId": 32003
    }
   ]
  },
@@ -189,7 +189,7 @@
     },
     "elemental": "+11% Fire",
     "passive": null,
-    "pkmdItemId": 32005
+    "sourceItemId": 32005
    },
    {
     "name": "Moltres Armor",
@@ -200,7 +200,7 @@
     },
     "elemental": "+11% Fire",
     "passive": null,
-    "pkmdItemId": 32006
+    "sourceItemId": 32006
    },
    {
     "name": "Moltres Boots",
@@ -212,7 +212,7 @@
     },
     "elemental": "+11% Fire",
     "passive": null,
-    "pkmdItemId": 32007
+    "sourceItemId": 32007
    },
    {
     "name": "Moltres Sword",
@@ -223,7 +223,7 @@
     },
     "elemental": "+16% Fire",
     "passive": "Moltres Incinerate (28% ao causar dano, recarga 2s)",
-    "pkmdItemId": 32008
+    "sourceItemId": 32008
    }
   ]
  },
@@ -246,7 +246,7 @@
     },
     "elemental": "+11% Electric",
     "passive": null,
-    "pkmdItemId": 32013
+    "sourceItemId": 32013
    },
    {
     "name": "Zapdos Armor",
@@ -257,7 +257,7 @@
     },
     "elemental": "+11% Electric",
     "passive": null,
-    "pkmdItemId": 32014
+    "sourceItemId": 32014
    },
    {
     "name": "Zapdos Boots",
@@ -269,7 +269,7 @@
     },
     "elemental": "+11% Electric",
     "passive": null,
-    "pkmdItemId": 32015
+    "sourceItemId": 32015
    },
    {
     "name": "Zapdos Staff",
@@ -280,7 +280,7 @@
     },
     "elemental": "+16% Electric",
     "passive": "Zapdos Electron (28% ao causar dano, recarga 2s)",
-    "pkmdItemId": 32016
+    "sourceItemId": 32016
    }
   ]
  },
@@ -306,7 +306,7 @@
     "extra": [
      "Retorna 3% do dano recebido."
     ],
-    "pkmdItemId": 27406
+    "sourceItemId": 27406
    },
    {
     "name": "Cerberution Armor",
@@ -320,7 +320,7 @@
     "extra": [
      "Retorna 3% do dano recebido."
     ],
-    "pkmdItemId": 27407
+    "sourceItemId": 27407
    },
    {
     "name": "Cerberution Boots",
@@ -335,7 +335,7 @@
     "extra": [
      "Retorna 3% do dano recebido."
     ],
-    "pkmdItemId": 27408
+    "sourceItemId": 27408
    },
    {
     "name": "Cerberution Club",
@@ -349,7 +349,7 @@
     "extra": [
      "Retorna 3% do dano recebido."
     ],
-    "pkmdItemId": 27409
+    "sourceItemId": 27409
    }
   ]
  },
@@ -373,7 +373,7 @@
     },
     "elemental": "+8% Fight",
     "passive": null,
-    "pkmdItemId": 42058
+    "sourceItemId": 42058
    },
    {
     "name": "falinks armor",
@@ -384,7 +384,7 @@
     },
     "elemental": "+8% Fight",
     "passive": null,
-    "pkmdItemId": 42059
+    "sourceItemId": 42059
    },
    {
     "name": "falinks boots",
@@ -396,7 +396,7 @@
     },
     "elemental": "+8% Fight",
     "passive": null,
-    "pkmdItemId": 42060
+    "sourceItemId": 42060
    },
    {
     "name": "falinks shield",
@@ -407,7 +407,7 @@
     },
     "elemental": "+8% Fight",
     "passive": "Counter (35% ao receber dano, recarga 2s)",
-    "pkmdItemId": 42061
+    "sourceItemId": 42061
    },
    {
     "name": "falinks sword",
@@ -418,7 +418,7 @@
     },
     "elemental": "+9% Fight",
     "passive": "Superpower (35% ao causar dano, recarga 1s)",
-    "pkmdItemId": 42062
+    "sourceItemId": 42062
    }
   ]
  },
@@ -441,7 +441,7 @@
     },
     "elemental": "+5% Dragon",
     "passive": null,
-    "pkmdItemId": 32026
+    "sourceItemId": 32026
    },
    {
     "name": "Dragonite Armor",
@@ -452,7 +452,7 @@
     },
     "elemental": "+5% Dragon",
     "passive": null,
-    "pkmdItemId": 32027
+    "sourceItemId": 32027
    },
    {
     "name": "Dragonite Boots",
@@ -464,7 +464,7 @@
     },
     "elemental": "+5% Dragon",
     "passive": null,
-    "pkmdItemId": 32028
+    "sourceItemId": 32028
    },
    {
     "name": "Dragonite Sword",
@@ -475,7 +475,7 @@
     },
     "elemental": "+5% Dragon",
     "passive": "Passiva sorteada entre: Dragon Claw, Electron",
-    "pkmdItemId": 32029
+    "sourceItemId": 32029
    }
   ]
  },
@@ -499,7 +499,7 @@
     },
     "elemental": "+8% Dragon",
     "passive": null,
-    "pkmdItemId": 40004,
+    "sourceItemId": 40004,
     "notes": "nome cortado no print; sprite 40004 confirmada pela sequência do set"
    },
    {
@@ -511,7 +511,7 @@
     },
     "elemental": "+8% Dragon",
     "passive": null,
-    "pkmdItemId": 40005
+    "sourceItemId": 40005
    },
    {
     "name": "viking helmet",
@@ -522,7 +522,7 @@
     },
     "elemental": "+8% Dragon",
     "passive": null,
-    "pkmdItemId": 40006
+    "sourceItemId": 40006
    },
    {
     "name": "viking axe",
@@ -533,7 +533,7 @@
     },
     "elemental": "+8% Dragon",
     "passive": "Outrage (25% ao causar dano, recarga 9s)",
-    "pkmdItemId": 40007
+    "sourceItemId": 40007
    },
    {
     "name": "viking shield",
@@ -544,7 +544,7 @@
     },
     "elemental": "+8% Dragon",
     "passive": "Dragon Dance (25% ao receber dano, recarga 2s)",
-    "pkmdItemId": 40008
+    "sourceItemId": 40008
    }
   ],
   "notes": "Nome das botas (primeiro card) cortado no topo do scroll; chips 'Botas' e 'Nível 170' parcialmente visíveis. Sem passiva visível nas botas."
@@ -573,7 +573,7 @@
      "+3% DMG Return",
      "Retorna 3% do dano recebido."
     ],
-    "pkmdItemId": 36414
+    "sourceItemId": 36414
    },
    {
     "name": "Santa Armor",
@@ -589,7 +589,7 @@
      "+3% DMG Return",
      "Retorna 3% do dano recebido."
     ],
-    "pkmdItemId": 36415
+    "sourceItemId": 36415
    },
    {
     "name": "Santa Boots",
@@ -607,7 +607,7 @@
      "+3% DMG Return",
      "Retorna 3% do dano recebido."
     ],
-    "pkmdItemId": 36416
+    "sourceItemId": 36416
    },
    {
     "name": "Santa Sword",
@@ -624,7 +624,7 @@
      "+4% DMG Return",
      "Retorna 4% do dano recebido. Não quebra."
     ],
-    "pkmdItemId": 36434
+    "sourceItemId": 36434
    }
   ]
  },
@@ -647,7 +647,7 @@
     },
     "elemental": "+5% Electric",
     "passive": null,
-    "pkmdItemId": 32030
+    "sourceItemId": 32030
    },
    {
     "name": "Electabuzz Armor",
@@ -658,7 +658,7 @@
     },
     "elemental": "+5% Electric",
     "passive": null,
-    "pkmdItemId": 32031
+    "sourceItemId": 32031
    },
    {
     "name": "Electabuzz Boots",
@@ -670,7 +670,7 @@
     },
     "elemental": "+5% Electric",
     "passive": null,
-    "pkmdItemId": 32032
+    "sourceItemId": 32032
    },
    {
     "name": "Electabuzz Sword",
@@ -681,7 +681,7 @@
     },
     "elemental": "+5% Electric",
     "passive": "Thunderbolt (25% ao causar dano, recarga 2s)",
-    "pkmdItemId": 32033
+    "sourceItemId": 32033
    }
   ]
  },
@@ -715,7 +715,7 @@
     },
     "elemental": "+5% Fight",
     "passive": null,
-    "pkmdItemId": 32034
+    "sourceItemId": 32034
    },
    {
     "name": "Hitmonlee Robe",
@@ -726,7 +726,7 @@
     },
     "elemental": "+5% Fight",
     "passive": null,
-    "pkmdItemId": 32035
+    "sourceItemId": 32035
    },
    {
     "name": "Hitmontop Boots",
@@ -738,7 +738,7 @@
     },
     "elemental": "+5% Fight",
     "passive": null,
-    "pkmdItemId": 32036
+    "sourceItemId": 32036
    },
    {
     "name": "Hitmonchan Gloves",
@@ -749,7 +749,7 @@
     },
     "elemental": "+5% Fight",
     "passive": "Brick Break (29% ao causar dano, recarga 2s)",
-    "pkmdItemId": 32037
+    "sourceItemId": 32037
    }
   ]
  },
@@ -772,7 +772,7 @@
     },
     "elemental": "+5% Ice",
     "passive": null,
-    "pkmdItemId": 32042
+    "sourceItemId": 32042
    },
    {
     "name": "Lapras Armor",
@@ -783,7 +783,7 @@
     },
     "elemental": "+5% Ice",
     "passive": null,
-    "pkmdItemId": 32043
+    "sourceItemId": 32043
    },
    {
     "name": "Lapras Boots",
@@ -795,7 +795,7 @@
     },
     "elemental": "+5% Ice",
     "passive": null,
-    "pkmdItemId": 32044
+    "sourceItemId": 32044
    },
    {
     "name": "Lapras Shield",
@@ -806,7 +806,7 @@
     },
     "elemental": "+5% Ice",
     "passive": "Powder Snow (21% ao receber dano, recarga 3s)",
-    "pkmdItemId": 32045
+    "sourceItemId": 32045
    },
    {
     "name": "Lapras Wand",
@@ -815,7 +815,7 @@
     "stats": null,
     "elemental": null,
     "passive": null,
-    "pkmdItemId": 32046
+    "sourceItemId": 32046
    }
   ],
   "notes": "Lapras Wand: só nome, slot e nível visíveis; stats, bônus elemental e passiva cortados (o set nunca foi rolado)."
@@ -842,7 +842,7 @@
     "extra": [
      "Reliquias do Minecraft"
     ],
-    "pkmdItemId": 39824
+    "sourceItemId": 39824
    },
    {
     "name": "diamond boots",
@@ -857,7 +857,7 @@
     "extra": [
      "Reliquias do Minecraft"
     ],
-    "pkmdItemId": 39826
+    "sourceItemId": 39826
    },
    {
     "name": "diamond armor",
@@ -871,7 +871,7 @@
     "extra": [
      "Reliquias do Minecraft"
     ],
-    "pkmdItemId": 39828
+    "sourceItemId": 39828
    },
    {
     "name": "diamond helmet",
@@ -885,7 +885,7 @@
     "extra": [
      "Reliquias do Minecraft"
     ],
-    "pkmdItemId": 39830
+    "sourceItemId": 39830
    },
    {
     "name": "diamond shield",
@@ -902,7 +902,7 @@
      "+ Imunidade a alteração elemental",
      "Onde conseguir: Forge. Não obrigatorio para o bônus do set completo."
     ],
-    "pkmdItemId": 39931
+    "sourceItemId": 39931
    }
   ]
  },
@@ -928,7 +928,7 @@
     "extra": [
      "Reliquias do Minecraft"
     ],
-    "pkmdItemId": 39889
+    "sourceItemId": 39889
    },
    {
     "name": "netherite boots",
@@ -943,7 +943,7 @@
     "extra": [
      "Reliquias do Minecraft"
     ],
-    "pkmdItemId": 39891
+    "sourceItemId": 39891
    },
    {
     "name": "netherite armor",
@@ -957,7 +957,7 @@
     "extra": [
      "Reliquias do Minecraft"
     ],
-    "pkmdItemId": 39893
+    "sourceItemId": 39893
    },
    {
     "name": "netherite helmet",
@@ -971,7 +971,7 @@
     "extra": [
      "Reliquias do Minecraft"
     ],
-    "pkmdItemId": 39895
+    "sourceItemId": 39895
    },
    {
     "name": "netherite shield",
@@ -988,7 +988,7 @@
      "+ Imunidade a retorno de dano",
      "Onde conseguir: Forge. Não obrigatorio para o bônus do set completo."
     ],
-    "pkmdItemId": 39932
+    "sourceItemId": 39932
    }
   ]
  },
@@ -1011,7 +1011,7 @@
     },
     "elemental": "+5% Normal",
     "passive": null,
-    "pkmdItemId": 32038
+    "sourceItemId": 32038
    },
    {
     "name": "Snorlax Armor",
@@ -1022,7 +1022,7 @@
     },
     "elemental": "+5% Normal",
     "passive": null,
-    "pkmdItemId": 32039
+    "sourceItemId": 32039
    },
    {
     "name": "Snorlax Boots",
@@ -1034,7 +1034,7 @@
     },
     "elemental": "+5% Normal",
     "passive": null,
-    "pkmdItemId": 32040
+    "sourceItemId": 32040
    },
    {
     "name": "Snorlax Shield",
@@ -1045,7 +1045,7 @@
     },
     "elemental": "+5% Normal",
     "passive": "Body Slam (29% ao receber dano, recarga 2s)",
-    "pkmdItemId": 32041
+    "sourceItemId": 32041
    }
   ]
  },
@@ -1068,7 +1068,7 @@
     },
     "elemental": "+4% Water",
     "passive": null,
-    "pkmdItemId": 31987
+    "sourceItemId": 31987
    },
    {
     "name": "Blastoise Armor",
@@ -1079,7 +1079,7 @@
     },
     "elemental": "+4% Water",
     "passive": null,
-    "pkmdItemId": 31988
+    "sourceItemId": 31988
    },
    {
     "name": "Blastoise Boots",
@@ -1091,7 +1091,7 @@
     },
     "elemental": "+4% Water",
     "passive": null,
-    "pkmdItemId": 31989
+    "sourceItemId": 31989
    },
    {
     "name": "Blastoise Gun",
@@ -1102,7 +1102,7 @@
     },
     "elemental": "+4% Water",
     "passive": "Bubble (25% ao causar dano, recarga 2s)",
-    "pkmdItemId": 31990
+    "sourceItemId": 31990
    }
   ]
  },
@@ -1125,7 +1125,7 @@
     },
     "elemental": "+4% Fire",
     "passive": null,
-    "pkmdItemId": 31992
+    "sourceItemId": 31992
    },
    {
     "name": "Charizard Armor",
@@ -1136,7 +1136,7 @@
     },
     "elemental": "+4% Fire",
     "passive": null,
-    "pkmdItemId": 31993
+    "sourceItemId": 31993
    },
    {
     "name": "Charizard Boots",
@@ -1148,7 +1148,7 @@
     },
     "elemental": "+4% Fire",
     "passive": null,
-    "pkmdItemId": 31994
+    "sourceItemId": 31994
    },
    {
     "name": "Charizard Sword",
@@ -1159,7 +1159,7 @@
     },
     "elemental": "+4% Fire",
     "passive": "Fire Fang (28% ao causar dano, recarga 2s)",
-    "pkmdItemId": 31995
+    "sourceItemId": 31995
    }
   ]
  },
@@ -1182,7 +1182,7 @@
     },
     "elemental": "+4% Grass",
     "passive": null,
-    "pkmdItemId": 31996
+    "sourceItemId": 31996
    },
    {
     "name": "Venusaur Armor",
@@ -1193,7 +1193,7 @@
     },
     "elemental": "+4% Grass",
     "passive": null,
-    "pkmdItemId": 31997
+    "sourceItemId": 31997
    },
    {
     "name": "Venusaur Boots",
@@ -1205,7 +1205,7 @@
     },
     "elemental": "+4% Grass",
     "passive": null,
-    "pkmdItemId": 31998
+    "sourceItemId": 31998
    },
    {
     "name": "Venusaur Wand",
@@ -1216,7 +1216,7 @@
     },
     "elemental": "+4% Grass",
     "passive": "Magical Leaf (25% ao causar dano, recarga 2s)",
-    "pkmdItemId": 31999
+    "sourceItemId": 31999
    }
   ]
  },
@@ -1239,7 +1239,7 @@
     },
     "elemental": "+3% Ground",
     "passive": null,
-    "pkmdItemId": 32025
+    "sourceItemId": 32025
    }
   ],
   "notes": "Sem linha de bônus de set nem dica de Shiny no cabeçalho."
@@ -1263,7 +1263,7 @@
     },
     "elemental": "+3% em elemento aleatório",
     "passive": null,
-    "pkmdItemId": 31978
+    "sourceItemId": 31978
    },
    {
     "name": "Wobbuffet Armor",
@@ -1274,7 +1274,7 @@
     },
     "elemental": "+3% em elemento aleatório",
     "passive": null,
-    "pkmdItemId": 31979
+    "sourceItemId": 31979
    },
    {
     "name": "Monster Wobbuffet Gloves",
@@ -1285,7 +1285,7 @@
     },
     "elemental": "+3% em elemento aleatório",
     "passive": "Mega Punch (25% ao causar dano, recarga 2s)",
-    "pkmdItemId": 31980
+    "sourceItemId": 31980
    },
    {
     "name": "Wobbuffet Boots",
@@ -1297,7 +1297,7 @@
     },
     "elemental": "+3% em elemento aleatório",
     "passive": null,
-    "pkmdItemId": 31981
+    "sourceItemId": 31981
    },
    {
     "name": "Wobbuffet Shield",
@@ -1308,7 +1308,7 @@
     },
     "elemental": "+3% em elemento aleatório",
     "passive": "Reflect (35% ao receber dano, recarga 2s)",
-    "pkmdItemId": 31982
+    "sourceItemId": 31982
    }
   ],
   "notes": "Passiva do Wobbuffet Shield com a linha cortada pela metade na borda inferior; leitura provável. Sem dica de Shiny no cabeçalho."
@@ -1332,7 +1332,7 @@
     },
     "elemental": "+3% Bug",
     "passive": null,
-    "pkmdItemId": 32017
+    "sourceItemId": 32017
    },
    {
     "name": "Caterpie Armor",
@@ -1343,7 +1343,7 @@
     },
     "elemental": "+3% Bug",
     "passive": null,
-    "pkmdItemId": 32018
+    "sourceItemId": 32018
    },
    {
     "name": "Caterpie Boots",
@@ -1355,7 +1355,7 @@
     },
     "elemental": "+3% Bug",
     "passive": null,
-    "pkmdItemId": 32019
+    "sourceItemId": 32019
    },
    {
     "name": "Caterpie Shield",
@@ -1366,13 +1366,13 @@
     },
     "elemental": "+3% Bug",
     "passive": "Passiva sorteada entre: Harden, Absorb, Mega Absorb",
-    "pkmdItemId": 32020
+    "sourceItemId": 32020
    }
   ]
  },
  {
   "category": "Tesouros",
-  "set": "PKMD Sword",
+  "set": "Golden Sword",
   "level": 280,
   "pieceCount": 1,
   "detailsSeen": true,
@@ -1381,7 +1381,7 @@
   "shinyUpgradeHint": true,
   "pieces": [
    {
-    "name": "PKMD Sword",
+    "name": "Golden Sword",
     "slot": "Arma (R)",
     "level": 280,
     "stats": {
@@ -1392,7 +1392,7 @@
     "extra": [
      "Somente jogadores de nível 2000 ou superior podem empunhá-la."
     ],
-    "pkmdItemId": 39969
+    "sourceItemId": 39969
    }
   ]
  },
@@ -1415,7 +1415,7 @@
     },
     "elemental": "+5% Rock",
     "passive": "Camouflage (15% ao receber dano, recarga 4s)",
-    "pkmdItemId": 27405
+    "sourceItemId": 27405
    }
   ]
  },
@@ -1446,7 +1446,7 @@
     "tags": [
      "GOD Weapon"
     ],
-    "pkmdItemId": 41684
+    "sourceItemId": 41684
    },
    {
     "name": "Godzilla Helmet",
@@ -1467,7 +1467,7 @@
     "tags": [
      "GOD Weapon"
     ],
-    "pkmdItemId": 41682
+    "sourceItemId": 41682
    },
    {
     "name": "Raikage Helmet",
@@ -1488,7 +1488,7 @@
     "tags": [
      "GOD Weapon"
     ],
-    "pkmdItemId": 41679
+    "sourceItemId": 41679
    }
   ]
  },
@@ -1518,7 +1518,7 @@
     "tags": [
      "GOD Weapon"
     ],
-    "pkmdItemId": 25689
+    "sourceItemId": 25689
    },
    {
     "name": "Twin Blades",
@@ -1536,7 +1536,7 @@
     "tags": [
      "GOD Weapon"
     ],
-    "pkmdItemId": 41674
+    "sourceItemId": 41674
    },
    {
     "name": "Cryo Shield",
@@ -1555,7 +1555,7 @@
     "tags": [
      "GOD Weapon"
     ],
-    "pkmdItemId": 41677
+    "sourceItemId": 41677
    },
    {
     "name": "Death Scythe",
@@ -1573,7 +1573,7 @@
     "tags": [
      "GOD Weapon"
     ],
-    "pkmdItemId": 41678
+    "sourceItemId": 41678
    },
    {
     "name": "God Scythe (R) Sword",
@@ -1591,7 +1591,7 @@
     "tags": [
      "GOD Weapon"
     ],
-    "pkmdItemId": 41687
+    "sourceItemId": 41687
    },
    {
     "name": "God Spoon",
@@ -1614,7 +1614,7 @@
     "tags": [
      "GOD Weapon"
     ],
-    "pkmdItemId": 41676
+    "sourceItemId": 41676
    },
    {
     "name": "Golden Shield",
@@ -1636,7 +1636,7 @@
     "tags": [
      "GOD Weapon"
     ],
-    "pkmdItemId": 41681
+    "sourceItemId": 41681
    }
   ],
   "notes": "Golden Shield: há ao menos mais uma linha depois de 'Iron Defense Lv 15.' cortada na borda inferior (ilegível)."
@@ -1660,7 +1660,7 @@
     },
     "elemental": "+5% Rock",
     "passive": null,
-    "pkmdItemId": 27400
+    "sourceItemId": 27400
    },
    {
     "name": "Kabutops Armor",
@@ -1671,7 +1671,7 @@
     },
     "elemental": "+5% Rock",
     "passive": null,
-    "pkmdItemId": 27401
+    "sourceItemId": 27401
    },
    {
     "name": "Kabutops Boots",
@@ -1683,7 +1683,7 @@
     },
     "elemental": "+5% Rock",
     "passive": null,
-    "pkmdItemId": 27402
+    "sourceItemId": 27402
    },
    {
     "name": "Kabutops Scythe",
@@ -1694,7 +1694,7 @@
     },
     "elemental": "+5% Rock",
     "passive": "Helice Rock (15% ao causar dano, recarga 2s)",
-    "pkmdItemId": 27403
+    "sourceItemId": 27403
    },
    {
     "name": "Kabutops Scythe",
@@ -1705,7 +1705,7 @@
     },
     "elemental": "+5% Rock",
     "passive": "Night Slash (15% ao causar dano, recarga 2s)",
-    "pkmdItemId": 27403
+    "sourceItemId": 27403
    }
   ],
   "notes": "Passiva da Kabutops Scythe (R) com a linha cortada na borda inferior; leitura provável. Pode haver linhas abaixo não vistas."
@@ -1734,7 +1734,7 @@
      "+2% Dano ROCK Penetrante.",
      "Kleavor: Stone Axe CD Boosted"
     ],
-    "pkmdItemId": 38342
+    "sourceItemId": 38342
    }
   ]
  },
@@ -1757,7 +1757,7 @@
     },
     "elemental": "+10% Bug",
     "passive": "Helice (21% ao causar dano, recarga 2s)",
-    "pkmdItemId": 33704
+    "sourceItemId": 33704
    }
   ]
  },
@@ -1783,7 +1783,7 @@
     "extra": [
      "Especial com Alola Marowak. Inferno Wave potencializado"
     ],
-    "pkmdItemId": 43842
+    "sourceItemId": 43842
    },
    {
     "name": "Royal Exeggutor Helmet",
@@ -1797,7 +1797,7 @@
     "extra": [
      "Especial com Alola Exeggutor. Buffs/Heals x2"
     ],
-    "pkmdItemId": 43844
+    "sourceItemId": 43844
    },
    {
     "name": "Alola Golem Boots",
@@ -1812,7 +1812,7 @@
     "extra": [
      "Especial com Alola Golem. Magnet Rise ao ser chamado"
     ],
-    "pkmdItemId": 44879
+    "sourceItemId": 44879
    },
    {
     "name": "Alola Sandslash Armor",
@@ -1828,7 +1828,7 @@
      "+5% DMG Return",
      "Retorna 5% do dano recebido."
     ],
-    "pkmdItemId": 44883
+    "sourceItemId": 44883
    },
    {
     "name": "Alola Raichu Shield",
@@ -1842,7 +1842,7 @@
     "extra": [
      "Especial com Alola Raichu. Calm Mind ao ser chamado"
     ],
-    "pkmdItemId": null
+    "sourceItemId": null
    },
    {
     "name": "Alola Ninetales Tail Boots",
@@ -1857,7 +1857,7 @@
     "extra": [
      "Especial com Alola Ninetales. Mega: Machinicidio"
     ],
-    "pkmdItemId": null
+    "sourceItemId": null
    },
    {
     "name": "Alola Muk Goo Armor",
@@ -1871,7 +1871,7 @@
     "extra": [
      "Especial com Alola Muk. Mega: Frisk"
     ],
-    "pkmdItemId": null
+    "sourceItemId": null
    },
    {
     "name": "Alola Raticate Spike Helmet",
@@ -1886,7 +1886,7 @@
      "Especial com Alola Raticate. Hone Claws ao ser chamado",
      "Retorna 3% do dano recebido."
     ],
-    "pkmdItemId": null
+    "sourceItemId": null
    },
    {
     "name": "Mega Alola Dugtrio Cleaver",
@@ -1901,7 +1901,7 @@
      "Especial com Alola Dugtrio. Mega: Fissure Potencializado",
      "30% Forced Execute (Ignore Endure/Sash/Sturdy) / +2 Weaken"
     ],
-    "pkmdItemId": null
+    "sourceItemId": null
    }
   ],
   "notes": "Alola Raichu Shield: chips de slot e nível nunca apareceram (card cortado entre scrolls); provavelmente Escudo / Nível 190, não confirmado. Mega Alola Dugtrio Cleaver é o último card e pode ter linhas abaixo não vistas."
@@ -1929,7 +1929,7 @@
      "Reliquia do Carnaval",
      "Evade: 1%"
     ],
-    "pkmdItemId": 42049
+    "sourceItemId": 42049
    }
   ]
  },
@@ -1953,7 +1953,7 @@
     },
     "elemental": "+10% Psychic",
     "passive": "Calm Mind (10% ao causar dano, recarga 8s)",
-    "pkmdItemId": 35390
+    "sourceItemId": 35390
    }
   ]
  },
@@ -1981,7 +1981,7 @@
      "+2% Male DMG",
      "Não quebra."
     ],
-    "pkmdItemId": 40751
+    "sourceItemId": 40751
    }
   ]
  },
@@ -2009,7 +2009,7 @@
      "Dual Elemental",
      "Não quebra."
     ],
-    "pkmdItemId": 40752
+    "sourceItemId": 40752
    }
   ]
  },
@@ -2036,7 +2036,7 @@
      "Birthday 2026 Challenge",
      "Não quebra."
     ],
-    "pkmdItemId": 43530
+    "sourceItemId": 43530
    }
   ]
  },
@@ -2063,7 +2063,7 @@
      "Cell Games Challenge",
      "Não quebra."
     ],
-    "pkmdItemId": 39967
+    "sourceItemId": 39967
    }
   ]
  },
@@ -2090,7 +2090,7 @@
      "Especial Dia das Maes",
      "+2% Female DMG"
     ],
-    "pkmdItemId": 39947
+    "sourceItemId": 39947
    }
   ]
  },
@@ -2118,7 +2118,7 @@
      "CR7 Challenge",
      "Não quebra."
     ],
-    "pkmdItemId": 44011
+    "sourceItemId": 44011
    }
   ]
  },
@@ -2145,7 +2145,7 @@
      "Adventure Time Challenge",
      "Não quebra."
     ],
-    "pkmdItemId": 39953
+    "sourceItemId": 39953
    }
   ]
  },
@@ -2171,7 +2171,7 @@
     "extra": [
      "Uma relíquia amaldiçoada do Natal de 2025 que recompensa a ganância. Enquanto equipada, concede +20% de Drop Rate para o Pokémon, mas consome continuamente a vida do alvo durante o uso."
     ],
-    "pkmdItemId": 41934
+    "sourceItemId": 41934
    }
   ]
  },
@@ -2198,7 +2198,7 @@
      "Rengoku Challenge",
      "Não quebra."
     ],
-    "pkmdItemId": 40359
+    "sourceItemId": 40359
    }
   ]
  },
@@ -2224,7 +2224,7 @@
     "extra": [
      "Reliquias do Tibia Collab"
     ],
-    "pkmdItemId": 3288
+    "sourceItemId": 3288
    },
    {
     "name": "stonecutter axe",
@@ -2238,7 +2238,7 @@
     "extra": [
      "Reliquias do Tibia Collab"
     ],
-    "pkmdItemId": 3319
+    "sourceItemId": 3319
    },
    {
     "name": "boots of haste",
@@ -2254,7 +2254,7 @@
     "extra": [
      "Reliquias do Tibia Collab"
     ],
-    "pkmdItemId": 3287
+    "sourceItemId": 3287
    },
    {
     "name": "demon armor",
@@ -2268,7 +2268,7 @@
     "extra": [
      "Reliquias do Tibia Collab"
     ],
-    "pkmdItemId": 3388
+    "sourceItemId": 3388
    },
    {
     "name": "demon helmet",
@@ -2284,7 +2284,7 @@
      "Reliquias do Tibia Collab",
      "Não quebra."
     ],
-    "pkmdItemId": 3365
+    "sourceItemId": 3365
    },
    {
     "name": "mastermind shield",
@@ -2298,7 +2298,7 @@
     "extra": [
      "Reliquias do Tibia Collab"
     ],
-    "pkmdItemId": 3364
+    "sourceItemId": 3364
    },
    {
     "name": "magic plate armor",
@@ -2312,7 +2312,7 @@
     "extra": [
      "Reliquias do Tibia Collab"
     ],
-    "pkmdItemId": 3366
+    "sourceItemId": 3366
    }
   ],
   "notes": "magic plate armor é o último card; pode haver linhas abaixo não vistas."
@@ -2339,7 +2339,7 @@
     "extra": [
      "Especial do Aniversário 2024"
     ],
-    "pkmdItemId": 35210
+    "sourceItemId": 35210
    }
   ],
   "notes": "Transcrito de uma segunda captura (fornecida pelo coordenador)."
@@ -2366,7 +2366,7 @@
     "extra": [
      "Especial de Natal"
     ],
-    "pkmdItemId": 29100
+    "sourceItemId": 29100
    }
   ],
   "notes": "Transcrito de uma segunda captura (fornecida pelo coordenador)."
@@ -2390,7 +2390,7 @@
     },
     "elemental": "+10% Fire",
     "passive": null,
-    "pkmdItemId": 27433
+    "sourceItemId": 27433
    }
   ],
   "notes": "Transcrito de uma segunda captura (fornecida pelo coordenador)."

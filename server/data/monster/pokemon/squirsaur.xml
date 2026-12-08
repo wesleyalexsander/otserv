@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#7 Squirsaur); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#7 Squirsaur); aparência: sprite importada -->
 <monster name="Squirsaur" nameDescription="a Squirsaur" race="blood" experience="126" speed="143">
 	<health now="509" max="509" />
 	<look type="3024" corpse="6072" />

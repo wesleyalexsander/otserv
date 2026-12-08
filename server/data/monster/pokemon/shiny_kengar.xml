@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#94 Shiny Kengar); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#94 Shiny Kengar); aparência: sprite importada -->
 <monster name="Shiny Kengar" nameDescription="a Shiny Kengar" race="blood" experience="450" speed="210">
 	<health now="780" max="780" />
 	<look type="2559" corpse="6019" />

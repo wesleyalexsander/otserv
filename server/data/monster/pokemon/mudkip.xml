@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#258 Mudkip); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#258 Mudkip); aparência: sprite importada -->
 <monster name="Mudkip" nameDescription="a Mudkip" race="blood" experience="124" speed="140">
 	<health now="522" max="522" />
 	<look type="2106" corpse="6077" />

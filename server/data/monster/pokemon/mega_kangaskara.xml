@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#115 Mega Kangaskara); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#115 Mega Kangaskara); aparência: sprite importada -->
 <monster name="Mega Kangaskara" nameDescription="a Mega Kangaskara" race="blood" experience="344" speed="190">
 	<health now="903" max="903" />
 	<look type="1868" corpse="6043" />

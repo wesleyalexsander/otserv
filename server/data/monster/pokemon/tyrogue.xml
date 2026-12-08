@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#236 Tyrogue); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#236 Tyrogue); aparência: sprite importada -->
 <monster name="Tyrogue" nameDescription="a Tyrogue" race="blood" experience="84" speed="135">
 	<health now="357" max="357" />
 	<look type="3085" corpse="6045" />

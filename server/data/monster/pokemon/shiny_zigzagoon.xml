@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#263 Shiny Zigzagoon); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#263 Shiny Zigzagoon); aparência: sprite importada -->
 <monster name="Shiny Zigzagoon" nameDescription="a Shiny Zigzagoon" race="blood" experience="112" speed="160">
 	<health now="402" max="402" />
 	<look type="2980" corpse="6017" />

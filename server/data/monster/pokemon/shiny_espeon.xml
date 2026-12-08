@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#196 Shiny Espeon); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#196 Shiny Espeon); aparência: sprite importada -->
 <monster name="Shiny Espeon" nameDescription="a Shiny Espeon" race="blood" experience="368" speed="210">
 	<health now="825" max="825" />
 	<look type="2435" corpse="6044" />

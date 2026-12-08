@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#229 Demon Mega Cerberution); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#229 Demon Mega Cerberution); aparência: sprite importada -->
 <monster name="Demon Mega Cerberution" nameDescription="a Demon Mega Cerberution" race="blood" experience="350" speed="195">
 	<health now="825" max="825" />
 	<look type="1164" corpse="11250" />

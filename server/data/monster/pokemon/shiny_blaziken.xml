@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#257 Shiny Blaziken); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#257 Shiny Blaziken); aparência: sprite importada -->
 <monster name="Shiny Blaziken" nameDescription="a Shiny Blaziken" race="blood" experience="478" speed="180">
 	<health now="876" max="876" />
 	<look type="2328" corpse="5973" />

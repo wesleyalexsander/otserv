@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#143 Snorlax); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#143 Snorlax); aparência: sprite importada -->
 <monster name="Snorlax" nameDescription="a Snorlax" race="blood" experience="378" speed="130">
 	<health now="1128" max="1128" />
 	<look type="3013" corpse="5975" />

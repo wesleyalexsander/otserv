@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#164 Shiny Noctowl); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#164 Shiny Noctowl); aparência: sprite importada -->
 <monster name="Shiny Noctowl" nameDescription="a Shiny Noctowl" race="blood" experience="316" speed="170">
 	<health now="842" max="842" />
 	<look type="2721" corpse="6057" />

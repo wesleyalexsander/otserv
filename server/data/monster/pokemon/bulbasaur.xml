@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#1 Bulbasaur); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#1 Bulbasaur); aparência: sprite importada -->
 <monster name="Bulbasaur" nameDescription="a Bulbasaur" race="blood" experience="128" speed="145">
 	<health now="517" max="517" />
 	<look type="1030" corpse="6062" />

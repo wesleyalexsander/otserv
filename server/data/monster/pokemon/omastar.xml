@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#139 Omastar); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#139 Omastar); aparência: sprite importada -->
 <monster name="Omastar" nameDescription="an Omastar" race="blood" experience="346" speed="155">
 	<health now="804" max="804" />
 	<look type="2143" corpse="6005" />

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#1005 Shiny Roaring Moon); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#1005 Shiny Roaring Moon); aparência: sprite importada -->
 <monster name="Shiny Roaring Moon" nameDescription="a Shiny Roaring Moon" race="blood" experience="590" speed="219">
 	<health now="1023" max="1023" />
 	<look type="2781" corpse="5984" />

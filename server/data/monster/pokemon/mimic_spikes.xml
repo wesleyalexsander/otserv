@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#778 Mimic Spikes); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#778 Mimic Spikes); aparência: sprite importada -->
 <monster name="Mimic Spikes" nameDescription="a Mimic Spikes" race="blood" experience="334" speed="196">
 	<health now="736" max="736" />
 	<look type="2047" corpse="6017" />

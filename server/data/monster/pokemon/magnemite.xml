@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#81 Magnemite); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#81 Magnemite); aparência: sprite importada -->
 <monster name="Magnemite" nameDescription="a Magnemite" race="blood" experience="130" speed="145">
 	<health now="465" max="465" />
 	<look type="1657" corpse="7338" />

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#150 Mewtwo); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#150 Mewtwo); aparência: sprite importada -->
 <monster name="Mewtwo" nameDescription="a Mewtwo" race="blood" experience="6120" speed="230">
 	<health now="28350" max="28350" />
 	<look type="2038" corpse="6336" />

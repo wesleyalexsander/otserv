@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#479 Shiny Rotom Vibro); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#479 Shiny Rotom Vibro); aparência: sprite importada -->
 <monster name="Shiny Rotom Vibro" nameDescription="a Shiny Rotom Vibro" race="blood" experience="308" speed="191">
 	<health now="678" max="678" />
 	<look type="2788" corpse="7338" />

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#137 Porygon); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#137 Porygon); aparência: sprite importada -->
 <monster name="Porygon" nameDescription="a Porygon" race="blood" experience="158" speed="140">
 	<health now="669" max="669" />
 	<look type="2201" corpse="5971" />

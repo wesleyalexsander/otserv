@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#442 Spiritomb); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#442 Spiritomb); aparência: sprite importada -->
 <monster name="Spiritomb" nameDescription="a Spiritomb" race="blood" experience="340" speed="135">
 	<health now="732" max="732" />
 	<look type="3021" corpse="6019" />

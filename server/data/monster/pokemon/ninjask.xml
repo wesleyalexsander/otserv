@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#291 Ninjask); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#291 Ninjask); aparência: sprite importada -->
 <monster name="Ninjask" nameDescription="a Ninjask" race="blood" experience="320" speed="260">
 	<health now="730" max="730" />
 	<look type="2125" corpse="5989" />

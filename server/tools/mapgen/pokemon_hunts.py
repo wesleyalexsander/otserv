@@ -1,6 +1,6 @@
 """Gera o mapa inteiro: as hunts de Pokémon separadas por geração. Cada hunt é uma área cercada por árvores com uma
 espécie só (hunt de Bulbasaur, hunt de Charizard...), uma para cada Pokémon (os da PokeAPI e as formas regionais;
-ficam de fora as Mega, que são transformação, e os shiny e customizados do PKMD).
+ficam de fora as Mega, que são transformação, e os shiny e customizados da base de origem).
 
 - Centro (cidade 1, o templo: todo jogador nasce e volta para lá): um portal para cada geração. O destino de cada
   portal aparece escrito em cima dele no client (data/scripts/lib/map_portals.lua, gerado aqui).

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#745 Lycanroc D); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#745 Lycanroc D); aparência: sprite importada -->
 <monster name="Lycanroc D" nameDescription="a Lycanroc D" race="blood" experience="340" speed="212">
 	<health now="809" max="809" />
 	<look type="1634" corpse="6005" />

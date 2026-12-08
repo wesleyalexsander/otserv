@@ -1,5 +1,5 @@
--- Looktypes dos Pokémon no nosso .dat (gerado por tools/pkmd/import_pkmd_outfits.py a partir do
--- pokelooktypes.lua do PKMD): o primeiro de cada lista é a forma normal, os outros são os addons.
+-- Looktypes dos Pokémon no nosso .dat (gerado por tools/pokesprites/import_outfits.py a partir do
+-- pokelooktypes.lua da base de origem): o primeiro de cada lista é a forma normal, os outros são os addons.
 return {
     ["Abomasnow"] = {904,905},
     ["Abra"] = {906},

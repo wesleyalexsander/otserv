@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#73 Shiny Gascruel); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#73 Shiny Gascruel); aparência: sprite importada -->
 <monster name="Shiny Gascruel" nameDescription="a Shiny Gascruel" race="blood" experience="360" speed="200">
 	<health now="858" max="858" />
 	<look type="2469" corpse="6344" />

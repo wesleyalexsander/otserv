@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#234 Monster Stantler); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#234 Monster Stantler); aparência: sprite importada -->
 <monster name="Monster Stantler" nameDescription="a Monster Stantler" race="blood" experience="326" speed="185">
 	<health now="777" max="777" />
 	<look type="2099" corpse="5971" />

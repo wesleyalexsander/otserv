@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#240 Magby); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#240 Magby); aparência: sprite importada -->
 <monster name="Magby" nameDescription="a Magby" race="blood" experience="146" speed="183">
 	<health now="573" max="573" />
 	<look type="1649" corpse="7621" />

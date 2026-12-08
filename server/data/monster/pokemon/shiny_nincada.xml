@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#290 Shiny Nincada); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#290 Shiny Nincada); aparência: sprite importada -->
 <monster name="Shiny Nincada" nameDescription="a Shiny Nincada" race="blood" experience="106" speed="140">
 	<health now="412" max="412" />
 	<look type="2716" corpse="6023" />

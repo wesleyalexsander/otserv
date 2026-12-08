@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#149 Dragonbel); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#149 Dragonbel); aparência: sprite importada -->
 <monster name="Dragonbel" nameDescription="a Dragonbel" race="blood" experience="540" speed="180">
 	<health now="993" max="993" />
 	<look type="1190" corpse="5973" />

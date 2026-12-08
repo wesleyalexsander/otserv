@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#869 Alcremie); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#869 Alcremie); aparência: sprite importada -->
 <monster name="Alcremie" nameDescription="an Alcremie" race="blood" experience="346" speed="164">
 	<health now="789" max="789" />
 	<look type="923" corpse="7338" />

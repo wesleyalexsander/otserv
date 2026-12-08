@@ -57,6 +57,7 @@ void PainterShaderProgram::setupUniforms()
     bindUniformLocation(RESOLUTION_UNIFORM, "u_Resolution");
     bindUniformLocation(OFFSET_UNIFORM, "u_Offset");
     bindUniformLocation(CENTER_UNIFORM, "u_Center");
+    bindUniformLocation(TEXSIZE_UNIFORM, "u_TexSize");
     bindUniformLocation(AURA_COLOR_UNIFORM, "u_AuraColor");
     bindUniformLocation(AURA_OUTER_UNIFORM, "u_AuraOuter");
     bindUniformLocation(AURA_PARAMS_UNIFORM, "u_AuraParams");
@@ -202,6 +203,16 @@ void PainterShaderProgram::setCenter(const Point& center)
     setUniformValue(CENTER_UNIFORM, (float)m_center.x, (float)m_center.y);
 }
 
+
+void PainterShaderProgram::setTextureSize(const Size& size)
+{
+    if (m_textureSize == size)
+        return;
+
+    bind();
+    m_textureSize = size;
+    setUniformValue(TEXSIZE_UNIFORM, (float)size.width(), (float)size.height());
+}
 
 void PainterShaderProgram::updateTime()
 {

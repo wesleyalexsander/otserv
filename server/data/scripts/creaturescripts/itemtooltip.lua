@@ -168,7 +168,7 @@ local function details(item, itemType)
 		rows[#rows + 1] = { label, tostring(value), color }
 	end
 
-	-- peça de set do Build (lib/tamer_sets.lua): tier, set, status do PKMD, elemental e, nas notas, passiva e origem
+	-- peça de set do Build (lib/tamer_sets.lua): tier, set, status da base de origem, elemental e, nas notas, passiva e origem
 	local setInfo = TAMER_SET_PIECES and TAMER_SET_PIECES[item:getId()]
 	if setInfo then
 		local piece, set = setInfo.piece, setInfo.set
@@ -189,8 +189,7 @@ local function details(item, itemType)
 			row("Drop", (string.format("%s%%", tostring(chance)):gsub("%.", ",")))
 		end
 		if piece.passive then
-			local cast = piece.passiveCast and piece.passiveCast.moves[1] and TAMER_MOVES[piece.passiveCast.moves[1]]
-			notes[#notes + 1] = "Passiva: " .. piece.passive .. (cast and (" → " .. cast.name) or "")
+			notes[#notes + 1] = "Passiva: " .. Tamer.passiveText(piece)
 		end
 		if set.fullText then
 			notes[#notes + 1] = "Set completo: " .. set.fullText

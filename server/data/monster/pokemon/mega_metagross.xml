@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#376 Mega Metagross); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#376 Mega Metagross); aparência: sprite importada -->
 <monster name="Mega Metagross" nameDescription="a Mega Metagross" race="blood" experience="630" speed="210">
 	<health now="1080" max="1080" />
 	<look type="1914" corpse="7282" />

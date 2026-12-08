@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#225 Shiny Delibird); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#225 Shiny Delibird); aparência: sprite importada -->
 <monster name="Shiny Delibird" nameDescription="a Shiny Delibird" race="blood" experience="232" speed="175">
 	<health now="531" max="531" />
 	<look type="2378" corpse="5997" />

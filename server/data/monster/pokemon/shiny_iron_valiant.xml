@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#1006 Shiny Iron Valiant); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#1006 Shiny Iron Valiant); aparência: sprite importada -->
 <monster name="Shiny Iron Valiant" nameDescription="a Shiny Iron Valiant" race="blood" experience="590" speed="216">
 	<health now="930" max="930" />
 	<look type="2538" corpse="7637" />

@@ -1,5 +1,5 @@
 -- Altar do Mew: meta da comunidade pelo módulo game_mew do client (OTCv8).
--- Uma meta só, em pkmd (coins): os jogadores pagam com kks (gold da mochila, o banco não conta) ou coins (da conta), e cada coin
+-- Uma meta só, em coins: os jogadores pagam com kks (gold da mochila, o banco não conta) ou coins (da conta), e cada coin
 -- vale `kkPerCoin` kks. Quando a meta enche, os bônus ficam ativos por `bonusDuration` e ela recomeça do zero.
 -- Protocolo: opcode estendido MEW.opcode com JSON.
 --   client -> servidor: {"action":"open"} | {"action":"ranking"} | {"action":"donate","data":{"currency":"kks"|"coins","amount":n}}
@@ -13,11 +13,11 @@ local MEW = {
 	opcode = 213,
 	kk = 1000000, -- gold em 1 kk
 	coinsStorage = 1, -- chave da account storage com o saldo de coins da conta
-	storageDonated = 45301, -- storage do jogador: quanto doou na meta atual, em kk (somando kks e pkmd convertidos)
+	storageDonated = 45301, -- storage do jogador: quanto doou na meta atual, em kk (somando kks e coins convertidos)
 	storageCycle = 45302, -- storage do jogador: em qual meta (ciclo) foi a doação acima; outra meta = começa do zero
 	rankingSize = 10,
-	goal = 70, -- em pkmd (coins); os kks entram convertidos
-	kkPerCoin = 35, -- quantos kks 1 pkmd vale na meta
+	goal = 70, -- em coins; os kks entram convertidos
+	kkPerCoin = 35, -- quantos kks 1 coin vale na meta
 	maxAmount = 999999, -- maior quantidade por doação (o client aceita até 6 dígitos)
 	bonusDuration = 24 * 60 * 60,
 	cooldown = 1000, -- ms entre doações, evita spam
@@ -25,7 +25,7 @@ local MEW = {
 	keys = { points = "mew_progress", completed = "mew_completed", cycle = "mew_cycle" },
 }
 
--- por dentro tudo é contado em kk (a menor unidade), para kks e pkmd somarem sem fração
+-- por dentro tudo é contado em kk (a menor unidade), para kks e coins somarem sem fração
 local function goalKk()
 	return MEW.goal * MEW.kkPerCoin
 end
@@ -106,7 +106,7 @@ local function sendInfo(player, message)
 		action = "info",
 		balance = { coins = getCoins(player), gold = player:getMoney() },
 		kk = MEW.kk,
-		goal = goalKk(), -- em kk, igual ao progresso; o client mostra em pkmd
+		goal = goalKk(), -- em kk, igual ao progresso; o client mostra em coins
 		kkPerCoin = MEW.kkPerCoin,
 		progress = p.points, -- em kk
 		activeUntil = MewAltar.activeUntil(),
@@ -165,7 +165,7 @@ local function donate(player, currency, amount)
 	else
 		local coins = getCoins(player)
 		if coins < amount then
-			sendError(player, string.format("Você precisa de %d pkmd.", amount))
+			sendError(player, string.format("Você precisa de %d coins.", amount))
 			return
 		end
 		setCoins(player, coins - amount)
@@ -184,7 +184,7 @@ local function donate(player, currency, amount)
 	end
 	save()
 
-	local text = currency == "kks" and string.format("%dkk", amount) or string.format("%d pkmd", amount)
+	local text = currency == "kks" and string.format("%dkk", amount) or string.format("%d coins", amount)
 	sendInfo(player, string.format("Você doou %s ao altar do Mew. Obrigado!", text))
 	if done then
 		Game.broadcastMessage(string.format("%s completou a meta do altar do Mew! Os bônus estão ativos por 24 horas.",

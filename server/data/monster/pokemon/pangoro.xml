@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#675 Pangoro); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#675 Pangoro); aparência: sprite importada -->
 <monster name="Pangoro" nameDescription="a Pangoro" race="blood" experience="346" speed="158">
 	<health now="879" max="879" />
 	<look type="2156" corpse="5969" />

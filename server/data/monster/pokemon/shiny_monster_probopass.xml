@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#476 Shiny Monster Probopass); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#476 Shiny Monster Probopass); aparência: sprite importada -->
 <monster name="Shiny Monster Probopass" nameDescription="a Shiny Monster Probopass" race="blood" experience="368" speed="140">
 	<health now="810" max="810" />
 	<look type="2690" corpse="6005" />

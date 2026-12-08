@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#195 Quagsire); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#195 Quagsire); aparência: sprite importada -->
 <monster name="Quagsire" nameDescription="a Quagsire" race="blood" experience="302" speed="135">
 	<health now="801" max="801" />
 	<look type="2216" corpse="6066" />

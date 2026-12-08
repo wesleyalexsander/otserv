@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#465 Tangrowth); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#465 Tangrowth); aparência: sprite importada -->
 <monster name="Tangrowth" nameDescription="a Tangrowth" race="blood" experience="374" speed="150">
 	<health now="942" max="942" />
 	<look type="3047" corpse="9867" />

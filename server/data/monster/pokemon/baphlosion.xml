@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#157 Baphlosion); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#157 Baphlosion); aparência: sprite importada -->
 <monster name="Baphlosion" nameDescription="a Baphlosion" race="blood" experience="480" speed="200">
 	<health now="875" max="875" />
 	<look type="985" corpse="5973" />

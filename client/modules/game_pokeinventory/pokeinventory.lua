@@ -1,7 +1,9 @@
--- Poke Inventário, no modelo do inventário do PKMD. Funciona com o party do Domador (game_tamer chama onParty): o
--- cartão mostra o Pokémon que está fora (vida, EXP), a equipe tem um slot por esfera carregada (máximo 6; clicar chama
--- ou troca), o AVG é o nível médio da equipe, o PC abre perto da Enfermeira Joy e a pokébola recolhe. O que ainda é de
--- exemplo (clima, TM, Pokédex...) continua pelos ids do otui:
+-- Poke Inventário, no modelo do inventário da base de origem. Funciona com o party do Domador (game_tamer chama onParty): o
+-- cartão mostra o Pokémon que está fora (vida ao vivo pelo "status" do servidor, MP), a equipe tem um slot por esfera
+-- carregada (máximo 6; clicar chama ou troca), o AVG é o nível médio da equipe, o relógio e o fundo dia/noite seguem a
+-- hora do computador, o PC abre perto da Enfermeira Joy e a pokébola recolhe. O que ainda é de exemplo (clima, TM,
+-- evoluir, voar, Pokédex, chave, cabeça, autoball) continua pelos ids do otui. O Stop (luva) é o mesmo da barra de
+-- golpes; o Order mira um sqm (game_interface.startPositionTarget) e manda a ordem ao Domador (Tamer.order):
 --   hero (image-source hero_day / hero_night pelo horário), name, level, portrait.creature, portrait.sleep (Zz),
 --   hpValue, hpMax, hpBar.fill, mpBar.fill (energia), clock, avg
 --   barra de atalhos (tools): climatic (ícone weather_<clima>), mochilaCap, avgInfo, tmButton, evolveButton, up, down
@@ -117,10 +119,6 @@ local function updateTeam()
       fill:setImageSource(ratio < 0.3 and '/images/game/pokeinventory/bar_mini_low' or '/images/game/pokeinventory/bar_mini_hp')
       setFill(slot.bar, creature.fainted and 0 or ratio, MINI_BAR)
       slot.fainted:setVisible(creature.fainted and true or false)
-      slot:setTooltip(string.format('%s  Nv. %d\n%s\n%s', creature.name, creature.level,
-        (creature.fainted and 'Desmaiado' or string.format('Vida %d%%', math.floor(ratio * 100))) ..
-          string.format('  ·  MP %d/%d', tonumber(creature.mp) or 0, tonumber(creature.maxMp) or 0),
-        creature.out and 'Clique para recolher' or 'Clique para chamar'))
       slot.onClick = function()
         if modules.game_tamer and modules.game_tamer.send then
           modules.game_tamer.send('release', {uid = creature.uid})
@@ -130,7 +128,6 @@ local function updateTeam()
       slot.creature:hide()
       slot.bar:hide()
       slot:setOpacity(0.45)
-      slot:setTooltip('Vazio')
     end
   end
   local count = math.min(#creatures, TEAM_MAX)
@@ -141,6 +138,39 @@ local function updateTeam()
     local value = count > 0 and math.floor(total / count + 0.5) or 0
     avg:setText('AVG ' .. value)
     avg:setTooltip(string.format('Nível médio da equipe: %d', value))
+  end
+end
+
+-- vida do Pokémon que está fora ({"action":"status"} a cada ciclo do servidor, repassado pelo game_tamer)
+function onStatus(data)
+  local creature = activeCreature()
+  if creature and tostring(creature.uid) == tostring(data.uid) then
+    creature.health, creature.maxHealth = tonumber(data.health) or creature.health, tonumber(data.maxHealth) or creature.maxHealth
+    creature.fainted = (creature.health or 0) <= 0
+    updateHero()
+    updateTeam()
+  end
+end
+
+-- relógio do cartão e fundo de dia (6h às 18h) ou de noite, pela hora do computador
+local clockEvent = nil
+
+local function updateClock()
+  if not window then return end
+  local hero = window:recursiveGetChildById('hero')
+  if not hero then return end
+  local hour, minute = tonumber(os.date('%H')), os.date('%M')
+  hero.clock:setText(string.format('%02d:%s', hour, minute))
+  hero:setImageSource(hour >= 6 and hour < 18 and '/images/game/pokeinventory/hero_day' or '/images/game/pokeinventory/hero_night')
+end
+
+-- capacidade livre do personagem no tooltip do ícone da mochila
+local function updateCapacity()
+  if not window then return end
+  local cap = window:recursiveGetChildById('mochilaCap')
+  local player = g_game.getLocalPlayer()
+  if cap and player then
+    cap:setTooltip(string.format('Capacidade livre: %d oz', math.floor(player:getFreeCapacity())))
   end
 end
 
@@ -204,6 +234,10 @@ local function onGameStart()
   bagOpenedOnLogin = false
   applyExampleOutfits()
   updateBag()
+  updateClock()
+  updateCapacity()
+  removeEvent(clockEvent)
+  clockEvent = cycleEvent(updateClock, 30000)
   scheduleEvent(openBagOnLogin, 300)
 end
 
@@ -228,10 +262,22 @@ function init()
   if bagSlot then bagSlot.onClick = openBag end
   local pcButton = window:recursiveGetChildById('pcButton')
   if pcButton then pcButton.onClick = function() if modules.game_pokepc then modules.game_pokepc.open() end end end
+  local stopButton = window:recursiveGetChildById('stopButton')
+  if stopButton then stopButton.onClick = function() if modules.game_tamer then modules.game_tamer.toggleHold() end end end
+  local orderButton = window:recursiveGetChildById('orderButton')
+  if orderButton then
+    orderButton.onClick = function()
+      modules.game_interface.startPositionTarget(function(pos)
+        if modules.game_tamer then modules.game_tamer.send('order', {x = pos.x, y = pos.y, z = pos.z}) end
+      end)
+    end
+  end
+  local avgInfo = window:recursiveGetChildById('avgInfo')
+  if avgInfo then avgInfo.onClick = function() if modules.game_tamer then modules.game_tamer.send('open') end end end
   local recallButton = window:recursiveGetChildById('recallButton')
   if recallButton then recallButton.onClick = function() if modules.game_tamer then modules.game_tamer.recall() end end end
   connect(g_game, {onGameStart = onGameStart})
-  connect(LocalPlayer, {onInventoryChange = onInventoryChange})
+  connect(LocalPlayer, {onInventoryChange = onInventoryChange, onFreeCapacityChange = updateCapacity})
   g_keyboard.bindKeyDown('Alt+B', openBag, modules.game_interface.getRootPanel())
   if g_game.isOnline() then
     onGameStart()
@@ -240,7 +286,9 @@ end
 
 function terminate()
   disconnect(g_game, {onGameStart = onGameStart})
-  disconnect(LocalPlayer, {onInventoryChange = onInventoryChange})
+  disconnect(LocalPlayer, {onInventoryChange = onInventoryChange, onFreeCapacityChange = updateCapacity})
+  removeEvent(clockEvent)
+  clockEvent = nil
   g_keyboard.unbindKeyDown('Alt+B', modules.game_interface.getRootPanel())
   if window then
     window:destroy()

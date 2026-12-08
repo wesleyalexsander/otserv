@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#523 Zebstrika); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#523 Zebstrika); aparência: sprite importada -->
 <monster name="Zebstrika" nameDescription="a Zebstrika" race="blood" experience="348" speed="216">
 	<health now="821" max="821" />
 	<look type="3145" corpse="8966" />

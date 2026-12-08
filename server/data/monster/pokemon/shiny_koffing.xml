@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#109 Shiny Koffing); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#109 Shiny Koffing); aparência: sprite importada -->
 <monster name="Shiny Koffing" nameDescription="a Shiny Koffing" race="blood" experience="136" speed="135">
 	<health now="528" max="528" />
 	<look type="2565" corpse="1496" />

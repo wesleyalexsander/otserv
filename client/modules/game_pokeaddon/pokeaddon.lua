@@ -77,8 +77,9 @@ function show()
   window:focus()
 end
 
--- chamado pelo game_tamer a cada party: com a janela aberta, troca de Pokémon (ou recolher) atualiza a lista sem
--- roubar o foco
+-- chamado pelo game_tamer a cada party: com a janela aberta, atualiza a lista sem roubar o foco. Trocar de Pokémon
+-- fecha a janela: o servidor recolhe o que está fora antes de soltar o outro (Tamer.release -> Tamer.recall), e o party
+-- do meio, sem ninguém fora, faz o fill() fechar
 function onParty()
   if window and window:isVisible() then
     fill()

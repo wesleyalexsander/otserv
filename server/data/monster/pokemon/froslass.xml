@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#478 Froslass); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#478 Froslass); aparência: sprite importada -->
 <monster name="Froslass" nameDescription="a Froslass" race="blood" experience="336" speed="210">
 	<health now="786" max="786" />
 	<look type="1351" corpse="5997" />

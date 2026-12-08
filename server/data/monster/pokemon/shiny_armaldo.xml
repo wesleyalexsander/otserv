@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#348 Shiny Armaldo); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#348 Shiny Armaldo); aparência: sprite importada -->
 <monster name="Shiny Armaldo" nameDescription="a Shiny Armaldo" race="blood" experience="346" speed="145">
 	<health now="819" max="819" />
 	<look type="2313" corpse="6005" />

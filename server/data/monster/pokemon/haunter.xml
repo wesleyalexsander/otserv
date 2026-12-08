@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#93 Haunter); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#93 Haunter); aparência: sprite importada -->
 <monster name="Haunter" nameDescription="a Haunter" race="blood" experience="284" speed="195">
 	<health now="621" max="621" />
 	<look type="1491" corpse="6344" />

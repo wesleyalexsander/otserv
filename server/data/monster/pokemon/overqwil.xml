@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#904 Overqwil); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#904 Overqwil); aparência: sprite importada -->
 <monster name="Overqwil" nameDescription="an Overqwil" race="blood" experience="358" speed="185">
 	<health now="867" max="867" />
 	<look type="2145" corpse="6340" />

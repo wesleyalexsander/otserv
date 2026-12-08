@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#334 Shiny Altaria); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#334 Shiny Altaria); aparência: sprite importada -->
 <monster name="Shiny Altaria" nameDescription="a Shiny Altaria" race="blood" experience="344" speed="180">
 	<health now="813" max="813" />
 	<look type="2303" corpse="6302" />

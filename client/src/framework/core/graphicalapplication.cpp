@@ -137,6 +137,7 @@ void GraphicalApplication::run()
     m_framebuffer->resize(g_painter->getResolution());
     m_mapFramebuffer = g_framebuffers.createFrameBuffer();
     m_mapFramebuffer->resize(g_painter->getResolution());
+    m_mapFramebuffer->setSmooth(m_mapSmooth);
 
     ticks_t lastRender = stdext::micros();
 
@@ -286,12 +287,16 @@ void GraphicalApplication::run()
                 PainterShaderProgramPtr shader = nullptr;
                 if (!toDrawMapQueue->getShader().empty()) {
                     shader = g_shaders.getShader(toDrawMapQueue->getShader());
+                } else if (DrawQueue::mapQuality == DrawQueue::MAP_XBR) {
+                    // qualidade xBR: sem shader de mapa escolhido (arco-iris...), o mapa sai pelo filtro de pixel art
+                    shader = g_shaders.getShader("map_xbr");
                 }
                 if (shader) {
                     g_painter->setShaderProgram(shader);
                     shader->bindMultiTextures();
                     shader->setCenter(toDrawMapQueue->getFrameBufferDest().center());
                     shader->setOffset(toDrawMapQueue->getFrameBufferSrc().topLeft());
+                    shader->setTextureSize(m_mapFramebuffer->getSize());
                 }
                 m_mapFramebuffer->draw(toDrawMapQueue->getFrameBufferDest(), toDrawMapQueue->getFrameBufferSrc());
                 if (shader) {
@@ -496,6 +501,7 @@ void GraphicalApplication::scale(float value)
 
 void GraphicalApplication::setSmooth(bool value)
 {
+    m_mapSmooth = value;
     if (!m_mapFramebuffer) return;
 
     m_mapFramebuffer->setSmooth(value);
@@ -503,7 +509,19 @@ void GraphicalApplication::setSmooth(bool value)
 
 void GraphicalApplication::setHdMode(bool value)
 {
-    DrawQueue::hdMode = value;
+    setMapQuality(value ? DrawQueue::MAP_HD : DrawQueue::MAP_SHARP);
+}
+
+void GraphicalApplication::setMapQuality(int quality)
+{
+    DrawQueue::mapQuality = std::max<int>(DrawQueue::MAP_PIXEL, std::min<int>(DrawQueue::MAP_XBR, quality));
+    // sem filtro: pixel duro e xBR (o shader le texel por texel); os outros suavizam na hora de ampliar
+    setSmooth(quality != DrawQueue::MAP_PIXEL && quality != DrawQueue::MAP_XBR);
+}
+
+int GraphicalApplication::getMapQuality()
+{
+    return DrawQueue::mapQuality;
 }
 
 void GraphicalApplication::doMapScreenshot(std::string fileName)

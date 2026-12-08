@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#99 Shiny Kingler); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#99 Shiny Kingler); aparência: sprite importada -->
 <monster name="Shiny Kingler" nameDescription="a Shiny Kingler" race="blood" experience="332" speed="175">
 	<health now="735" max="735" />
 	<look type="2562" corpse="6039" />

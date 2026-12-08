@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#129 Shiny Monster Magikarp); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#129 Shiny Monster Magikarp); aparência: sprite importada -->
 <monster name="Shiny Monster Magikarp" nameDescription="a Shiny Monster Magikarp" race="blood" experience="80" speed="180">
 	<health now="300" max="300" />
 	<look type="2683" corpse="6066" />

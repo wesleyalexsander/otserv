@@ -2,8 +2,8 @@
 --   * IV: sortear de novo gasta 1 IV Reroll Ticket (TAMER_BUILD.ticket)
 --   * EV: o Pokémon ganha TAMER_BUILD.evPerLevel pontos por nível (até TAMER.maxEvTotal) e o jogador distribui; as
 --     vitaminas e os EVs de batalha continuam entrando direto (tudo divide o mesmo limite de 510 / 252 por atributo)
---   * Set: 5 slots (helmet, armor, weapon, shield, boots). Os sets e tesouros são os do PKMD, com os status reais,
---     gerados em lib/tamer_sets.lua (TAMER_SETS, TAMER_EQUIP_ITEMS, TAMER_SET_PIECES) por tools/pkmd/generate_equipments.py
+--   * Set: 5 slots (helmet, armor, weapon, shield, boots). Os sets e tesouros são os da base de origem, com os status reais,
+--     gerados em lib/tamer_sets.lua (TAMER_SETS, TAMER_EQUIP_ITEMS, TAMER_SET_PIECES) por tools/equipments/generate_equipments.py
 -- Os itens equipados ficam guardados na esfera (campos eq_<slot>, lidos por Tamer.read) e saem da mochila.
 
 TAMER_BUILD = {
@@ -15,7 +15,7 @@ TAMER_BUILD = {
 	dropChance = { [1] = 2, [2] = 1, [3] = 0.5, [4] = 0.25, [5] = 2, [6] = 1 },
 	slots = { "helmet", "armor", "weapon", "shield", "boots" },
 	slotNames = { helmet = "Helmet", armor = "Armor", weapon = "Weapon", shield = "Shield", boots = "Boots" },
-	-- status do PKMD -> atributos do Domador (os valores são %)
+	-- status da base de origem -> atributos do Domador (os valores são %)
 	statTargets = { atk = { "atk", "spatk" }, def = { "def", "spdef" }, hp = { "hp" }, speed = { "speed" } },
 	statLabels = { atk = "ATK", def = "DEF", hp = "HP", speed = "Speed" },
 	statOrder = { "atk", "def", "hp", "speed" },
@@ -35,12 +35,34 @@ function Tamer.directUseClientIds()
 end
 
 -- nome da peça ("Articuno Helmet")
+-- texto da passiva de uma peça para tooltip e janela do Build: o da base de origem ("Articuno Glacie (28% ao causar dano...)") e,
+-- só quando o golpe que ela solta de verdade tem outro nome (passiveCast), "(usa X)". Sem setas: a fonte do client
+-- não tem "→" e mostra "?"
+function Tamer.passiveText(piece)
+	if not piece or not piece.passive then
+		return ""
+	end
+	local text = piece.passive
+	local lower, extra, seen = text:lower(), {}, {}
+	for _, moveId in ipairs(piece.passiveCast and piece.passiveCast.moves or {}) do
+		local move = TAMER_MOVES[moveId]
+		if move and not seen[move.name] and not lower:find(move.name:lower(), 1, true) then
+			seen[move.name] = true
+			extra[#extra + 1] = move.name
+		end
+	end
+	if #extra > 0 then
+		text = text .. " (usa " .. table.concat(extra, ", ") .. ")"
+	end
+	return text
+end
+
 function Tamer.pieceName(itemId)
 	local piece = TAMER_EQUIP_ITEMS[itemId]
 	return piece and piece.name or ItemType(itemId):getName()
 end
 
--- status da peça como no PKMD: { atk = %, def = %, hp = %, speed = % }
+-- status da peça como na base de origem: { atk = %, def = %, hp = %, speed = % }
 function Tamer.pieceStats(itemId)
 	local piece = TAMER_EQUIP_ITEMS[itemId]
 	return piece and piece.stats or {}
@@ -86,7 +108,7 @@ function Tamer.fullSet(data)
 	return nil
 end
 
--- soma dos status das peças equipadas, como no PKMD: { atk = %, def = %, hp = %, speed = % }
+-- soma dos status das peças equipadas, como na base de origem: { atk = %, def = %, hp = %, speed = % }
 function Tamer.equipStats(data)
 	local total = {}
 	for _, slot in ipairs(TAMER_BUILD.slots) do
@@ -147,7 +169,7 @@ function Tamer.equipGuardMult(data, physical)
 	return mult
 end
 
--- % do dano recebido que volta para quem atacou (nenhum set do PKMD tem isso em número; fica 0)
+-- % do dano recebido que volta para quem atacou (nenhum set da base de origem tem isso em número; fica 0)
 function Tamer.equipReflect(data)
 	return 0
 end

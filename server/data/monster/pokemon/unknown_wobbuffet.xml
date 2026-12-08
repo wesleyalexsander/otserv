@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#202 Unknown Wobbuffet); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#202 Unknown Wobbuffet); aparência: sprite importada -->
 <monster name="Unknown Wobbuffet" nameDescription="an Unknown Wobbuffet" race="blood" experience="284" speed="133">
 	<health now="1056" max="1056" />
 	<look type="3094" corpse="5971" />

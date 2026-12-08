@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#149 Mega Dragonite); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#149 Mega Dragonite); aparência: sprite importada -->
 <monster name="Mega Dragonite" nameDescription="a Mega Dragonite" race="blood" experience="120" speed="200">
 	<health now="1113" max="1113" />
 	<look type="1783" corpse="5973" />

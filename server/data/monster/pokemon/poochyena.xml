@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#261 Poochyena); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#261 Poochyena); aparência: sprite importada -->
 <monster name="Poochyena" nameDescription="a Poochyena" race="blood" experience="112" speed="135">
 	<health now="369" max="369" />
 	<look type="2200" corpse="7637" />

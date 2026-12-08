@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#244 Entei); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#244 Entei); aparência: sprite importada -->
 <monster name="Entei" nameDescription="an Entei" race="blood" experience="5220" speed="200">
 	<health now="26025" max="26025" />
 	<look type="1318" corpse="5973" />

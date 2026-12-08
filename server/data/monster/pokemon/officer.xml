@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#67 Officer); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#67 Officer); aparência: sprite importada -->
 <monster name="Officer" nameDescription="an Officer" race="blood" experience="284" speed="145">
 	<health now="726" max="726" />
 	<look type="2140" corpse="20371" />

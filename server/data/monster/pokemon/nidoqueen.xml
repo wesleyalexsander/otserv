@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#31 Nidoqueen); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#31 Nidoqueen); aparência: sprite importada -->
 <monster name="Nidoqueen" nameDescription="a Nidoqueen" race="blood" experience="454" speed="176">
 	<health now="876" max="876" />
 	<look type="2118" corpse="8951" />

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#341 Shiny Corphish); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#341 Shiny Corphish); aparência: sprite importada -->
 <monster name="Shiny Corphish" nameDescription="a Shiny Corphish" race="blood" experience="124" speed="135">
 	<health now="499" max="499" />
 	<look type="2358" corpse="6077" />

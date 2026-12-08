@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#123 Baby Undead Scyther); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#123 Baby Undead Scyther); aparência: sprite importada -->
 <monster name="Baby Undead Scyther" nameDescription="a Baby Undead Scyther" race="blood" experience="200" speed="205">
 	<health now="810" max="810" />
 	<look type="979" corpse="5989" />

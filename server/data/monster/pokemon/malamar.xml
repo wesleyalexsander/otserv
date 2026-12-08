@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#687 Malamar); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#687 Malamar); aparência: sprite importada -->
 <monster name="Malamar" nameDescription="a Malamar" race="blood" experience="338" speed="173">
 	<health now="836" max="836" />
 	<look type="1661" corpse="11250" />

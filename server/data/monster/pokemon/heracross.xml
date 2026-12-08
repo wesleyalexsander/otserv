@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#214 Heracross); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#214 Heracross); aparência: sprite importada -->
 <monster name="Heracross" nameDescription="a Heracross" race="blood" experience="350" speed="185">
 	<health now="840" max="840" />
 	<look type="1504" corpse="5989" />

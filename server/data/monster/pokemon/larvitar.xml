@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#246 Larvitar); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#246 Larvitar); aparência: sprite importada -->
 <monster name="Larvitar" nameDescription="a Larvitar" race="blood" experience="120" speed="141">
 	<health now="510" max="510" />
 	<look type="1603" corpse="8933" />

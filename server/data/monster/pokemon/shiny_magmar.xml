@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#126 Shiny Magmar); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#126 Shiny Magmar); aparência: sprite importada -->
 <monster name="Shiny Magmar" nameDescription="a Shiny Magmar" race="blood" experience="346" speed="193">
 	<health now="789" max="789" />
 	<look type="2615" corpse="13859" />

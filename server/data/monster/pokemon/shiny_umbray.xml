@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#197 Shiny Umbray); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#197 Shiny Umbray); aparência: sprite importada -->
 <monster name="Shiny Umbray" nameDescription="a Shiny Umbray" race="blood" experience="368" speed="165">
 	<health now="915" max="915" />
 	<look type="2929" corpse="11250" />

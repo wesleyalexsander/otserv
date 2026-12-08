@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#162 Furret); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#162 Furret); aparência: sprite importada -->
 <monster name="Furret" nameDescription="a Furret" race="blood" experience="290" speed="190">
 	<health now="753" max="753" />
 	<look type="1357" corpse="5975" />

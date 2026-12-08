@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#115 Kangaskhan); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#115 Kangaskhan); aparência: sprite importada -->
 <monster name="Kangaskhan" nameDescription="a Kangaskhan" race="blood" experience="344" speed="190">
 	<health now="903" max="903" />
 	<look type="1565" corpse="6043" />

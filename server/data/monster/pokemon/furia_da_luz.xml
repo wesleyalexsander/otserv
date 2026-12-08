@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#643 Furia da Luz); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#643 Furia da Luz); aparência: sprite importada -->
 <monster name="Furia da Luz" nameDescription="a Furia da Luz" race="blood" experience="6120" speed="190">
 	<health now="27900" max="27900" />
 	<look type="1355" corpse="5984" />

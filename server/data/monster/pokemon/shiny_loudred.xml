@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#294 Shiny Loudred); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#294 Shiny Loudred); aparência: sprite importada -->
 <monster name="Shiny Loudred" nameDescription="a Shiny Loudred" race="blood" experience="252" speed="148">
 	<health now="684" max="684" />
 	<look type="2585" corpse="5971" />

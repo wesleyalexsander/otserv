@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#45 Noiaplume); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#45 Noiaplume); aparência: sprite importada -->
 <monster name="Noiaplume" nameDescription="a Noiaplume" race="blood" experience="442" speed="150">
 	<health now="813" max="813" />
 	<look type="2127" corpse="6047" />

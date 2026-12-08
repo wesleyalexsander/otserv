@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#161 Sentret); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#161 Sentret); aparência: sprite importada -->
 <monster name="Sentret" nameDescription="a Sentret" race="blood" experience="86" speed="120">
 	<health now="363" max="363" />
 	<look type="2286" corpse="5971" />

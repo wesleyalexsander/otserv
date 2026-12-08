@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#313 Volbeat); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#313 Volbeat); aparência: sprite importada -->
 <monster name="Volbeat" nameDescription="a Volbeat" race="blood" experience="302" speed="185">
 	<health now="711" max="711" />
 	<look type="3111" corpse="6023" />

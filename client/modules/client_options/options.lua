@@ -76,8 +76,7 @@ local defaultOptions = {
 
   profile = 1,
 
-  antialiasing = true,
-  hdMode = false
+  mapQuality = 3
 }
 
 -- o codigo-fonte e UTF-8, mas o client desenha bytes Latin-1
@@ -247,8 +246,9 @@ local PAGES = {
       { title = 'Tela', rows = {
         { type = 'check', id = 'fullscreen', text = 'Tela cheia', tooltip = 'Ctrl+Shift+F' },
         { type = 'check', id = 'vsync', text = 'Sincronização vertical (VSync)', tooltip = 'Limita o FPS, normalmente a 60' },
-        { type = 'check', id = 'antialiasing', text = 'Suavização (antialiasing)' },
-        { type = 'check', id = 'hdMode', text = 'Modo HD', tooltip = 'Desenha o mapa na resolução da tela: criaturas menores e auras ficam mais nítidas. Pesa mais na placa de vídeo' },
+        { type = 'combo', id = 'mapQuality', text = 'Qualidade do mapa',
+          tooltip = 'Pixelado: pixels duros. Suavizado: filtro comum (fica borrado). Retro nítido: amplia por inteiro e só suaviza a sobra (recomendado). HD: desenha na resolução da tela. HD xBR: filtro que arredonda as bordas do pixel art (pesa mais na placa de vídeo)',
+          options = {'Pixelado', 'Suavizado', 'Retro nítido', 'HD', 'HD xBR'} },
         { type = 'check', id = 'showFps', text = 'Mostrar FPS' },
         { type = 'check', id = 'showPing', text = 'Mostrar ping', tooltip = 'Tempo de resposta do servidor, em milissegundos' },
       }},
@@ -517,6 +517,10 @@ end
 -- ------------------------------------------------------------------ ciclo de vida
 
 function init()
+  -- quem tinha o Modo HD ligado (opção antiga, antes da Qualidade do mapa) começa em HD
+  if not g_settings.exists('mapQuality') and g_settings.exists('hdMode') and g_settings.getBoolean('hdMode') then
+    g_settings.set('mapQuality', 4)
+  end
   for k, v in pairs(defaultOptions) do
     g_settings.setDefault(k, v)
     options[k] = v
@@ -767,13 +771,8 @@ function setOption(key, value, force)
     if modules.game_chat and modules.game_chat.consoleToggleChat:isChecked() ~= value then
       modules.game_chat.consoleToggleChat:setChecked(value)
     end
-  elseif key == "antialiasing" then
-    g_app.setSmooth(value)
-  elseif key == "hdMode" then
-    -- executavel antigo (compilado antes do modo HD) nao tem a funcao
-    if g_app.setHdMode then
-      g_app.setHdMode(value)
-    end
+  elseif key == "mapQuality" then
+    applyMapQuality(value)
   end
 
   -- o valor e guardado antes de atualizar o widget: o setChecked/setValue chama o setOption de
@@ -820,9 +819,21 @@ end
 
 -- ------------------------------------------------------------------ luz (o servidor pode forcar)
 
+-- Gráficos > Qualidade do mapa (1 = Pixelado ... 5 = HD xBR; o C++ conta de 0, DrawQueue::MapQuality)
+function applyMapQuality(value)
+  local quality = (tonumber(value) or 3) - 1
+  if g_app.setMapQuality then
+    g_app.setMapQuality(quality)
+  else
+    -- executável antigo: só tinha a suavização e o modo HD
+    g_app.setSmooth(quality ~= 0)
+    if g_app.setHdMode then g_app.setHdMode(quality == 3) end
+  end
+end
+
 function online()
   setLightOptionsVisibility(not g_game.getFeature(GameForceLight))
-  g_app.setSmooth(g_settings.getBoolean("antialiasing"))
+  applyMapQuality(g_settings.getNumber("mapQuality"))
 end
 
 function offline()

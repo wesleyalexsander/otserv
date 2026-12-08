@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#332 Cacturne); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#332 Cacturne); aparência: sprite importada -->
 <monster name="Cacturne" nameDescription="a Cacturne" race="blood" experience="332" speed="155">
 	<health now="780" max="780" />
 	<look type="1034" corpse="6047" />

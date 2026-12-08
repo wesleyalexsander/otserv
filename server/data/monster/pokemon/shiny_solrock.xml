@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#338 Shiny Solrock); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#338 Shiny Solrock); aparência: sprite importada -->
 <monster name="Shiny Solrock" nameDescription="a Shiny Solrock" race="blood" experience="322" speed="170">
 	<health now="822" max="822" />
 	<look type="2862" corpse="6005" />

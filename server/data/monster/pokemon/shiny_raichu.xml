@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#26 Shiny Raichu); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#26 Shiny Raichu); aparência: sprite importada -->
 <monster name="Shiny Raichu" nameDescription="a Shiny Raichu" race="blood" experience="436" speed="210">
 	<health now="762" max="762" />
 	<look type="2769" corpse="8966" />

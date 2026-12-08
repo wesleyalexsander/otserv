@@ -20,7 +20,7 @@
 #   ball_free_small.png / ball_premium_small.png  as mesmas em BALL_SMALL px (modal de comprar níveis)
 #   bar_done.png     barra de progresso verde (#4ec9a0, a cor do "Completa") das missões completas: a
 #                    images/game/gacha/bar_rare com o degradê trocado para verde, mesmo formato e image-border
-#   coin.png / coin_medium.png / coin_small.png  moeda pkmd para recompensas, total do modal e chips
+#   coin.png / coin_medium.png / coin_small.png  moeda coins para recompensas, total do modal e chips
 #   button_blue*.png / button_gold*.png / button_disabled.png  botões no tamanho exato (BUTTON): degradê
 #                    esticado com image-border mostra um degrau; os *_wide.png são o Confirmar dos modais (BUTTON_WIDE)
 #                    esticado com image-border mostra um degrau
@@ -293,7 +293,7 @@ def main():
     resized(os.path.join(EGG, 'ball_premier.png'), BALL).save(os.path.join(OUT, 'ball_premium.png'))
     resized(os.path.join(EGG, 'ball_poke.png'), BALL_SMALL).save(os.path.join(OUT, 'ball_free_small.png'))
     resized(os.path.join(EGG, 'ball_premier.png'), BALL_SMALL).save(os.path.join(OUT, 'ball_premium_small.png'))
-    coin = os.path.join(ASSETS, 'pkmdcoin.png')
+    coin = os.path.join(ASSETS, 'coin.png')
     resized(coin, COIN).save(os.path.join(OUT, 'coin.png'))
     resized(coin, COIN_SMALL).save(os.path.join(OUT, 'coin_small.png'))
     resized(coin, COIN_MEDIUM).save(os.path.join(OUT, 'coin_medium.png'))

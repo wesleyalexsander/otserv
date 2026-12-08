@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#823 Corviknight); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#823 Corviknight); aparência: sprite importada -->
 <monster name="Corviknight" nameDescription="a Corviknight" race="blood" experience="496" speed="167">
 	<health now="888" max="888" />
 	<look type="1124" corpse="6057" />

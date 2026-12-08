@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#379 Registeel); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#379 Registeel); aparência: sprite importada -->
 <monster name="Registeel" nameDescription="a Registeel" race="blood" experience="5220" speed="150">
 	<health now="23400" max="23400" />
 	<look type="2232" corpse="7282" />

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#198 Murkrow); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#198 Murkrow); aparência: sprite importada -->
 <monster name="Murkrow" nameDescription="a Murkrow" race="blood" experience="162" speed="191">
 	<health now="666" max="666" />
 	<look type="2108" corpse="7637" />

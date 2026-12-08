@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#146 Shiny Fawkes); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#146 Shiny Fawkes); aparência: sprite importada -->
 <monster name="Shiny Fawkes" nameDescription="a Shiny Fawkes" race="blood" experience="5220" speed="190">
 	<health now="24150" max="24150" />
 	<look type="2442" corpse="5973" />

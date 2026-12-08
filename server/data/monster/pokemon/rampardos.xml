@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#409 Rampardos); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#409 Rampardos); aparência: sprite importada -->
 <monster name="Rampardos" nameDescription="a Rampardos" race="blood" experience="346" speed="158">
 	<health now="885" max="885" />
 	<look type="2222" corpse="5999" />

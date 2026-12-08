@@ -4,7 +4,7 @@ local OPCODE = 214
 local IMAGES = '/images/game/battlepass/'
 local WAIT_TIMEOUT = 5000
 
--- ícone e cor de cada tipo de missão (o pkmd usa a moeda colorida, sem tingir)
+-- ícone e cor de cada tipo de missão (a recompensa em coins usa a moeda colorida, sem tingir)
 local MISSION_STYLE = {
   kill = {glyph = IMAGES .. 'icon_sword', color = '#ff6b6b'},
   capture = {glyph = IMAGES .. 'icon_ball', color = '#4aa3ff'},
@@ -189,7 +189,7 @@ local function setSlot(slot, level, track, entry)
   local available = canClaim(level, track, entry)
   local locked = not claimed and not available
 
-  if reward.kind == 'pkmd' then
+  if reward.kind == 'coins' then
     slot.item:hide()
     slot.coin:show()
   else
@@ -500,13 +500,13 @@ local function refreshBuyLevels()
     m.unlock.premiumText:setColor('#8a7a4a')
   end
 
-  m.total.math:setText(string.format('%s × %s pkmd', plural(count, '1 nível', '%d níveis'), formatNumber(info.levelPrice)))
-  m.total.cost:setText(formatNumber(cost) .. ' pkmd')
+  m.total.math:setText(string.format('%s × %s coins', plural(count, '1 nível', '%d níveis'), formatNumber(info.levelPrice)))
+  m.total.cost:setText(formatNumber(cost) .. ' coins')
   if after >= 0 then
-    m.balance:setText(string.format('Você tem %s pkmd · sobra %s', formatNumber(info.coins), formatNumber(after)))
+    m.balance:setText(string.format('Você tem %s coins · sobra %s', formatNumber(info.coins), formatNumber(after)))
     m.balance:setColor('#8a91a3')
   else
-    m.balance:setText(string.format('Você tem %s pkmd · faltam %s', formatNumber(info.coins), formatNumber(-after)))
+    m.balance:setText(string.format('Você tem %s coins · faltam %s', formatNumber(info.coins), formatNumber(-after)))
     m.balance:setColor('#ff6b6b')
   end
   m.confirm:setEnabled(after >= 0 and not waiting)
@@ -570,7 +570,7 @@ local function refreshPremium()
       card:setTooltip(blocked and string.format('Dá +%d níveis e você está no nível %d de %d', bonusFor(tier),
         info.level, info.maxLevel) or '')
       card.name:setText(tier.name)
-      card.price:setText(locked and 'Você já tem' or (blocked and 'Sem níveis' or (formatNumber(premiumCost(tier)) .. ' pkmd')))
+      card.price:setText(locked and 'Você já tem' or (blocked and 'Sem níveis' or (formatNumber(premiumCost(tier)) .. ' coins')))
       card.price:setColor(locked and '#4ec9a0' or (blocked and '#ff6b6b' or '#ffcb05'))
       card.coin:setVisible(not locked and not blocked)
       card.price:setMarginLeft((locked or blocked) and -16 or 5)
@@ -588,12 +588,12 @@ local function refreshPremium()
   local tier = tierById(selectedTier)
   local cost = tier and premiumCost(tier) or 0
   local after = info.coins - cost
-  m.cost:setText(formatNumber(cost) .. ' pkmd')
+  m.cost:setText(formatNumber(cost) .. ' coins')
   if after >= 0 then
-    m.balance:setText(string.format('Saldo depois: %s pkmd', formatNumber(after)))
+    m.balance:setText(string.format('Saldo depois: %s coins', formatNumber(after)))
     m.balance:setColor('#8a91a3')
   else
-    m.balance:setText(string.format('Faltam %s pkmd', formatNumber(-after)))
+    m.balance:setText(string.format('Faltam %s coins', formatNumber(-after)))
     m.balance:setColor('#ff6b6b')
   end
   local ready = tier ~= nil and after >= 0 and not waiting

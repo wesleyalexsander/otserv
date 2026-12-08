@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#209 Snubbull); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#209 Snubbull); aparência: sprite importada -->
 <monster name="Snubbull" nameDescription="a Snubbull" race="blood" experience="120" speed="130">
 	<health now="540" max="540" />
 	<look type="3015" corpse="7338" />

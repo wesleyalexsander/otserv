@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#18 Mega Pidgeot); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#18 Mega Pidgeot); aparência: sprite importada -->
 <monster name="Mega Pidgeot" nameDescription="a Mega Pidgeot" race="blood" experience="522" speed="221">
 	<health now="944" max="944" />
 	<look type="1925" corpse="6057" />

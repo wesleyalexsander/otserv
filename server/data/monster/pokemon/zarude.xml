@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#893 Zarude); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#893 Zarude); aparência: sprite importada -->
 <monster name="Zarude" nameDescription="a Zarude" race="blood" experience="6000" speed="205">
 	<health now="25875" max="25875" />
 	<look type="3142" corpse="6340" />

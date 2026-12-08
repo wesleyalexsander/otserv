@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#161 Shiny Sentret); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#161 Shiny Sentret); aparência: sprite importada -->
 <monster name="Shiny Sentret" nameDescription="a Shiny Sentret" race="blood" experience="86" speed="120">
 	<health now="363" max="363" />
 	<look type="2823" corpse="5971" />

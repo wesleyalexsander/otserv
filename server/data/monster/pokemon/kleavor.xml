@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#900 Kleavor); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#900 Kleavor); aparência: sprite importada -->
 <monster name="Kleavor" nameDescription="a Kleavor" race="blood" experience="350" speed="185">
 	<health now="810" max="810" />
 	<look type="1573" corpse="6060" />

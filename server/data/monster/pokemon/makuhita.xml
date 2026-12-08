@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#296 Makuhita); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#296 Makuhita); aparência: sprite importada -->
 <monster name="Makuhita" nameDescription="a Makuhita" race="blood" experience="94" speed="125">
 	<health now="500" max="500" />
 	<look type="1660" corpse="20371" />

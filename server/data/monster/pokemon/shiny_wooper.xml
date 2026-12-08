@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#194 Shiny Wooper); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#194 Shiny Wooper); aparência: sprite importada -->
 <monster name="Shiny Wooper" nameDescription="a Shiny Wooper" race="blood" experience="84" speed="115">
 	<health now="417" max="417" />
 	<look type="2968" corpse="6077" />

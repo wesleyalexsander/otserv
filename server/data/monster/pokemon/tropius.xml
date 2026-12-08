@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#357 Tropius); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#357 Tropius); aparência: sprite importada -->
 <monster name="Tropius" nameDescription="a Tropius" race="blood" experience="322" speed="151">
 	<health now="849" max="849" />
 	<look type="3077" corpse="9867" />

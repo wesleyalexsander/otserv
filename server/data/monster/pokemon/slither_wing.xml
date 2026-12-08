@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#988 Slither Wing); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#988 Slither Wing); aparência: sprite importada -->
 <monster name="Slither Wing" nameDescription="a Slither Wing" race="blood" experience="570" speed="181">
 	<health now="939" max="939" />
 	<look type="3005" corpse="6060" />

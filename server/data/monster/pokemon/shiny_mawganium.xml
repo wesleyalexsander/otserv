@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#154 Shiny Mawganium); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#154 Shiny Mawganium); aparência: sprite importada -->
 <monster name="Shiny Mawganium" nameDescription="a Shiny Mawganium" race="blood" experience="472" speed="180">
 	<health now="870" max="870" />
 	<look type="2632" corpse="9867" />

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#15 Beedrill); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#15 Beedrill); aparência: sprite importada -->
 <monster name="Beedrill" nameDescription="a Beedrill" race="blood" experience="356" speed="175">
 	<health now="669" max="669" />
 	<look type="1002" corpse="5989" />

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#104 Shiny Cubone); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#104 Shiny Cubone); aparência: sprite importada -->
 <monster name="Shiny Cubone" nameDescription="a Shiny Cubone" race="blood" experience="128" speed="135">
 	<health now="534" max="534" />
 	<look type="2373" corpse="5967" />

@@ -58,7 +58,9 @@ protected:
         // cor das pontas e (pulsação, intensidade, pontas da chama, velocidade)
         AURA_COLOR_UNIFORM = 16,
         AURA_OUTER_UNIFORM = 17,
-        AURA_PARAMS_UNIFORM = 18
+        AURA_PARAMS_UNIFORM = 18,
+        // tamanho (px) da textura desenhada: filtros de pixel art (map_xbr) acham o texel vizinho com ele
+        TEXSIZE_UNIFORM = 19
     };
 
     friend class Painter;
@@ -79,6 +81,7 @@ public:
     void setResolution(const Size& resolution);
     void setOffset(const Point& offset);
     void setCenter(const Point& center);
+    void setTextureSize(const Size& size);
     void setAura(const Color& color, float tint, const Color& outer, float flickerSpeed, float flickerDepth,
                  float tongueFreq, float flameSpeed);
     void updateTime();
@@ -103,6 +106,7 @@ private:
     Size m_resolution;
     Point m_offset;
     Point m_center;
+    Size m_textureSize;
     float m_time;
     std::vector<TexturePtr> m_multiTextures;
     bool m_useColorMatrix = false;

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#66 Christmas Machop); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#66 Christmas Machop); aparência: sprite importada -->
 <monster name="Christmas Machop" nameDescription="a Christmas Machop" race="blood" experience="122" speed="135">
 	<health now="576" max="576" />
 	<look type="1087" corpse="20371" />

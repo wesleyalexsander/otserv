@@ -5,9 +5,15 @@
 local OPCODE = 222
 local PERFECTION_STOPS = { { 232, 72, 72 }, { 240, 200, 60 }, { 76, 217, 100 } }
 
+local PAGE_SIZE = 6
+-- filtro de tier: o primeiro é "Todos", os outros com o nome que o servidor manda (TAMER_TIERS)
+local TIERS = { 'Todos', 'Comum', 'Incomum', 'Raro', 'Épico', 'Lendário', 'Mítico' }
+
 local window = nil
 local data = nil
 local searchText = ''
+local tierFilter = 'Todos'
+local page = 1
 
 local function perfectionColor(percent)
   local t = math.max(0, math.min(100, percent)) / 50
@@ -53,21 +59,33 @@ local function update()
   panel.teamCount:setText(string.format('%d/%d', #team, teamMax))
   panel.teamCount:setColor(full and '#ffca40' or '#8a91a3')
 
+  -- PC: busca pelo nome/espécie e filtro de tier, PAGE_SIZE por página
   local stored = window.storedPanel
   stored.stored:destroyChildren()
-  local shown = 0
   local wanted = searchText:lower()
+  local list = {}
   for _, creature in ipairs(data.stored or {}) do
-    if wanted == '' or creature.name:lower():find(wanted, 1, true) or creature.species:lower():find(wanted, 1, true) then
-      local row = g_ui.createWidget('PcRow', stored.stored)
-      fillRow(row, creature, 'Retirar', function() send('withdraw', { uid = creature.uid }) end, not full)
-      if full then row.button:setTooltip('Equipe cheia: guarde um Pokémon antes') end
-      shown = shown + 1
+    local nameOk = wanted == '' or creature.name:lower():find(wanted, 1, true) or creature.species:lower():find(wanted, 1, true)
+    local tierOk = tierFilter == 'Todos' or creature.tier == tierFilter
+    if nameOk and tierOk then
+      list[#list + 1] = creature
     end
   end
-  stored.storedCount:setText(tostring(#(data.stored or {})))
-  stored.emptyStored:setVisible(shown == 0)
-  stored.emptyStored:setText(#(data.stored or {}) == 0 and 'Nenhum Pokémon guardado.' or 'Nenhum Pokémon com esse nome.')
+  local pages = math.max(1, math.ceil(#list / PAGE_SIZE))
+  page = math.max(1, math.min(page, pages))
+  for i = (page - 1) * PAGE_SIZE + 1, math.min(#list, page * PAGE_SIZE) do
+    local creature = list[i]
+    local row = g_ui.createWidget('PcRow', stored.stored)
+    fillRow(row, creature, 'Retirar', function() send('withdraw', { uid = creature.uid }) end, not full)
+    if full then row.button:setTooltip('Equipe cheia: guarde um Pokémon antes') end
+  end
+  local total = #(data.stored or {})
+  stored.storedCount:setText(#list == total and tostring(total) or string.format('%d de %d', #list, total))
+  stored.emptyStored:setVisible(#list == 0)
+  stored.emptyStored:setText(total == 0 and 'Nenhum Pokémon guardado.' or 'Nenhum Pokémon com esse filtro.')
+  stored.pageLabel:setText(string.format('Página %d/%d', page, pages))
+  stored.prevPage:setEnabled(page > 1)
+  stored.nextPage:setEnabled(page < pages)
 end
 
 local function onPc(protocol, opcode, payload)
@@ -98,11 +116,23 @@ function init()
   window = g_ui.displayUI('pokepc')
   window:hide()
   window.onEscape = hide
-  local search = window.storedPanel.search
-  search.onTextChange = function(self, text)
+  local panel = window.storedPanel
+  panel.search.onTextChange = function(self, text)
     searchText = text or ''
+    page = 1
     update()
   end
+  for _, name in ipairs(TIERS) do
+    panel.tierFilter:addOption(name)
+  end
+  -- o handler entra depois das opções: o primeiro addOption já dispara onOptionChange
+  panel.tierFilter.onOptionChange = function(self, text)
+    tierFilter = text or 'Todos'
+    page = 1
+    update()
+  end
+  panel.prevPage.onClick = function() page = page - 1 update() end
+  panel.nextPage.onClick = function() page = page + 1 update() end
   ProtocolGame.registerExtendedJSONOpcode(OPCODE, onPc)
   connect(g_game, { onGameEnd = hide })
 end

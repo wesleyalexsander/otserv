@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#744 Rockruff); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#744 Rockruff); aparência: sprite importada -->
 <monster name="Rockruff" nameDescription="a Rockruff" race="blood" experience="112" speed="160">
 	<health now="471" max="471" />
 	<look type="2249" corpse="8933" />

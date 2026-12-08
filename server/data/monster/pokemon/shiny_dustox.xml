@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#269 Shiny Dustox); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#269 Shiny Dustox); aparência: sprite importada -->
 <monster name="Shiny Dustox" nameDescription="a Shiny Dustox" race="blood" experience="346" speed="165">
 	<health now="642" max="642" />
 	<look type="2411" corpse="5989" />

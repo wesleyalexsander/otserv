@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#61 Shiny Poliwhirl); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#61 Shiny Poliwhirl); aparência: sprite importada -->
 <monster name="Shiny Poliwhirl" nameDescription="a Shiny Poliwhirl" race="blood" experience="270" speed="190">
 	<health now="657" max="657" />
 	<look type="2755" corpse="6066" />

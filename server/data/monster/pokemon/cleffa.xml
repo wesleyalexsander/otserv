@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#173 Cleffa); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#173 Cleffa); aparência: sprite importada -->
 <monster name="Cleffa" nameDescription="a Cleffa" race="blood" experience="88" speed="115">
 	<health now="412" max="412" />
 	<look type="1105" corpse="7338" />

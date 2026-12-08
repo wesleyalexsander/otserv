@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#142 Glacial Aerodactyl); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#142 Glacial Aerodactyl); aparência: sprite importada -->
 <monster name="Glacial Aerodactyl" nameDescription="a Glacial Aerodactyl" race="blood" experience="360" speed="230">
 	<health now="858" max="858" />
 	<look type="1413" corpse="5999" />

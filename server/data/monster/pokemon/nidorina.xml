@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#30 Nidorina); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#30 Nidorina); aparência: sprite importada -->
 <monster name="Nidorina" nameDescription="a Nidorina" race="blood" experience="256" speed="156">
 	<health now="648" max="648" />
 	<look type="2121" corpse="8951" />

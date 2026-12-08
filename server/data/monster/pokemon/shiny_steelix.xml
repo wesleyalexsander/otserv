@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#208 Shiny Steelix); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#208 Shiny Steelix); aparência: sprite importada -->
 <monster name="Shiny Steelix" nameDescription="a Shiny Steelix" race="blood" experience="358" speed="130">
 	<health now="837" max="837" />
 	<look type="2872" corpse="7282" />

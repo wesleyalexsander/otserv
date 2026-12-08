@@ -24,7 +24,7 @@ local function send(player, data)
 	end
 end
 
--- status no formato do PKMD: { { stat = "ATK", value = 80 }, ... } (valores em %)
+-- status no formato da base de origem: { { stat = "ATK", value = 80 }, ... } (valores em %)
 local function statList(stats)
 	local out = {}
 	for _, key in ipairs(TAMER_BUILD.statOrder) do
@@ -42,19 +42,10 @@ local function pieceInfo(itemId)
 	end
 	local piece = info.piece
 	local tier = Tamer.setTier(info.set)
-	-- golpe(s) que a passiva dispara de verdade (o nome do PKMD pode ser outro)
-	local castNames, seenMove = {}, {}
-	for _, moveId in ipairs(piece.passiveCast and piece.passiveCast.moves or {}) do
-		local move = TAMER_MOVES[moveId]
-		if move and not seenMove[move.name] then
-			seenMove[move.name] = true
-			castNames[#castNames + 1] = move.name
-		end
-	end
 	return { id = itemId, clientId = ItemType(itemId):getClientId(), name = piece.name, slot = piece.slot,
 		set = info.set.name, category = info.set.category, source = info.set.source or "",
-		bonus = statList(piece.stats), elemental = piece.elementalText or "", passive = piece.passive or "",
-		passiveCast = table.concat(castNames, ", "),
+		-- passiva já com o golpe real quando o nome da base de origem é outro (Tamer.passiveText)
+		bonus = statList(piece.stats), elemental = piece.elementalText or "", passive = Tamer.passiveText(piece),
 		extra = piece.extra or "", tier = tier.name, tierColor = tier.color, tierIndex = info.set.tier,
 		chance = Tamer.setChance(info.set) }
 end

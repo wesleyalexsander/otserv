@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#230 Shiny Kingdra); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#230 Shiny Kingdra); aparência: sprite importada -->
 <monster name="Shiny Kingdra" nameDescription="a Shiny Kingdra" race="blood" experience="486" speed="185">
 	<health now="873" max="873" />
 	<look type="2560" corpse="8307" />

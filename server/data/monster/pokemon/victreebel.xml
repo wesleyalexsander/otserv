@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#71 Victreebel); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#71 Victreebel); aparência: sprite importada -->
 <monster name="Victreebel" nameDescription="a Victreebel" race="blood" experience="442" speed="170">
 	<health now="828" max="828" />
 	<look type="3108" corpse="9867" />

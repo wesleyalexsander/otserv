@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#697 Glayrantrum); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#697 Glayrantrum); aparência: sprite importada -->
 <monster name="Glayrantrum" nameDescription="a Glayrantrum" race="blood" experience="364" speed="171">
 	<health now="871" max="871" />
 	<look type="1420" corpse="5999" />

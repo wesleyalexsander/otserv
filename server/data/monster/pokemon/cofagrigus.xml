@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#563 Cofagrigus); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#563 Cofagrigus); aparência: sprite importada -->
 <monster name="Cofagrigus" nameDescription="a Cofagrigus" race="blood" experience="338" speed="130">
 	<health now="754" max="754" />
 	<look type="1109" corpse="6344" />

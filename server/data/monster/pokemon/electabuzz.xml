@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#125 Electabuzz); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#125 Electabuzz); aparência: sprite importada -->
 <monster name="Electabuzz" nameDescription="an Electabuzz" race="blood" experience="344" speed="205">
 	<health now="783" max="783" />
 	<look type="1300" corpse="8966" />

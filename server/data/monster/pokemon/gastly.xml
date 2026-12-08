@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#92 Gastly); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#92 Gastly); aparência: sprite importada -->
 <monster name="Gastly" nameDescription="a Gastly" race="blood" experience="124" speed="180">
 	<health now="462" max="462" />
 	<look type="1393" corpse="6019" />

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#711 Gourgeist); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#711 Gourgeist); aparência: sprite importada -->
 <monster name="Gourgeist" nameDescription="a Gourgeist" race="blood" experience="346" speed="184">
 	<health now="788" max="788" />
 	<look type="1464" corpse="6019" />

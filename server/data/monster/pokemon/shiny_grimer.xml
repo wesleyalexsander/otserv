@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#88 Shiny Grimer); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#88 Shiny Grimer); aparência: sprite importada -->
 <monster name="Shiny Grimer" nameDescription="a Shiny Grimer" race="blood" experience="130" speed="125">
 	<health now="630" max="630" />
 	<look type="2498" corpse="8951" />

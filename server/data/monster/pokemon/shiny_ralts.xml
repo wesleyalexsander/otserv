@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#280 Shiny Ralts); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#280 Shiny Ralts); aparência: sprite importada -->
 <monster name="Shiny Ralts" nameDescription="a Shiny Ralts" race="blood" experience="80" speed="140">
 	<health now="322" max="322" />
 	<look type="2771" corpse="6324" />

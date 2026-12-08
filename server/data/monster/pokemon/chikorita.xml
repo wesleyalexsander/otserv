@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#152 Chikorita); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#152 Chikorita); aparência: sprite importada -->
 <monster name="Chikorita" nameDescription="a Chikorita" race="blood" experience="128" speed="145">
 	<health now="517" max="517" />
 	<look type="1069" corpse="6047" />

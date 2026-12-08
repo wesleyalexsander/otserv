@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#596 Undead Galvantula); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#596 Undead Galvantula); aparência: sprite importada -->
 <monster name="Undead Galvantula" nameDescription="an Undead Galvantula" race="blood" experience="330" speed="208">
 	<health now="776" max="776" />
 	<look type="978" corpse="8966" />

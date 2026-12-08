@@ -1,7 +1,7 @@
--- Sets e tesouros de equipamento do Pokémon (do PKMD). GERADO por tools/pkmd/generate_equipments.py a partir de
--- client/tools/pkmd/pkmd_equipments.json: não edite à mão, mude o JSON ou o gerador e rode de novo.
+-- Sets e tesouros de equipamento do Pokémon (da base de origem). GERADO por tools/equipments/generate_equipments.py a partir de
+-- client/tools/pokesprites/equipments.json: não edite à mão, mude o JSON ou o gerador e rode de novo.
 -- stats em % (atk = Atk e Sp. Atk, def = Def e Sp. Def, hp, speed); elemental = % a mais nos golpes do tipo;
--- full = efeitos do set completo (type, superEffective, guard) e fullText o texto do PKMD; drop = de quem cai.
+-- full = efeitos do set completo (type, superEffective, guard) e fullText o texto da base de origem; drop = de quem cai.
 -- As regras ficam em lib/tamer_build.lua.
 
 TAMER_EQUIP_ITEMS = {
@@ -96,7 +96,7 @@ TAMER_EQUIP_ITEMS = {
 	[30089] = { name = "Caterpie Armor", slot = "armor", stats = { def = 5 }, elemental = { type = "bug", value = 3 }, elementalText = "+3% Bug" },
 	[30090] = { name = "Caterpie Boots", slot = "boots", stats = { atk = 7, hp = 2 }, elemental = { type = "bug", value = 3 }, elementalText = "+3% Bug" },
 	[30091] = { name = "Caterpie Shield", slot = "shield", stats = { def = 5 }, elemental = { type = "bug", value = 3 }, elementalText = "+3% Bug", passive = "Passiva sorteada entre: Harden, Absorb, Mega Absorb", passiveCast = { trigger = "attack", chance = 10, cooldown = 4000, moves = { "pk_harden", "pk_absorb", "pk_absorb" } } },
-	[30092] = { name = "PKMD Sword", slot = "weapon", stats = { atk = 29 }, elementalText = "+10% Ouro", passive = "Golden Cannon (19% ao causar dano, recarga 4s)", passiveCast = { moves = { "eq_golden_cannon" }, trigger = "attack", chance = 19, cooldown = 4000 }, extra = "Somente jogadores de nível 2000 ou superior podem empunhá-la." },
+	[30092] = { name = "Golden Sword", slot = "weapon", stats = { atk = 29 }, elementalText = "+10% Ouro", passive = "Golden Cannon (19% ao causar dano, recarga 4s)", passiveCast = { moves = { "eq_golden_cannon" }, trigger = "attack", chance = 19, cooldown = 4000 }, extra = "Somente jogadores de nível 2000 ou superior podem empunhá-la." },
 	[30093] = { name = "Bastiodon Shield", slot = "shield", stats = { def = 33 }, elemental = { type = "rock", value = 5 }, elementalText = "+5% Rock", passive = "Camouflage (15% ao receber dano, recarga 4s)", passiveCast = { moves = { "eq_camouflage" }, trigger = "hit", chance = 15, cooldown = 4000 } },
 	[30094] = { name = "God Champion Belt", slot = "armor", stats = { def = 60, hp = 10 }, elemental = { type = "fighting", value = 10 }, elementalText = "+10% Fight", passive = "Hyper Beam (35% ao receber dano, recarga 5s)", passiveCast = { moves = { "pk_hyper_beam" }, trigger = "hit", chance = 35, cooldown = 5000 }, extra = "Especial com Shiny Machamp. Hyper Beam Lv.15 / Endure / Não quebra." },
 	[30095] = { name = "Godzilla Helmet", slot = "helmet", stats = { def = 60, hp = 11 }, elemental = { type = "dragon", value = 10 }, elementalText = "+10% Dragon", passive = "Dragon Rush (35% ao receber dano, recarga 5s)", passiveCast = { moves = { "pk_dragon_rush" }, trigger = "hit", chance = 35, cooldown = 5000 }, extra = "Especial com Shiny Haxorus. Thermonuclear / Strafe MAX / Alpha Dragon Beam / Executioner / Dragon Rush Lv 15 / Não quebra." },
@@ -164,7 +164,7 @@ TAMER_SETS = {
 	{ id = "marowak", name = "Marowak", category = "set", level = 80, tier = 1, source = "Derrotando Marowak", full = {  }, drop = { species = { "marowak" } }, pieces = { 30082 } },
 	{ id = "wobbuffet", name = "Wobbuffet", category = "set", level = 80, tier = 1, source = "Derrotando Wobbuffet", fullText = "Concede 10% DMG Psychic", full = { { kind = "type", type = "psychic", value = 10 } }, drop = { species = { "wobbuffet" } }, pieces = { 30083, 30084, 30085, 30086, 30087 } },
 	{ id = "caterpie", name = "Caterpie", category = "set", level = 40, tier = 1, source = "Pokémon do tipo Bug abaixo do nível 200", fullText = "Concede 5% DMG Bug", full = { { kind = "type", type = "bug", value = 5 } }, drop = { types = { "bug" } }, pieces = { 30088, 30089, 30090, 30091 } },
-	{ id = "pkmd_sword", name = "PKMD Sword", category = "treasure", level = 280, tier = 6, source = "Notorious Reward", full = {  }, pieces = { 30092 } },
+	{ id = "golden_sword", name = "Golden Sword", category = "treasure", level = 280, tier = 6, source = "Notorious Reward", full = {  }, pieces = { 30092 } },
 	{ id = "bastiodon", name = "Bastiodon", category = "treasure", level = 200, tier = 4, source = "???", full = {  }, pieces = { 30093 } },
 	{ id = "god_armors_armaduras_capacetes_e_botas", name = "GOD Armors (Armaduras, Capacetes e Botas)", category = "treasure", level = 200, tier = 4, source = "GOD Banner, Paradox Bosses.\nGod Champion Belt, Godzilla Helmet ou Raikage Helmet.", full = {  }, pieces = { 30094, 30095, 30096 } },
 	{ id = "god_weapons_escudos_e_armas", name = "GOD Weapons (Escudos e Armas)", category = "treasure", level = 200, tier = 4, source = "GOD Banner, Paradox Bosses.\nRikudou Staff, Twin Blades, Cryo Shield, Death Scythe, God Scythe (R) Sword, God Spoon ou Golden Shield.", full = {  }, pieces = { 30097, 30098, 30099, 30100, 30101, 30102, 30103 } },

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#355 Shiny Duskull); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#355 Shiny Duskull); aparência: sprite importada -->
 <monster name="Shiny Duskull" nameDescription="a Shiny Duskull" race="blood" experience="118" speed="125">
 	<health now="414" max="414" />
 	<look type="2410" corpse="6019" />

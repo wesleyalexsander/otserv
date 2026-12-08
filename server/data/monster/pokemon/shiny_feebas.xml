@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#349 Shiny Feebas); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#349 Shiny Feebas); aparência: sprite importada -->
 <monster name="Shiny Feebas" nameDescription="a Shiny Feebas" race="blood" experience="80" speed="180">
 	<health now="300" max="300" />
 	<look type="2444" corpse="6077" />

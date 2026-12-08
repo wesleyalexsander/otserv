@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#96 Shiny Drowzee); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#96 Shiny Drowzee); aparência: sprite importada -->
 <monster name="Shiny Drowzee" nameDescription="a Shiny Drowzee" race="blood" experience="132" speed="142">
 	<health now="574" max="574" />
 	<look type="2401" corpse="6044" />

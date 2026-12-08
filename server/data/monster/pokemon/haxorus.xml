@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#612 Haxorus); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#612 Haxorus); aparência: sprite importada -->
 <monster name="Haxorus" nameDescription="a Haxorus" race="blood" experience="486" speed="197">
 	<health now="876" max="876" />
 	<look type="1494" corpse="5984" />

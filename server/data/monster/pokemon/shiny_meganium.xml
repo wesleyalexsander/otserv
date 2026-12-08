@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#154 Shiny Meganium); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#154 Shiny Meganium); aparência: sprite importada -->
 <monster name="Shiny Meganium" nameDescription="a Shiny Meganium" race="blood" experience="472" speed="180">
 	<health now="870" max="870" />
 	<look type="2654" corpse="9867" />

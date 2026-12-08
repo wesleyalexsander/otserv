@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#356 Dusclops); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#356 Dusclops); aparência: sprite importada -->
 <monster name="Dusclops" nameDescription="a Dusclops" race="blood" experience="318" speed="125">
 	<health now="666" max="666" />
 	<look type="1206" corpse="6344" />

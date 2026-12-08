@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#20 Raticate); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#20 Raticate); aparência: sprite importada -->
 <monster name="Raticate" nameDescription="a Raticate" race="blood" experience="290" speed="197">
 	<health now="661" max="661" />
 	<look type="2226" corpse="5964" />

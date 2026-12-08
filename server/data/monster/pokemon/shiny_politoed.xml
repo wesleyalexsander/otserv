@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#186 Shiny Politoed); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#186 Shiny Politoed); aparência: sprite importada -->
 <monster name="Shiny Politoed" nameDescription="a Shiny Politoed" race="blood" experience="450" speed="170">
 	<health now="870" max="870" />
 	<look type="2752" corpse="6066" />

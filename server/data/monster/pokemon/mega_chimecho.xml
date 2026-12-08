@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#358 Mega Chimecho); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#358 Mega Chimecho); aparência: sprite importada -->
 <monster name="Mega Chimecho" nameDescription="a Mega Chimecho" race="blood" experience="120" speed="165">
 	<health now="891" max="891" />
 	<look type="1772" corpse="6044" />

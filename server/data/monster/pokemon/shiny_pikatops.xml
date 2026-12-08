@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#25 Shiny Pikatops); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#25 Shiny Pikatops); aparência: sprite importada -->
 <monster name="Shiny Pikatops" nameDescription="a Shiny Pikatops" race="blood" experience="224" speed="190">
 	<health now="489" max="489" />
 	<look type="2746" corpse="7338" />

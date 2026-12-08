@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#500 Mega Emboar); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#500 Mega Emboar); aparência: sprite importada -->
 <monster name="Mega Emboar" nameDescription="a Mega Emboar" race="blood" experience="120" speed="175">
 	<health now="1084" max="1084" />
 	<look type="1798" corpse="5973" />

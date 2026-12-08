@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#132 Shiny Ditto); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#132 Shiny Ditto); aparência: sprite importada -->
 <monster name="Shiny Ditto" nameDescription="a Shiny Ditto" race="blood" experience="202" speed="148">
 	<health now="490" max="490" />
 	<look type="2384" corpse="1496" />

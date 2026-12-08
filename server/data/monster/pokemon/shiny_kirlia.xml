@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#281 Shiny Kirlia); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#281 Shiny Kirlia); aparência: sprite importada -->
 <monster name="Shiny Kirlia" nameDescription="a Shiny Kirlia" race="blood" experience="194" speed="150">
 	<health now="448" max="448" />
 	<look type="2564" corpse="6044" />

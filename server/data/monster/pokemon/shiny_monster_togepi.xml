@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#175 Shiny Monster Togepi); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#175 Shiny Monster Togepi); aparência: sprite importada -->
 <monster name="Shiny Monster Togepi" nameDescription="a Shiny Monster Togepi" race="blood" experience="98" speed="120">
 	<health now="399" max="399" />
 	<look type="2701" corpse="7338" />

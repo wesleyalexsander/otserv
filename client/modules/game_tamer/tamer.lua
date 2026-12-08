@@ -582,6 +582,11 @@ local function onExtendedJSONOpcode(protocol, opcode, data)
       passiveCooldowns[data.move] = {finish = g_clock.millis() + ms, duration = ms}
       if not tickEvent then updateCooldowns() end
     end
+  elseif data.action == 'status' then
+    -- vida da criatura que está fora (a cada ciclo do servidor): o Poke Inventário mostra
+    if modules.game_pokeinventory and modules.game_pokeinventory.onStatus then
+      modules.game_pokeinventory.onStatus(data)
+    end
   elseif data.action == 'mp' then
     if active and tostring(data.uid) == tostring(active.uid) then
       currentMp = tonumber(data.mp)
@@ -636,8 +641,30 @@ function toggleAutoTarget()
   send('autotarget', {on = not autoTargetOn})
 end
 
+-- sqm visíveis para cada lado (o mapa muda de largura com a janela): o servidor usa para puxar a criatura que sai da
+-- tela e para limitar o Order. Confere a cada 2 s e só manda quando muda
+local VIEW_CHECK = 2000
+local viewEvent = nil
+local sentView = nil
+
+local function checkView()
+  local map = modules.game_interface.getMapPanel()
+  if not map or not g_game.isOnline() then return end
+  local dimension = map:getVisibleDimension()
+  local x, y = math.floor(dimension.width / 2), math.floor(dimension.height / 2)
+  local key = x .. 'x' .. y
+  if key ~= sentView then
+    sentView = key
+    send('view', {x = x, y = y})
+  end
+end
+
 local function onGameStart()
   send('open')
+  sentView = nil
+  removeEvent(viewEvent)
+  viewEvent = cycleEvent(checkView, VIEW_CHECK)
+  checkView()
 end
 
 function init()
@@ -688,6 +715,8 @@ function init()
 end
 
 function terminate()
+  removeEvent(viewEvent)
+  viewEvent = nil
   ProtocolGame.unregisterExtendedJSONOpcode(OPCODE)
   disconnect(g_game, {onGameStart = onGameStart, onGameEnd = hide})
   disconnect(Container, {onOpen = scheduleBallLooks, onUpdateItem = scheduleBallLooks, onAddItem = scheduleBallLooks,

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#65 Mega Alakazam); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#65 Mega Alakazam); aparência: sprite importada -->
 <monster name="Mega Alakazam" nameDescription="a Mega Alakazam" race="blood" experience="540" speed="250">
 	<health now="885" max="885" />
 	<look type="1024" corpse="6044" />

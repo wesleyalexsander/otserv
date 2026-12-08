@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#202 Frenzyffet); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#202 Frenzyffet); aparência: sprite importada -->
 <monster name="Frenzyffet" nameDescription="a Frenzyffet" race="blood" experience="284" speed="133">
 	<health now="1056" max="1056" />
 	<look type="1350" corpse="6044" />

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#84 Shiny Doduo); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#84 Shiny Doduo); aparência: sprite importada -->
 <monster name="Shiny Doduo" nameDescription="a Shiny Doduo" race="blood" experience="124" speed="175">
 	<health now="477" max="477" />
 	<look type="2388" corpse="6042" />

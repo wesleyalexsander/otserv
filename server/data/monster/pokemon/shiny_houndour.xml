@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#228 Shiny Houndour); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#228 Shiny Houndour); aparência: sprite importada -->
 <monster name="Shiny Houndour" nameDescription="a Shiny Houndour" race="blood" experience="132" speed="165">
 	<health now="531" max="531" />
 	<look type="2529" corpse="7637" />

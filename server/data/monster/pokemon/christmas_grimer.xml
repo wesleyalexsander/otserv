@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#88 Christmas Grimer); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#88 Christmas Grimer); aparência: sprite importada -->
 <monster name="Christmas Grimer" nameDescription="a Christmas Grimer" race="blood" experience="130" speed="125">
 	<health now="630" max="630" />
 	<look type="1083" corpse="8951" />

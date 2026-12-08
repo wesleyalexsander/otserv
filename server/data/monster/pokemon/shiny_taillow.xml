@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#276 Shiny Taillow); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#276 Shiny Taillow); aparência: sprite importada -->
 <monster name="Shiny Taillow" nameDescription="a Shiny Taillow" race="blood" experience="108" speed="185">
 	<health now="444" max="444" />
 	<look type="2887" corpse="6056" />

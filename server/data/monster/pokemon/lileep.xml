@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#345 Lileep); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#345 Lileep); aparência: sprite importada -->
 <monster name="Lileep" nameDescription="a Lileep" race="blood" experience="142" speed="123">
 	<health now="624" max="624" />
 	<look type="1614" corpse="6005" />

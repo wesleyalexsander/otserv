@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#660 Diggersby); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#660 Diggersby); aparência: sprite importada -->
 <monster name="Diggersby" nameDescription="a Diggersby" race="blood" experience="296" speed="178">
 	<health now="763" max="763" />
 	<look type="1172" corpse="5971" />

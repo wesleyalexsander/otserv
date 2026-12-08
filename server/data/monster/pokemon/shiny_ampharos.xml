@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#181 Shiny Ampharos); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#181 Shiny Ampharos); aparência: sprite importada -->
 <monster name="Shiny Ampharos" nameDescription="a Shiny Ampharos" race="blood" experience="460" speed="155">
 	<health now="882" max="882" />
 	<look type="2304" corpse="8966" />

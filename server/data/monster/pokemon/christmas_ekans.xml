@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#23 Christmas Ekans); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#23 Christmas Ekans); aparência: sprite importada -->
 <monster name="Christmas Ekans" nameDescription="a Christmas Ekans" race="blood" experience="116" speed="155">
 	<health now="451" max="451" />
 	<look type="1080" corpse="2817" />

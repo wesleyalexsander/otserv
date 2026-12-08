@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#405 Shiny Luxweed); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#405 Shiny Luxweed); aparência: sprite importada -->
 <monster name="Shiny Luxweed" nameDescription="a Shiny Luxweed" race="blood" experience="470" speed="170">
 	<health now="868" max="868" />
 	<look type="2591" corpse="8966" />

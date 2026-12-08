@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#64 Kadabra); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#64 Kadabra); aparência: sprite importada -->
 <monster name="Kadabra" nameDescription="a Kadabra" race="blood" experience="280" speed="205">
 	<health now="600" max="600" />
 	<look type="1561" corpse="6044" />

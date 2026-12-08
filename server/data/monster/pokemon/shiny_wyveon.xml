@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#715 Shiny Wyveon); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#715 Shiny Wyveon); aparência: sprite importada -->
 <monster name="Shiny Wyveon" nameDescription="a Shiny Wyveon" race="blood" experience="374" speed="223">
 	<health now="897" max="897" />
 	<look type="2971" corpse="6076" />

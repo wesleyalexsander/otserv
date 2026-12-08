@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#20 Alola Raticate); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#20 Alola Raticate); aparência: sprite importada -->
 <monster name="Alola Raticate" nameDescription="an Alola Raticate" race="blood" experience="290" speed="177">
 	<health now="721" max="721" />
 	<look type="940" corpse="5964" />

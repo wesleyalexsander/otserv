@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#815 Mega Cinderace); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#815 Mega Cinderace); aparência: sprite importada -->
 <monster name="Mega Cinderace" nameDescription="a Mega Cinderace" race="blood" experience="530" speed="219">
 	<health now="876" max="876" />
 	<look type="1773" corpse="13859" />

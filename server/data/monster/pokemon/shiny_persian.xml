@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#53 Shiny Persian); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#53 Shiny Persian); aparência: sprite importada -->
 <monster name="Shiny Persian" nameDescription="a Shiny Persian" race="blood" experience="308" speed="215">
 	<health now="723" max="723" />
 	<look type="2733" corpse="6051" />

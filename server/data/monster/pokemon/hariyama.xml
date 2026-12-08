@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#297 Hariyama); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#297 Hariyama); aparência: sprite importada -->
 <monster name="Hariyama" nameDescription="a Hariyama" race="blood" experience="332" speed="150">
 	<health now="1001" max="1001" />
 	<look type="1488" corpse="5969" />

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#22 Fearow); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#22 Fearow); aparência: sprite importada -->
 <monster name="Fearow" nameDescription="a Fearow" race="blood" experience="310" speed="200">
 	<health now="725" max="725" />
 	<look type="1329" corpse="6057" />

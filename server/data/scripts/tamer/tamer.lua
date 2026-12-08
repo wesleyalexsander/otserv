@@ -314,7 +314,10 @@ lookCallback.onLook = function(player, thing, position, distance, description)
 			description = withLines(description, creatureLines(entry.data, lines))
 		elseif not thing:getMaster() then
 			local species = Tamer.getSpecies(thing:getName())
-			if species then
+			if species and species.boss then
+				-- lendários e míticos (boss = true): não podem ser capturados (Tamer.throwBall)
+				description = string.format("%s\nBoss: não pode ser capturado.", description)
+			elseif species then
 				local best = Tamer.bestChance(thing:getHealth() / math.max(1, thing:getMaxHealth()), species)
 				description = string.format("%s\nCapturável (nível %d a %d). Chance agora: %.1f%% com %s.", description,
 					species.wildLevel[1], species.wildLevel[2], best and best.chance or 0, best and best.name or "-")
@@ -424,6 +427,12 @@ function opcodeEvent.onExtendedOpcode(player, opcode, buffer)
 		local slot = tonumber(buffer:match('"slot"%s*:%s*(%d+)'))
 		if slot then
 			Tamer.useMove(player, slot)
+		end
+	elseif action == "view" then
+		local x = tonumber(buffer:match('"x"%s*:%s*(%d+)'))
+		local y = tonumber(buffer:match('"y"%s*:%s*(%d+)'))
+		if x and y then
+			Tamer.setViewRange(player, x, y)
 		end
 	elseif action == "stop" then
 		Tamer.toggleStop(player)

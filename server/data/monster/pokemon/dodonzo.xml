@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#85 Dodonzo); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#85 Dodonzo); aparência: sprite importada -->
 <monster name="Dodonzo" nameDescription="a Dodonzo" race="blood" experience="330" speed="210">
 	<health now="744" max="744" />
 	<look type="1179" corpse="6057" />

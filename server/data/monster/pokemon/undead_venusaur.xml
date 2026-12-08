@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#3 Undead Venusaur); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#3 Undead Venusaur); aparência: sprite importada -->
 <monster name="Undead Venusaur" nameDescription="an Undead Venusaur" race="blood" experience="472" speed="180">
 	<health now="870" max="870" />
 	<look type="981" corpse="9867" />

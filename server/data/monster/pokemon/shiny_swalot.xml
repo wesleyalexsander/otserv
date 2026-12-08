@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#317 Shiny Swalot); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#317 Shiny Swalot); aparência: sprite importada -->
 <monster name="Shiny Swalot" nameDescription="a Shiny Swalot" race="blood" experience="326" speed="155">
 	<health now="860" max="860" />
 	<look type="2879" corpse="6532" />

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#133 Shiny Rockeon); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#133 Shiny Rockeon); aparência: sprite importada -->
 <monster name="Shiny Rockeon" nameDescription="a Shiny Rockeon" race="blood" experience="130" speed="155">
 	<health now="555" max="555" />
 	<look type="2785" corpse="8933" />

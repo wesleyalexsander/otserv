@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#249 Lugia); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#249 Lugia); aparência: sprite importada -->
 <monster name="Lugia" nameDescription="a Lugia" race="blood" experience="6120" speed="210">
 	<health now="28350" max="28350" />
 	<look type="1627" corpse="7091" />

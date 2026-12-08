@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#54 Freaky Psyduck); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#54 Freaky Psyduck); aparência: sprite importada -->
 <monster name="Freaky Psyduck" nameDescription="a Freaky Psyduck" race="blood" experience="128" speed="155">
 	<health now="534" max="534" />
 	<look type="1342" corpse="6066" />

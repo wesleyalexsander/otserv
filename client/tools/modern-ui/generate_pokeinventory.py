@@ -1,7 +1,7 @@
 # Gera as imagens do Poke Inventário (modules/game_pokeinventory) em data/images/game/pokeinventory:
 #   hero_day.png / hero_night.png  card do Pokémon ativo (178x104) com cenário de dia e de noite (céu, sol ou lua e
 #                        estrelas, morros e chão), escurecido à esquerda para o texto ler bem e sombra no chão onde o
-#                        Pokémon fica (como o PokeTime do PKMD, que troca o fundo pelo horário)
+#                        Pokémon fica (como o PokeTime da base de origem, que troca o fundo pelo horário)
 #   slot.png / slot_hover.png / slot_active.png  slot da equipe (56x56) com a pokébola apagada no fundo; o ativo
 #                        tem fundo azulado e borda clara
 #   bar_mini_bg.png / bar_mini_hp.png / bar_mini_low.png  barrinha de vida (4px, borda 2 nas laterais) dos slots

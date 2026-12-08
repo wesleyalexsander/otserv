@@ -101,10 +101,8 @@ local function pieceTooltip(piece)
   local stats = bonusList(piece.bonus)
   if #stats > 0 then lines[#lines + 1] = table.concat(stats, '  ·  ') end
   if (piece.elemental or '') ~= '' then lines[#lines + 1] = 'Elemental: ' .. piece.elemental end
-  if (piece.passive or '') ~= '' then
-    local cast = (piece.passiveCast or '') ~= '' and ('  →  ' .. piece.passiveCast) or ''
-    lines[#lines + 1] = 'Passiva: ' .. piece.passive .. cast
-  end
+  -- o servidor já manda a passiva com o golpe real quando o nome é outro (Tamer.passiveText)
+  if (piece.passive or '') ~= '' then lines[#lines + 1] = 'Passiva: ' .. piece.passive end
   if (piece.source or '') ~= '' then lines[#lines + 1] = 'Onde conseguir: ' .. piece.source end
   if (piece.chance or 0) > 0 then
     lines[#lines + 1] = 'Chance de drop: ' .. (tostring(piece.chance):gsub('%.', ',')) .. '%'

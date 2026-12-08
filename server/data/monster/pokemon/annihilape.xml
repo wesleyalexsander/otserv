@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#979 Annihilape); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#979 Annihilape); aparência: sprite importada -->
 <monster name="Annihilape" nameDescription="an Annihilape" race="blood" experience="536" speed="190">
 	<health now="972" max="972" />
 	<look type="949" corpse="20371" />

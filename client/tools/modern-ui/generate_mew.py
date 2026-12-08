@@ -1,6 +1,6 @@
 # Gera as imagens do módulo do Mew (modules/game_mew) em data/images/game/mew a partir de tools/modern-ui/assets:
 #   banner.png  arte do altar (assets/mew.png) reduzida para o tamanho do banner na janela (BANNER)
-#   coin.png    moeda do servidor (assets/pkmdcoin.png) no tamanho do chip do cabeçalho
+#   coin.png    moeda do servidor (assets/coin.png) no tamanho do chip do cabeçalho
 #   coin_small.png  a mesma moeda no tamanho das linhas do ranking (o GPU reduzindo a de 20px borra)
 #   hero.png    recorte da arte para o topo do modal de bônus: cantos de cima arredondados e a parte de baixo
 #               sumindo na cor do modal (MODAL_BG), onde fica o título
@@ -127,7 +127,7 @@ def resized(path, size):
 def main():
     os.makedirs(OUT, exist_ok=True)
     resized(os.path.join(ASSETS, 'mew.png'), BANNER).convert('RGB').save(os.path.join(OUT, 'banner.png'), optimize=True)
-    coin = os.path.join(ASSETS, 'pkmdcoin.png')
+    coin = os.path.join(ASSETS, 'coin.png')
     resized(coin, (COIN, COIN)).save(os.path.join(OUT, 'coin.png'))
     resized(coin, (COIN_SMALL, COIN_SMALL)).save(os.path.join(OUT, 'coin_small.png'))
     resized(coin, (TOP, TOP)).save(os.path.join(ROOT, 'data', 'images', 'topbuttons', 'mew.png'))

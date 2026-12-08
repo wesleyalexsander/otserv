@@ -257,7 +257,7 @@ void DrawQueueConditionMark::end(DrawQueue* queue)
 // margem em volta dos itens do grupo: auras de shader (outfit_aura) desenham fora da sprite (OUTFIT_SHADER_MARGIN)
 static const int SCALED_GROUP_MARGIN = 32;
 float DrawQueue::currentScaling = 1.f;
-bool DrawQueue::hdMode = false;
+int DrawQueue::mapQuality = DrawQueue::MAP_SHARP;
 
 static void setLogicalProjection(const Size& resolution)
 {
@@ -347,12 +347,20 @@ void DrawQueue::setFrameBuffer(const Rect& dest, const Size& size, const Rect& s
         // mapa ampliado na tela (zoom): o framebuffer e desenhado em dobro e so reduz na tela, assim o que muda de
         // tamanho no mapa (criatura baby, Creature::setScale) nao fica limitado a 32 px por sqm. As coordenadas
         // continuam as mesmas: a projecao do draw() faz a escala.
-        // Modo HD: a escala acompanha a da tela (ate 4x), entao o mapa sai praticamente sem ampliacao
+        // Modo HD: a escala acompanha a da tela (ate 4x), entao o mapa sai praticamente sem ampliacao.
+        // Retro nitido: a parte inteira da escala (sem filtro, pixels nitidos); o filtro do framebuffer so suaviza a
+        // sobra. xBR: resolucao normal, quem amplia e o shader (precisa de 1 texel por pixel da sprite)
+        float screenScale = std::min(dest.width() / (float)size.width(), dest.height() / (float)size.height());
         int factor = 2;
         size_t limit = 2048u;
-        if (hdMode) {
-            factor = std::min(4, (int)std::ceil(std::min(dest.width() / (float)size.width(), dest.height() / (float)size.height()) - 0.05f));
+        if (mapQuality == MAP_HD) {
+            factor = std::min(4, (int)std::ceil(screenScale - 0.05f));
             limit = (size_t)std::min(4096, g_graphics.getMaxTextureSize());
+        } else if (mapQuality == MAP_SHARP) {
+            factor = std::min(4, (int)std::floor(screenScale + 0.05f));
+            limit = (size_t)std::min(4096, g_graphics.getMaxTextureSize());
+        } else if (mapQuality == MAP_XBR) {
+            factor = 1;
         }
         while (factor > 1 && max_size * factor > limit)
             --factor;
@@ -512,8 +520,10 @@ void DrawQueue::correctOutfit(const Rect& dest, int fromPos, bool oldScaling, bo
             int right = left + bounds.width(), bottom = top + bounds.height();
             int box = x2 - x1;
             if (fit || left < 0 || top < 0 || right > box || bottom > box) {
-                float fit = std::min<float>((float)dest.width() / bounds.width(), (float)dest.height() / bounds.height());
-                scale = std::min<float>(scale, fit);
+                float fitScale = std::min<float>((float)dest.width() / bounds.width(), (float)dest.height() / bounds.height());
+                // creature-fit: o desenho enche o widget nos dois sentidos (sprite pequena da base de origem, como o Porygon-Z,
+                // não fica minúscula na caixa de 2x2 sqm), até 2x; sem fit, só diminui o que não cabe na caixa
+                scale = fit ? std::min<float>(fitScale, 2.f) : std::min<float>(scale, fitScale);
                 float offsetX = dest.left() + (dest.width() - bounds.width() * scale) / 2.0f;
                 float offsetY = dest.top() + (dest.height() - bounds.height() * scale) / 2.0f;
                 for (auto& rect : rects) {

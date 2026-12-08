@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#342 Crawdaunt); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#342 Crawdaunt); aparência: sprite importada -->
 <monster name="Crawdaunt" nameDescription="a Crawdaunt" race="blood" experience="328" speed="155">
 	<health now="751" max="751" />
 	<look type="1134" corpse="6066" />

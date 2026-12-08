@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#256 Combusken); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#256 Combusken); aparência: sprite importada -->
 <monster name="Combusken" nameDescription="a Combusken" race="blood" experience="284" speed="155">
 	<health now="666" max="666" />
 	<look type="1114" corpse="13859" />

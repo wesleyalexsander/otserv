@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#998 Mega Baxcalibur); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#998 Mega Baxcalibur); aparência: sprite importada -->
 <monster name="Mega Baxcalibur" nameDescription="a Mega Baxcalibur" race="blood" experience="120" speed="187">
 	<health now="1185" max="1185" />
 	<look type="1745" corpse="5984" />

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#376 Shiny Metagross); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#376 Shiny Metagross); aparência: sprite importada -->
 <monster name="Shiny Metagross" nameDescription="a Shiny Metagross" race="blood" experience="540" speed="170">
 	<health now="960" max="960" />
 	<look type="2656" corpse="7282" />

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#279 Shiny Pelipper); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#279 Shiny Pelipper); aparência: sprite importada -->
 <monster name="Shiny Pelipper" nameDescription="a Shiny Pelipper" race="blood" experience="308" speed="165">
 	<health now="708" max="708" />
 	<look type="2732" corpse="6066" />

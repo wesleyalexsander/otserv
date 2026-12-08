@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#344 Shiny Claydol); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#344 Shiny Claydol); aparência: sprite importada -->
 <monster name="Shiny Claydol" nameDescription="a Shiny Claydol" race="blood" experience="350" speed="175">
 	<health now="780" max="780" />
 	<look type="2350" corpse="6024" />

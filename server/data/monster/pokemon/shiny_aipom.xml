@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#190 Shiny Aipom); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#190 Shiny Aipom); aparência: sprite importada -->
 <monster name="Shiny Aipom" nameDescription="a Shiny Aipom" race="blood" experience="144" speed="185">
 	<health now="597" max="597" />
 	<look type="2300" corpse="5971" />

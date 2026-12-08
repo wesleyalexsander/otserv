@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#128 Tauros); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#128 Tauros); aparência: sprite importada -->
 <monster name="Tauros" nameDescription="a Tauros" race="blood" experience="344" speed="210">
 	<health now="813" max="813" />
 	<look type="3049" corpse="6074" />

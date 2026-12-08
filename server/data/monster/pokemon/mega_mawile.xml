@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#303 Mega Mawile); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#303 Mega Mawile); aparência: sprite importada -->
 <monster name="Mega Mawile" nameDescription="a Mega Mawile" race="blood" experience="336" speed="150">
 	<health now="726" max="726" />
 	<look type="1904" corpse="9801" />

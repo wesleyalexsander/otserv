@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#260 Mega Swampert); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#260 Mega Swampert); aparência: sprite importada -->
 <monster name="Mega Swampert" nameDescription="a Mega Swampert" race="blood" experience="572" speed="170">
 	<health now="1062" max="1062" />
 	<look type="1991" corpse="8307" />

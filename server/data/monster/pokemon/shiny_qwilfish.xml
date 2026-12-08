@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#211 Shiny Qwilfish); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#211 Shiny Qwilfish); aparência: sprite importada -->
 <monster name="Shiny Qwilfish" nameDescription="a Shiny Qwilfish" race="blood" experience="176" speed="185">
 	<health now="723" max="723" />
 	<look type="2767" corpse="6077" />

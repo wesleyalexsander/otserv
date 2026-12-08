@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#368 Gorebyss); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#368 Gorebyss); aparência: sprite importada -->
 <monster name="Gorebyss" nameDescription="a Gorebyss" race="blood" experience="340" speed="152">
 	<health now="747" max="747" />
 	<look type="1463" corpse="8307" />

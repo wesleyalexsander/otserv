@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#97 Shiny Hypno); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#97 Shiny Hypno); aparência: sprite importada -->
 <monster name="Shiny Hypno" nameDescription="a Shiny Hypno" race="blood" experience="338" speed="167">
 	<health now="835" max="835" />
 	<look type="2531" corpse="6340" />

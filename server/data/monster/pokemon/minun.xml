@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#312 Minun); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#312 Minun); aparência: sprite importada -->
 <monster name="Minun" nameDescription="a Minun" race="blood" experience="284" speed="195">
 	<health now="666" max="666" />
 	<look type="2051" corpse="7338" />

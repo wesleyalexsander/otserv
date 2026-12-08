@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#609 Mega Chandelure); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#609 Mega Chandelure); aparência: sprite importada -->
 <monster name="Mega Chandelure" nameDescription="a Mega Chandelure" race="blood" experience="120" speed="190">
 	<health now="924" max="924" />
 	<look type="1762" corpse="6344" />

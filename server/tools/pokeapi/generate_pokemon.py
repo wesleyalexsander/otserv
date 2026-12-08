@@ -2,16 +2,16 @@
 
 Espécies:
   - as de IDS (a geração 1 e os lendários dos banners; os nomes delas não mudam, as esferas guardam a espécie pelo nome)
-  - todas as espécies reais e formas de Alola do pokelooktypes.lua do PKMD (client/modules/gamelib), com o nome de lá
-  - os customizados do PKMD (eventos e fusões): herdam tipo, atributos e golpes de um Pokémon base (tirando prefixos e
+  - todas as espécies reais e formas de Alola do pokelooktypes.lua da base de origem (client/modules/gamelib), com o nome de lá
+  - os customizados da base de origem (eventos e fusões): herdam tipo, atributos e golpes de um Pokémon base (tirando prefixos e
     sufixos como Christmas, Undead, Monster, X/Y; senão CUSTOM_BASE), sem evolução, com o sprite próprio
-  - as versões Shiny do PKMD: herdam tudo do Pokémon (ou customizado) normal, com o sprite Shiny
-  - as Mega do PKMD: tipos e atributos da forma Mega da PokeAPI (charizard-mega-x...), com o sprite Mega; sem a forma
+  - as versões Shiny da base de origem: herdam tudo do Pokémon (ou customizado) normal, com o sprite Shiny
+  - as Mega da base de origem: tipos e atributos da forma Mega da PokeAPI (charizard-mega-x...), com o sprite Mega; sem a forma
     na PokeAPI, herdam do Pokémon normal
 
 Golpes: os reais de cada Pokémon (os que ele aprende por nível na geração mais nova da PokeAPI), até MAX_MOVES,
 convertidos para o Domador (ver tamer_move). Os customizados usam os golpes do base e, se aparecerem no
-PokedexTierList.lua do PKMD, o tipo de lá.
+PokedexTierList.lua da base de origem, o tipo de lá.
 
 Gera:
   data/scripts/lib/tamer_pokemon.lua   espécies (atributos, tipos, golpes, habilidades, evoluções)
@@ -24,8 +24,8 @@ Gera:
 Habilidades: as reais de cada Pokémon (as normais e a oculta). Cada criatura nasce com uma delas (Tamer.newCreature);
 o efeito no combate é um dos de TAMER_ABILITIES (ver ability_effect).
 
-Aparência: o sprite do Pokémon importado do PKMD (client/modules/gamelib/pokelooktypes.lua, gerado por
-client/tools/pkmd/import_pkmd_outfits.py; o primeiro looktype da lista é a forma normal). Quem não estiver lá usa
+Aparência: o sprite do Pokémon importado da base de origem (client/modules/gamelib/pokelooktypes.lua, gerado por
+client/tools/pokesprites/import_outfits.py; o primeiro looktype da lista é a forma normal). Quem não estiver lá usa
 a aparência de um monstro do Tibia parecido (LOOK_BY_TYPE e LOOK_OVERRIDE). O corpo continua o do monstro do Tibia.
 
 Uso (na pasta server/):  python tools/pokeapi/generate_pokemon.py
@@ -140,7 +140,7 @@ LOOK_OVERRIDE = {
     'mewtwo': 'Juggernaut', 'mew': 'Wisp', 'celebi': 'Wisp', 'jirachi': 'Wisp',
 }
 
-# customizados do PKMD sem um Pokémon base no nome (fusões e criações): de quem herdam tipo, atributos e golpes.
+# customizados da base de origem sem um Pokémon base no nome (fusões e criações): de quem herdam tipo, atributos e golpes.
 # Revise à vontade; o valor é o nome de uma espécie da PokeAPI ou de outro customizado.
 CUSTOM_BASE = {
     'Aggromp': 'Aggron', 'Aquaffet': 'Wobbuffet', 'Atreus': 'Lucario', 'Baphlosion': 'Typhlosion',
@@ -169,7 +169,7 @@ CUSTOM_BASE = {
     'Thing': 'Ditto', 'Thorffet': 'Wobbuffet', 'Torplume': 'Torkoal', 'Tortunator': 'Torterra',
     'Treshvenu': 'Venusaur', 'Tyranitomb': 'Tyranitar', 'Umbray': 'Umbreon', 'Volcaragon': 'Volcarona',
     'Whomping Willow': 'Sudowoodo', 'Wyveon': 'Noivern', 'Zorocario': 'Zoroark',
-    # fusões que só aparecem nas versões Shiny/Mega do PKMD
+    # fusões que só aparecem nas versões Shiny/Mega da base de origem
     'Jaws': 'Sharpedo', 'Venuzard': 'Venusaur', 'Aerokops': 'Aerodactyl', 'Camuwobbu': 'Wobbuffet',
     'Dragoffet': 'Wobbuffet', 'Machampnus': 'Machamp', 'Scythreebell': 'Scyther',
 }
@@ -182,8 +182,8 @@ CUSTOM_PREFIXES = {'Christmas', 'Undead', 'Monster', 'Elder', 'Gold', 'Golden', 
 CUSTOM_SUFFIXES = ['de Sagitario', 'Strawhat', 'Brasil', 'Woogie', 'Vibro', 'Legion', 'Blackzone', 'Galarian', 'Zen',
                    'X', 'Y', 'Z', 'D', 'M', 'N', 'H', 'F', 'W']
 CUSTOM_WORDS = {'Mander': 'Charmander', 'Saur': 'Bulbasaur', 'Nidorana': 'Nidoran F', 'Nidorano': 'Nidoran M'}
-# nomes do PKMD que são espécies que já existem com outro nome
-PKMD_ALIASES = {'Farfetchd': 'farfetchd', 'Nidorana': 'nidoran-f', 'Nidorano': 'nidoran-m', 'Mr. Mime': 'mr-mime'}
+# nomes da base de origem que são espécies que já existem com outro nome
+SOURCE_ALIASES = {'Farfetchd': 'farfetchd', 'Nidorana': 'nidoran-f', 'Nidorano': 'nidoran-m', 'Mr. Mime': 'mr-mime'}
 
 # ---------------------------------------------------------------- golpes reais
 MAX_MOVES = 13
@@ -307,9 +307,10 @@ def pick_icon(pool, slug):
 AILMENTS = {'burn': ('burn', 10, 5), 'poison': ('poison', 8, 8), 'paralysis': ('slow', 0, 4), 'freeze': ('slow', 0, 5),
             'sleep': ('slow', 0, 4), 'confusion': ('slow', 0, 3), 'trap': ('slow', 0, 3), 'infatuation': ('slow', 0, 3),
             'yawn': ('slow', 0, 3), 'perish-song': ('slow', 0, 3)}
-# elemento do PokedexTierList do PKMD -> tipo da PokeAPI
-PKMD_ELEMENTS = {'fight': 'fighting', 'fighting': 'fighting', 'psychic': 'psychic', 'psy': 'psychic'}
-PKMD_TIERLIST = os.path.abspath(os.path.join(ROOT, '..', '..', 'PKMD DATA', 'modules', 'game_pokedexm',
+# elemento do PokedexTierList da base de origem -> tipo da PokeAPI
+SOURCE_ELEMENTS = {'fight': 'fighting', 'fighting': 'fighting', 'psychic': 'psychic', 'psy': 'psychic'}
+# pasta do client de onde vêm as sprites (variável de ambiente SPRITE_SOURCE_DIR, a mesma do tools/pokesprites)
+SOURCE_TIERLIST = os.path.abspath(os.path.join(os.environ.get('SPRITE_SOURCE_DIR', ''), 'modules', 'game_pokedexm',
                                              'PokedexTierList.lua'))
 
 # nome do monstro no jogo (ASCII, o client desenha Windows-1252)
@@ -512,7 +513,7 @@ def evolutions_of(chain, slug, known):
 
 
 POKE_LOOKS = os.path.abspath(os.path.join(ROOT, '..', 'client', 'modules', 'gamelib', 'pokelooktypes.lua'))
-# nome no Domador -> nome no pokelooktypes.lua do PKMD, quando são escritos diferente
+# nome no Domador -> nome no pokelooktypes.lua da base de origem, quando são escritos diferente
 POKE_LOOK_ALIASES = {
     "farfetch'd": 'farfetchd',
     'nidoran f': 'nidorana',
@@ -573,7 +574,7 @@ def apply_pokemon_looks():
             missing.append(name)
             continue
         new = re.sub(r'<look type="\d+"', f'<look type="{look}"', xml, count=1)
-        new = re.sub(r'aparência: [^>]*?-->', 'aparência: sprite do PKMD -->', new, count=1)
+        new = re.sub(r'aparência: [^>]*?-->', 'aparência: sprite importada -->', new, count=1)
         if new != xml:
             open(path, 'w', encoding='utf-8', newline='\n').write(new)
             changed += 1
@@ -957,11 +958,11 @@ def pick_passives(poke, poke_types, learned, count):
     return passives
 
 
-def read_pkmd_types():
-    """Tipos (da PokeAPI) dos Pokémon do PokedexTierList.lua do PKMD, pelo nome em minúsculo."""
-    if not os.path.exists(PKMD_TIERLIST):
+def read_source_types():
+    """Tipos (da PokeAPI) dos Pokémon do PokedexTierList.lua da base de origem, pelo nome em minúsculo."""
+    if not os.path.exists(SOURCE_TIERLIST):
         return {}
-    src = open(PKMD_TIERLIST, encoding='latin-1').read()
+    src = open(SOURCE_TIERLIST, encoding='latin-1').read()
     out = {}
     for block in re.findall(r'\{([^{}]*)\}', src):
         name = re.search(r'\["name"\]\s*=\s*"([^"]+)"', block)
@@ -969,7 +970,7 @@ def read_pkmd_types():
         if name and element:
             types = []
             for word in element.group(1).split(','):
-                t = PKMD_ELEMENTS.get(word.strip().lower(), word.strip().lower())
+                t = SOURCE_ELEMENTS.get(word.strip().lower(), word.strip().lower())
                 if t in TYPE_MAP and t not in types:
                     types.append(t)
             if types:
@@ -1001,13 +1002,13 @@ def link_megas(result):
 
 
 def mega_form(name, all_species, all_pokemon):
-    """Mega do PKMD ('Mega Charizard X') -> (slug da espécie, slug do pokemon da forma Mega ou o padrão)."""
+    """Mega da base de origem ('Mega Charizard X') -> (slug da espécie, slug do pokemon da forma Mega ou o padrão)."""
     rest = name[len('Mega '):]
     suffix = ''
     m = re.match(r'(.+) ([XY])$', rest)
     if m:
         rest, suffix = m.group(1), '-' + m.group(2).lower()
-    species_slug = PKMD_ALIASES.get(rest, slugify(rest))
+    species_slug = SOURCE_ALIASES.get(rest, slugify(rest))
     if species_slug not in all_species:
         return None, None
     form = f'{species_slug}-mega{suffix}'
@@ -1026,7 +1027,7 @@ def build_entry(name, slug, dex, poke, species, chain, known, names_by_slug, loo
     legendary = species['is_legendary'] or species['is_mythical']
     ev_yield = {STAT_KEYS[x['stat']['name']]: x['effort'] for x in poke['stats'] if x['effort'] > 0}
 
-    # aparência: o sprite do PKMD; sem ele, um monstro do Tibia pelo tipo (voador normal usa pássaro) e tamanho
+    # aparência: o sprite importada; sem ele, um monstro do Tibia pelo tipo (voador normal usa pássaro) e tamanho
     look_type = poke_types[0]
     if look_type == 'normal' and 'flying' in poke_types:
         look_type = 'flying'
@@ -1034,7 +1035,7 @@ def build_entry(name, slug, dex, poke, species, chain, known, names_by_slug, loo
     look = (*looks[look_name.lower()], look_name)
     sprite = pokemon_look(name, poke_looks)
     if sprite:
-        look = (sprite, look[1], 'sprite do PKMD')
+        look = (sprite, look[1], 'sprite importada')
 
     moves = real_learnset(poke) or learnset(poke_types, base)
     evolutions = []
@@ -1058,27 +1059,27 @@ def main():
         return apply_pokemon_looks()
     looks, index = read_tibia_looks()
     poke_looks = read_pokemon_looks()
-    pkmd_names = []
+    source_names = []
     if os.path.exists(POKE_LOOKS):
-        pkmd_names = [n for n, _ in re.findall(r'\["([^"]+)"\]\s*=\s*\{([^}]*)\}', open(POKE_LOOKS, encoding='utf-8').read())]
+        source_names = [n for n, _ in re.findall(r'\["([^"]+)"\]\s*=\s*\{([^}]*)\}', open(POKE_LOOKS, encoding='utf-8').read())]
     all_species = {r['name'] for r in fetch('pokemon-species?limit=2000')['results']}
-    pkmd_types = read_pkmd_types()
+    source_types = read_source_types()
     all_pokemon = {r['name'] for r in fetch('pokemon?limit=2000')['results']}
 
-    # espécies reais: as de IDS (nomes de sempre) e as do PKMD
+    # espécies reais: as de IDS (nomes de sempre) e as da base de origem
     real = {}  # slug da espécie -> nome no jogo
     for dex in IDS:
         species = fetch(f'pokemon-species/{dex}')
         real[species['name']] = display_name(species['name'])
     regional, custom, shiny, mega = [], [], [], []
-    for name in pkmd_names:
+    for name in source_names:
         if name.startswith('Mega '):
             mega.append(name)
             continue
         if name.startswith('Shiny '):
             shiny.append(name)
             continue
-        slug = PKMD_ALIASES.get(name, slugify(name))
+        slug = SOURCE_ALIASES.get(name, slugify(name))
         m = re.match(r'Alola (.+)', name)
         if slug in all_species:
             real.setdefault(slug, name)
@@ -1127,7 +1128,7 @@ def main():
         species = fetch(f'pokemon-species/{slugify(base)}')
         poke = fetch(f'pokemon/{default_pokemon(species)}')
         add(build_entry(name, slugify(name), species['id'], poke, species, None, known, real, looks, poke_looks, True,
-                        pkmd_types.get(name.lower()), passives=4))
+                        source_types.get(name.lower()), passives=4))
     # Mega: a forma Mega da PokeAPI (ou o Pokémon normal, se ela não existir lá)
     for name in mega:
         species_slug, form = mega_form(name, all_species, all_pokemon)
@@ -1142,12 +1143,12 @@ def main():
             species = fetch(f'pokemon-species/{slugify(base)}')
             poke = fetch(f'pokemon/{default_pokemon(species)}')
             add(build_entry(name, slugify(name), species['id'], poke, species, None, known, real, looks, poke_looks,
-                            True, pkmd_types.get(name.lower()), passives=4))
+                            True, source_types.get(name.lower()), passives=4))
             continue
         species = fetch(f'pokemon-species/{species_slug}')
         poke = fetch(f'pokemon/{form or default_pokemon(species)}')
         add(build_entry(name, slugify(name), species['id'], poke, species, None, known, real, looks, poke_looks, True,
-                        pkmd_types.get(name.lower())))
+                        source_types.get(name.lower())))
     # Shiny: o mesmo Pokémon (ou customizado) normal, com o sprite Shiny; customizado continua com 4 passivas
     for name in shiny:
         inner = name[len('Shiny '):]
@@ -1157,9 +1158,9 @@ def main():
                 species = fetch(f'pokemon-species/{species_slug}')
                 poke = fetch(f'pokemon/{form or default_pokemon(species)}')
                 add(build_entry(name, slugify(name), species['id'], poke, species, None, known, real, looks, poke_looks,
-                                True, pkmd_types.get(name.lower()) or pkmd_types.get(inner.lower())))
+                                True, source_types.get(name.lower()) or source_types.get(inner.lower())))
                 continue
-        inner_slug = PKMD_ALIASES.get(inner, slugify(inner))
+        inner_slug = SOURCE_ALIASES.get(inner, slugify(inner))
         is_custom = inner_slug not in all_species and not re.match(r'Alola ', inner)
         base, seen = (inner if not is_custom else custom_base(inner, all_species)), {name, inner}
         if is_custom:
@@ -1177,14 +1178,14 @@ def main():
         pokemon_slug = f'{base_slug}-alola' if m else default_pokemon(species)
         poke = fetch(f'pokemon/{pokemon_slug}')
         add(build_entry(name, slugify(name), species['id'], poke, species, None, known, real, looks, poke_looks, True,
-                        pkmd_types.get(name.lower()) or pkmd_types.get(inner.lower()), passives=4 if is_custom else 2))
+                        source_types.get(name.lower()) or source_types.get(inner.lower()), passives=4 if is_custom else 2))
 
     # espécies
     out = [
         '-- Pokémon do Domador. GERADO por tools/pokeapi/generate_pokemon.py a partir da PokeAPI: não edite à mão,',
         '-- mude o gerador e rode de novo. Os campos são os mesmos de TAMER_SPECIES (ver tamer_data.lua);',
         '-- dex = número da Pokédex, pokemon = true separa estas espécies dos monstros do Tibia; variant = true marca as',
-        '-- formas regionais e os customizados do PKMD (repetem o dex do Pokémon base).',
+        '-- formas regionais e os customizados da base de origem (repetem o dex do Pokémon base).',
         '-- O monstro base de cada um fica em data/monster/pokemon/.',
         '',
         'local POKEMON = {',

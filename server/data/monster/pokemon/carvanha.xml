@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#318 Carvanha); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#318 Carvanha); aparência: sprite importada -->
 <monster name="Carvanha" nameDescription="a Carvanha" race="blood" experience="122" speed="165">
 	<health now="501" max="501" />
 	<look type="1039" corpse="6066" />

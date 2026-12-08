@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#364 Sealeo); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#364 Sealeo); aparência: sprite importada -->
 <monster name="Sealeo" nameDescription="a Sealeo" race="blood" experience="288" speed="145">
 	<health now="762" max="762" />
 	<look type="2283" corpse="5997" />

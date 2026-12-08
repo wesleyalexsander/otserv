@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#219 Shiny Magcargo); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#219 Shiny Magcargo); aparência: sprite importada -->
 <monster name="Shiny Magcargo" nameDescription="a Shiny Magcargo" race="blood" experience="302" speed="130">
 	<health now="696" max="696" />
 	<look type="2611" corpse="13859" />

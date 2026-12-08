@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#111 Rhyhorn); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#111 Rhyhorn); aparência: sprite importada -->
 <monster name="Rhyhorn" nameDescription="a Rhyhorn" race="blood" experience="138" speed="125">
 	<health now="654" max="654" />
 	<look type="2239" corpse="6024" />

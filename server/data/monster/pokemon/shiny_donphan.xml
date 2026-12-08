@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#232 Shiny Donphan); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#232 Shiny Donphan); aparência: sprite importada -->
 <monster name="Shiny Donphan" nameDescription="a Shiny Donphan" race="blood" experience="350" speed="150">
 	<health now="870" max="870" />
 	<look type="2389" corpse="6024" />

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#2 Shiny Ivysaur); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#2 Shiny Ivysaur); aparência: sprite importada -->
 <monster name="Shiny Ivysaur" nameDescription="a Shiny Ivysaur" race="blood" experience="284" speed="160">
 	<health now="666" max="666" />
 	<look type="2542" corpse="6047" />

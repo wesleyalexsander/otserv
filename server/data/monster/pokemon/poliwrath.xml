@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#62 Poliwrath); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#62 Poliwrath); aparência: sprite importada -->
 <monster name="Poliwrath" nameDescription="a Poliwrath" race="blood" experience="460" speed="170">
 	<health now="882" max="882" />
 	<look type="2198" corpse="6066" />

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#27 Christmas Sandshrew); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#27 Christmas Sandshrew); aparência: sprite importada -->
 <monster name="Christmas Sandshrew" nameDescription="a Christmas Sandshrew" race="blood" experience="120" speed="140">
 	<health now="510" max="510" />
 	<look type="1094" corpse="5967" />

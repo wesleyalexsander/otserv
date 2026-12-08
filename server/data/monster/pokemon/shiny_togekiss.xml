@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- gerado por tools/pokeapi/generate_pokemon.py (#468 Shiny Togekiss); aparência: sprite do PKMD -->
+<!-- gerado por tools/pokeapi/generate_pokemon.py (#468 Shiny Togekiss); aparência: sprite importada -->
 <monster name="Shiny Togekiss" nameDescription="a Shiny Togekiss" race="blood" experience="490" speed="180">
 	<health now="909" max="909" />
 	<look type="2901" corpse="6076" />
