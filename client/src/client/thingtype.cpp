@@ -394,6 +394,7 @@ void ThingType::unserialize(uint16 clientId, ThingCategory category, const FileS
     m_texturesFramesOriginRects.resize(m_animationPhases);
     m_texturesFramesOffsets.resize(m_animationPhases);
     m_texturesFramesBodyX.resize(m_animationPhases);
+    m_texturesFramesHeadX.resize(m_animationPhases);
 
     m_lastUsage = g_clock.seconds();
 }
@@ -498,12 +499,14 @@ void ThingType::unload()
     m_texturesFramesOriginRects.clear();
     m_texturesFramesOffsets.clear();
     m_texturesFramesBodyX.clear();
+    m_texturesFramesHeadX.clear();
 
     m_textures.resize(m_animationPhases);
     m_texturesFramesRects.resize(m_animationPhases);
     m_texturesFramesOriginRects.resize(m_animationPhases);
     m_texturesFramesOffsets.resize(m_animationPhases);
     m_texturesFramesBodyX.resize(m_animationPhases);
+    m_texturesFramesHeadX.resize(m_animationPhases);
 
     m_loaded = false;
 }
@@ -639,6 +642,23 @@ Rect ThingType::getDrawSize(const Point& dest, int layer, int xPattern, int yPat
     return Rect(dest + textureOffset - m_displacement - (m_size.toPoint() - Point(1, 1)) * g_sprites.spriteSize(), textureRect.size());
 }
 
+bool ThingType::getDrawHeadCenterX(const Point& dest, int layer, int xPattern, int yPattern, int zPattern, int animationPhase, float& x)
+{
+    if (m_null || animationPhase < 0 || animationPhase >= m_animationPhases)
+        return false;
+
+    const TexturePtr& texture = getTexture(animationPhase);
+    if (!texture)
+        return false;
+
+    uint frameIndex = getTextureIndex(layer, xPattern, yPattern, zPattern);
+    if (frameIndex >= m_texturesFramesHeadX[animationPhase].size() || m_texturesFramesHeadX[animationPhase][frameIndex] < 0)
+        return false;
+
+    x = dest.x + m_texturesFramesHeadX[animationPhase][frameIndex] - m_displacement.x - (m_size.width() - 1) * g_sprites.spriteSize();
+    return true;
+}
+
 bool ThingType::getDrawBodyCenterX(const Point& dest, int layer, int xPattern, int yPattern, int zPattern, int animationPhase, float& x)
 {
     if (m_null || animationPhase < 0 || animationPhase >= m_animationPhases)
@@ -767,6 +787,7 @@ const TexturePtr& ThingType::getTexture(int animationPhase)
         m_texturesFramesOriginRects[animationPhase].resize(indexSize);
         m_texturesFramesOffsets[animationPhase].resize(indexSize);
         m_texturesFramesBodyX[animationPhase].resize(indexSize);
+        m_texturesFramesHeadX[animationPhase].resize(indexSize);
 
         for(int z = 0; z < m_numPatternZ; ++z) {
             for(int y = 0; y < m_numPatternY; ++y) {
@@ -810,6 +831,21 @@ const TexturePtr& ThingType::getTexture(int animationPhase)
                             bodyWeight += column * column;
                         }
                         m_texturesFramesBodyX[animationPhase][frameIndex] = bodyWeight > 0 ? (float)(bodySum / bodyWeight) : -1.0f;
+
+                        // centro da cabeça (1/4 de cima do desenho), pesado pelo alfa: o nome do treinador fica em
+                        // cima da cabeça (Creature::getAutoInformationPoint)
+                        double headSum = 0, headWeight = 0;
+                        if (bodyWeight > 0) {
+                            int headRows = std::max<int>(4, (drawRect.bottom() - drawRect.top() + 1) / 4);
+                            for (int y = drawRect.top(); y < drawRect.top() + headRows && y <= drawRect.bottom(); ++y) {
+                                for (int x = framePos.x; x < framePos.x + m_size.width() * spriteSize; ++x) {
+                                    uint8 alpha = fullImage->getPixel(x, y)[3];
+                                    headSum += (x - framePos.x + 0.5) * alpha;
+                                    headWeight += alpha;
+                                }
+                            }
+                        }
+                        m_texturesFramesHeadX[animationPhase][frameIndex] = headWeight > 0 ? (float)(headSum / headWeight) : -1.0f;
 
                         m_texturesFramesRects[animationPhase][frameIndex] = drawRect;
                         m_texturesFramesOriginRects[animationPhase][frameIndex] = Rect(framePos, Size(m_size.width(), m_size.height()) * spriteSize);// *0.5;

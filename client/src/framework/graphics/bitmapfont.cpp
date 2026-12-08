@@ -146,6 +146,11 @@ void BitmapFont::loadTrueType(const OTMLNodePtr& fontNode)
     int pixelSize = fontNode->valueAt<int>("size", 12);
     bool antialias = fontNode->valueAt("antialias", true);
     int threshold = fontNode->valueAt("threshold", 128);
+    // outline: N pixels de contorno escuro em volta do glifo (gravado na textura, como nas fontes "rounded"; a cor do
+    // texto so tinge o branco, o contorno continua escuro). O glifo cresce 2N e o espaçamento desconta, entao as letras
+    // ficam na mesma distancia
+    int outline = std::max<int>(0, std::min<int>(3, fontNode->valueAt("outline", 0)));
+    Color outlineColor = fontNode->valueAt("outline-color", Color(0, 0, 0, 255));
     float scale = stbtt_ScaleForMappingEmToPixels(&info, (float)pixelSize);
 
     int ascent, descent, lineGap;
@@ -153,11 +158,11 @@ void BitmapFont::loadTrueType(const OTMLNodePtr& fontNode)
     int baseline = (int)std::ceil(ascent * scale);
     int fontHeight = baseline + (int)std::ceil(-descent * scale);
 
-    m_glyphHeight = fontNode->valueAt("height", fontHeight);
+    m_glyphHeight = fontNode->valueAt("height", fontHeight + 2 * outline);
     m_yOffset = fontNode->valueAt("y-offset", 0);
     m_firstGlyph = 32;
-    m_glyphSpacing = fontNode->valueAt("spacing", Size(0, 0));
-    baseline += fontNode->valueAt("baseline-offset", 0);
+    m_glyphSpacing = fontNode->valueAt("spacing", Size(-2 * outline, 0));
+    baseline += fontNode->valueAt("baseline-offset", 0) + outline;
 
     auto glyphCodepoint = [](int glyph) {
         if (glyph >= 0x80 && glyph < 0xA0)
@@ -173,7 +178,7 @@ void BitmapFont::loadTrueType(const OTMLNodePtr& fontNode)
         if (codepoint && stbtt_FindGlyphIndex(&info, codepoint)) {
             int advance, leftSideBearing;
             stbtt_GetCodepointHMetrics(&info, codepoint, &advance, &leftSideBearing);
-            width = std::max<int>(1, (int)std::round(advance * scale));
+            width = std::max<int>(1, (int)std::round(advance * scale)) + 2 * outline;
         }
         m_glyphsSize[glyph] = Size(width, m_glyphHeight);
         cellWidth = std::max<int>(cellWidth, width);
@@ -206,7 +211,7 @@ void BitmapFont::loadTrueType(const OTMLNodePtr& fontNode)
 
         Point cell(((glyph - m_firstGlyph) % numHorizontalGlyphs) * glyphSize.width(),
                    ((glyph - m_firstGlyph) / numHorizontalGlyphs) * glyphSize.height());
-        int offsetX = std::max<int>(0, x0);
+        int offsetX = std::max<int>(0, x0) + outline;
         int offsetY = baseline + y0;
         for (int y = 0; y < h; ++y) {
             int cellY = offsetY + y;
@@ -225,10 +230,57 @@ void BitmapFont::loadTrueType(const OTMLNodePtr& fontNode)
     }
 
     ImagePtr image(new Image(imageSize));
-    for (int y = 0; y < imageSize.height(); ++y) {
-        for (int x = 0; x < imageSize.width(); ++x) {
-            uint8 pixel[4] = { 255, 255, 255, coverage[y * imageSize.width() + x] };
-            image->setPixel(x, y, pixel);
+    if (outline > 0) {
+        // contorno: o maior alfa do glifo num raio de N (disco), dentro da mesma celula; o glifo branco vai por cima
+        std::vector<uint8> border(imageSize.area(), 0);
+        for (int y = 0; y < imageSize.height(); ++y) {
+            int cellTop = y - y % glyphSize.height();
+            for (int x = 0; x < imageSize.width(); ++x) {
+                int cellLeft = x - x % glyphSize.width();
+                int best = 0;
+                for (int dy = -outline; dy <= outline; ++dy) {
+                    int sy = y + dy;
+                    if (sy < cellTop || sy >= cellTop + glyphSize.height())
+                        continue;
+                    for (int dx = -outline; dx <= outline; ++dx) {
+                        int sx = x + dx;
+                        if (sx < cellLeft || sx >= cellLeft + glyphSize.width())
+                            continue;
+                        float distance = std::sqrt((float)(dx * dx + dy * dy));
+                        if (distance > outline + 0.5f)
+                            continue;
+                        int value = coverage[sy * imageSize.width() + sx];
+                        // a borda do disco entra mais fraca (contorno suave); fonte pixel (sem antialias): cheia
+                        if (distance > outline && antialias)
+                            value = value / 2;
+                        best = std::max(best, value);
+                    }
+                }
+                border[y * imageSize.width() + x] = (uint8)best;
+            }
+        }
+        for (int y = 0; y < imageSize.height(); ++y) {
+            for (int x = 0; x < imageSize.width(); ++x) {
+                float glyphAlpha = coverage[y * imageSize.width() + x] / 255.f;
+                float borderAlpha = border[y * imageSize.width() + x] / 255.f * outlineColor.aF();
+                float alpha = glyphAlpha + borderAlpha * (1.f - glyphAlpha);
+                uint8 pixel[4] = { 0, 0, 0, 0 };
+                if (alpha > 0) {
+                    float k = glyphAlpha / alpha;
+                    pixel[0] = (uint8)std::round(255 * k + outlineColor.r() * (1.f - k));
+                    pixel[1] = (uint8)std::round(255 * k + outlineColor.g() * (1.f - k));
+                    pixel[2] = (uint8)std::round(255 * k + outlineColor.b() * (1.f - k));
+                    pixel[3] = (uint8)std::round(alpha * 255);
+                }
+                image->setPixel(x, y, pixel);
+            }
+        }
+    } else {
+        for (int y = 0; y < imageSize.height(); ++y) {
+            for (int x = 0; x < imageSize.width(); ++x) {
+                uint8 pixel[4] = { 255, 255, 255, coverage[y * imageSize.width() + x] };
+                image->setPixel(x, y, pixel);
+            }
         }
     }
 

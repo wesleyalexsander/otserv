@@ -1,7 +1,7 @@
 -- Poke Inventário, no modelo do inventário da base de origem. Funciona com o party do Domador (game_tamer chama onParty): o
 -- cartão mostra o Pokémon que está fora (vida ao vivo pelo "status" do servidor, MP), a equipe tem um slot por esfera
 -- carregada (máximo 6; clicar chama ou troca), o AVG é o nível médio da equipe, o relógio e o fundo dia/noite seguem a
--- hora do computador, o PC abre perto da Enfermeira Joy e a pokébola recolhe. O que ainda é de exemplo (clima, TM,
+-- hora do jogo, o PC abre perto da Enfermeira Joy e a pokébola recolhe. O que ainda é de exemplo (clima, TM,
 -- evoluir, voar, Pokédex, chave, cabeça, autoball) continua pelos ids do otui. O Stop (luva) é o mesmo da barra de
 -- golpes; o Order mira um sqm (game_interface.startPositionTarget) e manda a ordem ao Domador (Tamer.order):
 --   hero (image-source hero_day / hero_night pelo horário), name, level, portrait.creature, portrait.sleep (Zz),
@@ -45,6 +45,20 @@ end
 local TEAM_MAX = 6
 local MINI_BAR = 40
 local party = nil
+
+-- centraliza o conteúdo de um PokeInvChip (ícone de 12px + 4px de espaço + texto) na largura do chip, já que o texto
+-- muda de largura (horário, AVG)
+local CHIP_ICON, CHIP_GAP = 12, 4
+
+local function centerChip(chip, hasIcon)
+  local content = chip:getTextSize().width + (hasIcon and CHIP_ICON + CHIP_GAP or 0)
+  local left = math.floor((chip:getWidth() - content) / 2)
+  if hasIcon then
+    chip:setIconOffsetX(left)
+    left = left + CHIP_ICON + CHIP_GAP
+  end
+  chip:setTextOffset({x = left, y = 1})
+end
 
 local function setFill(bar, ratio, width)
   local fill = bar:getChildById('fill')
@@ -140,6 +154,7 @@ local function updateTeam()
   if avg then
     local value = count > 0 and math.floor(total / count + 0.5) or 0
     avg:setText('AVG ' .. value)
+    centerChip(avg, false)
     avg:setTooltip(string.format('Nível médio da equipe: %d', value))
   end
 end
@@ -155,15 +170,25 @@ function onStatus(data)
   end
 end
 
--- relógio do cartão e fundo de dia (6h às 18h) ou de noite, pela hora do computador
+-- relógio do cartão: a hora do jogo (a mesma do servidor, Game::updateWorldTime: um dia de jogo dura uma hora real e
+-- cada minuto do jogo são 2,5 s, contados pelos minutos e segundos do relógio). Fundo de dia entre o nascer (6h) e o
+-- pôr do sol (18h) do jogo, como a luz do servidor
+local CLOCK_INTERVAL_MS = 1000
 local clockEvent = nil
+
+local function gameMinutes()
+  local minute, second = tonumber(os.date('%M')), tonumber(os.date('%S'))
+  return math.floor((second + minute * 60) / 2.5)
+end
 
 local function updateClock()
   if not window then return end
   local hero = window:recursiveGetChildById('hero')
   if not hero then return end
-  local hour, minute = tonumber(os.date('%H')), os.date('%M')
-  hero.clock:setText(string.format('%02d:%s', hour, minute))
+  local total = gameMinutes()
+  local hour = math.floor(total / 60)
+  hero.clock:setText(string.format('%02d:%02d', hour, total % 60))
+  centerChip(hero.clock, true)
   hero:setImageSource(hour >= 6 and hour < 18 and '/images/game/pokeinventory/hero_day' or '/images/game/pokeinventory/hero_night')
 end
 
@@ -240,7 +265,7 @@ local function onGameStart()
   updateClock()
   updateCapacity()
   removeEvent(clockEvent)
-  clockEvent = cycleEvent(updateClock, 30000)
+  clockEvent = cycleEvent(updateClock, CLOCK_INTERVAL_MS)
   scheduleEvent(openBagOnLogin, 300)
 end
 

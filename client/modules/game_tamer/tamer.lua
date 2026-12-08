@@ -688,6 +688,12 @@ local function onExtendedJSONOpcode(protocol, opcode, data)
       active.mp, active.maxMp = data.mp, data.maxMp
       updateMpState()
     end
+    -- barra de MP embaixo da vida do Pokémon no mapa (Creature::drawInformation)
+    local summon = data.cid and g_map.getCreatureById(tonumber(data.cid))
+    local maxMp = tonumber(data.maxMp) or 0
+    if summon and maxMp > 0 then
+      summon:setManaPercent(math.floor(math.max(0, math.min(1, (tonumber(data.mp) or 0) / maxMp)) * 100 + 0.5))
+    end
     if modules.game_pokeinventory and modules.game_pokeinventory.onMp then
       modules.game_pokeinventory.onMp(data)
     end

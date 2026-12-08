@@ -1,0 +1,7 @@
+Font
+  name: creature-name
+  ttf: Silkscreen-Regular.ttf
+  size: 8
+  antialias: false
+  outline: 1
+  outline-color: #0b0d12

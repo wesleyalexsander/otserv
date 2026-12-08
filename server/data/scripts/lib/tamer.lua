@@ -928,6 +928,8 @@ local function spawnSummon(player, data, position, ratio)
 	Tamer.active[player:getId()] = entry
 	Tamer.bySummon[summon:getId()] = player:getId()
 	applyStats(summon, entry, ratio)
+	-- barra de MP embaixo da vida aparece já ao sair (o ciclo só manda quando o MP muda)
+	Tamer.sendMp(player, entry)
 	-- addon e forma guardados na esfera voltam quando a criatura sai
 	local addonLook = Tamer.addonLook(data)
 	if addonLook then
@@ -1843,9 +1845,10 @@ function Tamer.useMove(player, slot, auto)
 	return true
 end
 
--- MP da criatura que está fora para o client (barra do Poke Inventário e golpes sem MP na barra)
+-- MP da criatura que está fora para o client (barra do Poke Inventário, golpes sem MP na barra e a barra de MP embaixo
+-- da vida da criatura, pelo cid)
 function Tamer.sendMp(player, entry)
-	Tamer.send(player, { action = "mp", uid = entry.data.uid, mp = math.floor(entry.mp or 0), maxMp = Tamer.maxMp(entry.data) })
+	Tamer.send(player, { action = "mp", uid = entry.data.uid, cid = entry.cid, mp = math.floor(entry.mp or 0), maxMp = Tamer.maxMp(entry.data) })
 end
 
 -- ---------------------------------------------------------------- combate (ciclo rapido)

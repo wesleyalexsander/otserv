@@ -64,7 +64,7 @@ Creature::Creature() : Thing()
     m_icon = Otc::NpcIconNone;
     m_lastStepDirection = Otc::InvalidDirection;
     m_footLastStep = 0;
-    m_nameCache.setFont(g_fonts.getFont("verdana-11px-rounded"));
+    m_nameCache.setFont(g_fonts.getFont("creature-name"));
     m_nameCache.setAlign(Fw::AlignTopCenter);
     m_footStep = 0;
     //m_speedFormula.fill(-1);
@@ -169,6 +169,38 @@ void Creature::drawOutfit(const Rect& destRect, Otc::Direction direction, const 
     m_outfit.draw(destRect, direction, 0, animate, ui, oldScaling, fit);
 }
 
+// barra de vida/mana sobre a criatura: contorno escuro de cantos cortados, fundo, preenchimento com brilho em cima e
+// sombra embaixo e uma marca a cada 25%
+static void drawInformationBar(const Rect& rect, float percent, const Color& color)
+{
+    const Color outline(10, 12, 18, 235);
+    int x = rect.x(), y = rect.y(), w = rect.width(), h = rect.height();
+    g_drawQueue->addFilledRect(Rect(x + 1, y, w - 2, 1), outline);
+    g_drawQueue->addFilledRect(Rect(x + 1, y + h - 1, w - 2, 1), outline);
+    g_drawQueue->addFilledRect(Rect(x, y + 1, 1, h - 2), outline);
+    g_drawQueue->addFilledRect(Rect(x + w - 1, y + 1, 1, h - 2), outline);
+
+    Rect inner = rect.expanded(-1);
+    g_drawQueue->addFilledRect(inner, Color(38, 42, 52, 235));
+    int fill = (int)std::round(inner.width() * std::max(0.f, std::min(1.f, percent)));
+    if (percent > 0 && fill < 1)
+        fill = 1;
+    if (fill > 0) {
+        Rect bar(inner.x(), inner.y(), fill, inner.height());
+        g_drawQueue->addFilledRect(bar, color);
+        Color light(std::min(255, color.r() + (255 - color.r()) * 45 / 100), std::min(255, color.g() + (255 - color.g()) * 45 / 100),
+                    std::min(255, color.b() + (255 - color.b()) * 45 / 100));
+        Color shade(color.r() * 70 / 100, color.g() * 70 / 100, color.b() * 70 / 100);
+        g_drawQueue->addFilledRect(Rect(bar.x(), bar.y(), fill, 1), light);
+        if (inner.height() > 2)
+            g_drawQueue->addFilledRect(Rect(bar.x(), bar.bottom(), fill, 1), shade);
+    }
+    for (int i = 1; i < 4; ++i) {
+        int mark = inner.x() + inner.width() * i / 4;
+        g_drawQueue->addFilledRect(Rect(mark, inner.y(), 1, inner.height()), Color(0, 0, 0, 70));
+    }
+}
+
 void Creature::drawInformation(const Point& point, bool useGray, const Rect& parentRect, int drawFlags)
 {
     if (!g_game.getFeature(Otc::GameOldInformationBar) && g_game.getClientVersion() >= 760) {
@@ -182,7 +214,7 @@ void Creature::drawInformation(const Point& point, bool useGray, const Rect& par
         fillColor = m_informationColor;
 
     // calculate main rects - hp/mana
-    Rect backgroundRect = Rect(point.x + m_informationOffset.x - (13.5), point.y + m_informationOffset.y, 27, 4);
+    Rect backgroundRect = Rect(point.x + m_informationOffset.x - 18, point.y + m_informationOffset.y, 36, 6);
     backgroundRect.bind(parentRect);
 
     //debug            
@@ -197,7 +229,7 @@ void Creature::drawInformation(const Point& point, bool useGray, const Rect& par
     }
 
     Size nameSize = m_nameCache.getTextSize();
-    Rect textRect = Rect(point.x + m_informationOffset.x - nameSize.width() / 2.0, point.y + m_informationOffset.y - 12, nameSize);
+    Rect textRect = Rect(point.x + m_informationOffset.x - nameSize.width() / 2.0, point.y + m_informationOffset.y - 15, nameSize);
     textRect.bind(parentRect);
 
     // distance them
@@ -236,28 +268,30 @@ void Creature::drawInformation(const Point& point, bool useGray, const Rect& par
     if (g_game.getFeature(Otc::GameBlueNpcNameColor) && isNpc() && m_healthPercent == 100 && !useGray)
         fillColor = Color(0x66, 0xcc, 0xff);
 
+    // cor do nome fixa (não muda com a vida, só a barra muda): verde, NPC azul, cinza quando coberto e a cor que o
+    // servidor mandar (setInformationColor)
+    Color nameColor = Color(0x4C, 0xDC, 0x6A);
+    if (useGray)
+        nameColor = Color(96, 96, 96);
+    else if (g_game.getFeature(Otc::GameBlueNpcNameColor) && isNpc())
+        nameColor = Color(0x66, 0xcc, 0xff);
+    else if (m_useCustomInformationColor)
+        nameColor = m_informationColor;
+
     if (drawFlags & Otc::DrawBars && (!isNpc() || !g_game.getFeature(Otc::GameHideNpcNames))) {
         if (healthBar) {
             TexturePtr barTexture = healthBar->getTexture();
             Rect barRect = Rect(backgroundRect.x() + healthBar->getOffset().x, backgroundRect.y() + healthBar->getOffset().y, barTexture->getSize());
             g_drawQueue->addTexturedRect(barRect, barTexture, Rect(0, 0, barTexture->getSize()));
+            g_drawQueue->addFilledRect(backgroundRect, Color::black);
+            g_drawQueue->addFilledRect(healthRect, fillColor);
+        } else {
+            drawInformationBar(backgroundRect, m_healthPercent / 100.f, fillColor);
         }
-        g_drawQueue->addFilledRect(backgroundRect, Color::black);
-        g_drawQueue->addFilledRect(healthRect, fillColor);
 
-        if (drawFlags & Otc::DrawManaBar) {
+        // MP so do Pokemon (o game_tamer manda o percentual com setManaPercent); o treinador nao usa mana
+        if (!isLocalPlayer()) {
             int8 manaPercent = m_manaPercent;
-            if (isLocalPlayer()) {
-                LocalPlayerPtr player = g_game.getLocalPlayer();
-                if (player) {
-                    double maxMana = player->getMaxMana();
-                    if (maxMana == 0) {
-                        manaPercent = 100;
-                    } else {
-                        manaPercent = (player->getMana() * 100) / maxMana;
-                    }
-                }
-            }
             if (manaPercent >= 0) {
                 backgroundRect.moveTop(backgroundRect.bottom());
                 if (healthBar) {
@@ -275,29 +309,28 @@ void Creature::drawInformation(const Point& point, bool useGray, const Rect& par
                     Rect barRect = Rect(backgroundRect.x() + manaBar->getOffset().x, backgroundRect.y() + manaBar->getOffset().y, barTexture->getSize());
                     g_drawQueue->addTexturedRect(barRect, barTexture, Rect(0, 0, barTexture->getSize()));
                 }
-                g_drawQueue->addFilledRect(backgroundRect, Color::black);
-
-                Rect manaRect = backgroundRect.expanded(-1);
-                manaRect.setWidth(((float)manaPercent / 100.f) * 25);
-                g_drawQueue->addFilledRect(manaRect, Color::blue);
+                if (manaBar) {
+                    g_drawQueue->addFilledRect(backgroundRect, Color::black);
+                    Rect manaRect = backgroundRect.expanded(-1);
+                    manaRect.setWidth(((float)manaPercent / 100.f) * 25);
+                    g_drawQueue->addFilledRect(manaRect, Color::blue);
+                } else {
+                    // colada na vida: moveTop(bottom) acima ja sobrepoe a linha do contorno
+                    backgroundRect.setHeight(5);
+                    drawInformationBar(backgroundRect, manaPercent / 100.f, Color(70, 150, 255));
+                }
             }
         }
 
         if (getProgressBarPercent()) {
             backgroundRect.moveTop(backgroundRect.bottom());
 
-            g_drawQueue->addFilledRect(backgroundRect, Color::black);
-
-            Rect progressBarRect = backgroundRect.expanded(-1);
-            double maxBar = 100;
-            progressBarRect.setWidth(getProgressBarPercent() / (maxBar * 1.0) * 25);
-
-            g_drawQueue->addFilledRect(progressBarRect, Color::white);
+            drawInformationBar(backgroundRect, getProgressBarPercent() / 100.f, Color(235, 238, 245));
         }
     }
 
     if (drawFlags & Otc::DrawNames) {
-        m_nameCache.draw(textRect, fillColor);
+        m_nameCache.draw(textRect, nameColor);
 
         if (m_titleCache.hasText()) {
             Size titleSize = m_titleCache.getTextSize();
@@ -693,18 +726,19 @@ void Creature::setHealthPercent(uint8 healthPercent)
         healthPercent = 100;
 
     if (!m_useCustomInformationColor) {
+        // cor do nome e da barra de vida (mais vivas que as cores clássicas, por causa do contorno escuro)
         if (healthPercent > 92)
-            m_informationColor = Color(0x00, 0xBC, 0x00);
+            m_informationColor = Color(0x4C, 0xDC, 0x6A);
         else if (healthPercent > 60)
-            m_informationColor = Color(0x50, 0xA1, 0x50);
+            m_informationColor = Color(0x8C, 0xD2, 0x4E);
         else if (healthPercent > 30)
-            m_informationColor = Color(0xA1, 0xA1, 0x00);
+            m_informationColor = Color(0xF0, 0xC4, 0x3C);
         else if (healthPercent > 8)
-            m_informationColor = Color(0xBF, 0x0A, 0x0A);
+            m_informationColor = Color(0xEC, 0x5E, 0x3C);
         else if (healthPercent > 3)
-            m_informationColor = Color(0x91, 0x0F, 0x0F);
+            m_informationColor = Color(0xD2, 0x32, 0x32);
         else
-            m_informationColor = Color(0x2C, 0x0F, 0x0F);
+            m_informationColor = Color(0xA0, 0x22, 0x22);
     }
 
     bool changed = m_healthPercent != healthPercent;
@@ -922,6 +956,26 @@ bool Creature::getIdleSpriteRect(Rect& rect)
     // o corpo do meio do sqm (getSpriteCenterShift); sem ele, o centro do retângulo
     if (!type->getDrawBodyCenterX(dest, 0, xPattern, 0, 0, 0, m_idleBodyCenterX))
         m_idleBodyCenterX = rect.left() + rect.width() / 2.0f;
+    // treinador e NPC (pose diagonal, a cabeça fica de lado): o nome vai em cima da cabeça (getAutoInformationPoint).
+    // É a média das direções (cabeça menos corpo), para o nome não pular quando a criatura vira
+    m_idleHeadCenterX = -1;
+    // todos: a altura da direção mais alta, para o nome não subir e descer quando a criatura vira
+    m_idleMaxHeight = 0;
+    for (int pattern = 0; pattern < std::min<int>(4, type->getNumPatternX()); ++pattern)
+        m_idleMaxHeight = std::max<int>(m_idleMaxHeight, type->getDrawSize(dest, 0, pattern, 0, 0, 0).height());
+    if (isPlayer() || isNpc()) {
+        float sum = 0;
+        int count = 0;
+        for (int pattern = 0; pattern < std::min<int>(4, type->getNumPatternX()); ++pattern) {
+            float head, body;
+            if (type->getDrawHeadCenterX(dest, 0, pattern, 0, 0, 0, head) && type->getDrawBodyCenterX(dest, 0, pattern, 0, 0, 0, body)) {
+                sum += head - body;
+                ++count;
+            }
+        }
+        if (count > 0)
+            m_idleHeadCenterX = m_idleBodyCenterX + sum / count;
+    }
     return rect.width() > 1 && rect.height() > 1;
 }
 
@@ -944,15 +998,21 @@ bool Creature::getAutoInformationPoint(Point& point)
     if (!getIdleSpriteRect(rect) || !getSpriteCenterShift(shift))
         return false;
     const int sprSize = g_sprites.spriteSize();
-    // depois de centralizado, o sprite fica no meio do sqm: nome e barras no centro e em cima dele
-    float centerX = sprSize / 2.0f;
+    // depois de centralizado, o sprite fica no meio do sqm: nome e barras no centro e em cima dele (treinador e NPC: em
+    // cima da cabeça)
+    float centerX = m_idleHeadCenterX >= 0 ? m_idleHeadCenterX + shift.x : sprSize / 2.0f;
     float top = (float)(rect.top() + shift.y);
+    // a altura da direção mais alta (os pés ficam no mesmo lugar), para o nome não subir e descer quando a criatura vira
+    if (m_idleMaxHeight > 0)
+        top = (float)(rect.top() + rect.height() + shift.y - m_idleMaxHeight);
     if (m_scale != 1.0f) {
         // criatura com escala (baby): o sprite encolhe em volta dos pés, no centro do sqm (ver Creature::draw)
         top = sprSize + (top - sprSize) * m_scale;
+        centerX = sprSize / 2.0f + (centerX - sprSize / 2.0f) * m_scale;
     }
     // o mapview soma este ponto ao lugar da criatura sem o deslocamento do outfit: desconta aqui
-    point = Point((int)std::round(centerX), (int)std::round(top) - 4 * g_sprites.getOffsetFactor());
+    // o topo do sprite: o MapView sobe as barras (em pixels da tela) para ficarem inteiras acima da cabeça
+    point = Point((int)std::round(centerX), (int)std::round(top));
     return true;
 }
 

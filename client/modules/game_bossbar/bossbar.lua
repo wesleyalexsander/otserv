@@ -15,20 +15,29 @@ local function forms()
   return module and module.isBoss and module or nil
 end
 
+-- boss selvagem: o Pokémon de um jogador (summon, seu ou de outro) não mostra a barra
+local function isWildBoss(creature, creatureForms)
+  if creature:getHealthPercent() <= 0 or not creatureForms.isBoss(creature:getId()) then
+    return false
+  end
+  local creatureType = creature:getType()
+  return creatureType ~= CreatureTypeSummonOwn and creatureType ~= CreatureTypeSummonOther
+end
+
 -- o boss que a barra mostra: o alvo, se for boss; senão o boss mais perto na tela
 local function pickBoss()
   local player = g_game.getLocalPlayer()
   local creatureForms = forms()
   if not player or not creatureForms then return nil end
   local attacking = g_game.getAttackingCreature()
-  if attacking and attacking:getHealthPercent() > 0 and creatureForms.isBoss(attacking:getId()) then
+  if attacking and isWildBoss(attacking, creatureForms) then
     return attacking
   end
   local pos = player:getPosition()
   if not pos then return nil end
   local best, bestDistance
   for _, creature in ipairs(g_map.getSpectatorsInRangeEx(pos, false, 9, 9, 7, 7)) do
-    if creature:getHealthPercent() > 0 and creatureForms.isBoss(creature:getId()) then
+    if isWildBoss(creature, creatureForms) then
       local cpos = creature:getPosition()
       local distance = math.max(math.abs(cpos.x - pos.x), math.abs(cpos.y - pos.y))
       if not bestDistance or distance < bestDistance then

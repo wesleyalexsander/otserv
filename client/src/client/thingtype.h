@@ -186,6 +186,8 @@ public:
     // x (na tela) do centro do corpo do quadro: colunas pesadas pelo quadrado do alpha, então partes finas e compridas
     // (lança, cauda) quase não puxam; usado para centralizar Pokémon no sqm (Creature::getSpriteCenterShift)
     bool getDrawBodyCenterX(const Point& dest, int layer, int xPattern, int yPattern, int zPattern, int animationPhase, float& x);
+    // centro da cabeça no quadro (1/4 de cima do desenho), como o getDrawBodyCenterX: nome do treinador em cima da cabeça
+    bool getDrawHeadCenterX(const Point& dest, int layer, int xPattern, int yPattern, int zPattern, int animationPhase, float& x);
     void drawWithShader(const Point& dest, int layer, int xPattern, int yPattern, int zPattern, int animationPhase, const std::string& shader, Color color = Color::white, LightView* lightView = nullptr);
     void drawWithShader(const Rect& dest, int layer, int xPattern, int yPattern, int zPattern, int animationPhase, const std::string& shader, Color color = Color::white);
 
@@ -302,6 +304,7 @@ private:
     std::vector<std::vector<Rect>> m_texturesFramesOriginRects;
     std::vector<std::vector<Point>> m_texturesFramesOffsets;
     std::vector<std::vector<float>> m_texturesFramesBodyX;
+    std::vector<std::vector<float>> m_texturesFramesHeadX;
 
     bool m_loaded = false;
     time_t m_lastUsage;

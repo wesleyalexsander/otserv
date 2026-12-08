@@ -262,7 +262,8 @@ void MapView::drawMapForeground(const Rect& rect)
         Point creatureOffset = Point(16 * g_sprites.getOffsetFactor() - creature->getDisplacementX(), -creature->getDisplacementY() - 2 * g_sprites.getOffsetFactor());
         // Pokémon (sprite maior que 1 sqm): nome e barras no centro e em cima do sprite, em qualquer direção
         Point autoPoint;
-        if (creature->getAutoInformationPoint(autoPoint))
+        bool autoInformation = creature->getAutoInformationPoint(autoPoint);
+        if (autoInformation)
             creatureOffset = autoPoint; // relativo ao canto do sqm (o sprite já foi centralizado nele)
         Position pos = creature->getPrewalkingPosition();
         Point p = transformPositionTo2D(pos, cameraPosition) - drawOffset;
@@ -270,6 +271,11 @@ void MapView::drawMapForeground(const Rect& rect)
         p.x = p.x * horizontalStretchFactor;
         p.y = p.y * verticalStretchFactor;
         p += rect.topLeft();
+        if (autoInformation) {
+            // barras inteiras acima da cabeça com 8 px de folga: vida (6 px) e, no Pokémon com MP, a mana colada (+4)
+            int bars = 6 + (!creature->isLocalPlayer() && creature->getManaPercent() >= 0 ? 4 : 0);
+            p.y -= 8 + bars;
+        }
         creatures.push_back(std::make_pair(creature, p));
     }
 

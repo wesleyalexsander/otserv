@@ -234,6 +234,8 @@ protected:
     Outfit m_outfit;
     float m_scale = 1.0f;
     float m_idleBodyCenterX = 0; // getIdleSpriteRect: x do centro do corpo no quadro parado
+    float m_idleHeadCenterX = -1; // getIdleSpriteRect: x do centro da cabeça (treinador e NPC; -1 = centro do sqm)
+    int m_idleMaxHeight = 0; // getIdleSpriteRect: a maior altura do desenho entre as direções
     float m_opacity = 1.0f;
     Light m_light;
     uint16 m_speed;
