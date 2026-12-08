@@ -7,7 +7,8 @@
 --   client -> servidor: {"action":"get","data":{"cids":[n,...]}} (criaturas que apareceram na tela)
 --   servidor -> client: {"action":"forms","list":[{"cid":n,"baby":bool,"aura":"ssj"},...]} (resposta e mudanças;
 --   aura "" = sem aura. "ultra":true, do formato antigo, vale como aura "ultra"; shader = id escolhido no
---   modules/game_outfitshaders, desenhado como "outfit_" .. id quando não há aura, "" = nenhum)
+--   modules/game_outfitshaders, desenhado como "outfit_" .. id quando não há aura, "" = nenhum; title/titleColor =
+--   título escolhido no modules/game_titles, desenhado acima do nome, "" = nenhum)
 
 local OPCODE = 218
 local BABY_SCALE = 0.8
@@ -92,8 +93,34 @@ function isBoss(cid)
   return form ~= nil and form.boss == true
 end
 
+local TITLE_FONT = 'creature-name'
+
+-- o client desenha bytes Latin-1 no mapa: o texto chega em UTF-8
+local function latin1(text)
+  return (text:gsub('([\194\195])([\128-\191])', function(a, b)
+    return string.char((a:byte() - 192) * 64 + (b:byte() - 128))
+  end))
+end
+
+-- título acima do nome (Creature:setTitle no C++) com o efeito animado (Creature:setTitleEffect: glitch, rainbow,
+-- gold, fire, wave, neon, ice, shadow); só mexe quando muda
+local function applyTitle(creature, form)
+  local title = form and form.title or nil
+  local effect = form and form.titleEffect or ''
+  local key = title and (title .. '|' .. effect) or nil
+  if creature.formTitle == key then return end
+  creature.formTitle = key
+  if title then
+    creature:setTitle(latin1(title), TITLE_FONT, form.titleColor or '#ffffff')
+  else
+    creature:clearTitle()
+  end
+  creature:setTitleEffect(title and effect or '')
+end
+
 local function apply(creature)
   local form = forms[creature:getId()]
+  applyTitle(creature, form)
   creature:setScale(form and form.baby and BABY_SCALE or 1)
   creature:setOpacity(form and form.ghost and GHOST_OPACITY or 1)
   applyShader(creature, auraShader(form, creature))
@@ -152,9 +179,13 @@ local function onExtendedJSONOpcode(protocol, opcode, data)
       local aura = auraShaderName(entry.aura) and entry.aura or nil
       if not aura and entry.ultra == true then aura = 'ultra' end
       local shader = type(entry.shader) == 'string' and entry.shader ~= '' and entry.shader or nil
-      if entry.baby or aura or shader or entry.ghost or entry.boss then
-        forms[cid] = {baby = entry.baby == true, aura = aura, shader = shader, ghost = entry.ghost == true,
-          boss = entry.boss == true}
+      local title = type(entry.title) == 'string' and entry.title ~= '' and entry.title or nil
+      local titleColor = type(entry.titleColor) == 'string' and entry.titleColor:match('^#%x%x%x%x%x%x$') or nil
+      local titleEffect = type(entry.titleEffect) == 'string' and entry.titleEffect:match('^[a-z]+$') or ''
+      if entry.baby or aura or shader or title or entry.ghost or entry.boss then
+        forms[cid] = {baby = entry.baby == true, aura = aura, shader = shader, title = title, titleColor = titleColor,
+          titleEffect = titleEffect,
+          ghost = entry.ghost == true, boss = entry.boss == true}
       else
         forms[cid] = nil
       end

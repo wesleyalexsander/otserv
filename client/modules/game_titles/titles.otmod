@@ -1,0 +1,9 @@
+Module
+  name: game_titles
+  description: Títulos do treinador e do Pokémon, desenhados acima do nome para quem está em volta
+  author: Klauszera
+  sandboxed: true
+  scripts: [ titles ]
+  dependencies: [ client_topmenu, game_interface, game_pokebuild ]
+  @onLoad: init()
+  @onUnload: terminate()

@@ -16,9 +16,10 @@ local PREFIX = "t_"
 -- tier: posição em TAMER_TIERS (0 = esfera antiga, vale como o primeiro)
 -- eq_<slot> e evSpent: equipamento e EV distribuído no módulo de build (lib/tamer_build.lua)
 -- shader: shader escolhido para a criatura (creaturescripts/outfitshaders.lua; "" = nenhum)
+-- title: título escolhido para a criatura (creaturescripts/titles.lua; "" = nenhum)
 local FIELDS_NUMBER = { "level", "exp", "hp", "nature", "abilitySlot", "recall", "form", "addon", "gender", "tier",
 	"eq_helmet", "eq_armor", "eq_weapon", "eq_shield", "eq_boots", "evSpent", "mpUsed" }
-local FIELDS_STRING = { "uid", "species", "nick", "ball", "ot", "shader" }
+local FIELDS_STRING = { "uid", "species", "nick", "ball", "ot", "shader", "title" }
 
 -- ---------------------------------------------------------------- utilidades
 
@@ -696,11 +697,25 @@ function Tamer.entryBySummon(creatureId)
 	return playerId and Tamer.active[playerId]
 end
 
+-- as janelas de shader e de título mostram o Pokémon que está fora: avisa quando ele sai ou volta para a esfera
+local function notifySummonChange(player)
+	if OutfitShaders and OutfitShaders.sendState then
+		OutfitShaders.sendState(player)
+	end
+	if Titles and Titles.sendState then
+		Titles.sendState(player)
+	end
+end
+
 local function clearEntry(playerId)
 	local entry = Tamer.active[playerId]
 	if entry then
 		Tamer.bySummon[entry.cid] = nil
 		Tamer.active[playerId] = nil
+		local player = Player(playerId)
+		if player then
+			notifySummonChange(player)
+		end
 	end
 end
 
@@ -944,6 +959,10 @@ local function spawnSummon(player, data, position, ratio)
 	if OutfitShaders and data.shader ~= "" then
 		OutfitShaders.restore(summon, data.shader)
 	end
+	if Titles and data.title ~= "" then
+		Titles.restore(summon, data.title)
+	end
+	notifySummonChange(player)
 	return summon, entry
 end
 

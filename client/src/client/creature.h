@@ -111,6 +111,9 @@ public:
     void setTitle(const std::string& title, const std::string& font, const Color& color);
     void clearTitle() { setTitle("", "", Color::white); }
     std::string getTitle() { return m_titleCache.getText(); }
+    // efeito animado do título (glitch, rainbow, gold, fire, wave, neon, ice, shadow; "" = cor fixa)
+    void setTitleEffect(const std::string& effect) { m_titleEffect = effect; }
+    std::string getTitleEffect() { return m_titleEffect; }
 
     uint32 getId() { return m_id; }
     std::string getName() { return m_name; }
@@ -268,6 +271,7 @@ protected:
     Timer m_outfitColorTimer;
     CachedText m_titleCache;
     Color m_titleColor;
+    std::string m_titleEffect;
 
     static std::array<double, Otc::LastSpeedFormula> m_speedFormula;
 

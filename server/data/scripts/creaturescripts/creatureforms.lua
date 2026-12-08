@@ -3,12 +3,15 @@
 -- Protocolo: opcode estendido CREATURE_FORMS.opcode com JSON.
 --   client -> servidor: {"action":"get","data":{"cids":[n,...]}} (criaturas que apareceram na tela do jogador)
 --   servidor -> client: {"action":"forms","list":[{"cid":n,"baby":bool,"aura":"ssj","shader":"gold","ghost":bool,
---   "boss":bool},...]} (aura "" = sem aura; shader = escolhido pelo jogador em outfitshaders.lua, "" = nenhum, e o
---   client só desenha quando não há aura; ghost = Pokémon do tipo fantasma, translúcido no client; boss = barra de boss)
+--   "title":"Mestre","titleColor":"#ffd24a","titleEffect":"gold","boss":bool},...]} (aura "" = sem aura; shader = escolhido pelo jogador
+--   em outfitshaders.lua, "" = nenhum, e o client só desenha quando não há aura; title = texto do título escolhido em
+--   titles.lua, desenhado acima do nome, "" = nenhum; ghost = Pokémon do tipo fantasma, translúcido no client;
+--   boss = barra de boss)
 --
 -- Outros sistemas ligam a forma com CreatureForms.set(creature, {baby = true, aura = "kaioken"}) e desligam com
 -- CreatureForms.set(creature, nil). {ultra = true}, do formato antigo, ainda vale como aura "ultra".
--- O shader é separado (CreatureForms.setShader, quem salva é o outfitshaders.lua): CreatureForms.set não mexe nele.
+-- O shader e o título são separados (CreatureForms.setShader / setTitle, quem salva é o outfitshaders.lua e o
+-- titles.lua): CreatureForms.set não mexe neles.
 -- Quem está vendo a criatura recebe na hora; quem chegar depois pergunta ao ver.
 -- A forma de um player fica salva (storage CREATURE_FORMS.storage) e volta no login; a da criatura do Domador fica na
 -- esfera (campo form do Tamer) e volta quando ela sai.
@@ -74,13 +77,16 @@ local function isBoss(cid)
 end
 
 local function entry(cid, form)
+	local title = form and form.title and Titles and Titles.info(form.title)
 	return {cid = cid, baby = form and form.baby or false, aura = form and form.aura or "",
-		shader = form and form.shader or "", ghost = isGhost(cid), boss = isBoss(cid)}
+		shader = form and form.shader or "", title = title and title.name or "", titleColor = title and title.color or "",
+		titleEffect = title and title.effect or "",
+		ghost = isGhost(cid), boss = isBoss(cid)}
 end
 
--- sem baby, aura nem shader a criatura volta a não ter forma
+-- sem baby, aura, shader nem título a criatura volta a não ter forma
 local function isEmpty(form)
-	return not form.baby and not form.aura and not form.shader
+	return not form.baby and not form.aura and not form.shader and not form.title
 end
 
 local function broadcast(creature)
@@ -163,7 +169,8 @@ function CreatureForms.set(creature, form)
 		aura = nil
 	end
 	local old = forms[cid]
-	local kept = {baby = form and form.baby == true or false, aura = aura, shader = old and old.shader}
+	local kept = {baby = form and form.baby == true or false, aura = aura, shader = old and old.shader,
+		title = old and old.title}
 	forms[cid] = not isEmpty(kept) and kept or nil
 	if creature:isPlayer() then
 		creature:setStorageValue(CREATURE_FORMS.storage, encodeForm(forms[cid]))
@@ -179,7 +186,7 @@ function CreatureForms.set(creature, form)
 	broadcast(creature)
 end
 
--- campo separado da forma (shader): muda só o que os clients desenham, sem salvar
+-- campo separado da forma (shader, title): muda só o que os clients desenham, sem salvar
 local function setField(creature, key, value)
 	local cid = creature:getId()
 	if value == "" then
@@ -194,6 +201,11 @@ end
 -- shader escolhido (id da lista de outfitshaders.lua) ou nil
 function CreatureForms.setShader(creature, shader)
 	setField(creature, "shader", shader)
+end
+
+-- título escolhido (id da lista de titles.lua) ou nil
+function CreatureForms.setTitle(creature, title)
+	setField(creature, "title", title)
 end
 
 -- ---------------------------------------------------------------- eventos
@@ -245,6 +257,7 @@ function loginEvent.onLogin(player)
 	forms[player:getId()] = decodeForm(player:getStorageValue(CREATURE_FORMS.storage))
 	local form = forms[player:getId()] or {baby = false}
 	form.shader = OutfitShaders and OutfitShaders.saved(player) or nil
+	form.title = Titles and Titles.saved(player) or nil
 	forms[player:getId()] = not isEmpty(form) and form or nil
 	return true
 end
