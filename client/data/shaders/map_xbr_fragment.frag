@@ -1,5 +1,5 @@
 /*
-   Hyllian's xBR-lv2 Shader (adaptado para o mapa do client: qualidade "HD xBR", GraphicalApplication::setMapQuality)
+   Hyllian's xBR-lv2 Shader (adaptado para o mapa do client: qualidade "HD", GraphicalApplication::setMapQuality)
 
    Copyright (C) 2011-2016 Hyllian - sergiogdb@gmail.com
 

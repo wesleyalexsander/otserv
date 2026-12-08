@@ -257,7 +257,7 @@ void DrawQueueConditionMark::end(DrawQueue* queue)
 // margem em volta dos itens do grupo: auras de shader (outfit_aura) desenham fora da sprite (OUTFIT_SHADER_MARGIN)
 static const int SCALED_GROUP_MARGIN = 32;
 float DrawQueue::currentScaling = 1.f;
-int DrawQueue::mapQuality = DrawQueue::MAP_SHARP;
+int DrawQueue::mapQuality = DrawQueue::MAP_XBR;
 
 static void setLogicalProjection(const Size& resolution)
 {
@@ -347,16 +347,12 @@ void DrawQueue::setFrameBuffer(const Rect& dest, const Size& size, const Rect& s
         // mapa ampliado na tela (zoom): o framebuffer e desenhado em dobro e so reduz na tela, assim o que muda de
         // tamanho no mapa (criatura baby, Creature::setScale) nao fica limitado a 32 px por sqm. As coordenadas
         // continuam as mesmas: a projecao do draw() faz a escala.
-        // Modo HD: a escala acompanha a da tela (ate 4x), entao o mapa sai praticamente sem ampliacao.
         // Retro nitido: a parte inteira da escala (sem filtro, pixels nitidos); o filtro do framebuffer so suaviza a
-        // sobra. xBR: resolucao normal, quem amplia e o shader (precisa de 1 texel por pixel da sprite)
+        // sobra. HD (xBR): resolucao normal, quem amplia e o shader (precisa de 1 texel por pixel da sprite)
         float screenScale = std::min(dest.width() / (float)size.width(), dest.height() / (float)size.height());
         int factor = 2;
         size_t limit = 2048u;
-        if (mapQuality == MAP_HD) {
-            factor = std::min(4, (int)std::ceil(screenScale - 0.05f));
-            limit = (size_t)std::min(4096, g_graphics.getMaxTextureSize());
-        } else if (mapQuality == MAP_SHARP) {
+        if (mapQuality == MAP_SHARP) {
             factor = std::min(4, (int)std::floor(screenScale + 0.05f));
             limit = (size_t)std::min(4096, g_graphics.getMaxTextureSize());
         } else if (mapQuality == MAP_XBR) {

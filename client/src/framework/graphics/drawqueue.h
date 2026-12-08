@@ -369,8 +369,7 @@ public:
         MAP_PIXEL = 0,   // pixels duros (sem filtro)
         MAP_SMOOTH = 1,  // filtro bilinear
         MAP_SHARP = 2,   // retro nitido: amplia por inteiro sem filtro e so a sobra e suavizada (sharp bilinear)
-        MAP_HD = 3,      // desenha na resolucao da tela (ate 4x) e reduz suave
-        MAP_XBR = 4      // resolucao normal e o shader map_xbr arredonda as bordas do pixel art
+        MAP_XBR = 3      // HD: resolucao normal e o shader map_xbr arredonda as bordas do pixel art
     };
     static int mapQuality;
 

@@ -76,7 +76,7 @@ local defaultOptions = {
 
   profile = 1,
 
-  mapQuality = 3
+  mapQuality = 4
 }
 
 -- o codigo-fonte e UTF-8, mas o client desenha bytes Latin-1
@@ -247,8 +247,8 @@ local PAGES = {
         { type = 'check', id = 'fullscreen', text = 'Tela cheia', tooltip = 'Ctrl+Shift+F' },
         { type = 'check', id = 'vsync', text = 'Sincronização vertical (VSync)', tooltip = 'Limita o FPS, normalmente a 60' },
         { type = 'combo', id = 'mapQuality', text = 'Qualidade do mapa',
-          tooltip = 'Pixelado: pixels duros. Suavizado: filtro comum (fica borrado). Retro nítido: amplia por inteiro e só suaviza a sobra (recomendado). HD: desenha na resolução da tela. HD xBR: filtro que arredonda as bordas do pixel art (pesa mais na placa de vídeo)',
-          options = {'Pixelado', 'Suavizado', 'Retro nítido', 'HD', 'HD xBR'} },
+          tooltip = 'Pixelado: pixels duros. Suavizado: filtro comum (fica borrado). Retro nítido: amplia por inteiro e só suaviza a sobra. HD (padrão): filtro xBR que arredonda as bordas do pixel art',
+          options = {'Pixelado', 'Suavizado', 'Retro nítido', 'HD'} },
         { type = 'check', id = 'showFps', text = 'Mostrar FPS' },
         { type = 'check', id = 'showPing', text = 'Mostrar ping', tooltip = 'Tempo de resposta do servidor, em milissegundos' },
       }},
@@ -518,7 +518,10 @@ end
 
 function init()
   -- quem tinha o Modo HD ligado (opção antiga, antes da Qualidade do mapa) começa em HD
+  -- quem tinha o Modo HD antigo ou o "HD xBR" (5, quando eram 5 opções) fica no HD de agora
   if not g_settings.exists('mapQuality') and g_settings.exists('hdMode') and g_settings.getBoolean('hdMode') then
+    g_settings.set('mapQuality', 4)
+  elseif g_settings.getNumber('mapQuality') > 4 then
     g_settings.set('mapQuality', 4)
   end
   for k, v in pairs(defaultOptions) do
@@ -819,15 +822,15 @@ end
 
 -- ------------------------------------------------------------------ luz (o servidor pode forcar)
 
--- Gráficos > Qualidade do mapa (1 = Pixelado ... 5 = HD xBR; o C++ conta de 0, DrawQueue::MapQuality)
+-- Gráficos > Qualidade do mapa (1 = Pixelado, 2 = Suavizado, 3 = Retro nítido, 4 = HD com xBR; o C++ conta de 0,
+-- DrawQueue::MapQuality)
 function applyMapQuality(value)
-  local quality = (tonumber(value) or 3) - 1
+  local quality = (tonumber(value) or 4) - 1
   if g_app.setMapQuality then
     g_app.setMapQuality(quality)
   else
-    -- executável antigo: só tinha a suavização e o modo HD
+    -- executável antigo: só tinha a suavização
     g_app.setSmooth(quality ~= 0)
-    if g_app.setHdMode then g_app.setHdMode(quality == 3) end
   end
 end
 

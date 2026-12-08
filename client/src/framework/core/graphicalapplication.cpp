@@ -509,7 +509,7 @@ void GraphicalApplication::setSmooth(bool value)
 
 void GraphicalApplication::setHdMode(bool value)
 {
-    setMapQuality(value ? DrawQueue::MAP_HD : DrawQueue::MAP_SHARP);
+    setMapQuality(value ? DrawQueue::MAP_XBR : DrawQueue::MAP_SHARP);
 }
 
 void GraphicalApplication::setMapQuality(int quality)
