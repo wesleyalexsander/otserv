@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#360 Shiny Wynaut); aparência: sprite importada -->
-<monster name="Shiny Wynaut" nameDescription="a Shiny Wynaut" race="blood" experience="104" speed="123">
+<monster name="Shiny Wynaut" nameDescription="a Shiny Wynaut" race="blood" experience="104" speed="226">
 	<health now="597" max="597" />
 	<look type="2970" corpse="6324" />
 	<targetchange interval="4000" chance="10" />

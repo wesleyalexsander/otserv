@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#381 Latios); aparência: sprite importada -->
-<monster name="Latios" nameDescription="a Latios" race="blood" experience="5400" speed="210">
+<monster name="Latios" nameDescription="a Latios" race="blood" experience="5400" speed="400">
 	<health now="24000" max="24000" />
 	<look type="1605" corpse="5984" />
 	<targetchange interval="4000" chance="10" />

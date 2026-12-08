@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#160 Mega Feraligatr); aparência: sprite importada -->
-<monster name="Mega Feraligatr" nameDescription="a Mega Feraligatr" race="blood" experience="120" speed="178">
+<monster name="Mega Feraligatr" nameDescription="a Mega Feraligatr" race="blood" experience="120" speed="336">
 	<health now="1011" max="1011" />
 	<look type="1804" corpse="8307" />
 	<targetchange interval="4000" chance="10" />

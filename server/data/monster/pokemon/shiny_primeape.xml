@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#57 Shiny Primeape); aparência: sprite importada -->
-<monster name="Shiny Primeape" nameDescription="a Shiny Primeape" race="blood" experience="318" speed="195">
+<monster name="Shiny Primeape" nameDescription="a Shiny Primeape" race="blood" experience="318" speed="370">
 	<health now="741" max="741" />
 	<look type="2762" corpse="6043" />
 	<targetchange interval="4000" chance="10" />

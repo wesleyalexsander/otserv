@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#151 Mew Blackzone); aparência: sprite importada -->
-<monster name="Mew Blackzone" nameDescription="a Mew Blackzone" race="blood" experience="5400" speed="200">
+<monster name="Mew Blackzone" nameDescription="a Mew Blackzone" race="blood" experience="5400" speed="380">
 	<health now="25500" max="25500" />
 	<look type="2036" corpse="6324" />
 	<targetchange interval="4000" chance="10" />

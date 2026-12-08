@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#88 Grimer); aparência: sprite importada -->
-<monster name="Grimer" nameDescription="a Grimer" race="blood" experience="130" speed="125">
+<monster name="Grimer" nameDescription="a Grimer" race="blood" experience="130" speed="230">
 	<health now="630" max="630" />
 	<look type="1477" corpse="8951" />
 	<targetchange interval="4000" chance="10" />

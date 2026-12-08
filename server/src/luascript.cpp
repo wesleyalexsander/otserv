@@ -2766,6 +2766,7 @@ void LuaScriptInterface::registerFunctions()
 	registerMethod("Condition", "clone", LuaScriptInterface::luaConditionClone);
 
 	registerMethod("Condition", "getTicks", LuaScriptInterface::luaConditionGetTicks);
+	registerMethod("Condition", "getRemainingTime", LuaScriptInterface::luaConditionGetRemainingTime);
 	registerMethod("Condition", "setTicks", LuaScriptInterface::luaConditionSetTicks);
 
 	registerMethod("Condition", "setParameter", LuaScriptInterface::luaConditionSetParameter);
@@ -12903,6 +12904,18 @@ int LuaScriptInterface::luaConditionGetTicks(lua_State* L)
 	Condition* condition = getUserdata<Condition>(L, 1);
 	if (condition) {
 		lua_pushnumber(L, condition->getTicks());
+	} else {
+		lua_pushnil(L);
+	}
+	return 1;
+}
+
+int LuaScriptInterface::luaConditionGetRemainingTime(lua_State* L)
+{
+	// condition:getRemainingTime() -> ms até acabar (-1: sem fim)
+	Condition* condition = getUserdata<Condition>(L, 1);
+	if (condition) {
+		lua_pushnumber(L, condition->getRemainingTime());
 	} else {
 		lua_pushnil(L);
 	}

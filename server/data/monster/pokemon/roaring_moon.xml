@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#1005 Roaring Moon); aparência: sprite importada -->
-<monster name="Roaring Moon" nameDescription="a Roaring Moon" race="blood" experience="590" speed="219">
+<monster name="Roaring Moon" nameDescription="a Roaring Moon" race="blood" experience="590" speed="418">
 	<health now="1023" max="1023" />
 	<look type="2244" corpse="5984" />
 	<targetchange interval="4000" chance="10" />

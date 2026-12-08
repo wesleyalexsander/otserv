@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#247 Pupitar); aparência: sprite importada -->
-<monster name="Pupitar" nameDescription="a Pupitar" race="blood" experience="288" speed="151">
+<monster name="Pupitar" nameDescription="a Pupitar" race="blood" experience="288" speed="282">
 	<health now="702" max="702" />
 	<look type="2215" corpse="6005" />
 	<targetchange interval="4000" chance="10" />

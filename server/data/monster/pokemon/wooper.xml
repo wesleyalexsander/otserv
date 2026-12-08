@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#194 Wooper); aparência: sprite importada -->
-<monster name="Wooper" nameDescription="a Wooper" race="blood" experience="84" speed="115">
+<monster name="Wooper" nameDescription="a Wooper" race="blood" experience="84" speed="210">
 	<health now="417" max="417" />
 	<look type="3132" corpse="6077" />
 	<targetchange interval="4000" chance="10" />

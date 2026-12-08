@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#565 Carracosta); aparência: sprite importada -->
-<monster name="Carracosta" nameDescription="a Carracosta" race="blood" experience="346" speed="132">
+<monster name="Carracosta" nameDescription="a Carracosta" race="blood" experience="346" speed="244">
 	<health now="816" max="816" />
 	<look type="1037" corpse="6066" />
 	<targetchange interval="4000" chance="10" />

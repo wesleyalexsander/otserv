@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#384 Rayquaza); aparência: sprite importada -->
-<monster name="Rayquaza" nameDescription="a Rayquaza" race="blood" experience="6120" speed="195">
+<monster name="Rayquaza" nameDescription="a Rayquaza" race="blood" experience="6120" speed="370">
 	<health now="28275" max="28275" />
 	<look type="2228" corpse="11362" />
 	<targetchange interval="4000" chance="10" />

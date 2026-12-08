@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#51 Shiny Dildotrio); aparência: sprite importada -->
-<monster name="Shiny Dildotrio" nameDescription="a Shiny Dildotrio" race="blood" experience="298" speed="220">
+<monster name="Shiny Dildotrio" nameDescription="a Shiny Dildotrio" race="blood" experience="298" speed="420">
 	<health now="615" max="615" />
 	<look type="2382" corpse="5967" />
 	<targetchange interval="4000" chance="10" />

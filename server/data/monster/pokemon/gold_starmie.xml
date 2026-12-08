@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#121 Gold Starmie); aparência: sprite importada -->
-<monster name="Gold Starmie" nameDescription="a Gold Starmie" race="blood" experience="364" speed="215">
+<monster name="Gold Starmie" nameDescription="a Gold Starmie" race="blood" experience="364" speed="410">
 	<health now="804" max="804" />
 	<look type="1443" corpse="6066" />
 	<targetchange interval="4000" chance="10" />

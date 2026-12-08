@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#8 Wartortle); aparência: sprite importada -->
-<monster name="Wartortle" nameDescription="a Wartortle" race="blood" experience="284" speed="158">
+<monster name="Wartortle" nameDescription="a Wartortle" race="blood" experience="284" speed="296">
 	<health now="663" max="663" />
 	<look type="3120" corpse="6073" />
 	<targetchange interval="4000" chance="10" />

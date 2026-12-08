@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#217 Shiny Ursaring); aparência: sprite importada -->
-<monster name="Shiny Ursaring" nameDescription="a Shiny Ursaring" race="blood" experience="350" speed="155">
+<monster name="Shiny Ursaring" nameDescription="a Shiny Ursaring" race="blood" experience="350" speed="290">
 	<health now="870" max="870" />
 	<look type="2933" corpse="5975" />
 	<targetchange interval="4000" chance="10" />

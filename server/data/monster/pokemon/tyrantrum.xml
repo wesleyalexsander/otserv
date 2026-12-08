@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#697 Tyrantrum); aparência: sprite importada -->
-<monster name="Tyrantrum" nameDescription="a Tyrantrum" race="blood" experience="364" speed="171">
+<monster name="Tyrantrum" nameDescription="a Tyrantrum" race="blood" experience="364" speed="322">
 	<health now="871" max="871" />
 	<look type="3082" corpse="5999" />
 	<targetchange interval="4000" chance="10" />

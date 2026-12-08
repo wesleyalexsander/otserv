@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#87 Dewgong); aparência: sprite importada -->
-<monster name="Dewgong" nameDescription="a Dewgong" race="blood" experience="332" speed="170">
+<monster name="Dewgong" nameDescription="a Dewgong" race="blood" experience="332" speed="320">
 	<health now="840" max="840" />
 	<look type="1170" corpse="8307" />
 	<targetchange interval="4000" chance="10" />

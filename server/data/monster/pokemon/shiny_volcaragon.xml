@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#637 Shiny Volcaragon); aparência: sprite importada -->
-<monster name="Shiny Volcaragon" nameDescription="a Shiny Volcaragon" race="blood" experience="496" speed="200">
+<monster name="Shiny Volcaragon" nameDescription="a Shiny Volcaragon" race="blood" experience="496" speed="380">
 	<health now="915" max="915" />
 	<look type="2947" corpse="6060" />
 	<targetchange interval="4000" chance="10" />

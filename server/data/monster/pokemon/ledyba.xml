@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#165 Ledyba); aparência: sprite importada -->
-<monster name="Ledyba" nameDescription="a Ledyba" race="blood" experience="106" speed="155">
+<monster name="Ledyba" nameDescription="a Ledyba" race="blood" experience="106" speed="290">
 	<health now="438" max="438" />
 	<look type="1611" corpse="5989" />
 	<targetchange interval="4000" chance="10" />

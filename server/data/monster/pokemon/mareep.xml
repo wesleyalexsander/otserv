@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#179 Mareep); aparência: sprite importada -->
-<monster name="Mareep" nameDescription="a Mareep" race="blood" experience="112" speed="135">
+<monster name="Mareep" nameDescription="a Mareep" race="blood" experience="112" speed="250">
 	<health now="501" max="501" />
 	<look type="1672" corpse="7338" />
 	<targetchange interval="4000" chance="10" />

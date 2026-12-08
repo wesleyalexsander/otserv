@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#147 Dratini); aparência: sprite importada -->
-<monster name="Dratini" nameDescription="a Dratini" race="blood" experience="120" speed="150">
+<monster name="Dratini" nameDescription="a Dratini" race="blood" experience="120" speed="280">
 	<health now="483" max="483" />
 	<look type="1199" corpse="2817" />
 	<targetchange interval="4000" chance="10" />

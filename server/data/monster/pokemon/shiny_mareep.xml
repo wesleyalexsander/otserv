@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#179 Shiny Mareep); aparência: sprite importada -->
-<monster name="Shiny Mareep" nameDescription="a Shiny Mareep" race="blood" experience="112" speed="135">
+<monster name="Shiny Mareep" nameDescription="a Shiny Mareep" race="blood" experience="112" speed="250">
 	<health now="501" max="501" />
 	<look type="2626" corpse="7338" />
 	<targetchange interval="4000" chance="10" />

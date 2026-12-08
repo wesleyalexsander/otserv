@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#462 Shiny Magnezone); aparência: sprite importada -->
-<monster name="Shiny Magnezone" nameDescription="a Shiny Magnezone" race="blood" experience="482" speed="160">
+<monster name="Shiny Magnezone" nameDescription="a Shiny Magnezone" race="blood" experience="482" speed="300">
 	<health now="852" max="852" />
 	<look type="2620" corpse="8966" />
 	<targetchange interval="4000" chance="10" />

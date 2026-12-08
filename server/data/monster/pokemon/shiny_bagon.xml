@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#371 Shiny Bagon); aparência: sprite importada -->
-<monster name="Shiny Bagon" nameDescription="a Shiny Bagon" race="blood" experience="120" speed="150">
+<monster name="Shiny Bagon" nameDescription="a Shiny Bagon" race="blood" experience="120" speed="280">
 	<health now="495" max="495" />
 	<look type="2317" corpse="18438" />
 	<targetchange interval="4000" chance="10" />

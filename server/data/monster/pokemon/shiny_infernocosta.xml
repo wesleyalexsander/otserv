@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#392 Shiny Infernocosta); aparência: sprite importada -->
-<monster name="Shiny Infernocosta" nameDescription="a Shiny Infernocosta" race="blood" experience="480" speed="208">
+<monster name="Shiny Infernocosta" nameDescription="a Shiny Infernocosta" race="blood" experience="480" speed="396">
 	<health now="869" max="869" />
 	<look type="1533" corpse="13859" />
 	<targetchange interval="4000" chance="10" />

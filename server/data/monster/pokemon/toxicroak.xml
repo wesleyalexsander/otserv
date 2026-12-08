@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#454 Toxicroak); aparência: sprite importada -->
-<monster name="Toxicroak" nameDescription="a Toxicroak" race="blood" experience="344" speed="185">
+<monster name="Toxicroak" nameDescription="a Toxicroak" race="blood" experience="344" speed="350">
 	<health now="837" max="837" />
 	<look type="3072" corpse="8951" />
 	<targetchange interval="4000" chance="10" />

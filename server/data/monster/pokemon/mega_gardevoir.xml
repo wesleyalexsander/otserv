@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#282 Mega Gardevoir); aparência: sprite importada -->
-<monster name="Mega Gardevoir" nameDescription="a Mega Gardevoir" race="blood" experience="556" speed="200">
+<monster name="Mega Gardevoir" nameDescription="a Mega Gardevoir" race="blood" experience="556" speed="380">
 	<health now="946" max="946" />
 	<look type="1822" corpse="6340" />
 	<targetchange interval="4000" chance="10" />

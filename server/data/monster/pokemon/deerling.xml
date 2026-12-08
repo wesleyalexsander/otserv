@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#585 Deerling); aparência: sprite importada -->
-<monster name="Deerling" nameDescription="a Deerling" race="blood" experience="134" speed="175">
+<monster name="Deerling" nameDescription="a Deerling" race="blood" experience="134" speed="330">
 	<health now="582" max="582" />
 	<look type="1154" corpse="6017" />
 	<targetchange interval="4000" chance="10" />

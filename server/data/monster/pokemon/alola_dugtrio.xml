@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#51 Alola Dugtrio); aparência: sprite importada -->
-<monster name="Alola Dugtrio" nameDescription="an Alola Dugtrio" race="blood" experience="298" speed="210">
+<monster name="Alola Dugtrio" nameDescription="an Alola Dugtrio" race="blood" experience="298" speed="400">
 	<health now="615" max="615" />
 	<look type="924" corpse="5967" />
 	<targetchange interval="4000" chance="10" />

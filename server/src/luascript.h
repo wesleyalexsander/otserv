@@ -1279,6 +1279,7 @@ class LuaScriptInterface
 		static int luaConditionClone(lua_State* L);
 
 		static int luaConditionGetTicks(lua_State* L);
+		static int luaConditionGetRemainingTime(lua_State* L);
 		static int luaConditionSetTicks(lua_State* L);
 
 		static int luaConditionSetParameter(lua_State* L);

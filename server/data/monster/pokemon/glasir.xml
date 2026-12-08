@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#362 Glasir); aparência: sprite importada -->
-<monster name="Glasir" nameDescription="a Glasir" race="blood" experience="336" speed="180">
+<monster name="Glasir" nameDescription="a Glasir" race="blood" experience="336" speed="340">
 	<health now="816" max="816" />
 	<look type="1416" corpse="5997" />
 	<targetchange interval="4000" chance="10" />

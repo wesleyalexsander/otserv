@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#357 Shiny Tropius); aparência: sprite importada -->
-<monster name="Shiny Tropius" nameDescription="a Shiny Tropius" race="blood" experience="322" speed="151">
+<monster name="Shiny Tropius" nameDescription="a Shiny Tropius" race="blood" experience="322" speed="282">
 	<health now="849" max="849" />
 	<look type="2920" corpse="9867" />
 	<targetchange interval="4000" chance="10" />

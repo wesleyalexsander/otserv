@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#604 Mega Eelektross); aparência: sprite importada -->
-<monster name="Mega Eelektross" nameDescription="a Mega Eelektross" race="blood" experience="120" speed="180">
+<monster name="Mega Eelektross" nameDescription="a Mega Eelektross" race="blood" experience="120" speed="340">
 	<health now="993" max="993" />
 	<look type="1793" corpse="8966" />
 	<targetchange interval="4000" chance="10" />

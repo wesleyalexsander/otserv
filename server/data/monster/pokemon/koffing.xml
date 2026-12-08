@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#109 Koffing); aparência: sprite importada -->
-<monster name="Koffing" nameDescription="a Koffing" race="blood" experience="136" speed="135">
+<monster name="Koffing" nameDescription="a Koffing" race="blood" experience="136" speed="250">
 	<health now="528" max="528" />
 	<look type="1588" corpse="1496" />
 	<targetchange interval="4000" chance="10" />

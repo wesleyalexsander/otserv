@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#887 Dragapult); aparência: sprite importada -->
-<monster name="Dragapult" nameDescription="a Dragapult" race="blood" experience="600" speed="242">
+<monster name="Dragapult" nameDescription="a Dragapult" race="blood" experience="600" speed="464">
 	<health now="984" max="984" />
 	<look type="1187" corpse="5984" />
 	<targetchange interval="4000" chance="10" />

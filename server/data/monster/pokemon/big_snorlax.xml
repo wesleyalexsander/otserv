@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#143 Big Snorlax); aparência: sprite importada -->
-<monster name="Big Snorlax" nameDescription="a Big Snorlax" race="blood" experience="378" speed="130">
+<monster name="Big Snorlax" nameDescription="a Big Snorlax" race="blood" experience="378" speed="240">
 	<health now="1128" max="1128" />
 	<look type="1007" corpse="5975" />
 	<targetchange interval="4000" chance="10" />

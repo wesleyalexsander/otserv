@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#300 Skitty); aparência: sprite importada -->
-<monster name="Skitty" nameDescription="a Skitty" race="blood" experience="104" speed="150">
+<monster name="Skitty" nameDescription="a Skitty" race="blood" experience="104" speed="280">
 	<health now="462" max="462" />
 	<look type="3000" corpse="6017" />
 	<targetchange interval="4000" chance="10" />

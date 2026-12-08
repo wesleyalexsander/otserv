@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#148 Dragonair); aparência: sprite importada -->
-<monster name="Dragonair" nameDescription="a Dragonair" race="blood" experience="294" speed="170">
+<monster name="Dragonair" nameDescription="a Dragonair" race="blood" experience="294" speed="320">
 	<health now="687" max="687" />
 	<look type="1189" corpse="6061" />
 	<targetchange interval="4000" chance="10" />

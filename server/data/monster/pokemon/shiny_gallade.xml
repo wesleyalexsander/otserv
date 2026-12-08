@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#475 Shiny Gallade); aparência: sprite importada -->
-<monster name="Shiny Gallade" nameDescription="a Shiny Gallade" race="blood" experience="466" speed="180">
+<monster name="Shiny Gallade" nameDescription="a Shiny Gallade" race="blood" experience="466" speed="340">
 	<health now="826" max="826" />
 	<look type="2455" corpse="5969" />
 	<targetchange interval="4000" chance="10" />

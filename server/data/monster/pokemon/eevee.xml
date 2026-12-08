@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#133 Eevee); aparência: sprite importada -->
-<monster name="Eevee" nameDescription="an Eevee" race="blood" experience="130" speed="155">
+<monster name="Eevee" nameDescription="an Eevee" race="blood" experience="130" speed="290">
 	<health now="555" max="555" />
 	<look type="1225" corpse="6017" />
 	<targetchange interval="4000" chance="10" />

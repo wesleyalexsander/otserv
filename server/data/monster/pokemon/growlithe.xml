@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#58 Growlithe); aparência: sprite importada -->
-<monster name="Growlithe" nameDescription="a Growlithe" race="blood" experience="140" speed="160">
+<monster name="Growlithe" nameDescription="a Growlithe" race="blood" experience="140" speed="300">
 	<health now="585" max="585" />
 	<look type="1483" corpse="13859" />
 	<targetchange interval="4000" chance="10" />

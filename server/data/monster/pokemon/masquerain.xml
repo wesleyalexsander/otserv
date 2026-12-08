@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#284 Masquerain); aparência: sprite importada -->
-<monster name="Masquerain" nameDescription="a Masquerain" race="blood" experience="318" speed="180">
+<monster name="Masquerain" nameDescription="a Masquerain" race="blood" experience="318" speed="340">
 	<health now="755" max="755" />
 	<look type="1676" corpse="5989" />
 	<targetchange interval="4000" chance="10" />

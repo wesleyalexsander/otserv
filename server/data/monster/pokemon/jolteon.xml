@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#135 Jolteon); aparência: sprite importada -->
-<monster name="Jolteon" nameDescription="a Jolteon" race="blood" experience="368" speed="230">
+<monster name="Jolteon" nameDescription="a Jolteon" race="blood" experience="368" speed="440">
 	<health now="825" max="825" />
 	<look type="1556" corpse="8966" />
 	<targetchange interval="4000" chance="10" />

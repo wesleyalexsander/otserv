@@ -172,6 +172,7 @@ end
 
 function init()
   ProtocolGame.registerExtendedJSONOpcode(COUNTS_OPCODE, onCounts)
+  initPlayerStatus()
   connect(g_game, {
     onGameStart = online,
     onGameEnd = offline,
@@ -193,6 +194,7 @@ end
 
 function terminate()
   ProtocolGame.unregisterExtendedJSONOpcode(COUNTS_OPCODE)
+  terminatePlayerStatus()
   removeEvent(watchEvent)
   disconnect(g_game, {
     onGameStart = online,
@@ -292,6 +294,8 @@ function show()
     actionbar:setOn(enabled)
     setupActionBar(i)
   end
+  -- ligar/desligar barra muda qual fica em cima e até onde vai o fundo comum; os status do jogador acompanham
+  scheduleEvent(layoutBottomGroup, 50)
 end
 
 function refresh()
@@ -385,17 +389,86 @@ function moveActionButtons(widget)
     scroll:setValue(scroll:getMinimum())
   end
 
-  local prevEnabled = scroll:getValue() > 0
+  updateNavButtons(actionBar)
+end
+
+-- largura da barra de baixo pela quantidade de slots: o fundo (background) e o conteúdo ficam centralizados, com as
+-- margens dos lados empurrando; sem espaço para todos, ocupa a largura toda e rola. As barras laterais não mudam
+local SLOT_STEP = 37 -- slot de 36 + 1 de espaço (ActionButton)
+local NAV_LEFT, NAV_RIGHT = 45, 68 -- LeftSliders / RightSliders
+local EDGE, INNER = 6, 4 -- borda até as setas / setas até os slots
+
+-- a barra de baixo ligada mais alta (a 1 fica em cima): os status do jogador ficam presos no topo dela
+function getTopBottomBar()
+  for i = 1, 3 do
+    local actionbar = actionBars[i]
+    if actionbar and actionbar:isOn() and actionbar:isVisible() then return actionbar end
+  end
+  return nil
+end
+
+function layoutBottomBar(actionbar)
+  if not actionbar or not actionbar.n or actionbar.n > 3 or not actionbar.background then return end
+  local slots = #actionbar.tabBar:getChildren()
+  local fixed = EDGE + NAV_LEFT + INNER + INNER + NAV_RIGHT + EDGE
+  local width, x = actionbar:getWidth(), actionbar:getX()
+  -- sempre no centro do mapa (o painel de baixo vai de um painel lateral ao outro e não fica no meio da tela): a
+  -- largura máxima é a que cabe centralizada; slots que não cabem ficam para as setas rolarem
+  local map = modules.game_interface.getMapPanel()
+  local center = map and (map:getX() + map:getWidth() / 2) or (x + width / 2)
+  center = math.max(x, math.min(x + width, center))
+  local room = 2 * math.min(center - x, x + width - center)
+  local fit = math.max(1, math.floor((room - fixed) / SLOT_STEP))
+  local content = fixed + math.min(slots, fit) * SLOT_STEP
+  local left = math.max(0, math.min(width - content, math.floor(center - content / 2 - x)))
+  local right = math.max(0, width - content - left)
+  actionbar.background:setMarginLeft(left)
+  actionbar.background:setMarginRight(right)
+  actionbar.prevPanel:setMarginLeft(left + EDGE)
+  actionbar.nextPanel:setMarginRight(right + EDGE)
+  scheduleEvent(layoutBottomGroup, 1)
+end
+
+-- um fundo só para as barras de baixo ligadas: o da barra de cima desce até o fim da última (os widgets não cortam
+-- os filhos), o das outras fica escondido. Cada barra tem 35 de altura (slot de 34 + 1 até a próxima, igual ao espaço
+-- entre os slots); o fundo sobra 5 acima da primeira e abaixo da última
+function layoutBottomGroup()
+  local bars = {}
+  for i = 1, 3 do
+    local actionbar = actionBars[i]
+    if actionbar and actionbar.background then
+      if actionbar:isOn() and actionbar:isVisible() then
+        bars[#bars + 1] = actionbar
+      else
+        actionbar.background:hide()
+      end
+    end
+  end
+  for index, actionbar in ipairs(bars) do
+    actionbar.background:setVisible(index == 1)
+  end
+  if #bars > 0 then
+    local first, last = bars[1], bars[#bars]
+    first.background:setHeight(last:getY() + last:getHeight() - 1 - first:getY() + 10)
+  end
+  if placePlayerStatus then placePlayerStatus() end
+end
+
+-- setas acesas só quando dá para rolar para aquele lado (pela rolagem de verdade: ao montar, ao rolar e ao mudar de
+-- tamanho, não só depois de um clique)
+function updateNavButtons(actionBar)
+  local scroll = actionBar.actionScroll
+  if not scroll or not actionBar.prevPanel or not actionBar.nextPanel then return end
+  local prevEnabled = scroll:getValue() > scroll:getMinimum()
   local nextEnabled = scroll:getValue() < scroll:getMaximum()
-  
-  buttons[1]:setOn(prevEnabled)
-  buttons[2]:setOn(prevEnabled)
-  buttons[3]:setOn(nextEnabled)
-  buttons[4]:setOn(nextEnabled)
-  buttons[1].image:setOn(prevEnabled)
-  buttons[2].image:setOn(prevEnabled)
-  buttons[3].image:setOn(nextEnabled)
-  buttons[4].image:setOn(nextEnabled)
+  local buttons = {
+    {actionBar.prevPanel.prev, prevEnabled}, {actionBar.prevPanel.first, prevEnabled},
+    {actionBar.nextPanel.next, nextEnabled}, {actionBar.nextPanel.last, nextEnabled},
+  }
+  for _, entry in ipairs(buttons) do
+    entry[1]:setOn(entry[2])
+    entry[1].image:setOn(entry[2])
+  end
 end
 
 function onDropActionButton(self, mousePosition, mouseButton)
@@ -456,12 +529,25 @@ function setupActionBar(n)
     return actionbar.tabBar:destroyChildren() -- will hopefully lower stress
   else
     actionbar.tabBar:destroyChildren()
-    for i=1,50 do
+    -- quantidade de slots: opção Interface > Barras de ação > Slots por barra (10 a 50)
+    local slots = g_settings.getNumber('actionbarSlots')
+    slots = math.max(10, math.min(50, slots > 0 and slots or 50))
+    for i=1,slots do
       local layout = n < 4 and 'ActionButton' or 'SideActionButton'
       local widget = g_ui.createWidget(layout, actionbar.tabBar)
       widget:setId(actionbar.n.."."..i)
 
       setupButton(widget)
+    end
+    -- estado das setas: agora, quando a rolagem mudar (o tamanho da barra muda o máximo) e ao rolar
+    if actionbar.prevPanel and actionbar.prevPanel.prev then
+      actionbar.actionScroll.onValueChange = function() updateNavButtons(actionbar) end
+      actionbar.tabBar.onGeometryChange = function() scheduleEvent(function() updateNavButtons(actionbar) end, 50) end
+      scheduleEvent(function() updateNavButtons(actionbar) end, 100)
+    end
+    if actionbar.background then
+      actionbar.onGeometryChange = function() layoutBottomBar(actionbar) end
+      layoutBottomBar(actionbar)
     end
   end
 end
@@ -497,7 +583,9 @@ function setupButton(widget)
   if config and config.type then
     widget.item:setOn(true)
     widget.type = config.type
-    widget.text:setText(config.sayText or "")
+    -- texto longo cabe numa linha só; o comando inteiro fica no tooltip
+    local sayText = config.sayText or ""
+    widget.text:setText(sayText:len() > 7 and (sayText:sub(1, 6) .. '…') or sayText)
     if widget.item:getItemId() ~= (config.itemId and config.itemId > 100 and config.itemId or 0) then
       widget.item:setItem(Item.create(config.itemId, 50))
     end
@@ -523,6 +611,12 @@ function setupButton(widget)
 
   --hotkey
   widget.hotkeyLabel:setText(translateHotkeyDesc(widget.hotkey))
+
+  -- número do slot no meio: só no slot vazio (no ocupado ficaria por cima do item ou do texto)
+  if widget.slotNumber then
+    widget.slotNumber:setText(tostring(widget:getId():match('%.(%d+)$') or ''))
+    widget.slotNumber:setVisible(widget.type == TYPE.BLANK)
+  end
   
   if widget.spellData then
     --image
@@ -578,25 +672,25 @@ function setupButton(widget)
   local itemAction
   if widget.type == TYPE.ITEM then
     if widget.action == ACTION.EQUIP then
-      itemAction = "Equip/Unequip this object"
+      itemAction = "Equipar / desequipar o item"
     elseif widget.action == ACTION.USE then
-      itemAction = "Use this object"
+      itemAction = "Usar o item"
     elseif widget.action == ACTION.USE_SELF then
-      itemAction = "Use this object on Yourself"
+      itemAction = "Usar o item em você"
     elseif widget.action == ACTION.USE_TARGET then
-      itemAction = "Use this object on Attack Target"
+      itemAction = "Usar o item no alvo"
     elseif widget.action == ACTION.USE_CROSS then
-      itemAction = "Use this object with Crosshair"
+      itemAction = "Usar o item com a mira"
     end
   end
 
   local actionDesc
   local spellData = widget.spellData
   if widget.type == TYPE.BLANK then
-    actionDesc = "None"
+    actionDesc = "Nenhuma"
   elseif widget.type == TYPE.TEXT then
-    actionDesc = 'Say: "'..widget.text:getText()..'"\n'
-    actionDesc = actionDesc.. "Auto sent:  " .. (widget.autoSay and "Yes" or "No")
+    actionDesc = 'Falar: "'..(widget.sayText or widget.text:getText())..'"\n'
+    actionDesc = actionDesc.. "Envio automático:  " .. (widget.autoSay and "Sim" or "Não")
   elseif widget.type == TYPE.SPELL then
     local paramText 
     if spellData.param and spellData.param:len() > 0 then
@@ -612,10 +706,10 @@ function setupButton(widget)
     actionDesc = itemAction
   end
 
-  local hotkeyDesc = widget.hotkey and widget.hotkey:len() > 0 and widget.hotkey or "None"
-  local tooltip = "Action Button "..id
-  tooltip = tooltip.."\n\n\tAction:  ".. actionDesc
-  tooltip = tooltip.."\nHotkeys:  ".. hotkeyDesc
+  local hotkeyDesc = widget.hotkey and widget.hotkey:len() > 0 and widget.hotkey or "Nenhuma"
+  local tooltip = "Atalho "..id
+  tooltip = tooltip.."\n\nAção:  ".. actionDesc
+  tooltip = tooltip.."\nTecla:  ".. hotkeyDesc
 
   widget.item:setTooltip(tooltip)
 end
@@ -797,7 +891,8 @@ function assignText(widget)
   end
 
   -- copy settings from current widget
-  window.text:setText(widget.text:getText())
+  -- o slot mostra o texto encurtado: a edição usa o comando inteiro
+  window.text:setText(widget.sayText or widget.text:getText())
   if widget.type > 0 then
     window.checkPanel.tick:setChecked(widget.autoSay)
   end

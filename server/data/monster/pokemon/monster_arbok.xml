@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#24 Monster Arbok); aparência: sprite importada -->
-<monster name="Monster Arbok" nameDescription="a Monster Arbok" race="blood" experience="314" speed="180">
+<monster name="Monster Arbok" nameDescription="a Monster Arbok" race="blood" experience="314" speed="340">
 	<health now="718" max="718" />
 	<look type="2059" corpse="3007" />
 	<targetchange interval="4000" chance="10" />

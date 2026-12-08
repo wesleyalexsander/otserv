@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#287 Slakoth); aparência: sprite importada -->
-<monster name="Slakoth" nameDescription="a Slakoth" race="blood" experience="112" speed="130">
+<monster name="Slakoth" nameDescription="a Slakoth" race="blood" experience="112" speed="240">
 	<health now="516" max="516" />
 	<look type="3004" corpse="5971" />
 	<targetchange interval="4000" chance="10" />

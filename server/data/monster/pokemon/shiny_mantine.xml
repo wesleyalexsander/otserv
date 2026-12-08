@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#226 Shiny Mantine); aparência: sprite importada -->
-<monster name="Shiny Mantine" nameDescription="a Shiny Mantine" race="blood" experience="340" speed="170">
+<monster name="Shiny Mantine" nameDescription="a Shiny Mantine" race="blood" experience="340" speed="320">
 	<health now="837" max="837" />
 	<look type="2625" corpse="8307" />
 	<targetchange interval="4000" chance="10" />

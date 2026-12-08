@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#472 Gliscor); aparência: sprite importada -->
-<monster name="Gliscor" nameDescription="a Gliscor" race="blood" experience="358" speed="195">
+<monster name="Gliscor" nameDescription="a Gliscor" race="blood" experience="358" speed="370">
 	<health now="837" max="837" />
 	<look type="1423" corpse="6021" />
 	<targetchange interval="4000" chance="10" />

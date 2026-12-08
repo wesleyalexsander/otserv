@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#122 Monster Mr. Mime); aparência: sprite importada -->
-<monster name="Monster Mr. Mime" nameDescription="a Monster Mr. Mime" race="blood" experience="322" speed="190">
+<monster name="Monster Mr. Mime" nameDescription="a Monster Mr. Mime" race="blood" experience="322" speed="360">
 	<health now="672" max="672" />
 	<look type="2079" corpse="6044" />
 	<targetchange interval="4000" chance="10" />

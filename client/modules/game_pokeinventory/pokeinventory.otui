@@ -119,20 +119,19 @@ PokeInvTeamSlot < PokeInvSlot
 
   PokeInvSlotCreature
 
+  UIWidget
+    id: faintShade
+    anchors.fill: parent
+    margin: 3
+    background-color: #1a1e28b8
+    phantom: true
+    visible: false
+
   PokeInvMiniBar
     id: bar
 
     PokeInvMiniFill
 
-  PokeInvBadge
-    id: fainted
-    anchors.top: parent.top
-    anchors.right: parent.right
-    margin-top: 3
-    margin-right: 3
-    color: #ff6b6b
-    text: KO
-    visible: false
 
 PokeInvActionDim < PokeInvAction
   icon-color: #646c80

@@ -184,7 +184,7 @@ end
 function emptyBall.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	target = realTarget(item, target) or Tamer.takePendingTarget(player) or Tamer.findCaptureTarget(player)
 	if not target then
-		Tamer.message(player, "Nenhuma criatura para capturar por perto. Derrote uma e use a esfera no corpo dela.")
+		Tamer.message(player, "Nenhuma criatura para capturar por perto. Derrote uma e use a esfera no corpo dela.", "warning")
 		return true
 	end
 	Tamer.throwBall(player, item, target)
@@ -203,7 +203,7 @@ function filledBall.onUse(player, item, fromPosition, target, toPosition, isHotk
 		return false
 	end
 	if item:getTopParent() ~= player then
-		Tamer.message(player, "Pegue a esfera antes de usar.")
+		Tamer.message(player, "Pegue a esfera antes de usar.", "warning")
 		return true
 	end
 	Tamer.release(player, item)
@@ -354,7 +354,7 @@ local recallTalk = TalkAction("!voltar")
 
 function recallTalk.onSay(player, words, param)
 	if not Tamer.recall(player) then
-		Tamer.message(player, "Você não tem uma criatura fora da esfera.")
+		Tamer.message(player, "Você não tem uma criatura fora da esfera.", "warning")
 	end
 	return false
 end
@@ -366,7 +366,7 @@ local renameTalk = TalkAction("!apelido")
 function renameTalk.onSay(player, words, param)
 	local entry = Tamer.getEntry(player)
 	if not entry then
-		Tamer.message(player, "Solte a criatura que vai ganhar o apelido.")
+		Tamer.message(player, "Solte a criatura que vai ganhar o apelido.", "warning")
 		return false
 	end
 	Tamer.rename(player, entry.data.uid, param)
@@ -381,7 +381,7 @@ local listTalk = TalkAction("!criaturas")
 function listTalk.onSay(player, words, param)
 	local balls = Tamer.listBalls(player)
 	if #balls == 0 then
-		Tamer.message(player, "Você não carrega nenhuma criatura.")
+		Tamer.message(player, "Você não carrega nenhuma criatura.", "warning")
 		return false
 	end
 	local entry = Tamer.getEntry(player)
@@ -398,7 +398,8 @@ function listTalk.onSay(player, words, param)
 				data.level, out and " [fora]" or (data.hp <= 0 and " [desmaiada]" or ""), table.concat(moves, ", "))
 		end
 	end
-	Tamer.message(player, table.concat(lines, "\n"))
+	-- lista longa: vai para o Server Log, não para um toast
+	player:sendTextMessage(MESSAGE_STATUS_CONSOLE_BLUE, Tamer.latin1(table.concat(lines, "\n")))
 	return false
 end
 

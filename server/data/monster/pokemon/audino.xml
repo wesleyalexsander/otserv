@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#531 Audino); aparência: sprite importada -->
-<monster name="Audino" nameDescription="an Audino" race="blood" experience="780" speed="150">
+<monster name="Audino" nameDescription="an Audino" race="blood" experience="780" speed="280">
 	<health now="843" max="843" />
 	<look type="965" corpse="5971" />
 	<targetchange interval="4000" chance="10" />

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#308 Shiny Medicham); aparência: sprite importada -->
-<monster name="Shiny Medicham" nameDescription="a Shiny Medicham" race="blood" experience="288" speed="180">
+<monster name="Shiny Medicham" nameDescription="a Shiny Medicham" race="blood" experience="288" speed="340">
 	<health now="672" max="672" />
 	<look type="2634" corpse="20371" />
 	<targetchange interval="4000" chance="10" />

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#195 Shiny Quagsire); aparência: sprite importada -->
-<monster name="Shiny Quagsire" nameDescription="a Shiny Quagsire" race="blood" experience="302" speed="135">
+<monster name="Shiny Quagsire" nameDescription="a Shiny Quagsire" race="blood" experience="302" speed="250">
 	<health now="801" max="801" />
 	<look type="2765" corpse="6066" />
 	<targetchange interval="4000" chance="10" />

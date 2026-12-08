@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#63 Christmas Abra); aparência: sprite importada -->
-<monster name="Christmas Abra" nameDescription="a Christmas Abra" race="blood" experience="124" speed="190">
+<monster name="Christmas Abra" nameDescription="a Christmas Abra" race="blood" experience="124" speed="360">
 	<health now="447" max="447" />
 	<look type="1073" corpse="6044" />
 	<targetchange interval="4000" chance="10" />

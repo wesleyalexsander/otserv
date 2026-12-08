@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#181 Ampharos); aparência: sprite importada -->
-<monster name="Ampharos" nameDescription="an Ampharos" race="blood" experience="460" speed="155">
+<monster name="Ampharos" nameDescription="an Ampharos" race="blood" experience="460" speed="290">
 	<health now="882" max="882" />
 	<look type="947" corpse="8966" />
 	<targetchange interval="4000" chance="10" />

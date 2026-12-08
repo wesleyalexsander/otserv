@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#85 Shiny Dodrio); aparência: sprite importada -->
-<monster name="Shiny Dodrio" nameDescription="a Shiny Dodrio" race="blood" experience="330" speed="210">
+<monster name="Shiny Dodrio" nameDescription="a Shiny Dodrio" race="blood" experience="330" speed="400">
 	<health now="744" max="744" />
 	<look type="2387" corpse="6057" />
 	<targetchange interval="4000" chance="10" />

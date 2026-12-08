@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#310 Shiny Manectric); aparência: sprite importada -->
-<monster name="Shiny Manectric" nameDescription="a Shiny Manectric" race="blood" experience="332" speed="205">
+<monster name="Shiny Manectric" nameDescription="a Shiny Manectric" race="blood" experience="332" speed="390">
 	<health now="780" max="780" />
 	<look type="2623" corpse="8966" />
 	<targetchange interval="4000" chance="10" />

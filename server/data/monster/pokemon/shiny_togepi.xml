@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#175 Shiny Togepi); aparência: sprite importada -->
-<monster name="Shiny Togepi" nameDescription="a Shiny Togepi" race="blood" experience="98" speed="120">
+<monster name="Shiny Togepi" nameDescription="a Shiny Togepi" race="blood" experience="98" speed="220">
 	<health now="399" max="399" />
 	<look type="2902" corpse="7338" />
 	<targetchange interval="4000" chance="10" />

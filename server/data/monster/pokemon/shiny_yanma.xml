@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#193 Shiny Yanma); aparência: sprite importada -->
-<monster name="Shiny Yanma" nameDescription="a Shiny Yanma" race="blood" experience="156" speed="195">
+<monster name="Shiny Yanma" nameDescription="a Shiny Yanma" race="blood" experience="156" speed="370">
 	<health now="663" max="663" />
 	<look type="2977" corpse="5989" />
 	<targetchange interval="4000" chance="10" />

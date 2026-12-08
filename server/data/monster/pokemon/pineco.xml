@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#204 Pineco); aparência: sprite importada -->
-<monster name="Pineco" nameDescription="a Pineco" race="blood" experience="116" speed="115">
+<monster name="Pineco" nameDescription="a Pineco" race="blood" experience="116" speed="210">
 	<health now="498" max="498" />
 	<look type="2192" corpse="6023" />
 	<targetchange interval="4000" chance="10" />

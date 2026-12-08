@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#2 Ivysaur); aparência: sprite importada -->
-<monster name="Ivysaur" nameDescription="an Ivysaur" race="blood" experience="284" speed="160">
+<monster name="Ivysaur" nameDescription="an Ivysaur" race="blood" experience="284" speed="300">
 	<health now="666" max="666" />
 	<look type="1551" corpse="6047" />
 	<targetchange interval="4000" chance="10" />

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#163 Hoothoot); aparência: sprite importada -->
-<monster name="Hoothoot" nameDescription="a Hoothoot" race="blood" experience="104" speed="150">
+<monster name="Hoothoot" nameDescription="a Hoothoot" race="blood" experience="104" speed="280">
 	<health now="494" max="494" />
 	<look type="1510" corpse="6056" />
 	<targetchange interval="4000" chance="10" />

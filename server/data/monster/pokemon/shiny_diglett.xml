@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#50 Shiny Diglett); aparência: sprite importada -->
-<monster name="Shiny Diglett" nameDescription="a Shiny Diglett" race="blood" experience="106" speed="195">
+<monster name="Shiny Diglett" nameDescription="a Shiny Diglett" race="blood" experience="106" speed="370">
 	<health now="348" max="348" />
 	<look type="2381" corpse="5967" />
 	<targetchange interval="4000" chance="10" />

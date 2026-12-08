@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#282 Gardeken); aparência: sprite importada -->
-<monster name="Gardeken" nameDescription="a Gardeken" race="blood" experience="466" speed="180">
+<monster name="Gardeken" nameDescription="a Gardeken" race="blood" experience="466" speed="340">
 	<health now="826" max="826" />
 	<look type="1386" corpse="6340" />
 	<targetchange interval="4000" chance="10" />

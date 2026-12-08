@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#861 Grimmsnarl); aparência: sprite importada -->
-<monster name="Grimmsnarl" nameDescription="a Grimmsnarl" race="blood" experience="510" speed="160">
+<monster name="Grimmsnarl" nameDescription="a Grimmsnarl" race="blood" experience="510" speed="300">
 	<health now="897" max="897" />
 	<look type="1478" corpse="11250" />
 	<targetchange interval="4000" chance="10" />

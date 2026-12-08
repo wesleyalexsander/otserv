@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#289 Slaking); aparência: sprite importada -->
-<monster name="Slaking" nameDescription="a Slaking" race="blood" experience="504" speed="200">
+<monster name="Slaking" nameDescription="a Slaking" race="blood" experience="504" speed="380">
 	<health now="1254" max="1254" />
 	<look type="3003" corpse="5975" />
 	<targetchange interval="4000" chance="10" />

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#3 Mega Venusaur); aparência: sprite importada -->
-<monster name="Mega Venusaur" nameDescription="a Mega Venusaur" race="blood" experience="562" speed="180">
+<monster name="Mega Venusaur" nameDescription="a Mega Venusaur" race="blood" experience="562" speed="340">
 	<health now="990" max="990" />
 	<look type="2014" corpse="9867" />
 	<targetchange interval="4000" chance="10" />

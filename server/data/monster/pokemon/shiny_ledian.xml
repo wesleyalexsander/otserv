@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#166 Shiny Ledian); aparência: sprite importada -->
-<monster name="Shiny Ledian" nameDescription="a Shiny Ledian" race="blood" experience="274" speed="185">
+<monster name="Shiny Ledian" nameDescription="a Shiny Ledian" race="blood" experience="274" speed="350">
 	<health now="633" max="633" />
 	<look type="2574" corpse="5989" />
 	<targetchange interval="4000" chance="10" />

@@ -51,7 +51,7 @@ function talk.onSay(player, words, param)
 			names[#names + 1] = name
 		end
 		table.sort(names)
-		player:sendTextMessage(MESSAGE_INFO_DESCR, "Uso: /criatura <especie>[, nivel][, perfeita][, brilhante][, iv=31][, natureza=Bruta]"
+		player:sendToast("GM", "Uso: /criatura <especie>[, nivel][, perfeita][, brilhante][, iv=31][, natureza=Bruta]"
 			.. "[, habilidade=furia][, apelido=Rex][, esfera=poke][, para=Jogador]\nEspécies: " .. table.concat(names, ", "))
 		return false
 	end
@@ -72,7 +72,7 @@ function talk.onSay(player, words, param)
 	local ballKey = options.esfera and options.esfera:lower() or "poke"
 	local ball = Tamer.ballByKey(ballKey)
 	if not ball then
-		player:sendTextMessage(MESSAGE_INFO_DESCR, "Esfera inválida: use poke, great, ultra ou master.")
+		player:sendToast("GM", "Esfera inválida: use poke, great, ultra ou master.")
 		return false
 	end
 
@@ -80,7 +80,7 @@ function talk.onSay(player, words, param)
 	if options.para then
 		receiver = Player(options.para)
 		if not receiver then
-			player:sendTextMessage(MESSAGE_INFO_DESCR, "Jogador não encontrado (precisa estar online).")
+			player:sendToast("GM", "Jogador não encontrado (precisa estar online).")
 			return false
 		end
 	end
@@ -109,7 +109,7 @@ function talk.onSay(player, words, param)
 	if options.natureza then
 		local index = findNature(options.natureza)
 		if not index then
-			player:sendTextMessage(MESSAGE_INFO_DESCR, "Natureza não encontrada: " .. options.natureza)
+			player:sendToast("GM", "Natureza não encontrada: " .. options.natureza)
 			return false
 		end
 		data.nature = index
@@ -117,7 +117,7 @@ function talk.onSay(player, words, param)
 	if options.apelido then
 		local nick = trim(options.apelido)
 		if #nick > 16 or not nick:match("^[%a][%a ]*$") then
-			player:sendTextMessage(MESSAGE_INFO_DESCR, "Apelido inválido: só letras sem acento e espaços (até 16).")
+			player:sendToast("GM", "Apelido inválido: só letras sem acento e espaços (até 16).")
 			return false
 		end
 		data.nick = nick
@@ -132,14 +132,14 @@ function talk.onSay(player, words, param)
 		end
 	end
 	if not item then
-		player:sendTextMessage(MESSAGE_INFO_DESCR, "Não foi possível criar a esfera.")
+		player:sendToast("GM", "Não foi possível criar a esfera.")
 		return false
 	end
 	receiver:getPosition():sendMagicEffect(data.shiny and CONST_ME_FIREWORK_YELLOW or CONST_ME_MAGIC_GREEN)
 	Tamer.sendParty(receiver)
 
 	local stats = Tamer.calcStats(data)
-	player:sendTextMessage(MESSAGE_INFO_DESCR, string.format(
+	player:sendToast("GM", string.format(
 		"Criada: %s%s nível %d para %s. Habilidade %s.\nPV %d | Atq %d | Def %d | AtE %d | DfE %d | Vel %d",
 		Tamer.displayName(data), data.shiny and " (brilhante)" or "", data.level, receiver:getName(),
 		Tamer.abilityNames(data), stats.hp, stats.atk, stats.def, stats.spatk, stats.spdef, stats.speed))
@@ -178,7 +178,7 @@ function tierTalk.onSay(player, words, param)
 		item:setCustomAttribute("t_tier", index)
 		count = count + 1
 	end
-	player:sendTextMessage(MESSAGE_INFO_DESCR, string.format("%d criatura(s) de %s agora são Tier %s.", count,
+	player:sendToast("GM", string.format("%d criatura(s) de %s agora são Tier %s.", count,
 		target:getName(), TAMER_TIERS[index].name))
 	return false
 end

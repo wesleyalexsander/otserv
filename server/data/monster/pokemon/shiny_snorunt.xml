@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#361 Shiny Snorunt); aparência: sprite importada -->
-<monster name="Shiny Snorunt" nameDescription="a Shiny Snorunt" race="blood" experience="120" speed="150">
+<monster name="Shiny Snorunt" nameDescription="a Shiny Snorunt" race="blood" experience="120" speed="280">
 	<health now="510" max="510" />
 	<look type="2860" corpse="7334" />
 	<targetchange interval="4000" chance="10" />

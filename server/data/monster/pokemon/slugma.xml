@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#218 Slugma); aparência: sprite importada -->
-<monster name="Slugma" nameDescription="a Slugma" race="blood" experience="100" speed="120">
+<monster name="Slugma" nameDescription="a Slugma" race="blood" experience="100" speed="220">
 	<health now="420" max="420" />
 	<look type="3009" corpse="7621" />
 	<targetchange interval="4000" chance="10" />

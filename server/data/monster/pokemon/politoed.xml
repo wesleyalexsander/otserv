@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#186 Politoed); aparência: sprite importada -->
-<monster name="Politoed" nameDescription="a Politoed" race="blood" experience="450" speed="170">
+<monster name="Politoed" nameDescription="a Politoed" race="blood" experience="450" speed="320">
 	<health now="870" max="870" />
 	<look type="2195" corpse="6066" />
 	<targetchange interval="4000" chance="10" />

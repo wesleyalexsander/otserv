@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#199 Slowking); aparência: sprite importada -->
-<monster name="Slowking" nameDescription="a Slowking" race="blood" experience="344" speed="130">
+<monster name="Slowking" nameDescription="a Slowking" race="blood" experience="344" speed="240">
 	<health now="873" max="873" />
 	<look type="3007" corpse="8307" />
 	<targetchange interval="4000" chance="10" />

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#16 Christmas Pidgey); aparência: sprite importada -->
-<monster name="Christmas Pidgey" nameDescription="a Christmas Pidgey" race="blood" experience="100" speed="156">
+<monster name="Christmas Pidgey" nameDescription="a Christmas Pidgey" race="blood" experience="100" speed="292">
 	<health now="421" max="421" />
 	<look type="1091" corpse="6056" />
 	<targetchange interval="4000" chance="10" />

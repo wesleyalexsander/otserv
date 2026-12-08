@@ -19,7 +19,7 @@ function talk.onSay(player, words, param)
 	local amount, name = param:match("^%s*(-?%d+)%s*,?%s*(.-)%s*$")
 	amount = tonumber(amount)
 	if not amount then
-		player:sendTextMessage(MESSAGE_INFO_DESCR, string.format("Sua conta tem %d coins. Use: /coins <qtd>[, personagem]",
+		player:sendToast("Coins", string.format("Sua conta tem %d coins. Use: /coins <qtd>[, personagem]",
 			balance(player:getAccountId())))
 		return false
 	end
@@ -43,7 +43,7 @@ function talk.onSay(player, words, param)
 	local value = math.max(0, balance(accountId) + amount)
 	Game.setAccountStorageValue(accountId, COINS_STORAGE, value)
 	Game.saveAccountStorageValues()
-	player:sendTextMessage(MESSAGE_INFO_DESCR, string.format("Conta de %s: %d coins.", targetName, value))
+	player:sendToast("Coins", string.format("Conta de %s: %d coins.", targetName, value))
 	return false
 end
 

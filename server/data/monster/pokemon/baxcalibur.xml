@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#998 Baxcalibur); aparência: sprite importada -->
-<monster name="Baxcalibur" nameDescription="a Baxcalibur" race="blood" experience="600" speed="187">
+<monster name="Baxcalibur" nameDescription="a Baxcalibur" race="blood" experience="600" speed="354">
 	<health now="1065" max="1065" />
 	<look type="991" corpse="5984" />
 	<targetchange interval="4000" chance="10" />

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#269 Dustox); aparência: sprite importada -->
-<monster name="Dustox" nameDescription="a Dustox" race="blood" experience="346" speed="165">
+<monster name="Dustox" nameDescription="a Dustox" race="blood" experience="346" speed="310">
 	<health now="642" max="642" />
 	<look type="1212" corpse="5989" />
 	<targetchange interval="4000" chance="10" />

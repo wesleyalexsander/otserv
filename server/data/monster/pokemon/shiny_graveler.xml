@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#75 Shiny Graveler); aparência: sprite importada -->
-<monster name="Shiny Graveler" nameDescription="a Shiny Graveler" race="blood" experience="274" speed="135">
+<monster name="Shiny Graveler" nameDescription="a Shiny Graveler" race="blood" experience="274" speed="250">
 	<health now="633" max="633" />
 	<look type="2497" corpse="6005" />
 	<targetchange interval="4000" chance="10" />

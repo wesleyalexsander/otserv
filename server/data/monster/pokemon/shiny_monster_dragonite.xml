@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#149 Shiny Monster Dragonite); aparência: sprite importada -->
-<monster name="Shiny Monster Dragonite" nameDescription="a Shiny Monster Dragonite" race="blood" experience="540" speed="180">
+<monster name="Shiny Monster Dragonite" nameDescription="a Shiny Monster Dragonite" race="blood" experience="540" speed="340">
 	<health now="993" max="993" />
 	<look type="2679" corpse="5973" />
 	<targetchange interval="4000" chance="10" />

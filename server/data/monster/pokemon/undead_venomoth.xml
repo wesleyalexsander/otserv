@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#49 Undead Venomoth); aparência: sprite importada -->
-<monster name="Undead Venomoth" nameDescription="an Undead Venomoth" race="blood" experience="316" speed="190">
+<monster name="Undead Venomoth" nameDescription="an Undead Venomoth" race="blood" experience="316" speed="360">
 	<health now="750" max="750" />
 	<look type="3093" corpse="5989" />
 	<targetchange interval="4000" chance="10" />

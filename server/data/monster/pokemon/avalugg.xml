@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#713 Avalugg); aparência: sprite importada -->
-<monster name="Avalugg" nameDescription="an Avalugg" race="blood" experience="360" speed="128">
+<monster name="Avalugg" nameDescription="an Avalugg" race="blood" experience="360" speed="236">
 	<health now="902" max="902" />
 	<look type="967" corpse="7091" />
 	<targetchange interval="4000" chance="10" />

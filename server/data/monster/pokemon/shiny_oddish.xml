@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#43 Shiny Oddish); aparência: sprite importada -->
-<monster name="Shiny Oddish" nameDescription="a Shiny Oddish" race="blood" experience="128" speed="130">
+<monster name="Shiny Oddish" nameDescription="a Shiny Oddish" race="blood" experience="128" speed="240">
 	<health now="519" max="519" />
 	<look type="2728" corpse="6062" />
 	<targetchange interval="4000" chance="10" />

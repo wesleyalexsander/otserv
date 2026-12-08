@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#140 Kabuto); aparência: sprite importada -->
-<monster name="Kabuto" nameDescription="a Kabuto" race="blood" experience="142" speed="155">
+<monster name="Kabuto" nameDescription="a Kabuto" race="blood" experience="142" speed="290">
 	<health now="516" max="516" />
 	<look type="1559" corpse="8933" />
 	<targetchange interval="4000" chance="10" />

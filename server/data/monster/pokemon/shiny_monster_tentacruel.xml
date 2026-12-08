@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#73 Shiny Monster Tentacruel); aparência: sprite importada -->
-<monster name="Shiny Monster Tentacruel" nameDescription="a Shiny Monster Tentacruel" race="blood" experience="360" speed="200">
+<monster name="Shiny Monster Tentacruel" nameDescription="a Shiny Monster Tentacruel" race="blood" experience="360" speed="380">
 	<health now="858" max="858" />
 	<look type="2699" corpse="8307" />
 	<targetchange interval="4000" chance="10" />

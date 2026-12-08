@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#332 Shiny Cacturne); aparência: sprite importada -->
-<monster name="Shiny Cacturne" nameDescription="a Shiny Cacturne" race="blood" experience="332" speed="155">
+<monster name="Shiny Cacturne" nameDescription="a Shiny Cacturne" race="blood" experience="332" speed="290">
 	<health now="780" max="780" />
 	<look type="2334" corpse="6047" />
 	<targetchange interval="4000" chance="10" />

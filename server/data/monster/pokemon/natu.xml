@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#177 Natu); aparência: sprite importada -->
-<monster name="Natu" nameDescription="a Natu" race="blood" experience="128" speed="170">
+<monster name="Natu" nameDescription="a Natu" race="blood" experience="128" speed="320">
 	<health now="504" max="504" />
 	<look type="2113" corpse="6324" />
 	<targetchange interval="4000" chance="10" />

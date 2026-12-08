@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#353 Shuppet); aparência: sprite importada -->
-<monster name="Shuppet" nameDescription="a Shuppet" race="blood" experience="118" speed="145">
+<monster name="Shuppet" nameDescription="a Shuppet" race="blood" experience="118" speed="270">
 	<health now="486" max="486" />
 	<look type="2984" corpse="5993" />
 	<targetchange interval="4000" chance="10" />

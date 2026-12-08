@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#339 Shiny Barboach); aparência: sprite importada -->
-<monster name="Shiny Barboach" nameDescription="a Shiny Barboach" race="blood" experience="116" speed="160">
+<monster name="Shiny Barboach" nameDescription="a Shiny Barboach" race="blood" experience="116" speed="300">
 	<health now="496" max="496" />
 	<look type="2320" corpse="6077" />
 	<targetchange interval="4000" chance="10" />

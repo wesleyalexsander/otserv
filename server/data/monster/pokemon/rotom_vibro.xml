@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#479 Rotom Vibro); aparência: sprite importada -->
-<monster name="Rotom Vibro" nameDescription="a Rotom Vibro" race="blood" experience="308" speed="191">
+<monster name="Rotom Vibro" nameDescription="a Rotom Vibro" race="blood" experience="308" speed="362">
 	<health now="678" max="678" />
 	<look type="2256" corpse="7338" />
 	<targetchange interval="4000" chance="10" />

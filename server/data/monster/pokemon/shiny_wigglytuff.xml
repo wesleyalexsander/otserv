@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#40 Shiny Wigglytuff); aparência: sprite importada -->
-<monster name="Shiny Wigglytuff" nameDescription="a Shiny Wigglytuff" race="blood" experience="392" speed="145">
+<monster name="Shiny Wigglytuff" nameDescription="a Shiny Wigglytuff" race="blood" experience="392" speed="270">
 	<health now="942" max="942" />
 	<look type="2961" corpse="5971" />
 	<targetchange interval="4000" chance="10" />

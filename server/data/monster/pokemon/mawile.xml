@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#303 Mawile); aparência: sprite importada -->
-<monster name="Mawile" nameDescription="a Mawile" race="blood" experience="266" speed="150">
+<monster name="Mawile" nameDescription="a Mawile" race="blood" experience="266" speed="280">
 	<health now="606" max="606" />
 	<look type="1679" corpse="9801" />
 	<targetchange interval="4000" chance="10" />

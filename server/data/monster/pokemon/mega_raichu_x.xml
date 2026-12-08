@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#26 Mega Raichu X); aparência: sprite importada -->
-<monster name="Mega Raichu X" nameDescription="a Mega Raichu X" race="blood" experience="120" speed="210">
+<monster name="Mega Raichu X" nameDescription="a Mega Raichu X" race="blood" experience="120" speed="400">
 	<health now="882" max="882" />
 	<look type="1938" corpse="8966" />
 	<targetchange interval="4000" chance="10" />

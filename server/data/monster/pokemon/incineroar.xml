@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#727 Incineroar); aparência: sprite importada -->
-<monster name="Incineroar" nameDescription="an Incineroar" race="blood" experience="478" speed="160">
+<monster name="Incineroar" nameDescription="an Incineroar" race="blood" experience="478" speed="300">
 	<health now="921" max="921" />
 	<look type="1523" corpse="5973" />
 	<targetchange interval="4000" chance="10" />

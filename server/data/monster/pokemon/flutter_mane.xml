@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#987 Flutter Mane); aparência: sprite importada -->
-<monster name="Flutter Mane" nameDescription="a Flutter Mane" race="blood" experience="570" speed="235">
+<monster name="Flutter Mane" nameDescription="a Flutter Mane" race="blood" experience="570" speed="450">
 	<health now="849" max="849" />
 	<look type="1337" corpse="6019" />
 	<targetchange interval="4000" chance="10" />

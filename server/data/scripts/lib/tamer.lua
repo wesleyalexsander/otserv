@@ -39,8 +39,16 @@ function Tamer.latin1(text)
 	end))
 end
 
+-- avisos do Domador como toast (data/scripts/lib/toast.lua), não mais no meio da tela. kind: "info" (padrão),
+-- "success", "warning" ou "error"; MESSAGE_STATUS_SMALL continua a linha pequena de baixo (experiência a cada abate)
+-- e MESSAGE_EVENT_ADVANCE vira "success"
 function Tamer.message(player, text, kind)
-	player:sendTextMessage(kind or MESSAGE_INFO_DESCR, Tamer.latin1(text))
+	if kind == MESSAGE_STATUS_SMALL then
+		player:sendTextMessage(kind, Tamer.latin1(text))
+		return
+	end
+	local icon = type(kind) == "string" and kind or (kind == MESSAGE_EVENT_ADVANCE and "success" or "info")
+	player:sendToast("Pokémon", text, icon)
 end
 
 -- JSON minimo para o client (o TFS 1.4.2 nao traz biblioteca de JSON)
@@ -808,7 +816,7 @@ function Tamer.toggleStop(player)
 	local entry = Tamer.getEntry(player)
 	local summon = entry and Creature(entry.cid)
 	if not summon then
-		Tamer.message(player, "Você não tem uma criatura fora da esfera.")
+		Tamer.message(player, "Você não tem uma criatura fora da esfera.", "warning")
 		return false
 	end
 	local hold = not summon:isHoldingPosition()
@@ -826,7 +834,7 @@ function Tamer.order(player, position)
 	local entry = Tamer.getEntry(player)
 	local summon = entry and Creature(entry.cid)
 	if not summon then
-		Tamer.message(player, "Você não tem uma criatura fora da esfera.")
+		Tamer.message(player, "Você não tem uma criatura fora da esfera.", "warning")
 		return false
 	end
 	local playerPos = player:getPosition()
@@ -910,6 +918,7 @@ local function spawnSummon(player, data, position, ratio)
 	entry.firstHitUsed = false
 	entry.flashFire = false
 	entry.abilityBuffs = {}
+	entry.sentStatus = nil
 	-- MP: o mesmo Pokémon (respawn, evolução) mantém o que tinha; outro sai com o da esfera
 	if entry.mpUid ~= data.uid then
 		entry.mp = Tamer.ballMp(data)
@@ -953,13 +962,13 @@ function Tamer.setAddon(player, index)
 	local entry = Tamer.getEntry(player)
 	local summon = entry and Creature(entry.cid)
 	if not summon then
-		Tamer.message(player, "Coloque a criatura para fora da esfera para trocar o addon.")
+		Tamer.message(player, "Coloque a criatura para fora da esfera para trocar o addon.", "warning")
 		return false
 	end
 	local looks = Tamer.addonLooks(entry.data)
 	local look = looks[index + 1]
 	if index < 0 or not look then
-		Tamer.message(player, "Essa criatura não tem esse addon.")
+		Tamer.message(player, "Essa criatura não tem esse addon.", "warning")
 		return false
 	end
 	entry.data.addon = index
@@ -988,13 +997,13 @@ function Tamer.release(player, ball)
 		end
 	end
 	if data.hp <= 0 then
-		Tamer.message(player, string.format("%s está desmaiada. Use uma %s ou visite a curandeira.",
-			Tamer.displayName(data), "Revive"))
+		Tamer.message(player, string.format("%s está desmaiada. Use uma %s ou visite a Enfermeira Joy.",
+			Tamer.displayName(data), "Revive"), "warning")
 		player:getPosition():sendMagicEffect(CONST_ME_POFF)
 		return false
 	end
 	if #player:getSummons() > 0 then
-		Tamer.message(player, "Você já tem uma criatura invocada.")
+		Tamer.message(player, "Você já tem uma criatura invocada.", "warning")
 		return false
 	end
 
@@ -1006,7 +1015,7 @@ function Tamer.release(player, ball)
 
 	local summon = spawnSummon(player, data, nil, data.hp)
 	if not summon then
-		Tamer.message(player, "Não há espaço para soltar a criatura aqui.")
+		Tamer.message(player, "Não há espaço para soltar a criatura aqui.", "warning")
 		player:getPosition():sendMagicEffect(CONST_ME_POFF)
 		return false
 	end
@@ -1095,7 +1104,7 @@ function Tamer.evolve(player, data, entry, toSpecies)
 		player:getPosition():sendMagicEffect(CONST_ME_HOLYAREA)
 	end
 	Tamer.message(player, string.format("%s evoluiu para %s!", wasDefaultName and fromName or data.nick,
-		Tamer.speciesName(toSpecies)), MESSAGE_EVENT_ADVANCE)
+		Tamer.speciesName(toSpecies)), "success")
 end
 
 -- Mega Evolução: a criatura que está fora vira a Mega (mesma vida proporcional, nível, IV/EV e habilidade pelo
@@ -1187,14 +1196,14 @@ function Tamer.addExperience(player, data, amount, entry, ball)
 
 	if data.level > oldLevel then
 		local name = Tamer.displayName(data)
-		Tamer.message(player, string.format("%s subiu para o nível %d!", name, data.level), MESSAGE_EVENT_ADVANCE)
+		Tamer.message(player, string.format("%s subiu para o nível %d!", name, data.level), "success")
 		local known = {}
 		for _, id in ipairs(oldMoves) do
 			known[id] = true
 		end
 		for _, id in ipairs(Tamer.getMoves(data)) do
 			if not known[id] then
-				Tamer.message(player, string.format("%s aprendeu %s!", name, TAMER_MOVES[id].name))
+				Tamer.message(player, string.format("%s aprendeu %s!", name, TAMER_MOVES[id].name), "success")
 			end
 		end
 		local summon = entry and Creature(entry.cid)
@@ -1370,21 +1379,21 @@ function Tamer.throwBall(player, item, target)
 	if corpse then
 		local owner = corpse:isContainer() and corpse:getCorpseOwner() or 0
 		if owner ~= 0 and owner ~= player:getId() and Player(owner) then
-			Tamer.message(player, "Só quem derrotou a criatura pode capturá-la agora.")
+			Tamer.message(player, "Só quem derrotou a criatura pode capturá-la agora.", "warning")
 			return false
 		end
 		speciesName, hpRatio = Tamer.corpseSpecies(corpse), 0
 	else
 		if not target or not target:isCreature() or not target:isMonster() then
-			Tamer.message(player, "Use a esfera em uma criatura selvagem ou no corpo dela.")
+			Tamer.message(player, "Use a esfera em uma criatura selvagem ou no corpo dela.", "warning")
 			return false
 		end
 		if target:getMaster() then
-			Tamer.message(player, "Essa criatura já tem dono.")
+			Tamer.message(player, "Essa criatura já tem dono.", "warning")
 			return false
 		end
 		if not Tamer.getSpecies(target:getName()) then
-			Tamer.message(player, "Essa criatura não pode ser capturada.")
+			Tamer.message(player, "Essa criatura não pode ser capturada.", "warning")
 			return false
 		end
 		if Tamer.capturing[target:getId()] then
@@ -1396,12 +1405,12 @@ function Tamer.throwBall(player, item, target)
 	local species = Tamer.getSpecies(speciesName)
 	-- boss (os lendários e míticos, boss = true na espécie): não pode ser capturado; a esfera não é gasta
 	if species and species.boss then
-		Tamer.message(player, string.format("%s é um boss e não pode ser capturado.", Tamer.speciesName(speciesName)))
+		Tamer.message(player, string.format("%s é um boss e não pode ser capturado.", Tamer.speciesName(speciesName)), "warning")
 		return false
 	end
 	local from, to = player:getPosition(), target:getPosition()
 	if from.z ~= to.z or from:getDistance(to) > TAMER.captureRange or not from:isSightClear(to) then
-		Tamer.message(player, "A criatura está longe demais.")
+		Tamer.message(player, "A criatura está longe demais.", "warning")
 		return false
 	end
 
@@ -1476,6 +1485,41 @@ function Tamer.throwBall(player, item, target)
 end
 
 -- ---------------------------------------------------------------- golpes
+
+-- condições de status da criatura que está fora, mostradas embaixo da barra de golpes (game_tamer):
+-- {"action":"conditions","list":[{id,ms}]} (ms -1 = sem fim). Lê o que a criatura tem de fato (golpe do Domador, ataque
+-- de selvagem do XML, campo de fogo...) com condition:getRemainingTime() (C++: a de dano conta pelos danos que faltam).
+-- Chamado no ciclo de combate; só manda quando muda o conjunto ou quando uma é renovada. Tipos em STATUS_CONDITIONS
+function Tamer.syncConditions(player, entry, summon)
+	local now, list = os.mtime(), {}
+	local sent = entry.sentStatus or {}
+	local changed = false
+	local current = {}
+	for _, id in ipairs({ "burn", "poison", "slow" }) do
+		local condition = summon and summon:getCondition(STATUS_CONDITIONS[id])
+		if condition then
+			local ms = condition.getRemainingTime and condition:getRemainingTime() or -1
+			if ms ~= 0 then
+				local finish = ms < 0 and -1 or now + ms
+				current[id] = finish
+				list[#list + 1] = { id = id, ms = ms }
+				local before = sent[id]
+				if not before or (finish < 0) ~= (before < 0) or (finish > 0 and math.abs(finish - before) > 1500) then
+					changed = true
+				end
+			end
+		end
+	end
+	for id in pairs(sent) do
+		if not current[id] then
+			changed = true
+		end
+	end
+	if changed then
+		entry.sentStatus = current
+		Tamer.send(player, { action = "conditions", list = list })
+	end
+end
 
 local function applyCondition(attacker, target, info, damageBase)
 	if not target or not info or math.random(100) > (info.chance or 100) then
@@ -1700,7 +1744,7 @@ function Tamer.useMove(player, slot, auto)
 			if cancel then
 				player:sendCancelMessage(text)
 			else
-				Tamer.message(player, text)
+				Tamer.message(player, text, "warning")
 			end
 		end
 		return false
@@ -2027,6 +2071,7 @@ function Tamer.combatThink()
 			local targetId = target and target:getId()
 			local engage = target and targetId ~= summon:getId() and Tamer.bySummon[targetId] ~= playerId and canEngage(summon, target)
 			followMaster(player, summon, entry, engage or summon:getTarget() ~= nil)
+			Tamer.syncConditions(player, entry, summon)
 			if engage then
 				local current = summon:getTarget()
 				if not current or current:getId() ~= targetId then
@@ -2446,7 +2491,7 @@ function Tamer.onDeath(creature, corpse)
 			if ball then
 				Tamer.write(ball, entry.data)
 			end
-			Tamer.message(player, string.format("%s desmaiou!", Tamer.displayName(entry.data)), MESSAGE_EVENT_ADVANCE)
+			player:sendToast("Pokémon desmaiou", string.format("%s desmaiou!", Tamer.displayName(entry.data)), "error")
 		end
 		clearEntry(playerId)
 		if player then
@@ -2623,7 +2668,7 @@ function Tamer.useItem(player, item, target)
 	local info = TAMER.items[item:getId()]
 	local data, entry, ball = Tamer.resolveTarget(player, target)
 	if not data then
-		Tamer.message(player, string.format("Use %s em uma esfera com criatura ou na sua criatura.", info.name))
+		Tamer.message(player, string.format("Use %s em uma esfera com criatura ou na sua criatura.", info.name), "warning")
 		return false
 	end
 	local name = Tamer.displayName(data)
@@ -2632,18 +2677,18 @@ function Tamer.useItem(player, item, target)
 
 	if info.kind == "heal" then
 		if data.hp <= 0 then
-			Tamer.message(player, string.format("%s está desmaiada; cure com um Revive.", name))
+			Tamer.message(player, string.format("%s está desmaiada; cure com um Revive.", name), "warning")
 			return false
 		end
 		if summon then
 			if summon:getHealth() >= summon:getMaxHealth() then
-				Tamer.message(player, string.format("%s já está com a vida cheia.", name))
+				Tamer.message(player, string.format("%s já está com a vida cheia.", name), "warning")
 				return false
 			end
 			summon:addHealth(math.floor(summon:getMaxHealth() * info.percent / 100))
 		else
 			if data.hp >= 1 then
-				Tamer.message(player, string.format("%s já está com a vida cheia.", name))
+				Tamer.message(player, string.format("%s já está com a vida cheia.", name), "warning")
 				return false
 			end
 			data.hp = math.min(1, data.hp + info.percent / 100)
@@ -2651,15 +2696,15 @@ function Tamer.useItem(player, item, target)
 		effectPos:sendMagicEffect(CONST_ME_MAGIC_GREEN)
 	elseif info.kind == "revive" then
 		if data.hp > 0 then
-			Tamer.message(player, string.format("%s não está desmaiada.", name))
+			Tamer.message(player, string.format("%s não está desmaiada.", name), "warning")
 			return false
 		end
 		data.hp = info.percent / 100
 		effectPos:sendMagicEffect(CONST_ME_HOLYAREA)
-		Tamer.message(player, string.format("%s se recuperou!", name))
+		Tamer.message(player, string.format("%s se recuperou!", name), "success")
 	elseif info.kind == "level" then
 		if data.level >= TAMER.maxLevel then
-			Tamer.message(player, string.format("%s já está no nível máximo.", name))
+			Tamer.message(player, string.format("%s já está no nível máximo.", name), "warning")
 			return false
 		end
 		item:remove(1)
@@ -2667,7 +2712,7 @@ function Tamer.useItem(player, item, target)
 		return true
 	elseif info.kind == "vitamin" then
 		if not Tamer.addEvs(data, { [info.stat] = info.amount }) then
-			Tamer.message(player, string.format("%s não pode mais treinar %s.", name, TAMER_STAT_NAMES[info.stat]))
+			Tamer.message(player, string.format("%s não pode mais treinar %s.", name, TAMER_STAT_NAMES[info.stat]), "warning")
 			return false
 		end
 		if summon then
@@ -2685,7 +2730,7 @@ function Tamer.useItem(player, item, target)
 			end
 		end
 		if not to then
-			Tamer.message(player, string.format("%s não tem efeito em %s.", info.name, name))
+			Tamer.message(player, string.format("%s não tem efeito em %s.", info.name, name), "warning")
 			return false
 		end
 		item:remove(1)
@@ -2712,7 +2757,7 @@ end
 function Tamer.rename(player, uid, name)
 	name = (name or ""):gsub("^%s+", ""):gsub("%s+$", ""):gsub("%s+", " ")
 	if name ~= "" and (#name > 16 or not name:match("^[%a][%a ]*$")) then
-		Tamer.message(player, "Apelido inválido: use só letras sem acento e espaços (até 16).")
+		Tamer.message(player, "Apelido inválido: use só letras sem acento e espaços (até 16).", "warning")
 		return false
 	end
 	local ball = Tamer.findBall(player, uid)
@@ -2725,7 +2770,7 @@ function Tamer.rename(player, uid, name)
 		data = entry.data
 	end
 	if data.ot ~= "" and data.ot ~= player:getName() then
-		Tamer.message(player, "Só quem capturou a criatura pode dar apelido.")
+		Tamer.message(player, "Só quem capturou a criatura pode dar apelido.", "warning")
 		return false
 	end
 	data.nick = name

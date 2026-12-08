@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#700 Shiny Mega Sylveon); aparência: sprite importada -->
-<monster name="Shiny Mega Sylveon" nameDescription="a Shiny Mega Sylveon" race="blood" experience="368" speed="160">
+<monster name="Shiny Mega Sylveon" nameDescription="a Shiny Mega Sylveon" race="blood" experience="368" speed="300">
 	<health now="915" max="915" />
 	<look type="2650" corpse="7637" />
 	<targetchange interval="4000" chance="10" />

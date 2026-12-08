@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#308 Mega Medicham); aparência: sprite importada -->
-<monster name="Mega Medicham" nameDescription="a Mega Medicham" race="blood" experience="358" speed="200">
+<monster name="Mega Medicham" nameDescription="a Mega Medicham" race="blood" experience="358" speed="380">
 	<health now="792" max="792" />
 	<look type="1910" corpse="20371" />
 	<targetchange interval="4000" chance="10" />

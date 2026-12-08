@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#478 Mega Froslass); aparência: sprite importada -->
-<monster name="Mega Froslass" nameDescription="a Mega Froslass" race="blood" experience="120" speed="220">
+<monster name="Mega Froslass" nameDescription="a Mega Froslass" race="blood" experience="120" speed="420">
 	<health now="906" max="906" />
 	<look type="1808" corpse="7091" />
 	<targetchange interval="4000" chance="10" />

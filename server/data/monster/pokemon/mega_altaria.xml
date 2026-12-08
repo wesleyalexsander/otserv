@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#334 Mega Altaria); aparência: sprite importada -->
-<monster name="Mega Altaria" nameDescription="a Mega Altaria" race="blood" experience="414" speed="180">
+<monster name="Mega Altaria" nameDescription="a Mega Altaria" race="blood" experience="414" speed="340">
 	<health now="933" max="933" />
 	<look type="1724" corpse="6302" />
 	<targetchange interval="4000" chance="10" />

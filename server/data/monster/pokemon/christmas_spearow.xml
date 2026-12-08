@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#21 Christmas Spearow); aparência: sprite importada -->
-<monster name="Christmas Spearow" nameDescription="a Christmas Spearow" race="blood" experience="104" speed="170">
+<monster name="Christmas Spearow" nameDescription="a Christmas Spearow" race="blood" experience="104" speed="320">
 	<health now="434" max="434" />
 	<look type="1095" corpse="6056" />
 	<targetchange interval="4000" chance="10" />

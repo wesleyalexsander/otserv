@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#53 Alola Persian); aparência: sprite importada -->
-<monster name="Alola Persian" nameDescription="an Alola Persian" race="blood" experience="308" speed="215">
+<monster name="Alola Persian" nameDescription="an Alola Persian" race="blood" experience="308" speed="410">
 	<health now="723" max="723" />
 	<look type="937" corpse="6051" />
 	<targetchange interval="4000" chance="10" />

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#15 Shiny Beedrill); aparência: sprite importada -->
-<monster name="Shiny Beedrill" nameDescription="a Shiny Beedrill" race="blood" experience="356" speed="175">
+<monster name="Shiny Beedrill" nameDescription="a Shiny Beedrill" race="blood" experience="356" speed="330">
 	<health now="669" max="669" />
 	<look type="2323" corpse="5989" />
 	<targetchange interval="4000" chance="10" />

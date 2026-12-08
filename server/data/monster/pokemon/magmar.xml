@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#126 Magmar); aparência: sprite importada -->
-<monster name="Magmar" nameDescription="a Magmar" race="blood" experience="346" speed="193">
+<monster name="Magmar" nameDescription="a Magmar" race="blood" experience="346" speed="366">
 	<health now="789" max="789" />
 	<look type="1652" corpse="13859" />
 	<targetchange interval="4000" chance="10" />

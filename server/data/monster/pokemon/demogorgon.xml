@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#635 Demogorgon); aparência: sprite importada -->
-<monster name="Demogorgon" nameDescription="a Demogorgon" race="blood" experience="540" speed="198">
+<monster name="Demogorgon" nameDescription="a Demogorgon" race="blood" experience="540" speed="376">
 	<health now="996" max="996" />
 	<look type="1159" corpse="6340" />
 	<targetchange interval="4000" chance="10" />

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#614 Beartic); aparência: sprite importada -->
-<monster name="Beartic" nameDescription="a Beartic" race="blood" experience="354" speed="150">
+<monster name="Beartic" nameDescription="a Beartic" race="blood" experience="354" speed="280">
 	<health now="891" max="891" />
 	<look type="995" corpse="7091" />
 	<targetchange interval="4000" chance="10" />

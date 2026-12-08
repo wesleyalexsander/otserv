@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#986 Brute Bonnet); aparência: sprite importada -->
-<monster name="Brute Bonnet" nameDescription="a Brute Bonnet" race="blood" experience="570" speed="155">
+<monster name="Brute Bonnet" nameDescription="a Brute Bonnet" race="blood" experience="570" speed="290">
 	<health now="1017" max="1017" />
 	<look type="1028" corpse="6047" />
 	<targetchange interval="4000" chance="10" />

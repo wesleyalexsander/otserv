@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#168 Shiny Ariados); aparência: sprite importada -->
-<monster name="Shiny Ariados" nameDescription="a Shiny Ariados" race="blood" experience="280" speed="140">
+<monster name="Shiny Ariados" nameDescription="a Shiny Ariados" race="blood" experience="280" speed="260">
 	<health now="690" max="690" />
 	<look type="2312" corpse="5989" />
 	<targetchange interval="4000" chance="10" />

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#110 Weezing); aparência: sprite importada -->
-<monster name="Weezing" nameDescription="a Weezing" race="blood" experience="344" speed="160">
+<monster name="Weezing" nameDescription="a Weezing" race="blood" experience="344" speed="300">
 	<health now="783" max="783" />
 	<look type="3124" corpse="8951" />
 	<targetchange interval="4000" chance="10" />

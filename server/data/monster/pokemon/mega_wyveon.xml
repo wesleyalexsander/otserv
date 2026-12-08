@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#715 Mega Wyveon); aparência: sprite importada -->
-<monster name="Mega Wyveon" nameDescription="a Mega Wyveon" race="blood" experience="374" speed="223">
+<monster name="Mega Wyveon" nameDescription="a Mega Wyveon" race="blood" experience="374" speed="426">
 	<health now="897" max="897" />
 	<look type="2025" corpse="6076" />
 	<targetchange interval="4000" chance="10" />

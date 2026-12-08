@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#224 Shiny Octillery); aparência: sprite importada -->
-<monster name="Shiny Octillery" nameDescription="a Shiny Octillery" race="blood" experience="336" speed="145">
+<monster name="Shiny Octillery" nameDescription="a Shiny Octillery" race="blood" experience="336" speed="270">
 	<health now="801" max="801" />
 	<look type="2727" corpse="6066" />
 	<targetchange interval="4000" chance="10" />

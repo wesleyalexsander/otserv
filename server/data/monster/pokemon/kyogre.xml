@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#382 Kyogre); aparência: sprite importada -->
-<monster name="Kyogre" nameDescription="a Kyogre" race="blood" experience="6040" speed="190">
+<monster name="Kyogre" nameDescription="a Kyogre" race="blood" experience="6040" speed="360">
 	<health now="27600" max="27600" />
 	<look type="1599" corpse="8307" />
 	<targetchange interval="4000" chance="10" />

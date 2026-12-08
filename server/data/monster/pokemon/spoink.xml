@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#325 Spoink); aparência: sprite importada -->
-<monster name="Spoink" nameDescription="a Spoink" race="blood" experience="132" speed="160">
+<monster name="Spoink" nameDescription="a Spoink" race="blood" experience="132" speed="300">
 	<health now="576" max="576" />
 	<look type="3023" corpse="6324" />
 	<targetchange interval="4000" chance="10" />

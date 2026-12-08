@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#54 Psyduck); aparência: sprite importada -->
-<monster name="Psyduck" nameDescription="a Psyduck" race="blood" experience="128" speed="155">
+<monster name="Psyduck" nameDescription="a Psyduck" race="blood" experience="128" speed="290">
 	<health now="534" max="534" />
 	<look type="2214" corpse="6066" />
 	<targetchange interval="4000" chance="10" />

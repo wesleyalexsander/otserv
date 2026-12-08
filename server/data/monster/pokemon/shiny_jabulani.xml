@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#100 Shiny Jabulani); aparência: sprite importada -->
-<monster name="Shiny Jabulani" nameDescription="a Shiny Jabulani" race="blood" experience="132" speed="200">
+<monster name="Shiny Jabulani" nameDescription="a Shiny Jabulani" race="blood" experience="132" speed="380">
 	<health now="516" max="516" />
 	<look type="2543" corpse="7338" />
 	<targetchange interval="4000" chance="10" />

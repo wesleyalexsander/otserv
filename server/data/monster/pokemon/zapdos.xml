@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#145 Zapdos); aparência: sprite importada -->
-<monster name="Zapdos" nameDescription="a Zapdos" race="blood" experience="5220" speed="200">
+<monster name="Zapdos" nameDescription="a Zapdos" race="blood" experience="5220" speed="380">
 	<health now="24150" max="24150" />
 	<look type="2979" corpse="8966" />
 	<targetchange interval="4000" chance="10" />

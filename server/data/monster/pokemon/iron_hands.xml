@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#992 Iron Hands); aparência: sprite importada -->
-<monster name="Iron Hands" nameDescription="an Iron Hands" race="blood" experience="570" speed="150">
+<monster name="Iron Hands" nameDescription="an Iron Hands" race="blood" experience="570" speed="280">
 	<health now="1146" max="1146" />
 	<look type="1538" corpse="5969" />
 	<targetchange interval="4000" chance="10" />

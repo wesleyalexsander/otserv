@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#41 Shiny Zubat); aparência: sprite importada -->
-<monster name="Shiny Zubat" nameDescription="a Shiny Zubat" race="blood" experience="98" speed="155">
+<monster name="Shiny Zubat" nameDescription="a Shiny Zubat" race="blood" experience="98" speed="290">
 	<health now="414" max="414" />
 	<look type="2981" corpse="6053" />
 	<targetchange interval="4000" chance="10" />

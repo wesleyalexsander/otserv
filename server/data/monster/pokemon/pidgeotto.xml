@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#17 Pidgeotto); aparência: sprite importada -->
-<monster name="Pidgeotto" nameDescription="a Pidgeotto" race="blood" experience="244" speed="171">
+<monster name="Pidgeotto" nameDescription="a Pidgeotto" race="blood" experience="244" speed="322">
 	<health now="608" max="608" />
 	<look type="2174" corpse="6076" />
 	<targetchange interval="4000" chance="10" />

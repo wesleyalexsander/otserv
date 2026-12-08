@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#170 Chinchou); aparência: sprite importada -->
-<monster name="Chinchou" nameDescription="a Chinchou" race="blood" experience="132" speed="167">
+<monster name="Chinchou" nameDescription="a Chinchou" race="blood" experience="132" speed="314">
 	<health now="621" max="621" />
 	<look type="1072" corpse="6077" />
 	<targetchange interval="4000" chance="10" />

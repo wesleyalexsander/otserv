@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#341 Corphish); aparência: sprite importada -->
-<monster name="Corphish" nameDescription="a Corphish" race="blood" experience="124" speed="135">
+<monster name="Corphish" nameDescription="a Corphish" race="blood" experience="124" speed="250">
 	<health now="499" max="499" />
 	<look type="1122" corpse="6077" />
 	<targetchange interval="4000" chance="10" />

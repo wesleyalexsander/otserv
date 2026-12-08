@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#3 Shiny Treshvenu); aparência: sprite importada -->
-<monster name="Shiny Treshvenu" nameDescription="a Shiny Treshvenu" race="blood" experience="472" speed="180">
+<monster name="Shiny Treshvenu" nameDescription="a Shiny Treshvenu" race="blood" experience="472" speed="340">
 	<health now="870" max="870" />
 	<look type="2919" corpse="9867" />
 	<targetchange interval="4000" chance="10" />

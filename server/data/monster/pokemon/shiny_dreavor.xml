@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#900 Shiny Dreavor); aparência: sprite importada -->
-<monster name="Shiny Dreavor" nameDescription="a Shiny Dreavor" race="blood" experience="350" speed="185">
+<monster name="Shiny Dreavor" nameDescription="a Shiny Dreavor" race="blood" experience="350" speed="350">
 	<health now="810" max="810" />
 	<look type="2399" corpse="6060" />
 	<targetchange interval="4000" chance="10" />

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#201 Unown); aparência: sprite importada -->
-<monster name="Unown" nameDescription="an Unown" race="blood" experience="236" speed="148">
+<monster name="Unown" nameDescription="an Unown" race="blood" experience="236" speed="276">
 	<health now="547" max="547" />
 	<look type="3097" corpse="6324" />
 	<targetchange interval="4000" chance="10" />

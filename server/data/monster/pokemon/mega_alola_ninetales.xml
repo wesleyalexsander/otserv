@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#38 Mega Alola Ninetales); aparência: sprite importada -->
-<monster name="Mega Alola Ninetales" nameDescription="a Mega Alola Ninetales" race="blood" experience="354" speed="200">
+<monster name="Mega Alola Ninetales" nameDescription="a Mega Alola Ninetales" race="blood" experience="354" speed="380">
 	<health now="825" max="825" />
 	<look type="1712" corpse="13859" />
 	<targetchange interval="4000" chance="10" />

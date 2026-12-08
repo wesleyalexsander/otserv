@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#271 Shiny Lombre); aparência: sprite importada -->
-<monster name="Shiny Lombre" nameDescription="a Shiny Lombre" race="blood" experience="238" speed="150">
+<monster name="Shiny Lombre" nameDescription="a Shiny Lombre" race="blood" experience="238" speed="280">
 	<health now="588" max="588" />
 	<look type="2582" corpse="6066" />
 	<targetchange interval="4000" chance="10" />

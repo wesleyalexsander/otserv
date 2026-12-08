@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#120 Shiny Staryu); aparência: sprite importada -->
-<monster name="Shiny Staryu" nameDescription="a Shiny Staryu" race="blood" experience="136" speed="185">
+<monster name="Shiny Staryu" nameDescription="a Shiny Staryu" race="blood" experience="136" speed="350">
 	<health now="498" max="498" />
 	<look type="2871" corpse="6066" />
 	<targetchange interval="4000" chance="10" />

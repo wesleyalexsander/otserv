@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#689 Barbaracle); aparência: sprite importada -->
-<monster name="Barbaracle" nameDescription="a Barbaracle" race="blood" experience="350" speed="168">
+<monster name="Barbaracle" nameDescription="a Barbaracle" race="blood" experience="350" speed="316">
 	<health now="816" max="816" />
 	<look type="986" corpse="6005" />
 	<targetchange interval="4000" chance="10" />

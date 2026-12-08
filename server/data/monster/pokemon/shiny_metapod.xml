@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#11 Shiny Metapod); aparência: sprite importada -->
-<monster name="Shiny Metapod" nameDescription="a Shiny Metapod" race="blood" experience="144" speed="130">
+<monster name="Shiny Metapod" nameDescription="a Shiny Metapod" race="blood" experience="144" speed="240">
 	<health now="396" max="396" />
 	<look type="2662" corpse="6023" />
 	<targetchange interval="4000" chance="10" />

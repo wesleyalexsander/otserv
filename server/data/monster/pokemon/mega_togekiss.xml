@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#468 Mega Togekiss); aparência: sprite importada -->
-<monster name="Mega Togekiss" nameDescription="a Mega Togekiss" race="blood" experience="490" speed="180">
+<monster name="Mega Togekiss" nameDescription="a Mega Togekiss" race="blood" experience="490" speed="340">
 	<health now="909" max="909" />
 	<look type="2001" corpse="7637" />
 	<targetchange interval="4000" chance="10" />

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#317 Swalot); aparência: sprite importada -->
-<monster name="Swalot" nameDescription="a Swalot" race="blood" experience="326" speed="155">
+<monster name="Swalot" nameDescription="a Swalot" race="blood" experience="326" speed="290">
 	<health now="860" max="860" />
 	<look type="3038" corpse="6532" />
 	<targetchange interval="4000" chance="10" />

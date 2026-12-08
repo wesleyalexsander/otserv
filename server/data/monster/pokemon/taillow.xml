@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#276 Taillow); aparência: sprite importada -->
-<monster name="Taillow" nameDescription="a Taillow" race="blood" experience="108" speed="185">
+<monster name="Taillow" nameDescription="a Taillow" race="blood" experience="108" speed="350">
 	<health now="444" max="444" />
 	<look type="3045" corpse="6056" />
 	<targetchange interval="4000" chance="10" />

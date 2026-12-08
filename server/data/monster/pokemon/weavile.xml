@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#461 Weavile); aparência: sprite importada -->
-<monster name="Weavile" nameDescription="a Weavile" race="blood" experience="358" speed="225">
+<monster name="Weavile" nameDescription="a Weavile" race="blood" experience="358" speed="430">
 	<health now="822" max="822" />
 	<look type="3121" corpse="11250" />
 	<targetchange interval="4000" chance="10" />

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#143 Clown Snorlax); aparência: sprite importada -->
-<monster name="Clown Snorlax" nameDescription="a Clown Snorlax" race="blood" experience="378" speed="130">
+<monster name="Clown Snorlax" nameDescription="a Clown Snorlax" race="blood" experience="378" speed="240">
 	<health now="1128" max="1128" />
 	<look type="1106" corpse="5975" />
 	<targetchange interval="4000" chance="10" />

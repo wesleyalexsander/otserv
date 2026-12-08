@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#159 Shiny Croconaw); aparência: sprite importada -->
-<monster name="Shiny Croconaw" nameDescription="a Shiny Croconaw" race="blood" experience="284" speed="158">
+<monster name="Shiny Croconaw" nameDescription="a Shiny Croconaw" race="blood" experience="284" speed="296">
 	<health now="681" max="681" />
 	<look type="2365" corpse="6066" />
 	<targetchange interval="4000" chance="10" />

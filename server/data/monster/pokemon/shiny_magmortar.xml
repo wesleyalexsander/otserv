@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#467 Shiny Magmortar); aparência: sprite importada -->
-<monster name="Shiny Magmortar" nameDescription="a Shiny Magmortar" race="blood" experience="486" speed="183">
+<monster name="Shiny Magmortar" nameDescription="a Shiny Magmortar" race="blood" experience="486" speed="346">
 	<health now="873" max="873" />
 	<look type="2616" corpse="5973" />
 	<targetchange interval="4000" chance="10" />

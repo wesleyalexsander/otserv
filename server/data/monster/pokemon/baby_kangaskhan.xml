@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#115 Baby Kangaskhan); aparência: sprite importada -->
-<monster name="Baby Kangaskhan" nameDescription="a Baby Kangaskhan" race="blood" experience="344" speed="190">
+<monster name="Baby Kangaskhan" nameDescription="a Baby Kangaskhan" race="blood" experience="344" speed="360">
 	<health now="903" max="903" />
 	<look type="975" corpse="6043" />
 	<targetchange interval="4000" chance="10" />

@@ -8,7 +8,7 @@
 --   hpValue, hpMax, hpBar.fill, mpBar.fill (energia), clock, avg
 --   barra de atalhos (tools): climatic (ícone weather_<clima>), mochilaCap, avgInfo, tmButton, evolveButton, up, down
 --   equipe (team): cada slot tem creature, a barrinha de vida (fill, bar_mini_hp ou bar_mini_low), o selo assist (P2)
---   e o desmaiado: creature com opacity 0.35, barra sem fill e o selo fainted (KO)
+--   e o desmaiado: creature apagada sob uma camada escura (faintShade), moldura avermelhada e sem a barra de vida
 --   ações: slots de chave, cabeça, pokébola e autoball (item de exemplo); Pokédex, PokéStop e Order. O slot da mochila
 --   (bagSlot) é de verdade: mostra a mochila do personagem e abre ela no clique (o inventário do treinador,
 --   game_inventory, fica escondido). Sem depender desta janela: a mochila abre sozinha ao entrar no jogo e no Alt+B
@@ -112,13 +112,16 @@ local function updateTeam()
       slot.creature:setOutfit({type = creature.lookType})
       -- corpo no centro mesmo com lança/cauda de um lado só (gamelib/outfitcenter.lua)
       OutfitCenter.apply(slot.creature, creature.lookType)
-      slot.creature:setOpacity(creature.fainted and 0.35 or 1)
+      -- desmaiado: apagado sob uma camada escura (o UICreature não tinge a outfit), moldura avermelhada e sem a barra
+      slot.creature:setOpacity(creature.fainted and 0.6 or 1)
+      slot.faintShade:setVisible(creature.fainted and true or false)
+      if creature.fainted and not creature.out then slot:setImageColor('#ff9a9a') end
+      slot.bar:setVisible(not creature.fainted)
       if creature.out then slot:setImageSource('/images/game/pokeinventory/slot_active') end
       local ratio = (creature.health or 0) / math.max(1, creature.maxHealth or 1)
       local fill = slot.bar:getChildById('fill')
       fill:setImageSource(ratio < 0.3 and '/images/game/pokeinventory/bar_mini_low' or '/images/game/pokeinventory/bar_mini_hp')
       setFill(slot.bar, creature.fainted and 0 or ratio, MINI_BAR)
-      slot.fainted:setVisible(creature.fainted and true or false)
       slot.onClick = function()
         if modules.game_tamer and modules.game_tamer.send then
           modules.game_tamer.send('release', {uid = creature.uid})

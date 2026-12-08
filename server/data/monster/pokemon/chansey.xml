@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#113 Chansey); aparência: sprite importada -->
-<monster name="Chansey" nameDescription="a Chansey" race="blood" experience="790" speed="150">
+<monster name="Chansey" nameDescription="a Chansey" race="blood" experience="790" speed="280">
 	<health now="1290" max="1290" />
 	<look type="1058" corpse="5971" />
 	<targetchange interval="4000" chance="10" />

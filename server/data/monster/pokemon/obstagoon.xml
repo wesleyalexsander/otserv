@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#862 Obstagoon); aparência: sprite importada -->
-<monster name="Obstagoon" nameDescription="an Obstagoon" race="blood" experience="520" speed="195">
+<monster name="Obstagoon" nameDescription="an Obstagoon" race="blood" experience="520" speed="370">
 	<health now="903" max="903" />
 	<look type="2132" corpse="6340" />
 	<targetchange interval="4000" chance="10" />

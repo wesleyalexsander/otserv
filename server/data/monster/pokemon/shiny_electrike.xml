@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#309 Shiny Electrike); aparência: sprite importada -->
-<monster name="Shiny Electrike" nameDescription="a Shiny Electrike" race="blood" experience="118" speed="165">
+<monster name="Shiny Electrike" nameDescription="a Shiny Electrike" race="blood" experience="118" speed="310">
 	<health now="474" max="474" />
 	<look type="2422" corpse="7338" />
 	<targetchange interval="4000" chance="10" />

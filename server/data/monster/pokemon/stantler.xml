@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#234 Stantler); aparência: sprite importada -->
-<monster name="Stantler" nameDescription="a Stantler" race="blood" experience="326" speed="185">
+<monster name="Stantler" nameDescription="a Stantler" race="blood" experience="326" speed="350">
 	<health now="777" max="777" />
 	<look type="2229" corpse="5971" />
 	<targetchange interval="4000" chance="10" />

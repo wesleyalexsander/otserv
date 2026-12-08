@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#52 Meowth); aparência: sprite importada -->
-<monster name="Meowth" nameDescription="a Meowth" race="blood" experience="116" speed="190">
+<monster name="Meowth" nameDescription="a Meowth" race="blood" experience="116" speed="360">
 	<health now="468" max="468" />
 	<look type="2028" corpse="7637" />
 	<targetchange interval="4000" chance="10" />

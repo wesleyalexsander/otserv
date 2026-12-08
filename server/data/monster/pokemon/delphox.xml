@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#655 Delphox); aparência: sprite importada -->
-<monster name="Delphox" nameDescription="a Delphox" race="blood" experience="480" speed="204">
+<monster name="Delphox" nameDescription="a Delphox" race="blood" experience="480" speed="388">
 	<health now="866" max="866" />
 	<look type="1157" corpse="13859" />
 	<targetchange interval="4000" chance="10" />

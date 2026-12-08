@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#428 Shiny Mega Lopunny); aparência: sprite importada -->
-<monster name="Shiny Mega Lopunny" nameDescription="a Shiny Mega Lopunny" race="blood" experience="406" speed="235">
+<monster name="Shiny Mega Lopunny" nameDescription="a Shiny Mega Lopunny" race="blood" experience="406" speed="450">
 	<health now="891" max="891" />
 	<look type="2647" corpse="5971" />
 	<targetchange interval="4000" chance="10" />

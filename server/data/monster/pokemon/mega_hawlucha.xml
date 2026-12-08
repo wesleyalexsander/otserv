@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#701 Mega Hawlucha); aparência: sprite importada -->
-<monster name="Mega Hawlucha" nameDescription="a Mega Hawlucha" race="blood" experience="120" speed="218">
+<monster name="Mega Hawlucha" nameDescription="a Mega Hawlucha" race="blood" experience="120" speed="416">
 	<health now="954" max="954" />
 	<look type="1853" corpse="6076" />
 	<targetchange interval="4000" chance="10" />

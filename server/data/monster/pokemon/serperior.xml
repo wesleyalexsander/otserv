@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#497 Serperior); aparência: sprite importada -->
-<monster name="Serperior" nameDescription="a Serperior" race="blood" experience="476" speed="213">
+<monster name="Serperior" nameDescription="a Serperior" race="blood" experience="476" speed="406">
 	<health now="859" max="859" />
 	<look type="2287" corpse="9867" />
 	<targetchange interval="4000" chance="10" />

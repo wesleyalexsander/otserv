@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#57 Primeape); aparência: sprite importada -->
-<monster name="Primeape" nameDescription="a Primeape" race="blood" experience="318" speed="195">
+<monster name="Primeape" nameDescription="a Primeape" race="blood" experience="318" speed="370">
 	<health now="741" max="741" />
 	<look type="2211" corpse="6043" />
 	<targetchange interval="4000" chance="10" />

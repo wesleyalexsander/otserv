@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#331 Shiny Cacnea); aparência: sprite importada -->
-<monster name="Shiny Cacnea" nameDescription="a Shiny Cacnea" race="blood" experience="134" speed="135">
+<monster name="Shiny Cacnea" nameDescription="a Shiny Cacnea" race="blood" experience="134" speed="250">
 	<health now="552" max="552" />
 	<look type="2333" corpse="6062" />
 	<targetchange interval="4000" chance="10" />

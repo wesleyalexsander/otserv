@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#98 Krabby); aparência: sprite importada -->
-<monster name="Krabby" nameDescription="a Krabby" race="blood" experience="130" speed="150">
+<monster name="Krabby" nameDescription="a Krabby" race="blood" experience="130" speed="280">
 	<health now="480" max="480" />
 	<look type="1589" corpse="6039" />
 	<targetchange interval="4000" chance="10" />

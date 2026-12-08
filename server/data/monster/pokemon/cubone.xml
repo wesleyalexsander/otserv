@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#104 Cubone); aparência: sprite importada -->
-<monster name="Cubone" nameDescription="a Cubone" race="blood" experience="128" speed="135">
+<monster name="Cubone" nameDescription="a Cubone" race="blood" experience="128" speed="250">
 	<health now="534" max="534" />
 	<look type="1146" corpse="5967" />
 	<targetchange interval="4000" chance="10" />

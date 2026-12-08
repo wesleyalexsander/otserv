@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#225 Delibird); aparência: sprite importada -->
-<monster name="Delibird" nameDescription="a Delibird" race="blood" experience="232" speed="175">
+<monster name="Delibird" nameDescription="a Delibird" race="blood" experience="232" speed="330">
 	<health now="531" max="531" />
 	<look type="1156" corpse="5997" />
 	<targetchange interval="4000" chance="10" />

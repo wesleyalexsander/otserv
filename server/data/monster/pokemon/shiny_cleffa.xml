@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#173 Shiny Cleffa); aparência: sprite importada -->
-<monster name="Shiny Cleffa" nameDescription="a Shiny Cleffa" race="blood" experience="88" speed="115">
+<monster name="Shiny Cleffa" nameDescription="a Shiny Cleffa" race="blood" experience="88" speed="210">
 	<health now="412" max="412" />
 	<look type="2354" corpse="7338" />
 	<targetchange interval="4000" chance="10" />

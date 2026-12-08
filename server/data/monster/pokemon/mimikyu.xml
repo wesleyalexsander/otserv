@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#778 Mimikyu); aparência: sprite importada -->
-<monster name="Mimikyu" nameDescription="a Mimikyu" race="blood" experience="334" speed="196">
+<monster name="Mimikyu" nameDescription="a Mimikyu" race="blood" experience="334" speed="372">
 	<health now="736" max="736" />
 	<look type="2048" corpse="5993" />
 	<targetchange interval="4000" chance="10" />

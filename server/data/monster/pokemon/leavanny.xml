@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#542 Leavanny); aparência: sprite importada -->
-<monster name="Leavanny" nameDescription="a Leavanny" race="blood" experience="450" speed="192">
+<monster name="Leavanny" nameDescription="a Leavanny" race="blood" experience="450" speed="364">
 	<health now="825" max="825" />
 	<look type="1608" corpse="5989" />
 	<targetchange interval="4000" chance="10" />

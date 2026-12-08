@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#259 Marshtomp); aparência: sprite importada -->
-<monster name="Marshtomp" nameDescription="a Marshtomp" race="blood" experience="284" speed="150">
+<monster name="Marshtomp" nameDescription="a Marshtomp" race="blood" experience="284" speed="280">
 	<health now="696" max="696" />
 	<look type="1675" corpse="6077" />
 	<targetchange interval="4000" chance="10" />

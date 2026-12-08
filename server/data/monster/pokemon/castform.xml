@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#351 Castform); aparência: sprite importada -->
-<monster name="Castform" nameDescription="a Castform" race="blood" experience="294" speed="170">
+<monster name="Castform" nameDescription="a Castform" race="blood" experience="294" speed="320">
 	<health now="714" max="714" />
 	<look type="1041" corpse="6017" />
 	<targetchange interval="4000" chance="10" />

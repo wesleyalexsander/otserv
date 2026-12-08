@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#452 Mega Skorpeon); aparência: sprite importada -->
-<monster name="Mega Skorpeon" nameDescription="a Mega Skorpeon" race="blood" experience="350" speed="195">
+<monster name="Mega Skorpeon" nameDescription="a Mega Skorpeon" race="blood" experience="350" speed="370">
 	<health now="810" max="810" />
 	<look type="1979" corpse="8951" />
 	<targetchange interval="4000" chance="10" />

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#298 Azurill); aparência: sprite importada -->
-<monster name="Azurill" nameDescription="an Azurill" race="blood" experience="76" speed="120">
+<monster name="Azurill" nameDescription="an Azurill" race="blood" experience="76" speed="220">
 	<health now="378" max="378" />
 	<look type="972" corpse="6017" />
 	<targetchange interval="4000" chance="10" />

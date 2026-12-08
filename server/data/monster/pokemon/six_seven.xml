@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#289 Six Seven); aparência: sprite importada -->
-<monster name="Six Seven" nameDescription="a Six Seven" race="blood" experience="504" speed="200">
+<monster name="Six Seven" nameDescription="a Six Seven" race="blood" experience="504" speed="380">
 	<health now="1254" max="1254" />
 	<look type="2996" corpse="5975" />
 	<targetchange interval="4000" chance="10" />

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#198 Shiny Murkrow); aparência: sprite importada -->
-<monster name="Shiny Murkrow" nameDescription="a Shiny Murkrow" race="blood" experience="162" speed="191">
+<monster name="Shiny Murkrow" nameDescription="a Shiny Murkrow" race="blood" experience="162" speed="362">
 	<health now="666" max="666" />
 	<look type="2706" corpse="7637" />
 	<targetchange interval="4000" chance="10" />

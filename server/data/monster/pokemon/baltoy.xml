@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#343 Baltoy); aparência: sprite importada -->
-<monster name="Baltoy" nameDescription="a Baltoy" race="blood" experience="120" speed="155">
+<monster name="Baltoy" nameDescription="a Baltoy" race="blood" experience="120" speed="290">
 	<health now="480" max="480" />
 	<look type="983" corpse="5967" />
 	<targetchange interval="4000" chance="10" />

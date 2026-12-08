@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#36 Shiny Clefable); aparência: sprite importada -->
-<monster name="Shiny Clefable" nameDescription="a Shiny Clefable" race="blood" experience="434" speed="160">
+<monster name="Shiny Clefable" nameDescription="a Shiny Clefable" race="blood" experience="434" speed="300">
 	<health now="865" max="865" />
 	<look type="2352" corpse="7637" />
 	<targetchange interval="4000" chance="10" />

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#293 Whismur); aparência: sprite importada -->
-<monster name="Whismur" nameDescription="a Whismur" race="blood" experience="96" speed="128">
+<monster name="Whismur" nameDescription="a Whismur" race="blood" experience="96" speed="236">
 	<health now="480" max="480" />
 	<look type="3126" corpse="6017" />
 	<targetchange interval="4000" chance="10" />

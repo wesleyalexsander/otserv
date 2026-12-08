@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#215 Sneasel); aparência: sprite importada -->
-<monster name="Sneasel" nameDescription="a Sneasel" race="blood" experience="172" speed="215">
+<monster name="Sneasel" nameDescription="a Sneasel" race="blood" experience="172" speed="410">
 	<health now="681" max="681" />
 	<look type="3012" corpse="11250" />
 	<targetchange interval="4000" chance="10" />

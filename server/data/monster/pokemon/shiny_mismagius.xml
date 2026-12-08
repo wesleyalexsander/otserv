@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#429 Shiny Mismagius); aparência: sprite importada -->
-<monster name="Shiny Mismagius" nameDescription="a Shiny Mismagius" race="blood" experience="346" speed="205">
+<monster name="Shiny Mismagius" nameDescription="a Shiny Mismagius" race="blood" experience="346" speed="390">
 	<health now="774" max="774" />
 	<look type="2670" corpse="6019" />
 	<targetchange interval="4000" chance="10" />

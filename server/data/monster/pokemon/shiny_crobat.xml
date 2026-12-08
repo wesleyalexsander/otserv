@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#169 Shiny Crobat); aparência: sprite importada -->
-<monster name="Shiny Crobat" nameDescription="a Shiny Crobat" race="blood" experience="482" speed="230">
+<monster name="Shiny Crobat" nameDescription="a Shiny Crobat" race="blood" experience="482" speed="440">
 	<health now="897" max="897" />
 	<look type="2364" corpse="6532" />
 	<targetchange interval="4000" chance="10" />

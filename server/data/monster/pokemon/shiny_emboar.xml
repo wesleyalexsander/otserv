@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#500 Shiny Emboar); aparência: sprite importada -->
-<monster name="Shiny Emboar" nameDescription="a Shiny Emboar" race="blood" experience="476" speed="165">
+<monster name="Shiny Emboar" nameDescription="a Shiny Emboar" race="blood" experience="476" speed="310">
 	<health now="964" max="964" />
 	<look type="2424" corpse="5973" />
 	<targetchange interval="4000" chance="10" />

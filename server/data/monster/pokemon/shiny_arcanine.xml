@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#59 Shiny Arcanine); aparência: sprite importada -->
-<monster name="Shiny Arcanine" nameDescription="a Shiny Arcanine" race="blood" experience="388" speed="195">
+<monster name="Shiny Arcanine" nameDescription="a Shiny Arcanine" race="blood" experience="388" speed="370">
 	<health now="936" max="936" />
 	<look type="2308" corpse="6332" />
 	<targetchange interval="4000" chance="10" />

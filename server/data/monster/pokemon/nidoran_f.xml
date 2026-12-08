@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#29 Nidoran F); aparência: sprite importada -->
-<monster name="Nidoran F" nameDescription="a Nidoran F" race="blood" experience="110" speed="141">
+<monster name="Nidoran F" nameDescription="a Nidoran F" race="blood" experience="110" speed="262">
 	<health now="495" max="495" />
 	<look type="2119" corpse="1496" />
 	<targetchange interval="4000" chance="10" />

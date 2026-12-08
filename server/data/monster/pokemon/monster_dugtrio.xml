@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#51 Monster Dugtrio); aparência: sprite importada -->
-<monster name="Monster Dugtrio" nameDescription="a Monster Dugtrio" race="blood" experience="298" speed="220">
+<monster name="Monster Dugtrio" nameDescription="a Monster Dugtrio" race="blood" experience="298" speed="420">
 	<health now="615" max="615" />
 	<look type="2070" corpse="5967" />
 	<targetchange interval="4000" chance="10" />

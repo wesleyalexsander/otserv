@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#256 Shiny Combusken); aparência: sprite importada -->
-<monster name="Shiny Combusken" nameDescription="a Shiny Combusken" race="blood" experience="284" speed="155">
+<monster name="Shiny Combusken" nameDescription="a Shiny Combusken" race="blood" experience="284" speed="290">
 	<health now="666" max="666" />
 	<look type="2357" corpse="13859" />
 	<targetchange interval="4000" chance="10" />

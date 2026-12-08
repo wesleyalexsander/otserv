@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#467 Magmortar); aparência: sprite importada -->
-<monster name="Magmortar" nameDescription="a Magmortar" race="blood" experience="486" speed="183">
+<monster name="Magmortar" nameDescription="a Magmortar" race="blood" experience="486" speed="346">
 	<health now="873" max="873" />
 	<look type="1653" corpse="5973" />
 	<targetchange interval="4000" chance="10" />

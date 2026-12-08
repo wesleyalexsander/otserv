@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#596 Mega Galveon); aparência: sprite importada -->
-<monster name="Mega Galveon" nameDescription="a Mega Galveon" race="blood" experience="330" speed="208">
+<monster name="Mega Galveon" nameDescription="a Mega Galveon" race="blood" experience="330" speed="396">
 	<health now="776" max="776" />
 	<look type="1816" corpse="5989" />
 	<targetchange interval="4000" chance="10" />

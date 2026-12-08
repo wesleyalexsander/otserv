@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#33 Nidorino); aparência: sprite importada -->
-<monster name="Nidorino" nameDescription="a Nidorino" race="blood" experience="256" speed="165">
+<monster name="Nidorino" nameDescription="a Nidorino" race="blood" experience="256" speed="310">
 	<health now="621" max="621" />
 	<look type="2122" corpse="8951" />
 	<targetchange interval="4000" chance="10" />

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#398 Staraptor); aparência: sprite importada -->
-<monster name="Staraptor" nameDescription="a Staraptor" race="blood" experience="436" speed="200">
+<monster name="Staraptor" nameDescription="a Staraptor" race="blood" experience="436" speed="380">
 	<health now="837" max="837" />
 	<look type="3026" corpse="6076" />
 	<targetchange interval="4000" chance="10" />

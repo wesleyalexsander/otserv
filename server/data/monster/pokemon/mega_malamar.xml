@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#687 Mega Malamar); aparência: sprite importada -->
-<monster name="Mega Malamar" nameDescription="a Mega Malamar" race="blood" experience="120" speed="188">
+<monster name="Mega Malamar" nameDescription="a Mega Malamar" race="blood" experience="120" speed="356">
 	<health now="956" max="956" />
 	<look type="1898" corpse="6340" />
 	<targetchange interval="4000" chance="10" />

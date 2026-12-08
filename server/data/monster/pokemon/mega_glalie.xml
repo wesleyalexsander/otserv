@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#362 Mega Glalie); aparência: sprite importada -->
-<monster name="Mega Glalie" nameDescription="a Mega Glalie" race="blood" experience="406" speed="200">
+<monster name="Mega Glalie" nameDescription="a Mega Glalie" race="blood" experience="406" speed="380">
 	<health now="936" max="936" />
 	<look type="1835" corpse="7091" />
 	<targetchange interval="4000" chance="10" />

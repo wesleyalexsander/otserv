@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#202 Thorffet); aparência: sprite importada -->
-<monster name="Thorffet" nameDescription="a Thorffet" race="blood" experience="284" speed="133">
+<monster name="Thorffet" nameDescription="a Thorffet" race="blood" experience="284" speed="246">
 	<health now="1056" max="1056" />
 	<look type="3055" corpse="6044" />
 	<targetchange interval="4000" chance="10" />

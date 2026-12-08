@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#984 Great Tusk); aparência: sprite importada -->
-<monster name="Great Tusk" nameDescription="a Great Tusk" race="blood" experience="570" speed="187">
+<monster name="Great Tusk" nameDescription="a Great Tusk" race="blood" experience="570" speed="354">
 	<health now="1029" max="1029" />
 	<look type="1470" corpse="6021" />
 	<targetchange interval="4000" chance="10" />

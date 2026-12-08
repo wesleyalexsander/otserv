@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#248 Shiny Tyranitomb); aparência: sprite importada -->
-<monster name="Shiny Tyranitomb" nameDescription="a Shiny Tyranitomb" race="blood" experience="540" speed="161">
+<monster name="Shiny Tyranitomb" nameDescription="a Shiny Tyranitomb" race="blood" experience="540" speed="302">
 	<health now="1020" max="1020" />
 	<look type="2925" corpse="5999" />
 	<targetchange interval="4000" chance="10" />

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#319 Mega Sharpedo); aparência: sprite importada -->
-<monster name="Mega Sharpedo" nameDescription="a Mega Sharpedo" race="blood" experience="392" speed="205">
+<monster name="Mega Sharpedo" nameDescription="a Mega Sharpedo" race="blood" experience="392" speed="390">
 	<health now="882" max="882" />
 	<look type="1963" corpse="8307" />
 	<targetchange interval="4000" chance="10" />

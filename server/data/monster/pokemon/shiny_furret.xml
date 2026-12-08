@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#162 Shiny Furret); aparência: sprite importada -->
-<monster name="Shiny Furret" nameDescription="a Shiny Furret" race="blood" experience="290" speed="190">
+<monster name="Shiny Furret" nameDescription="a Shiny Furret" race="blood" experience="290" speed="360">
 	<health now="753" max="753" />
 	<look type="2454" corpse="5975" />
 	<targetchange interval="4000" chance="10" />

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#152 Chikorita); aparência: sprite importada -->
-<monster name="Chikorita" nameDescription="a Chikorita" race="blood" experience="128" speed="145">
+<monster name="Chikorita" nameDescription="a Chikorita" race="blood" experience="128" speed="270">
 	<health now="517" max="517" />
 	<look type="1069" corpse="6047" />
 	<targetchange interval="4000" chance="10" />

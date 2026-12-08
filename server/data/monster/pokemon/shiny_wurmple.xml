@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#265 Shiny Wurmple); aparência: sprite importada -->
-<monster name="Shiny Wurmple" nameDescription="a Shiny Wurmple" race="blood" experience="112" speed="120">
+<monster name="Shiny Wurmple" nameDescription="a Shiny Wurmple" race="blood" experience="112" speed="220">
 	<health now="369" max="369" />
 	<look type="2969" corpse="6023" />
 	<targetchange interval="4000" chance="10" />

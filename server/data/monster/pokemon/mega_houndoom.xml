@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#229 Mega Houndoom); aparência: sprite importada -->
-<monster name="Mega Houndoom" nameDescription="a Mega Houndoom" race="blood" experience="420" speed="215">
+<monster name="Mega Houndoom" nameDescription="a Mega Houndoom" race="blood" experience="420" speed="410">
 	<health now="945" max="945" />
 	<look type="1859" corpse="6340" />
 	<targetchange interval="4000" chance="10" />

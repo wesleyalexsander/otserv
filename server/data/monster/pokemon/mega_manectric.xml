@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#310 Mega Manectric); aparência: sprite importada -->
-<monster name="Mega Manectric" nameDescription="a Mega Manectric" race="blood" experience="402" speed="235">
+<monster name="Mega Manectric" nameDescription="a Mega Manectric" race="blood" experience="402" speed="450">
 	<health now="900" max="900" />
 	<look type="1900" corpse="8966" />
 	<targetchange interval="4000" chance="10" />

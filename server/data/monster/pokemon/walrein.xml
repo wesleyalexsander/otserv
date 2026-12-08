@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#365 Walrein); aparência: sprite importada -->
-<monster name="Walrein" nameDescription="a Walrein" race="blood" experience="478" speed="165">
+<monster name="Walrein" nameDescription="a Walrein" race="blood" experience="478" speed="310">
 	<health now="966" max="966" />
 	<look type="3119" corpse="5997" />
 	<targetchange interval="4000" chance="10" />

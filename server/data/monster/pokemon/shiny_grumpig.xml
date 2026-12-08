@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#326 Shiny Grumpig); aparência: sprite importada -->
-<monster name="Shiny Grumpig" nameDescription="a Shiny Grumpig" race="blood" experience="330" speed="180">
+<monster name="Shiny Grumpig" nameDescription="a Shiny Grumpig" race="blood" experience="330" speed="340">
 	<health now="804" max="804" />
 	<look type="2501" corpse="6044" />
 	<targetchange interval="4000" chance="10" />

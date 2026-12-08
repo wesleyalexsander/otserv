@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#124 Shiny Jynx); aparência: sprite importada -->
-<monster name="Shiny Jynx" nameDescription="a Shiny Jynx" race="blood" experience="318" speed="195">
+<monster name="Shiny Jynx" nameDescription="a Shiny Jynx" race="blood" experience="318" speed="370">
 	<health now="741" max="741" />
 	<look type="2549" corpse="5997" />
 	<targetchange interval="4000" chance="10" />

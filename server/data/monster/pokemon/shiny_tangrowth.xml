@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#465 Shiny Tangrowth); aparência: sprite importada -->
-<monster name="Shiny Tangrowth" nameDescription="a Shiny Tangrowth" race="blood" experience="374" speed="150">
+<monster name="Shiny Tangrowth" nameDescription="a Shiny Tangrowth" race="blood" experience="374" speed="280">
 	<health now="942" max="942" />
 	<look type="2889" corpse="9867" />
 	<targetchange interval="4000" chance="10" />

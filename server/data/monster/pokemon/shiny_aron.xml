@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#304 Shiny Aron); aparência: sprite importada -->
-<monster name="Shiny Aron" nameDescription="a Shiny Aron" race="blood" experience="132" speed="130">
+<monster name="Shiny Aron" nameDescription="a Shiny Aron" race="blood" experience="132" speed="240">
 	<health now="546" max="546" />
 	<look type="2314" corpse="9801" />
 	<targetchange interval="4000" chance="10" />

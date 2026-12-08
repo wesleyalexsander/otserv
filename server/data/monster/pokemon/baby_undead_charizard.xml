@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#6 Baby Undead Charizard); aparência: sprite importada -->
-<monster name="Baby Undead Charizard" nameDescription="a Baby Undead Charizard" race="blood" experience="480" speed="200">
+<monster name="Baby Undead Charizard" nameDescription="a Baby Undead Charizard" race="blood" experience="480" speed="380">
 	<health now="875" max="875" />
 	<look type="977" corpse="5973" />
 	<targetchange interval="4000" chance="10" />

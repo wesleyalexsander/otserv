@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#374 Shiny Beldum); aparência: sprite importada -->
-<monster name="Shiny Beldum" nameDescription="a Shiny Beldum" race="blood" experience="120" speed="130">
+<monster name="Shiny Beldum" nameDescription="a Shiny Beldum" race="blood" experience="120" speed="240">
 	<health now="480" max="480" />
 	<look type="2324" corpse="9801" />
 	<targetchange interval="4000" chance="10" />

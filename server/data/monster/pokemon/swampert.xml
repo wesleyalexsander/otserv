@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#260 Swampert); aparência: sprite importada -->
-<monster name="Swampert" nameDescription="a Swampert" race="blood" experience="482" speed="160">
+<monster name="Swampert" nameDescription="a Swampert" race="blood" experience="482" speed="300">
 	<health now="942" max="942" />
 	<look type="3039" corpse="6066" />
 	<targetchange interval="4000" chance="10" />

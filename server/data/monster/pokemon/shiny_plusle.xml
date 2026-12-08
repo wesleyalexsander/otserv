@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#311 Shiny Plusle); aparência: sprite importada -->
-<monster name="Shiny Plusle" nameDescription="a Shiny Plusle" race="blood" experience="284" speed="195">
+<monster name="Shiny Plusle" nameDescription="a Shiny Plusle" race="blood" experience="284" speed="370">
 	<health now="666" max="666" />
 	<look type="2751" corpse="7338" />
 	<targetchange interval="4000" chance="10" />

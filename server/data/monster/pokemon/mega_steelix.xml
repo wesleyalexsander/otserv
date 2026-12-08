@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#208 Mega Steelix); aparência: sprite importada -->
-<monster name="Mega Steelix" nameDescription="a Mega Steelix" race="blood" experience="428" speed="130">
+<monster name="Mega Steelix" nameDescription="a Mega Steelix" race="blood" experience="428" speed="240">
 	<health now="957" max="957" />
 	<look type="1143" corpse="7282" />
 	<targetchange interval="4000" chance="10" />

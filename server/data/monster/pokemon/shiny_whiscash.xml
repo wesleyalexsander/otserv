@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#340 Shiny Whiscash); aparência: sprite importada -->
-<monster name="Shiny Whiscash" nameDescription="a Shiny Whiscash" race="blood" experience="328" speed="160">
+<monster name="Shiny Whiscash" nameDescription="a Shiny Whiscash" race="blood" experience="328" speed="300">
 	<health now="892" max="892" />
 	<look type="2959" corpse="6066" />
 	<targetchange interval="4000" chance="10" />

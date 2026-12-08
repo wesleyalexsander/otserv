@@ -73,6 +73,7 @@ local defaultOptions = {
   actionbar9 = false,
 
   actionbarLock = false,
+  actionbarSlots = 50,
 
   profile = 1,
 
@@ -90,6 +91,8 @@ local function ms(value) return value .. ' ms' end
 local function percent(value) return value .. '%' end
 
 -- texto do valor mostrado a direita dos controles deslizantes
+local actionbarSlotsEvent = nil
+
 local VALUE_FORMAT = {
   hotkeyDelay = ms,
   walkFirstStepDelay = ms,
@@ -99,6 +102,7 @@ local VALUE_FORMAT = {
   walkTeleportDelay = ms,
   floorFading = ms,
   toastDuration = function(value) return value .. ' s' end,
+  actionbarSlots = function(value) return value .. ' slots' end,
   ambientLight = percent,
   musicSoundVolume = percent,
   botSoundVolume = percent,
@@ -175,6 +179,7 @@ local PAGES = {
         { type = 'inline', text = 'Embaixo', ids = {'actionbar1', 'actionbar2', 'actionbar3'} },
         { type = 'inline', text = 'À esquerda', ids = {'actionbar4', 'actionbar5', 'actionbar6'}, mobile = false },
         { type = 'inline', text = 'À direita', ids = {'actionbar7', 'actionbar8', 'actionbar9'}, mobile = false },
+        { type = 'slider', id = 'actionbarSlots', text = 'Slots por barra', min = 10, max = 50 },
       }},
       { title = 'Barras de status', rows = {
         { type = 'check', id = 'showHealthManaCircle', text = 'Círculos de vida e mana', mobile = false },
@@ -790,6 +795,13 @@ function setOption(key, value, force)
 
   if key == 'classicView' or key == 'rightPanels' or key == 'leftPanels' or key == 'cacheMap' then
     modules.game_interface.refreshViewMode()
+  elseif key == 'actionbarSlots' then
+    -- arrastando o controle muda o valor várias vezes: remonta as barras só quando ele para
+    removeEvent(actionbarSlotsEvent)
+    actionbarSlotsEvent = scheduleEvent(function()
+      actionbarSlotsEvent = nil
+      modules.game_actionbar.show()
+    end, 300)
   elseif key:find("actionbar") then
     modules.game_actionbar.show()
   elseif key:find('^toast') then

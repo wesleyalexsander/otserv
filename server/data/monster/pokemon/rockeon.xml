@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#133 Rockeon); aparência: sprite importada -->
-<monster name="Rockeon" nameDescription="a Rockeon" race="blood" experience="130" speed="155">
+<monster name="Rockeon" nameDescription="a Rockeon" race="blood" experience="130" speed="290">
 	<health now="555" max="555" />
 	<look type="2247" corpse="8933" />
 	<targetchange interval="4000" chance="10" />

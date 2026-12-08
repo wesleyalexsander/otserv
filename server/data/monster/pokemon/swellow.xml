@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#277 Swellow); aparência: sprite importada -->
-<monster name="Swellow" nameDescription="a Swellow" race="blood" experience="318" speed="225">
+<monster name="Swellow" nameDescription="a Swellow" race="blood" experience="318" speed="430">
 	<health now="726" max="726" />
 	<look type="3040" corpse="6056" />
 	<targetchange interval="4000" chance="10" />

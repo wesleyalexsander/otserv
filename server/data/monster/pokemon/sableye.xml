@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#302 Sableye); aparência: sprite importada -->
-<monster name="Sableye" nameDescription="a Sableye" race="blood" experience="266" speed="150">
+<monster name="Sableye" nameDescription="a Sableye" race="blood" experience="266" speed="280">
 	<health now="606" max="606" />
 	<look type="2257" corpse="7637" />
 	<targetchange interval="4000" chance="10" />

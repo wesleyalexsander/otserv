@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#267 Beautifly); aparência: sprite importada -->
-<monster name="Beautifly" nameDescription="a Beautifly" race="blood" experience="356" speed="165">
+<monster name="Beautifly" nameDescription="a Beautifly" race="blood" experience="356" speed="310">
 	<health now="654" max="654" />
 	<look type="999" corpse="5989" />
 	<targetchange interval="4000" chance="10" />

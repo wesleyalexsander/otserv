@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#700 Sylveon); aparência: sprite importada -->
-<monster name="Sylveon" nameDescription="a Sylveon" race="blood" experience="368" speed="160">
+<monster name="Sylveon" nameDescription="a Sylveon" race="blood" experience="368" speed="300">
 	<health now="915" max="915" />
 	<look type="3042" corpse="7637" />
 	<targetchange interval="4000" chance="10" />

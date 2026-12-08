@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#206 Shiny Dunsparce); aparência: sprite importada -->
-<monster name="Shiny Dunsparce" nameDescription="a Shiny Dunsparce" race="blood" experience="290" speed="145">
+<monster name="Shiny Dunsparce" nameDescription="a Shiny Dunsparce" race="blood" experience="290" speed="270">
 	<health now="798" max="798" />
 	<look type="2403" corpse="5971" />
 	<targetchange interval="4000" chance="10" />

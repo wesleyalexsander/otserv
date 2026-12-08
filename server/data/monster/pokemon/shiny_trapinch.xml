@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#328 Shiny Trapinch); aparência: sprite importada -->
-<monster name="Shiny Trapinch" nameDescription="a Shiny Trapinch" race="blood" experience="116" speed="110">
+<monster name="Shiny Trapinch" nameDescription="a Shiny Trapinch" race="blood" experience="116" speed="200">
 	<health now="483" max="483" />
 	<look type="2917" corpse="5967" />
 	<targetchange interval="4000" chance="10" />

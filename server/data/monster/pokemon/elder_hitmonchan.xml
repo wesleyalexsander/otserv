@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#107 Elder Hitmonchan); aparência: sprite importada -->
-<monster name="Elder Hitmonchan" nameDescription="an Elder Hitmonchan" race="blood" experience="318" speed="176">
+<monster name="Elder Hitmonchan" nameDescription="an Elder Hitmonchan" race="blood" experience="318" speed="332">
 	<health now="696" max="696" />
 	<look type="1231" corpse="20371" />
 	<targetchange interval="4000" chance="10" />

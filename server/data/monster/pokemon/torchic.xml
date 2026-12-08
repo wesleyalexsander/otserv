@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#255 Torchic); aparência: sprite importada -->
-<monster name="Torchic" nameDescription="a Torchic" race="blood" experience="124" speed="145">
+<monster name="Torchic" nameDescription="a Torchic" race="blood" experience="124" speed="270">
 	<health now="507" max="507" />
 	<look type="3063" corpse="7621" />
 	<targetchange interval="4000" chance="10" />

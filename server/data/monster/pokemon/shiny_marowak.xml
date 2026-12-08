@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#105 Shiny Marowak); aparência: sprite importada -->
-<monster name="Shiny Marowak" nameDescription="a Shiny Marowak" race="blood" experience="298" speed="145">
+<monster name="Shiny Marowak" nameDescription="a Shiny Marowak" race="blood" experience="298" speed="270">
 	<health now="690" max="690" />
 	<look type="2628" corpse="6024" />
 	<targetchange interval="4000" chance="10" />

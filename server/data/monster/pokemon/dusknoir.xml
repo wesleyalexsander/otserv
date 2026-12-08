@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#477 Dusknoir); aparência: sprite importada -->
-<monster name="Dusknoir" nameDescription="a Dusknoir" race="blood" experience="472" speed="145">
+<monster name="Dusknoir" nameDescription="a Dusknoir" race="blood" experience="472" speed="270">
 	<health now="765" max="765" />
 	<look type="1207" corpse="6344" />
 	<targetchange interval="4000" chance="10" />

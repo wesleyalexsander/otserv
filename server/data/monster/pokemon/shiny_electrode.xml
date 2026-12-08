@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#101 Shiny Electrode); aparência: sprite importada -->
-<monster name="Shiny Electrode" nameDescription="a Shiny Electrode" race="blood" experience="344" speed="250">
+<monster name="Shiny Electrode" nameDescription="a Shiny Electrode" race="blood" experience="344" speed="480">
 	<health now="768" max="768" />
 	<look type="2423" corpse="8966" />
 	<targetchange interval="4000" chance="10" />

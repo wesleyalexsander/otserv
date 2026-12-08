@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#849 Ultima Toxtricity); aparência: sprite importada -->
-<monster name="Ultima Toxtricity" nameDescription="an Ultima Toxtricity" race="blood" experience="352" speed="175">
+<monster name="Ultima Toxtricity" nameDescription="an Ultima Toxtricity" race="blood" experience="352" speed="330">
 	<health now="827" max="827" />
 	<look type="3086" corpse="8966" />
 	<targetchange interval="4000" chance="10" />

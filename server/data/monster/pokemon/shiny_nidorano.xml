@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#32 Shiny Nidorano); aparência: sprite importada -->
-<monster name="Shiny Nidorano" nameDescription="a Shiny Nidorano" race="blood" experience="110" speed="150">
+<monster name="Shiny Nidorano" nameDescription="a Shiny Nidorano" race="blood" experience="110" speed="280">
 	<health now="466" max="466" />
 	<look type="2713" corpse="1496" />
 	<targetchange interval="4000" chance="10" />

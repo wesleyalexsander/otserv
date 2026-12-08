@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#274 Nuzleaf); aparência: sprite importada -->
-<monster name="Nuzleaf" nameDescription="a Nuzleaf" race="blood" experience="238" speed="160">
+<monster name="Nuzleaf" nameDescription="a Nuzleaf" race="blood" experience="238" speed="300">
 	<health now="618" max="618" />
 	<look type="2131" corpse="6047" />
 	<targetchange interval="4000" chance="10" />

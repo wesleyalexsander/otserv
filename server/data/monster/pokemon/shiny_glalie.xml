@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#362 Shiny Glalie); aparência: sprite importada -->
-<monster name="Shiny Glalie" nameDescription="a Shiny Glalie" race="blood" experience="336" speed="180">
+<monster name="Shiny Glalie" nameDescription="a Shiny Glalie" race="blood" experience="336" speed="340">
 	<health now="816" max="816" />
 	<look type="2479" corpse="5997" />
 	<targetchange interval="4000" chance="10" />

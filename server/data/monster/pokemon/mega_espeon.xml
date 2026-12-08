@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#196 Mega Espeon); aparência: sprite importada -->
-<monster name="Mega Espeon" nameDescription="a Mega Espeon" race="blood" experience="368" speed="210">
+<monster name="Mega Espeon" nameDescription="a Mega Espeon" race="blood" experience="368" speed="400">
 	<health now="825" max="825" />
 	<look type="1800" corpse="6044" />
 	<targetchange interval="4000" chance="10" />

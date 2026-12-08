@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#234 Shiny Stantler); aparência: sprite importada -->
-<monster name="Shiny Stantler" nameDescription="a Shiny Stantler" race="blood" experience="326" speed="185">
+<monster name="Shiny Stantler" nameDescription="a Shiny Stantler" race="blood" experience="326" speed="350">
 	<health now="777" max="777" />
 	<look type="2868" corpse="5971" />
 	<targetchange interval="4000" chance="10" />

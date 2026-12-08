@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#607 Candly 3); aparência: sprite importada -->
-<monster name="Candly 3" nameDescription="a Candly 3" race="blood" experience="110" speed="120">
+<monster name="Candly 3" nameDescription="a Candly 3" race="blood" experience="110" speed="220">
 	<health now="480" max="480" />
 	<look type="1036" corpse="5993" />
 	<targetchange interval="4000" chance="10" />

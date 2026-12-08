@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#172 Pichu); aparência: sprite importada -->
-<monster name="Pichu" nameDescription="a Pichu" race="blood" experience="82" speed="160">
+<monster name="Pichu" nameDescription="a Pichu" race="blood" experience="82" speed="300">
 	<health now="306" max="306" />
 	<look type="2172" corpse="7338" />
 	<targetchange interval="4000" chance="10" />

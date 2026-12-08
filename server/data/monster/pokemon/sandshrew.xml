@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#27 Sandshrew); aparência: sprite importada -->
-<monster name="Sandshrew" nameDescription="a Sandshrew" race="blood" experience="120" speed="140">
+<monster name="Sandshrew" nameDescription="a Sandshrew" race="blood" experience="120" speed="260">
 	<health now="510" max="510" />
 	<look type="2261" corpse="5967" />
 	<targetchange interval="4000" chance="10" />

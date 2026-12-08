@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#623 Mega Golurk); aparência: sprite importada -->
-<monster name="Mega Golurk" nameDescription="a Mega Golurk" race="blood" experience="120" speed="155">
+<monster name="Mega Golurk" nameDescription="a Mega Golurk" race="blood" experience="120" speed="290">
 	<health now="967" max="967" />
 	<look type="1844" corpse="6021" />
 	<targetchange interval="4000" chance="10" />

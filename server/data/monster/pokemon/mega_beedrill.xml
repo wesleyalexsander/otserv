@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#15 Mega Beedrill); aparência: sprite importada -->
-<monster name="Mega Beedrill" nameDescription="a Mega Beedrill" race="blood" experience="446" speed="245">
+<monster name="Mega Beedrill" nameDescription="a Mega Beedrill" race="blood" experience="446" speed="470">
 	<health now="789" max="789" />
 	<look type="1746" corpse="5989" />
 	<targetchange interval="4000" chance="10" />

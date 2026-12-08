@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#366 Clamperl); aparência: sprite importada -->
-<monster name="Clamperl" nameDescription="a Clamperl" race="blood" experience="138" speed="132">
+<monster name="Clamperl" nameDescription="a Clamperl" race="blood" experience="138" speed="244">
 	<health now="519" max="519" />
 	<look type="1100" corpse="6077" />
 	<targetchange interval="4000" chance="10" />

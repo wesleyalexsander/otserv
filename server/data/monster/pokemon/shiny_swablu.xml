@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#333 Shiny Swablu); aparência: sprite importada -->
-<monster name="Shiny Swablu" nameDescription="a Shiny Swablu" race="blood" experience="124" speed="150">
+<monster name="Shiny Swablu" nameDescription="a Shiny Swablu" race="blood" experience="124" speed="280">
 	<health now="507" max="507" />
 	<look type="2878" corpse="6056" />
 	<targetchange interval="4000" chance="10" />

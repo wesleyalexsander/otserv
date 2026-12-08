@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#158 Totodile); aparência: sprite importada -->
-<monster name="Totodile" nameDescription="a Totodile" race="blood" experience="126" speed="143">
+<monster name="Totodile" nameDescription="a Totodile" race="blood" experience="126" speed="266">
 	<health now="527" max="527" />
 	<look type="3071" corpse="6077" />
 	<targetchange interval="4000" chance="10" />

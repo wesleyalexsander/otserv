@@ -285,7 +285,7 @@ function formaTalk.onSay(player, words, param)
 		target = player:getTarget() or summon or player
 	end
 	CreatureForms.set(target, form)
-	player:sendTextMessage(MESSAGE_INFO_DESCR, string.format("%s agora: %s.", target:getName(), param))
+	player:sendToast("Formas", string.format("%s agora: %s.", target:getName(), param))
 	return false
 end
 

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#70 Shiny Weepinbell); aparência: sprite importada -->
-<monster name="Shiny Weepinbell" nameDescription="a Shiny Weepinbell" race="blood" experience="274" speed="155">
+<monster name="Shiny Weepinbell" nameDescription="a Shiny Weepinbell" race="blood" experience="274" speed="290">
 	<health now="663" max="663" />
 	<look type="2957" corpse="6047" />
 	<targetchange interval="4000" chance="10" />

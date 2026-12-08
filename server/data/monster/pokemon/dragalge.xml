@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#691 Dragalge); aparência: sprite importada -->
-<monster name="Dragalge" nameDescription="a Dragalge" race="blood" experience="346" speed="144">
+<monster name="Dragalge" nameDescription="a Dragalge" race="blood" experience="346" speed="268">
 	<health now="788" max="788" />
 	<look type="1184" corpse="6532" />
 	<targetchange interval="4000" chance="10" />

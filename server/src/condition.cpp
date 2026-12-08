@@ -1429,6 +1429,29 @@ void ConditionDamage::addCondition(Creature* creature, const Condition* conditio
 	}
 }
 
+int32_t Condition::getRemainingTime() const
+{
+	if (ticks == -1) {
+		return -1;
+	}
+	return static_cast<int32_t>(std::max<int64_t>(0, endTime - OTSYS_TIME()));
+}
+
+int32_t ConditionDamage::getRemainingTime() const
+{
+	if (periodDamage != 0 || damageList.empty()) {
+		return Condition::getRemainingTime();
+	}
+	// o primeiro dano ainda conta o que falta dele; os outros, o intervalo inteiro
+	int32_t remaining = 0;
+	bool first = true;
+	for (const IntervalInfo& info : damageList) {
+		remaining += first ? std::max<int32_t>(0, info.timeLeft) : info.interval;
+		first = false;
+	}
+	return remaining;
+}
+
 int32_t ConditionDamage::getTotalDamage() const
 {
 	int32_t result;

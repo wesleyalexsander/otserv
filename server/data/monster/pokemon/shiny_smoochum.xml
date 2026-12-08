@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#238 Shiny Smoochum); aparência: sprite importada -->
-<monster name="Shiny Smoochum" nameDescription="a Shiny Smoochum" race="blood" experience="122" speed="165">
+<monster name="Shiny Smoochum" nameDescription="a Shiny Smoochum" race="blood" experience="122" speed="310">
 	<health now="501" max="501" />
 	<look type="2855" corpse="7334" />
 	<targetchange interval="4000" chance="10" />

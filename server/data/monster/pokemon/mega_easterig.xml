@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#428 Mega Easterig); aparência: sprite importada -->
-<monster name="Mega Easterig" nameDescription="a Mega Easterig" race="blood" experience="336" speed="205">
+<monster name="Mega Easterig" nameDescription="a Mega Easterig" race="blood" experience="336" speed="390">
 	<health now="771" max="771" />
 	<look type="1791" corpse="5971" />
 	<targetchange interval="4000" chance="10" />

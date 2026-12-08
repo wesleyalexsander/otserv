@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#283 Shiny Surskit); aparência: sprite importada -->
-<monster name="Shiny Surskit" nameDescription="a Shiny Surskit" race="blood" experience="108" speed="165">
+<monster name="Shiny Surskit" nameDescription="a Shiny Surskit" race="blood" experience="108" speed="310">
 	<health now="443" max="443" />
 	<look type="2877" corpse="6023" />
 	<targetchange interval="4000" chance="10" />

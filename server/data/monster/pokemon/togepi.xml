@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#175 Togepi); aparência: sprite importada -->
-<monster name="Togepi" nameDescription="a Togepi" race="blood" experience="98" speed="120">
+<monster name="Togepi" nameDescription="a Togepi" race="blood" experience="98" speed="220">
 	<health now="399" max="399" />
 	<look type="3061" corpse="7338" />
 	<targetchange interval="4000" chance="10" />

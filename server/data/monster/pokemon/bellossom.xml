@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#182 Bellossom); aparência: sprite importada -->
-<monster name="Bellossom" nameDescription="a Bellossom" race="blood" experience="442" speed="150">
+<monster name="Bellossom" nameDescription="a Bellossom" race="blood" experience="442" speed="280">
 	<health now="813" max="813" />
 	<look type="1005" corpse="6062" />
 	<targetchange interval="4000" chance="10" />

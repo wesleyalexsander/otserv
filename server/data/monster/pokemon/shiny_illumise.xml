@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#314 Shiny Illumise); aparência: sprite importada -->
-<monster name="Shiny Illumise" nameDescription="a Shiny Illumise" race="blood" experience="302" speed="185">
+<monster name="Shiny Illumise" nameDescription="a Shiny Illumise" race="blood" experience="302" speed="350">
 	<health now="711" max="711" />
 	<look type="2536" corpse="6023" />
 	<targetchange interval="4000" chance="10" />

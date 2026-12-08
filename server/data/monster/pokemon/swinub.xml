@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#220 Swinub); aparência: sprite importada -->
-<monster name="Swinub" nameDescription="a Swinub" race="blood" experience="100" speed="150">
+<monster name="Swinub" nameDescription="a Swinub" race="blood" experience="100" speed="280">
 	<health now="450" max="450" />
 	<look type="3041" corpse="7334" />
 	<targetchange interval="4000" chance="10" />

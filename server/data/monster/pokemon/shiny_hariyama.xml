@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#297 Shiny Hariyama); aparência: sprite importada -->
-<monster name="Shiny Hariyama" nameDescription="a Shiny Hariyama" race="blood" experience="332" speed="150">
+<monster name="Shiny Hariyama" nameDescription="a Shiny Hariyama" race="blood" experience="332" speed="280">
 	<health now="1001" max="1001" />
 	<look type="2505" corpse="5969" />
 	<targetchange interval="4000" chance="10" />

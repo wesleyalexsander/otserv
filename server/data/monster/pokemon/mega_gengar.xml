@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#94 Mega Gengar); aparência: sprite importada -->
-<monster name="Mega Gengar" nameDescription="a Mega Gengar" race="blood" experience="540" speed="230">
+<monster name="Mega Gengar" nameDescription="a Mega Gengar" race="blood" experience="540" speed="440">
 	<health now="900" max="900" />
 	<look type="1828" corpse="6019" />
 	<targetchange interval="4000" chance="10" />

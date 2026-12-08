@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#115 Kangaskara); aparência: sprite importada -->
-<monster name="Kangaskara" nameDescription="a Kangaskara" race="blood" experience="344" speed="190">
+<monster name="Kangaskara" nameDescription="a Kangaskara" race="blood" experience="344" speed="360">
 	<health now="903" max="903" />
 	<look type="1563" corpse="6043" />
 	<targetchange interval="4000" chance="10" />

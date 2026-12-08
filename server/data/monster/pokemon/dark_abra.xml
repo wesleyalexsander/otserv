@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#63 Dark Abra); aparência: sprite importada -->
-<monster name="Dark Abra" nameDescription="a Dark Abra" race="blood" experience="124" speed="190">
+<monster name="Dark Abra" nameDescription="a Dark Abra" race="blood" experience="124" speed="360">
 	<health now="447" max="447" />
 	<look type="1148" corpse="6044" />
 	<targetchange interval="4000" chance="10" />

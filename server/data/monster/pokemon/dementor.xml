@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#477 Dementor); aparência: sprite importada -->
-<monster name="Dementor" nameDescription="a Dementor" race="blood" experience="472" speed="145">
+<monster name="Dementor" nameDescription="a Dementor" race="blood" experience="472" speed="270">
 	<health now="765" max="765" />
 	<look type="1158" corpse="6344" />
 	<targetchange interval="4000" chance="10" />

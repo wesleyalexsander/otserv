@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#697 Shiny Glayrantrum); aparência: sprite importada -->
-<monster name="Shiny Glayrantrum" nameDescription="a Shiny Glayrantrum" race="blood" experience="364" speed="171">
+<monster name="Shiny Glayrantrum" nameDescription="a Shiny Glayrantrum" race="blood" experience="364" speed="322">
 	<health now="871" max="871" />
 	<look type="2482" corpse="5999" />
 	<targetchange interval="4000" chance="10" />

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#353 Shiny Shuppet); aparência: sprite importada -->
-<monster name="Shiny Shuppet" nameDescription="a Shiny Shuppet" race="blood" experience="118" speed="145">
+<monster name="Shiny Shuppet" nameDescription="a Shiny Shuppet" race="blood" experience="118" speed="270">
 	<health now="486" max="486" />
 	<look type="2833" corpse="5993" />
 	<targetchange interval="4000" chance="10" />

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#254 Sceptile); aparência: sprite importada -->
-<monster name="Sceptile" nameDescription="a Sceptile" race="blood" experience="478" speed="220">
+<monster name="Sceptile" nameDescription="a Sceptile" race="blood" experience="478" speed="420">
 	<health now="846" max="846" />
 	<look type="2271" corpse="9867" />
 	<targetchange interval="4000" chance="10" />

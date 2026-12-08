@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#4 Bomba Mander); aparência: sprite importada -->
-<monster name="Bomba Mander" nameDescription="a Bomba Mander" race="blood" experience="124" speed="165">
+<monster name="Bomba Mander" nameDescription="a Bomba Mander" race="blood" experience="124" speed="310">
 	<health now="488" max="488" />
 	<look type="1018" corpse="7621" />
 	<targetchange interval="4000" chance="10" />

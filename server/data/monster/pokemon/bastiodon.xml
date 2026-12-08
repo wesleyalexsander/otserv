@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#411 Bastiodon); aparência: sprite importada -->
-<monster name="Bastiodon" nameDescription="a Bastiodon" race="blood" experience="346" speed="130">
+<monster name="Bastiodon" nameDescription="a Bastiodon" race="blood" experience="346" speed="240">
 	<health now="774" max="774" />
 	<look type="988" corpse="6005" />
 	<targetchange interval="4000" chance="10" />

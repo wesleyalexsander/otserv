@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#119 Seaking); aparência: sprite importada -->
-<monster name="Seaking" nameDescription="a Seaking" race="blood" experience="316" speed="168">
+<monster name="Seaking" nameDescription="a Seaking" race="blood" experience="316" speed="316">
 	<health now="780" max="780" />
 	<look type="2282" corpse="6066" />
 	<targetchange interval="4000" chance="10" />

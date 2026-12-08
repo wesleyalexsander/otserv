@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#242 Shiny Blissey); aparência: sprite importada -->
-<monster name="Shiny Blissey" nameDescription="a Shiny Blissey" race="blood" experience="1216" speed="155">
+<monster name="Shiny Blissey" nameDescription="a Shiny Blissey" race="blood" experience="1216" speed="290">
 	<health now="1413" max="1413" />
 	<look type="2329" corpse="5971" />
 	<targetchange interval="4000" chance="10" />

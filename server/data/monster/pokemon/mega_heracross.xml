@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#214 Mega Heracross); aparência: sprite importada -->
-<monster name="Mega Heracross" nameDescription="a Mega Heracross" race="blood" experience="420" speed="175">
+<monster name="Mega Heracross" nameDescription="a Mega Heracross" race="blood" experience="420" speed="330">
 	<health now="960" max="960" />
 	<look type="1855" corpse="5969" />
 	<targetchange interval="4000" chance="10" />

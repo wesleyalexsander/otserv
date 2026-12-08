@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#48 Shiny Venonat); aparência: sprite importada -->
-<monster name="Shiny Venonat" nameDescription="a Shiny Venonat" race="blood" experience="122" speed="145">
+<monster name="Shiny Venonat" nameDescription="a Shiny Venonat" race="blood" experience="122" speed="270">
 	<health now="546" max="546" />
 	<look type="2938" corpse="5989" />
 	<targetchange interval="4000" chance="10" />

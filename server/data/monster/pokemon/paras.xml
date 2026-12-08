@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#46 Paras); aparência: sprite importada -->
-<monster name="Paras" nameDescription="a Paras" race="blood" experience="114" speed="125">
+<monster name="Paras" nameDescription="a Paras" race="blood" experience="114" speed="230">
 	<health now="447" max="447" />
 	<look type="2161" corpse="6023" />
 	<targetchange interval="4000" chance="10" />

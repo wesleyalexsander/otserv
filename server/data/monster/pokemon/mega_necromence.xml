@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#373 Mega Necromence); aparência: sprite importada -->
-<monster name="Mega Necromence" nameDescription="a Mega Necromence" race="blood" experience="540" speed="200">
+<monster name="Mega Necromence" nameDescription="a Mega Necromence" race="blood" experience="540" speed="380">
 	<health now="1005" max="1005" />
 	<look type="1921" corpse="6302" />
 	<targetchange interval="4000" chance="10" />

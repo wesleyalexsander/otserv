@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#322 Shiny Numel); aparência: sprite importada -->
-<monster name="Shiny Numel" nameDescription="a Shiny Numel" race="blood" experience="122" speed="135">
+<monster name="Shiny Numel" nameDescription="a Shiny Numel" race="blood" experience="122" speed="250">
 	<health now="546" max="546" />
 	<look type="2725" corpse="7621" />
 	<targetchange interval="4000" chance="10" />

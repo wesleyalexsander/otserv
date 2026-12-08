@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#94 Phantom Mega Gengar); aparência: sprite importada -->
-<monster name="Phantom Mega Gengar" nameDescription="a Phantom Mega Gengar" race="blood" experience="450" speed="210">
+<monster name="Phantom Mega Gengar" nameDescription="a Phantom Mega Gengar" race="blood" experience="450" speed="400">
 	<health now="780" max="780" />
 	<look type="2170" corpse="6019" />
 	<targetchange interval="4000" chance="10" />

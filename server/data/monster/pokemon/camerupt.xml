@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#323 Camerupt); aparência: sprite importada -->
-<monster name="Camerupt" nameDescription="a Camerupt" race="blood" experience="322" speed="140">
+<monster name="Camerupt" nameDescription="a Camerupt" race="blood" experience="322" speed="260">
 	<health now="762" max="762" />
 	<look type="1035" corpse="5973" />
 	<targetchange interval="4000" chance="10" />

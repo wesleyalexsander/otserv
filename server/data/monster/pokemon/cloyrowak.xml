@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#105 Cloyrowak); aparência: sprite importada -->
-<monster name="Cloyrowak" nameDescription="a Cloyrowak" race="blood" experience="298" speed="145">
+<monster name="Cloyrowak" nameDescription="a Cloyrowak" race="blood" experience="298" speed="270">
 	<health now="690" max="690" />
 	<look type="1107" corpse="6024" />
 	<targetchange interval="4000" chance="10" />

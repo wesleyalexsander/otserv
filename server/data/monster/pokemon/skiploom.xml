@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#188 Skiploom); aparência: sprite importada -->
-<monster name="Skiploom" nameDescription="a Skiploom" race="blood" experience="238" speed="180">
+<monster name="Skiploom" nameDescription="a Skiploom" race="blood" experience="238" speed="340">
 	<health now="573" max="573" />
 	<look type="2999" corpse="6062" />
 	<targetchange interval="4000" chance="10" />

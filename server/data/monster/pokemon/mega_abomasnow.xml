@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#460 Mega Abomasnow); aparência: sprite importada -->
-<monster name="Mega Abomasnow" nameDescription="a Mega Abomasnow" race="blood" experience="416" speed="130">
+<monster name="Mega Abomasnow" nameDescription="a Mega Abomasnow" race="blood" experience="416" speed="240">
 	<health now="983" max="983" />
 	<look type="1683" corpse="7091" />
 	<targetchange interval="4000" chance="10" />

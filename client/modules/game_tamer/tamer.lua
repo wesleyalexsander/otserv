@@ -304,7 +304,7 @@ end
 local SLOT, SPACING = 28, 4 -- golpes e passivas
 local PAD = 8 -- borda da barra
 local GAP = 10 -- espaço até o divisor
-local TOOL, TOOL_COUNT = 22, 7 -- botões numa fila (lado a lado deitada, um embaixo do outro em pé)
+local TOOL, TOOL_COUNT = 22, 5 -- botões numa fila (lado a lado deitada, um embaixo do outro em pé)
 local TOOLS_LONG, TOOLS_SHORT = TOOL_COUNT * TOOL + (TOOL_COUNT - 1) * SPACING, TOOL
 
 local function lineLength(count)
@@ -456,8 +456,99 @@ local function show(creature)
   end
 end
 
+-- ---------------------------------------------------------------- condições de status (embaixo da barra)
+-- {"action":"conditions","list":[{id,ms}]} do servidor (Tamer.sendConditions): um ícone com os segundos que faltam
+-- para cada condição da criatura que está fora, logo abaixo da barra a partir da borda esquerda (segue a barra arrastada)
+local STATUS_INFO = {
+  burn = {icon = '/images/game/states/burning', name = 'Queimado'},
+  poison = {icon = '/images/game/states/poisoned', name = 'Envenenado'},
+  slow = {icon = '/images/game/states/slowed', name = 'Lento'},
+}
+local statusRow = nil
+local statusList = {}
+local statusEvent = nil
+
+-- barra deitada: fileira embaixo, da esquerda para a direita; barra em pé: coluna do lado direito, de cima para baixo
+local statusVertical = nil
+
+local function placeStatus()
+  if not statusRow or not bar then return end
+  if statusVertical ~= vertical then
+    statusVertical = vertical
+    local layout = vertical and UIVerticalLayout.create(statusRow) or UIHorizontalLayout.create(statusRow)
+    layout:setSpacing(3)
+    layout:setFitChildren(true)
+    statusRow:setLayout(layout)
+    if vertical then statusRow:setWidth(18) else statusRow:setHeight(18) end
+  end
+  if vertical then
+    statusRow:setPosition({x = bar:getX() + bar:getWidth() + 4, y = bar:getY() + 4})
+  else
+    statusRow:setPosition({x = bar:getX() + 4, y = bar:getY() + bar:getHeight() + 4})
+  end
+end
+
+-- os ícones são reaproveitados (só o tempo muda a cada 250 ms): recriar fazia o tooltip piscar
+local statusWidgets = {}
+
+local function updateStatus()
+  statusEvent = nil
+  if not statusRow then return end
+  local now = g_clock.millis()
+  local visible, wanted = {}, {}
+  for _, status in ipairs(statusList) do
+    if STATUS_INFO[status.id] and (not status.finish or status.finish > now) then
+      visible[#visible + 1] = status
+      wanted[status.id] = true
+    end
+  end
+  statusList = visible
+  for id, widget in pairs(statusWidgets) do
+    if not wanted[id] then
+      widget:destroy()
+      statusWidgets[id] = nil
+    end
+  end
+  for _, status in ipairs(statusList) do
+    local widget = statusWidgets[status.id]
+    if not widget then
+      local info = STATUS_INFO[status.id]
+      widget = g_ui.createWidget('TamerStatus', statusRow)
+      widget.icon:setImageSource(info.icon)
+      widget:setTooltip(info.name)
+      statusWidgets[status.id] = widget
+    end
+    widget.time:setText(status.finish and tostring(math.ceil((status.finish - now) / 1000)) or '')
+  end
+  statusRow:setVisible(#statusList > 0 and bar:isVisible())
+  placeStatus()
+  if #statusList > 0 then
+    statusEvent = scheduleEvent(updateStatus, 250)
+  end
+end
+
+local function onConditions(list)
+  local now = g_clock.millis()
+  statusList = {}
+  for _, entry in ipairs(list or {}) do
+    -- ms -1: condição sem fim (só o ícone, sem contagem)
+    local ms = tonumber(entry.ms) or 0
+    if ms > 0 then
+      statusList[#statusList + 1] = {id = entry.id, finish = now + ms}
+    elseif ms < 0 then
+      statusList[#statusList + 1] = {id = entry.id}
+    end
+  end
+  removeEvent(statusEvent)
+  updateStatus()
+end
+
 local function hide()
   hideCard()
+  statusList = {}
+  removeEvent(statusEvent)
+  statusEvent = nil
+  if statusRow then statusRow:hide() end
   passiveCooldowns = {}
   active = nil
   order = {}
@@ -473,7 +564,6 @@ local function onParty(data)
   bar.tools.megaButton:setOn(autoMegaOn)
   autoTargetOn = data.autoTarget == true
   bar.tools.targetButton:setOn(autoTargetOn)
-  bar.tools.holdButton:setOn(data.hold == true)
   local activeUid = tostring(data.active or '')
   local oldCid = activeCid
   activeCid = activeUid ~= '' and (tonumber(data.activeCid) or 0) or 0
@@ -587,6 +677,11 @@ local function onExtendedJSONOpcode(protocol, opcode, data)
     if modules.game_pokeinventory and modules.game_pokeinventory.onStatus then
       modules.game_pokeinventory.onStatus(data)
     end
+  elseif data.action == 'refresh' then
+    -- algo mudou a equipe por fora do Domador (Enfermeira Joy curou): pede o party de novo
+    send('open')
+  elseif data.action == 'conditions' then
+    onConditions(data.list)
   elseif data.action == 'mp' then
     if active and tostring(data.uid) == tostring(active.uid) then
       currentMp = tonumber(data.mp)
@@ -672,6 +767,9 @@ function init()
   local settings = g_settings.getNode('game_tamer')
   vertical = settings and (settings.vertical == true or settings.vertical == 'true') or false
   card = g_ui.createWidget('TamerMoveCard', rootWidget)
+  statusRow = g_ui.createWidget('TamerStatusRow', bar:getParent())
+  -- a fileira de status anda junto com a barra (arrastar, girar, mudar de tamanho)
+  bar.onGeometryChange = placeStatus
   bar.onDragEnter = onDragEnter
   bar.onDragMove = onDragMove
   bar.onDragLeave = onDragLeave
@@ -717,6 +815,13 @@ end
 function terminate()
   removeEvent(viewEvent)
   viewEvent = nil
+  removeEvent(statusEvent)
+  statusEvent = nil
+  if statusRow then
+    statusRow:destroy()
+    statusRow = nil
+    statusWidgets = {}
+  end
   ProtocolGame.unregisterExtendedJSONOpcode(OPCODE)
   disconnect(g_game, {onGameStart = onGameStart, onGameEnd = hide})
   disconnect(Container, {onOpen = scheduleBallLooks, onUpdateItem = scheduleBallLooks, onAddItem = scheduleBallLooks,

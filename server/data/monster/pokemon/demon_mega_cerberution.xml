@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#229 Demon Mega Cerberution); aparência: sprite importada -->
-<monster name="Demon Mega Cerberution" nameDescription="a Demon Mega Cerberution" race="blood" experience="350" speed="195">
+<monster name="Demon Mega Cerberution" nameDescription="a Demon Mega Cerberution" race="blood" experience="350" speed="370">
 	<health now="825" max="825" />
 	<look type="1164" corpse="11250" />
 	<targetchange interval="4000" chance="10" />

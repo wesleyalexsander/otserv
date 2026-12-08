@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#36 Mega Clefable); aparência: sprite importada -->
-<monster name="Mega Clefable" nameDescription="a Mega Clefable" race="blood" experience="120" speed="170">
+<monster name="Mega Clefable" nameDescription="a Mega Clefable" race="blood" experience="120" speed="320">
 	<health now="985" max="985" />
 	<look type="1776" corpse="5987" />
 	<targetchange interval="4000" chance="10" />

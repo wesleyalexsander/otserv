@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#815 Cinderace); aparência: sprite importada -->
-<monster name="Cinderace" nameDescription="a Cinderace" race="blood" experience="530" speed="219">
+<monster name="Cinderace" nameDescription="a Cinderace" race="blood" experience="530" speed="418">
 	<health now="876" max="876" />
 	<look type="1098" corpse="13859" />
 	<targetchange interval="4000" chance="10" />

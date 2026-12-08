@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#534 Conkeldurr); aparência: sprite importada -->
-<monster name="Conkeldurr" nameDescription="a Conkeldurr" race="blood" experience="454" speed="145">
+<monster name="Conkeldurr" nameDescription="a Conkeldurr" race="blood" experience="454" speed="270">
 	<health now="921" max="921" />
 	<look type="1116" corpse="20371" />
 	<targetchange interval="4000" chance="10" />

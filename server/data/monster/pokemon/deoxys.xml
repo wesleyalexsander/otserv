@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#386 Deoxys); aparência: sprite importada -->
-<monster name="Deoxys" nameDescription="a Deoxys" race="blood" experience="5400" speed="250">
+<monster name="Deoxys" nameDescription="a Deoxys" race="blood" experience="5400" speed="480">
 	<health now="21750" max="21750" />
 	<look type="1169" corpse="6340" />
 	<targetchange interval="4000" chance="10" />

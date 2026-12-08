@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#237 Hitmontop); aparência: sprite importada -->
-<monster name="Hitmontop" nameDescription="a Hitmontop" race="blood" experience="318" speed="170">
+<monster name="Hitmontop" nameDescription="a Hitmontop" race="blood" experience="318" speed="320">
 	<health now="696" max="696" />
 	<look type="1507" corpse="20371" />
 	<targetchange interval="4000" chance="10" />

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#133 Goldeon); aparência: sprite importada -->
-<monster name="Goldeon" nameDescription="a Goldeon" race="blood" experience="130" speed="155">
+<monster name="Goldeon" nameDescription="a Goldeon" race="blood" experience="130" speed="290">
 	<health now="555" max="555" />
 	<look type="1457" corpse="6017" />
 	<targetchange interval="4000" chance="10" />

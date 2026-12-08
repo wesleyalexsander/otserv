@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#5 Charmeleon); aparência: sprite importada -->
-<monster name="Charmeleon" nameDescription="a Charmeleon" race="blood" experience="284" speed="180">
+<monster name="Charmeleon" nameDescription="a Charmeleon" race="blood" experience="284" speed="340">
 	<health now="660" max="660" />
 	<look type="1067" corpse="18438" />
 	<targetchange interval="4000" chance="10" />

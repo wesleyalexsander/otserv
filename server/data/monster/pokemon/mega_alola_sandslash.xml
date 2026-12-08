@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#28 Mega Alola Sandslash); aparência: sprite importada -->
-<monster name="Mega Alola Sandslash" nameDescription="a Mega Alola Sandslash" race="blood" experience="316" speed="165">
+<monster name="Mega Alola Sandslash" nameDescription="a Mega Alola Sandslash" race="blood" experience="316" speed="310">
 	<health now="765" max="765" />
 	<look type="1722" corpse="6024" />
 	<targetchange interval="4000" chance="10" />

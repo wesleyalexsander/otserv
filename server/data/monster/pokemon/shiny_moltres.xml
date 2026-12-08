@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#146 Shiny Moltres); aparência: sprite importada -->
-<monster name="Shiny Moltres" nameDescription="a Shiny Moltres" race="blood" experience="5220" speed="190">
+<monster name="Shiny Moltres" nameDescription="a Shiny Moltres" race="blood" experience="5220" speed="360">
 	<health now="24150" max="24150" />
 	<look type="2056" corpse="5973" />
 	<targetchange interval="4000" chance="10" />

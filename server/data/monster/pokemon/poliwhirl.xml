@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#61 Poliwhirl); aparência: sprite importada -->
-<monster name="Poliwhirl" nameDescription="a Poliwhirl" race="blood" experience="270" speed="190">
+<monster name="Poliwhirl" nameDescription="a Poliwhirl" race="blood" experience="270" speed="360">
 	<health now="657" max="657" />
 	<look type="2197" corpse="6066" />
 	<targetchange interval="4000" chance="10" />

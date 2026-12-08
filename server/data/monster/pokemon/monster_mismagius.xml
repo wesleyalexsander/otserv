@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#429 Monster Mismagius); aparência: sprite importada -->
-<monster name="Monster Mismagius" nameDescription="a Monster Mismagius" race="blood" experience="346" speed="205">
+<monster name="Monster Mismagius" nameDescription="a Monster Mismagius" race="blood" experience="346" speed="390">
 	<health now="774" max="774" />
 	<look type="2077" corpse="6019" />
 	<targetchange interval="4000" chance="10" />

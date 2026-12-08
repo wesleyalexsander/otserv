@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#68 Shiny Machampnus); aparência: sprite importada -->
-<monster name="Shiny Machampnus" nameDescription="a Shiny Machampnus" race="blood" experience="454" speed="155">
+<monster name="Shiny Machampnus" nameDescription="a Shiny Machampnus" race="blood" experience="454" speed="290">
 	<health now="876" max="876" />
 	<look type="2610" corpse="5969" />
 	<targetchange interval="4000" chance="10" />

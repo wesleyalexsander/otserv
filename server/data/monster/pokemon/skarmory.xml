@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#227 Skarmory); aparência: sprite importada -->
-<monster name="Skarmory" nameDescription="a Skarmory" race="blood" experience="326" speed="170">
+<monster name="Skarmory" nameDescription="a Skarmory" race="blood" experience="326" speed="320">
 	<health now="753" max="753" />
 	<look type="2998" corpse="7282" />
 	<targetchange interval="4000" chance="10" />

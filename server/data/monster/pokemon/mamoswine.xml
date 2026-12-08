@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#473 Mamoswine); aparência: sprite importada -->
-<monster name="Mamoswine" nameDescription="a Mamoswine" race="blood" experience="478" speed="180">
+<monster name="Mamoswine" nameDescription="a Mamoswine" race="blood" experience="478" speed="340">
 	<health now="966" max="966" />
 	<look type="1664" corpse="7091" />
 	<targetchange interval="4000" chance="10" />

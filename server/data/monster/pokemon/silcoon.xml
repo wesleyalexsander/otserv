@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#266 Silcoon); aparência: sprite importada -->
-<monster name="Silcoon" nameDescription="a Silcoon" race="blood" experience="144" speed="115">
+<monster name="Silcoon" nameDescription="a Silcoon" race="blood" experience="144" speed="210">
 	<health now="396" max="396" />
 	<look type="2985" corpse="6023" />
 	<targetchange interval="4000" chance="10" />

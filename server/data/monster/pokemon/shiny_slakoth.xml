@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#287 Shiny Slakoth); aparência: sprite importada -->
-<monster name="Shiny Slakoth" nameDescription="a Shiny Slakoth" race="blood" experience="112" speed="130">
+<monster name="Shiny Slakoth" nameDescription="a Shiny Slakoth" race="blood" experience="112" speed="240">
 	<health now="516" max="516" />
 	<look type="2848" corpse="5971" />
 	<targetchange interval="4000" chance="10" />

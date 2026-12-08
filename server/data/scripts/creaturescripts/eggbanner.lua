@@ -611,7 +611,7 @@ function celebiTest.onSay(player, words, param)
 		return true
 	end
 	forceCelebi[player:getId()] = true
-	player:sendTextMessage(MESSAGE_INFO_DESCR, "[Egg Banner] Próximo giro x10: Celebi volta no tempo e traz uma Premier Ball "
+	player:sendToast("Egg Banner", "Próximo giro x10: Celebi volta no tempo e traz uma Premier Ball "
 		.. "(mítico só no God Banner).")
 	return false
 end

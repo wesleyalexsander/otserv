@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#212 Mega Scizor); aparência: sprite importada -->
-<monster name="Mega Scizor" nameDescription="a Mega Scizor" race="blood" experience="420" speed="175">
+<monster name="Mega Scizor" nameDescription="a Mega Scizor" race="blood" experience="420" speed="330">
 	<health now="930" max="930" />
 	<look type="1952" corpse="6060" />
 	<targetchange interval="4000" chance="10" />

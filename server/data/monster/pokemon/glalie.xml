@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#362 Glalie); aparência: sprite importada -->
-<monster name="Glalie" nameDescription="a Glalie" race="blood" experience="336" speed="180">
+<monster name="Glalie" nameDescription="a Glalie" race="blood" experience="336" speed="340">
 	<health now="816" max="816" />
 	<look type="1415" corpse="5997" />
 	<targetchange interval="4000" chance="10" />

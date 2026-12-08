@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#601 Klinklang); aparência: sprite importada -->
-<monster name="Klinklang" nameDescription="a Klinklang" race="blood" experience="468" speed="190">
+<monster name="Klinklang" nameDescription="a Klinklang" race="blood" experience="468" speed="360">
 	<health now="804" max="804" />
 	<look type="1583" corpse="9801" />
 	<targetchange interval="4000" chance="10" />

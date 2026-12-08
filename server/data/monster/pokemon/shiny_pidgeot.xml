@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#18 Shiny Pidgeot); aparência: sprite importada -->
-<monster name="Shiny Pidgeot" nameDescription="a Shiny Pidgeot" race="blood" experience="432" speed="201">
+<monster name="Shiny Pidgeot" nameDescription="a Shiny Pidgeot" race="blood" experience="432" speed="382">
 	<health now="824" max="824" />
 	<look type="2736" corpse="6076" />
 	<targetchange interval="4000" chance="10" />

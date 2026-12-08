@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#7 Easter Squirtle); aparência: sprite importada -->
-<monster name="Easter Squirtle" nameDescription="an Easter Squirtle" race="blood" experience="126" speed="143">
+<monster name="Easter Squirtle" nameDescription="an Easter Squirtle" race="blood" experience="126" speed="266">
 	<health now="509" max="509" />
 	<look type="1216" corpse="6072" />
 	<targetchange interval="4000" chance="10" />

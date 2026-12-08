@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#65 Shiny Alakazam); aparência: sprite importada -->
-<monster name="Shiny Alakazam" nameDescription="a Shiny Alakazam" race="blood" experience="450" speed="220">
+<monster name="Shiny Alakazam" nameDescription="a Shiny Alakazam" race="blood" experience="450" speed="420">
 	<health now="765" max="765" />
 	<look type="2301" corpse="6044" />
 	<targetchange interval="4000" chance="10" />

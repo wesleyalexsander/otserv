@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#103 Exeggutor); aparência: sprite importada -->
-<monster name="Exeggutor" nameDescription="an Exeggutor" race="blood" experience="372" speed="155">
+<monster name="Exeggutor" nameDescription="an Exeggutor" race="blood" experience="372" speed="290">
 	<health now="921" max="921" />
 	<look type="1323" corpse="9867" />
 	<targetchange interval="4000" chance="10" />

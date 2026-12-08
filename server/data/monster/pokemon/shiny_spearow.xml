@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#21 Shiny Spearow); aparência: sprite importada -->
-<monster name="Shiny Spearow" nameDescription="a Shiny Spearow" race="blood" experience="104" speed="170">
+<monster name="Shiny Spearow" nameDescription="a Shiny Spearow" race="blood" experience="104" speed="320">
 	<health now="434" max="434" />
 	<look type="2863" corpse="6056" />
 	<targetchange interval="4000" chance="10" />

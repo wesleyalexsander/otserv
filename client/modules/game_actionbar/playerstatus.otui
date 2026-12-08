@@ -1,0 +1,26 @@
+PlayerStatusRow < UIWidget
+  height: 18
+  phantom: true
+  focusable: false
+  visible: false
+  layout:
+    type: horizontalBox
+    spacing: 3
+    fit-children: true
+
+PlayerStatus < UIWidget
+  size: 18 18
+  focusable: false
+
+  UIWidget
+    id: icon
+    anchors.fill: parent
+    phantom: true
+
+  Label
+    id: time
+    anchors.fill: parent
+    font: verdana-11px-rounded
+    color: #ffffff
+    text-align: center
+    phantom: true

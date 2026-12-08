@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#359 Mega Absol Z); aparência: sprite importada -->
-<monster name="Mega Absol Z" nameDescription="a Mega Absol Z" race="blood" experience="326" speed="175">
+<monster name="Mega Absol Z" nameDescription="a Mega Absol Z" race="blood" experience="326" speed="330">
 	<health now="753" max="753" />
 	<look type="1690" corpse="11250" />
 	<targetchange interval="4000" chance="10" />

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#163 Shiny Hoothoot); aparência: sprite importada -->
-<monster name="Shiny Hoothoot" nameDescription="a Shiny Hoothoot" race="blood" experience="104" speed="150">
+<monster name="Shiny Hoothoot" nameDescription="a Shiny Hoothoot" race="blood" experience="104" speed="280">
 	<health now="494" max="494" />
 	<look type="2525" corpse="6056" />
 	<targetchange interval="4000" chance="10" />

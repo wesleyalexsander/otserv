@@ -3,54 +3,59 @@ ActionButton < UIButton
   width: 36
   padding: 1
   margin-left: 1
-    
+
   Item
     id: item
     anchors.fill: parent
-    padding: 1
+    padding: 2
     &selectable: true
     &editable: false
     virtual: true
-    border-width: 1
-    border-color: #00000000
+    border-width: 0
     draggable: true
-    
-    $!on:
-      image-source: /images/game/actionbar/actionbarslot
-      image-color: #dfdfdf
-      image-clip: 0 0 34 34
-      image-border: 0
+    image-source: /images/game/pokeinventory/action
+    image-border: 8
+    opacity: 0.55
+
+    $hover:
+      image-source: /images/game/pokeinventory/action_hover
+      opacity: 1
 
     $on:
-      image-source: /images/ui/button
-      image-color: #dfdfdf
-      image-clip: 0 0 22 23
-      image-border: 3
+      opacity: 1
 
     $pressed on:
-      image-clip: 0 46 22 23
+      image-source: /images/game/pokeinventory/action_down
 
   Label
     id: text
     anchors.fill: prev
-    text-auto-resize: true
-    text-wrap: true
+    text-wrap: false
     phantom: true
-    margin: 1
+    margin: 2
     text-align: center
     font: verdana-9px
+    color: #d4daea
 
   Label
     id: hotkeyLabel
     anchors.top: parent.top
-    anchors.right: parent.right
-    margin: 3 4 3 3
+    anchors.left: parent.left
+    margin: 3 0 0 4
     text-auto-resize: true
     text-wrap: false
     phantom: true
     font: cipsoftFont
-    color: white
-    background: #292A2A
+    color: #8a93a8
+
+  Label
+    id: slotNumber
+    anchors.centerIn: parent
+    text-auto-resize: true
+    text-wrap: false
+    phantom: true
+    font: verdana-11px-rounded
+    color: #5d6579
 
   Label
     id: countLabel
@@ -86,165 +91,153 @@ ActionButton < UIButton
     font: verdana-11px-rounded
     color: white
 
+ActionNavButton < UIButton
+  size: 22 34
+  image-source: /images/game/pokeinventory/action
+  image-border: 8
+  opacity: 1
+  change-cursor-image: true
+  cursor: pointer
+  @onClick: modules.game_actionbar.moveActionButtons(self)
+
+  $on:
+    opacity: 1
+
+  $hover on:
+    image-source: /images/game/pokeinventory/action_hover
+
+  $pressed on:
+    image-source: /images/game/pokeinventory/action_down
+
+  $!on:
+    opacity: 0.35
+
+ActionNavIcon < UIWidget
+  size: 14 14
+  anchors.centerIn: parent
+  phantom: true
+
 LeftSliders < Panel
-  size: 17 34
+  size: 45 34
 
-  Button
-    id: prev
-    anchors.fill: parent
-    anchors.bottom: parent.verticalCenter
-    @onClick: modules.game_actionbar.moveActionButtons(self)
-
-    $!on:
-      tooltip: No further action buttons in this direction
-
-    $on:
-      tooltip: Move to the previous action button
-
-    UIWidget
-      id: image
-      anchors.centerIn: parent
-      phantom: true
-
-      $!on:
-        image-source: /images/game/actionbar/arrow-disabled
-
-      $on:
-        image-source: /images/game/actionbar/arrow
-
-  Button
+  ActionNavButton
     id: first
-    anchors.fill: parent
-    anchors.top: parent.verticalCenter
-    @onClick: modules.game_actionbar.moveActionButtons(self)
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
 
     $!on:
-      tooltip: No further action buttons in this direction
+      tooltip: Não há mais atalhos para este lado
 
     $on:
-      tooltip: Move to the first action button
+      tooltip: Primeiro atalho
 
-    UIWidget
+    ActionNavIcon
       id: image
-      anchors.centerIn: parent
-      phantom: true
+      image-source: /images/game/actionbar/icon_first
 
-      $!on:
-        image-source: /images/game/actionbar/arrow-skip-disabled
+  ActionNavButton
+    id: prev
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
 
-      $on:
-        image-source: /images/game/actionbar/arrow-skip
+    $!on:
+      tooltip: Não há mais atalhos para este lado
+
+    $on:
+      tooltip: Atalho anterior
+
+    ActionNavIcon
+      id: image
+      image-source: /images/game/actionbar/icon_prev
 
 RightSliders < Panel
-  size: 29 34
-  
-  Button
+  size: 68 34
+
+  ActionNavButton
+    id: next
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    on: true
+
+    $!on:
+      tooltip: Não há mais atalhos para este lado
+
+    $on:
+      tooltip: Próximo atalho
+
+    ActionNavIcon
+      id: image
+      image-source: /images/game/actionbar/icon_next
+
+  ActionNavButton
+    id: last
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 23
+    on: true
+
+    $!on:
+      tooltip: Não há mais atalhos para este lado
+
+    $on:
+      tooltip: Último atalho
+
+    ActionNavIcon
+      id: image
+      image-source: /images/game/actionbar/icon_last
+
+  ActionNavButton
     id: lock
-    anchors.top: parent.top
     anchors.right: parent.right
-    anchors.bottom: parent.bottom
-    width: 12
+    anchors.verticalCenter: parent.verticalCenter
     @onClick: modules.game_actionbar.changeLockState(self)
 
     $!on:
-      tooltip: Action Bar Locked: You cannot assign actions to or switch actions on action buttons by "drag&drop".
+      opacity: 1
+      tooltip: Barra travada: não dá para arrastar nem trocar os atalhos
 
     $on:
-      tooltip: Action Bar Unlocked: You can assign actions to or switch actions on action buttons by "drag&drop".
+      tooltip: Barra destravada: arraste para colocar ou trocar os atalhos
 
-    UIWidget
+    ActionNavIcon
       id: image
-      anchors.centerIn: parent
-      margin-right: 1
-      phantom: true
-      
-      $!on:
-        image-source: /images/game/actionbar/locked
-
-      $on:
-        image-source: /images/game/actionbar/unlocked
-
-  Button
-    id: next
-    anchors.top: parent.top
-    anchors.bottom: parent.verticalCenter
-    anchors.left: parent.left
-    anchors.right: lock.left
-    margin-right: 1
-    @onClick: modules.game_actionbar.moveActionButtons(self)
-    on: true
-
-    $!on:
-      tooltip: No further action buttons in this direction
-
-    $on:
-      tooltip: Move to the next action button
-
-    UIWidget
-      id: image
-      anchors.centerIn: parent
-      phantom: true
-      margin-top: 1
-      margin-left: 2
-      rotation: 180
-      on: true
 
       $!on:
-        image-source: /images/game/actionbar/arrow-disabled
+        image-source: /images/game/actionbar/icon_lock
+        image-color: #8a93a8
 
       $on:
-        image-source: /images/game/actionbar/arrow
+        image-source: /images/game/actionbar/icon_unlock
+        image-color: #ffffff
 
-  Button
-    id: last
-    anchors.top: parent.verticalCenter
-    anchors.bottom: parent.bottom
-    anchors.left: parent.left
-    anchors.right: prev.right
-    @onClick: modules.game_actionbar.moveActionButtons(self)
-    on: true
-
-    $!on:
-      tooltip: No further action buttons in this direction
-
-    $on:
-      tooltip: Move to the last action button
-
-    UIWidget
-      id: image
-      anchors.centerIn: parent
-      phantom: true
-      margin-top: 1
-      margin-left: 1
-      rotation: 180
-      on: true
-
-      $!on:
-        image-source: /images/game/actionbar/arrow-skip-disabled
-
-      $on:
-        image-source: /images/game/actionbar/arrow-skip
-  
 Panel
   id: actionBar
   focusable: false
-  image-source: /images/ui/actionbar_background
-  image-border: 1
-  margin-top: -1
-  
+
   $on:
-    height: 40
+    height: 35
     visible: true
     
   $!on:
     height: 0
     visible: false
 
+  UIWidget
+    id: background
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: -5
+    height: 44
+    image-source: /images/game/tamer/bar
+    image-border: 12
+    phantom: true
+
   LeftSliders
     id: prevPanel
     anchors.left: parent.left
-    anchors.verticalCenter: parent.verticalCenter
-    margin-left: 1
+    anchors.top: parent.top
+    margin-left: 6
     
   ScrollablePanel
     id: tabBar
@@ -255,8 +248,8 @@ Panel
     margin-left: 4
     margin-right: 4
     clipping: true
-    padding-top: 2
-    padding-bottom: 2
+    padding-top: 0
+    padding-bottom: 1
     horizontal-scrollbar: actionScroll
     layout: horizontalBox
 
@@ -272,5 +265,5 @@ Panel
   RightSliders
     id: nextPanel
     anchors.right: parent.right
-    anchors.verticalCenter: parent.verticalCenter
-    margin-right: 1
+    anchors.top: parent.top
+    margin-right: 6

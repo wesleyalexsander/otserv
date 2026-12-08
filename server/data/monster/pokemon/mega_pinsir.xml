@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#127 Mega Pinsir); aparência: sprite importada -->
-<monster name="Mega Pinsir" nameDescription="a Mega Pinsir" race="blood" experience="420" speed="205">
+<monster name="Mega Pinsir" nameDescription="a Mega Pinsir" race="blood" experience="420" speed="390">
 	<health now="915" max="915" />
 	<look type="1933" corpse="6060" />
 	<targetchange interval="4000" chance="10" />

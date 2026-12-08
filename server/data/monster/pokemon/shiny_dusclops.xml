@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#356 Shiny Dusclops); aparência: sprite importada -->
-<monster name="Shiny Dusclops" nameDescription="a Shiny Dusclops" race="blood" experience="318" speed="125">
+<monster name="Shiny Dusclops" nameDescription="a Shiny Dusclops" race="blood" experience="318" speed="230">
 	<health now="666" max="666" />
 	<look type="2404" corpse="6344" />
 	<targetchange interval="4000" chance="10" />

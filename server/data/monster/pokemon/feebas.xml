@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#349 Feebas); aparência: sprite importada -->
-<monster name="Feebas" nameDescription="a Feebas" race="blood" experience="80" speed="180">
+<monster name="Feebas" nameDescription="a Feebas" race="blood" experience="80" speed="340">
 	<health now="300" max="300" />
 	<look type="1330" corpse="6077" />
 	<targetchange interval="4000" chance="10" />

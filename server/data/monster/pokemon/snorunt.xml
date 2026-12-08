@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#361 Snorunt); aparência: sprite importada -->
-<monster name="Snorunt" nameDescription="a Snorunt" race="blood" experience="120" speed="150">
+<monster name="Snorunt" nameDescription="a Snorunt" race="blood" experience="120" speed="280">
 	<health now="510" max="510" />
 	<look type="3014" corpse="7334" />
 	<targetchange interval="4000" chance="10" />

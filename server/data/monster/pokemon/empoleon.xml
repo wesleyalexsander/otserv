@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#395 Empoleon); aparência: sprite importada -->
-<monster name="Empoleon" nameDescription="an Empoleon" race="blood" experience="478" speed="160">
+<monster name="Empoleon" nameDescription="an Empoleon" race="blood" experience="478" speed="300">
 	<health now="888" max="888" />
 	<look type="1312" corpse="8307" />
 	<targetchange interval="4000" chance="10" />

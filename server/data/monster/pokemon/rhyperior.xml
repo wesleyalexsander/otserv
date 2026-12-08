@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#464 Rhyperior); aparência: sprite importada -->
-<monster name="Rhyperior" nameDescription="a Rhyperior" race="blood" experience="482" speed="140">
+<monster name="Rhyperior" nameDescription="a Rhyperior" race="blood" experience="482" speed="260">
 	<health now="987" max="987" />
 	<look type="2240" corpse="6021" />
 	<targetchange interval="4000" chance="10" />

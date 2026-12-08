@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#285 Shroomish); aparência: sprite importada -->
-<monster name="Shroomish" nameDescription="a Shroomish" race="blood" experience="118" speed="135">
+<monster name="Shroomish" nameDescription="a Shroomish" race="blood" experience="118" speed="250">
 	<health now="534" max="534" />
 	<look type="2982" corpse="6062" />
 	<targetchange interval="4000" chance="10" />

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#503 Samurott); aparência: sprite importada -->
-<monster name="Samurott" nameDescription="a Samurott" race="blood" experience="476" speed="170">
+<monster name="Samurott" nameDescription="a Samurott" race="blood" experience="476" speed="320">
 	<health now="919" max="919" />
 	<look type="2260" corpse="6066" />
 	<targetchange interval="4000" chance="10" />

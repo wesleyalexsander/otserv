@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#51 Shiny Dugtrio); aparência: sprite importada -->
-<monster name="Shiny Dugtrio" nameDescription="a Shiny Dugtrio" race="blood" experience="298" speed="220">
+<monster name="Shiny Dugtrio" nameDescription="a Shiny Dugtrio" race="blood" experience="298" speed="420">
 	<health now="615" max="615" />
 	<look type="2402" corpse="5967" />
 	<targetchange interval="4000" chance="10" />

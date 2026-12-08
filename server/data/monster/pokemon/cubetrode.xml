@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#101 Cubetrode); aparência: sprite importada -->
-<monster name="Cubetrode" nameDescription="a Cubetrode" race="blood" experience="344" speed="250">
+<monster name="Cubetrode" nameDescription="a Cubetrode" race="blood" experience="344" speed="480">
 	<health now="768" max="768" />
 	<look type="1144" corpse="8966" />
 	<targetchange interval="4000" chance="10" />

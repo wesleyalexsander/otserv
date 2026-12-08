@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#623 Golurk); aparência: sprite importada -->
-<monster name="Golurk" nameDescription="a Golurk" race="blood" experience="338" speed="155">
+<monster name="Golurk" nameDescription="a Golurk" race="blood" experience="338" speed="290">
 	<health now="847" max="847" />
 	<look type="1462" corpse="6021" />
 	<targetchange interval="4000" chance="10" />

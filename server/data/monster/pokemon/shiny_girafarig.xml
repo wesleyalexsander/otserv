@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#203 Shiny Girafarig); aparência: sprite importada -->
-<monster name="Shiny Girafarig" nameDescription="a Shiny Girafarig" race="blood" experience="318" speed="185">
+<monster name="Shiny Girafarig" nameDescription="a Shiny Girafarig" race="blood" experience="318" speed="350">
 	<health now="756" max="756" />
 	<look type="2472" corpse="5971" />
 	<targetchange interval="4000" chance="10" />

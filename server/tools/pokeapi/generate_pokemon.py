@@ -675,7 +675,9 @@ def monster_xml(sp, look):
     bst = sum(b.values())
     boss = sp['legendary']  # lendários e míticos da PokeAPI
     health = round(b['hp'] * 3 + bst * 1.2) * (BOSS['health'] if boss else 1)
-    speed = 100 + b['speed']
+    # velocidade de andar: 180 + 2x a base (5 a 160 -> 190 a 500, a média ~320); com 100 + base o selvagem se
+    # arrastava até o alvo (um personagem nível 100 anda a ~420)
+    speed = 180 + 2 * b['speed']
     melee = round((b['atk'] * 0.5 + bst * 0.05) * (BOSS['melee'] if boss else 1))
     spell = round((b['spatk'] * 0.6 + bst * 0.06) * (BOSS['spell'] if boss else 1))
     experience = sp['exp'] * (BOSS['exp'] if boss else 1)

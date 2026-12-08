@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#53 Persian); aparência: sprite importada -->
-<monster name="Persian" nameDescription="a Persian" race="blood" experience="308" speed="215">
+<monster name="Persian" nameDescription="a Persian" race="blood" experience="308" speed="410">
 	<health now="723" max="723" />
 	<look type="2168" corpse="6051" />
 	<targetchange interval="4000" chance="10" />

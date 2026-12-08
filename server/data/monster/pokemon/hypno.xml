@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#97 Hypno); aparência: sprite importada -->
-<monster name="Hypno" nameDescription="a Hypno" race="blood" experience="338" speed="167">
+<monster name="Hypno" nameDescription="a Hypno" race="blood" experience="338" speed="314">
 	<health now="835" max="835" />
 	<look type="1518" corpse="6340" />
 	<targetchange interval="4000" chance="10" />

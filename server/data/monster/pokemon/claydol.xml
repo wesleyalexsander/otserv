@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#344 Claydol); aparência: sprite importada -->
-<monster name="Claydol" nameDescription="a Claydol" race="blood" experience="350" speed="175">
+<monster name="Claydol" nameDescription="a Claydol" race="blood" experience="350" speed="330">
 	<health now="780" max="780" />
 	<look type="1101" corpse="6024" />
 	<targetchange interval="4000" chance="10" />

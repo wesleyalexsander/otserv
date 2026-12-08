@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#553 Krookodile); aparência: sprite importada -->
-<monster name="Krookodile" nameDescription="a Krookodile" race="blood" experience="468" speed="192">
+<monster name="Krookodile" nameDescription="a Krookodile" race="blood" experience="468" speed="364">
 	<health now="908" max="908" />
 	<look type="1595" corpse="6024" />
 	<targetchange interval="4000" chance="10" />

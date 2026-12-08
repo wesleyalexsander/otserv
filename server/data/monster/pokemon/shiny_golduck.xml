@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#55 Shiny Golduck); aparência: sprite importada -->
-<monster name="Shiny Golduck" nameDescription="a Shiny Golduck" race="blood" experience="350" speed="185">
+<monster name="Shiny Golduck" nameDescription="a Shiny Golduck" race="blood" experience="350" speed="350">
 	<health now="840" max="840" />
 	<look type="2491" corpse="8307" />
 	<targetchange interval="4000" chance="10" />

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#257 Mega Shiny Blaziken); aparência: sprite importada -->
-<monster name="Mega Shiny Blaziken" nameDescription="a Mega Shiny Blaziken" race="blood" experience="478" speed="180">
+<monster name="Mega Shiny Blaziken" nameDescription="a Mega Shiny Blaziken" race="blood" experience="478" speed="340">
 	<health now="876" max="876" />
 	<look type="1964" corpse="5973" />
 	<targetchange interval="4000" chance="10" />

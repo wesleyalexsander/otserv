@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#178 Shiny Xatu); aparência: sprite importada -->
-<monster name="Shiny Xatu" nameDescription="a Shiny Xatu" race="blood" experience="330" speed="195">
+<monster name="Shiny Xatu" nameDescription="a Shiny Xatu" race="blood" experience="330" speed="370">
 	<health now="759" max="759" />
 	<look type="2975" corpse="6044" />
 	<targetchange interval="4000" chance="10" />

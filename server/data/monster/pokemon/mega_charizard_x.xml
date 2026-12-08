@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#6 Mega Charizard X); aparência: sprite importada -->
-<monster name="Mega Charizard X" nameDescription="a Mega Charizard X" race="blood" experience="570" speed="200">
+<monster name="Mega Charizard X" nameDescription="a Mega Charizard X" race="blood" experience="570" speed="380">
 	<health now="995" max="995" />
 	<look type="1764" corpse="5973" />
 	<targetchange interval="4000" chance="10" />

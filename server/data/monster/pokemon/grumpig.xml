@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#326 Grumpig); aparência: sprite importada -->
-<monster name="Grumpig" nameDescription="a Grumpig" race="blood" experience="330" speed="180">
+<monster name="Grumpig" nameDescription="a Grumpig" race="blood" experience="330" speed="340">
 	<health now="804" max="804" />
 	<look type="1484" corpse="6044" />
 	<targetchange interval="4000" chance="10" />

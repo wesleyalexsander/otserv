@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#658 Mega Greninja); aparência: sprite importada -->
-<monster name="Mega Greninja" nameDescription="a Mega Greninja" race="blood" experience="120" speed="242">
+<monster name="Mega Greninja" nameDescription="a Mega Greninja" race="blood" experience="120" speed="464">
 	<health now="972" max="972" />
 	<look type="1846" corpse="6066" />
 	<targetchange interval="4000" chance="10" />

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#275 Shiny Shiftry); aparência: sprite importada -->
-<monster name="Shiny Shiftry" nameDescription="a Shiny Shiftry" race="blood" experience="432" speed="180">
+<monster name="Shiny Shiftry" nameDescription="a Shiny Shiftry" race="blood" experience="432" speed="340">
 	<health now="846" max="846" />
 	<look type="2829" corpse="6047" />
 	<targetchange interval="4000" chance="10" />

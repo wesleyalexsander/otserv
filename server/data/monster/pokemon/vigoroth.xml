@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#288 Vigoroth); aparência: sprite importada -->
-<monster name="Vigoroth" nameDescription="a Vigoroth" race="blood" experience="308" speed="190">
+<monster name="Vigoroth" nameDescription="a Vigoroth" race="blood" experience="308" speed="360">
 	<health now="768" max="768" />
 	<look type="3109" corpse="5971" />
 	<targetchange interval="4000" chance="10" />

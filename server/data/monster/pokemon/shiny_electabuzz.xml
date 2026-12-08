@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#125 Shiny Electabuzz); aparência: sprite importada -->
-<monster name="Shiny Electabuzz" nameDescription="a Shiny Electabuzz" race="blood" experience="344" speed="205">
+<monster name="Shiny Electabuzz" nameDescription="a Shiny Electabuzz" race="blood" experience="344" speed="390">
 	<health now="783" max="783" />
 	<look type="2417" corpse="8966" />
 	<targetchange interval="4000" chance="10" />

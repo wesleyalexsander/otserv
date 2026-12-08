@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#34 Nidoking); aparência: sprite importada -->
-<monster name="Nidoking" nameDescription="a Nidoking" race="blood" experience="454" speed="185">
+<monster name="Nidoking" nameDescription="a Nidoking" race="blood" experience="454" speed="350">
 	<health now="849" max="849" />
 	<look type="2117" corpse="8951" />
 	<targetchange interval="4000" chance="10" />

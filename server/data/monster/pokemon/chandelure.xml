@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#609 Chandelure); aparência: sprite importada -->
-<monster name="Chandelure" nameDescription="a Chandelure" race="blood" experience="468" speed="180">
+<monster name="Chandelure" nameDescription="a Chandelure" race="blood" experience="468" speed="340">
 	<health now="804" max="804" />
 	<look type="1053" corpse="6019" />
 	<targetchange interval="4000" chance="10" />

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#330 Shiny Flygon); aparência: sprite importada -->
-<monster name="Shiny Flygon" nameDescription="a Shiny Flygon" race="blood" experience="468" speed="200">
+<monster name="Shiny Flygon" nameDescription="a Shiny Flygon" race="blood" experience="468" speed="380">
 	<health now="864" max="864" />
 	<look type="2449" corpse="6021" />
 	<targetchange interval="4000" chance="10" />

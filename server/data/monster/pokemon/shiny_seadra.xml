@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#117 Shiny Seadra); aparência: sprite importada -->
-<monster name="Shiny Seadra" nameDescription="a Shiny Seadra" race="blood" experience="308" speed="185">
+<monster name="Shiny Seadra" nameDescription="a Shiny Seadra" race="blood" experience="308" speed="350">
 	<health now="693" max="693" />
 	<look type="2818" corpse="6066" />
 	<targetchange interval="4000" chance="10" />

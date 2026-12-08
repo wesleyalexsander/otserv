@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#12 Butterfree); aparência: sprite importada -->
-<monster name="Butterfree" nameDescription="a Butterfree" race="blood" experience="356" speed="170">
+<monster name="Butterfree" nameDescription="a Butterfree" race="blood" experience="356" speed="320">
 	<health now="654" max="654" />
 	<look type="1032" corpse="5989" />
 	<targetchange interval="4000" chance="10" />

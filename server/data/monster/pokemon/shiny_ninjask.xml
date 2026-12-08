@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#291 Shiny Ninjask); aparência: sprite importada -->
-<monster name="Shiny Ninjask" nameDescription="a Shiny Ninjask" race="blood" experience="320" speed="260">
+<monster name="Shiny Ninjask" nameDescription="a Shiny Ninjask" race="blood" experience="320" speed="500">
 	<health now="730" max="730" />
 	<look type="2720" corpse="5989" />
 	<targetchange interval="4000" chance="10" />

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#3 Mega Venuzard); aparência: sprite importada -->
-<monster name="Mega Venuzard" nameDescription="a Mega Venuzard" race="blood" experience="472" speed="180">
+<monster name="Mega Venuzard" nameDescription="a Mega Venuzard" race="blood" experience="472" speed="340">
 	<health now="870" max="870" />
 	<look type="2020" corpse="5973" />
 	<targetchange interval="4000" chance="10" />

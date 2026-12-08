@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#389 Torterra); aparência: sprite importada -->
-<monster name="Torterra" nameDescription="a Torterra" race="blood" experience="472" speed="156">
+<monster name="Torterra" nameDescription="a Torterra" race="blood" experience="472" speed="292">
 	<health now="915" max="915" />
 	<look type="3067" corpse="9867" />
 	<targetchange interval="4000" chance="10" />

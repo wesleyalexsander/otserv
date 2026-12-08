@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#373 Mega Salamence); aparência: sprite importada -->
-<monster name="Mega Salamence" nameDescription="a Mega Salamence" race="blood" experience="630" speed="220">
+<monster name="Mega Salamence" nameDescription="a Mega Salamence" race="blood" experience="630" speed="420">
 	<health now="1125" max="1125" />
 	<look type="1944" corpse="5984" />
 	<targetchange interval="4000" chance="10" />

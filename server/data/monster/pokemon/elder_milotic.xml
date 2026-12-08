@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#350 Elder Milotic); aparência: sprite importada -->
-<monster name="Elder Milotic" nameDescription="an Elder Milotic" race="blood" experience="378" speed="181">
+<monster name="Elder Milotic" nameDescription="an Elder Milotic" race="blood" experience="378" speed="342">
 	<health now="933" max="933" />
 	<look type="1290" corpse="8307" />
 	<targetchange interval="4000" chance="10" />

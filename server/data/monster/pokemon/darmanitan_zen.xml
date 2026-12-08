@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#555 Darmanitan Zen); aparência: sprite importada -->
-<monster name="Darmanitan Zen" nameDescription="a Darmanitan Zen" race="blood" experience="336" speed="195">
+<monster name="Darmanitan Zen" nameDescription="a Darmanitan Zen" race="blood" experience="336" speed="370">
 	<health now="891" max="891" />
 	<look type="1153" corpse="5997" />
 	<targetchange interval="4000" chance="10" />

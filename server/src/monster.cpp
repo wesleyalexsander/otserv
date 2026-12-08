@@ -164,6 +164,10 @@ void Monster::onCreatureAppear(Creature* creature, bool isLogin)
 		updateIdleStatus();
 	} else {
 		onCreatureEnter(creature);
+		// jogador que entrou (login, teleporte) já acorda quem estiver na tela dele (updateIdleStatus)
+		if (creature->getPlayer()) {
+			updateIdleStatus();
+		}
 	}
 }
 
@@ -705,6 +709,15 @@ void Monster::updateIdleStatus()
 		idle = std::find_if(conditions.begin(), conditions.end(), [](Condition* condition) {
 			return condition->isAggressive();
 		}) == conditions.end();
+
+		// jogador vendo o monstro na tela (área que o client recebe, maior que os 9 sqm em que ele escolhe alvo):
+		// o monstro fica acordado e passeia, em vez de parado até alguém chegar perto
+		if (idle) {
+			SpectatorVec spectators;
+			g_game.map.getSpectators(spectators, getPosition(), false, true, Map::maxClientViewportX,
+			                         Map::maxClientViewportX, Map::maxClientViewportY, Map::maxClientViewportY);
+			idle = spectators.empty();
+		}
 	}
 
 	setIdle(idle);

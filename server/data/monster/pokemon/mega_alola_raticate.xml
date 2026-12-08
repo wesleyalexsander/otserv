@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#20 Mega Alola Raticate); aparência: sprite importada -->
-<monster name="Mega Alola Raticate" nameDescription="a Mega Alola Raticate" race="blood" experience="290" speed="197">
+<monster name="Mega Alola Raticate" nameDescription="a Mega Alola Raticate" race="blood" experience="290" speed="374">
 	<health now="661" max="661" />
 	<look type="1718" corpse="5964" />
 	<targetchange interval="4000" chance="10" />

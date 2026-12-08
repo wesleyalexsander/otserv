@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#471 Mega Glaceon); aparência: sprite importada -->
-<monster name="Mega Glaceon" nameDescription="a Mega Glaceon" race="blood" experience="368" speed="165">
+<monster name="Mega Glaceon" nameDescription="a Mega Glaceon" race="blood" experience="368" speed="310">
 	<health now="825" max="825" />
 	<look type="1832" corpse="5997" />
 	<targetchange interval="4000" chance="10" />

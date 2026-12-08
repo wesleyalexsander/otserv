@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#9 Baby Undead Blastoise); aparência: sprite importada -->
-<monster name="Baby Undead Blastoise" nameDescription="a Baby Undead Blastoise" race="blood" experience="478" speed="178">
+<monster name="Baby Undead Blastoise" nameDescription="a Baby Undead Blastoise" race="blood" experience="478" speed="336">
 	<health now="873" max="873" />
 	<look type="976" corpse="6073" />
 	<targetchange interval="4000" chance="10" />

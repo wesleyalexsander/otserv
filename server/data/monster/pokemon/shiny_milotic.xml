@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#350 Shiny Milotic); aparência: sprite importada -->
-<monster name="Shiny Milotic" nameDescription="a Shiny Milotic" race="blood" experience="378" speed="181">
+<monster name="Shiny Milotic" nameDescription="a Shiny Milotic" race="blood" experience="378" speed="342">
 	<health now="933" max="933" />
 	<look type="2665" corpse="8307" />
 	<targetchange interval="4000" chance="10" />

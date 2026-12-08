@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#130 Mega Gyarados); aparência: sprite importada -->
-<monster name="Mega Gyarados" nameDescription="a Mega Gyarados" race="blood" experience="448" speed="181">
+<monster name="Mega Gyarados" nameDescription="a Mega Gyarados" race="blood" experience="448" speed="342">
 	<health now="1053" max="1053" />
 	<look type="1847" corpse="8307" />
 	<targetchange interval="4000" chance="10" />

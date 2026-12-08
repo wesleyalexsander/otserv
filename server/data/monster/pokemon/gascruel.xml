@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#73 Gascruel); aparência: sprite importada -->
-<monster name="Gascruel" nameDescription="a Gascruel" race="blood" experience="360" speed="200">
+<monster name="Gascruel" nameDescription="a Gascruel" race="blood" experience="360" speed="380">
 	<health now="858" max="858" />
 	<look type="1392" corpse="6344" />
 	<targetchange interval="4000" chance="10" />

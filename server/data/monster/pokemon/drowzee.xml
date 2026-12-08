@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#96 Drowzee); aparência: sprite importada -->
-<monster name="Drowzee" nameDescription="a Drowzee" race="blood" experience="132" speed="142">
+<monster name="Drowzee" nameDescription="a Drowzee" race="blood" experience="132" speed="264">
 	<health now="574" max="574" />
 	<look type="1203" corpse="6044" />
 	<targetchange interval="4000" chance="10" />

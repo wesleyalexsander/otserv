@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#993 Iron Jugulis); aparência: sprite importada -->
-<monster name="Iron Jugulis" nameDescription="an Iron Jugulis" race="blood" experience="570" speed="208">
+<monster name="Iron Jugulis" nameDescription="an Iron Jugulis" race="blood" experience="570" speed="396">
 	<health now="966" max="966" />
 	<look type="1540" corpse="11250" />
 	<targetchange interval="4000" chance="10" />

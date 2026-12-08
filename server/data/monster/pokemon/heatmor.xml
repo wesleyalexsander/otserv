@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#631 Heatmor); aparência: sprite importada -->
-<monster name="Heatmor" nameDescription="a Heatmor" race="blood" experience="338" speed="165">
+<monster name="Heatmor" nameDescription="a Heatmor" race="blood" experience="338" speed="310">
 	<health now="836" max="836" />
 	<look type="1501" corpse="13859" />
 	<targetchange interval="4000" chance="10" />

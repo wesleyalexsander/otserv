@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#94 Frost Gengar); aparência: sprite importada -->
-<monster name="Frost Gengar" nameDescription="a Frost Gengar" race="blood" experience="450" speed="210">
+<monster name="Frost Gengar" nameDescription="a Frost Gengar" race="blood" experience="450" speed="400">
 	<health now="780" max="780" />
 	<look type="1353" corpse="6019" />
 	<targetchange interval="4000" chance="10" />

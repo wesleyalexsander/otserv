@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#106 Elder Hitmonlee); aparência: sprite importada -->
-<monster name="Elder Hitmonlee" nameDescription="an Elder Hitmonlee" race="blood" experience="318" speed="187">
+<monster name="Elder Hitmonlee" nameDescription="an Elder Hitmonlee" race="blood" experience="318" speed="354">
 	<health now="696" max="696" />
 	<look type="1274" corpse="20371" />
 	<targetchange interval="4000" chance="10" />

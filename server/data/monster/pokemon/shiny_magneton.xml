@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#82 Shiny Magneton); aparência: sprite importada -->
-<monster name="Shiny Magneton" nameDescription="a Shiny Magneton" race="blood" experience="326" speed="170">
+<monster name="Shiny Magneton" nameDescription="a Shiny Magneton" race="blood" experience="326" speed="320">
 	<health now="708" max="708" />
 	<look type="2619" corpse="8966" />
 	<targetchange interval="4000" chance="10" />

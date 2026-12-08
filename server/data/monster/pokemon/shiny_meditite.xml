@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#307 Shiny Meditite); aparência: sprite importada -->
-<monster name="Shiny Meditite" nameDescription="a Shiny Meditite" race="blood" experience="112" speed="160">
+<monster name="Shiny Meditite" nameDescription="a Shiny Meditite" race="blood" experience="112" speed="300">
 	<health now="426" max="426" />
 	<look type="2635" corpse="6045" />
 	<targetchange interval="4000" chance="10" />

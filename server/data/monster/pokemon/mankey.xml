@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#56 Mankey); aparência: sprite importada -->
-<monster name="Mankey" nameDescription="a Mankey" race="blood" experience="122" speed="170">
+<monster name="Mankey" nameDescription="a Mankey" race="blood" experience="122" speed="320">
 	<health now="486" max="486" />
 	<look type="1670" corpse="6045" />
 	<targetchange interval="4000" chance="10" />

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#813 Scorbunny Brasil); aparência: sprite importada -->
-<monster name="Scorbunny Brasil" nameDescription="a Scorbunny Brasil" race="blood" experience="124" speed="169">
+<monster name="Scorbunny Brasil" nameDescription="a Scorbunny Brasil" race="blood" experience="124" speed="318">
 	<health now="522" max="522" />
 	<look type="2275" corpse="7621" />
 	<targetchange interval="4000" chance="10" />

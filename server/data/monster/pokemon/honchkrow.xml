@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#430 Honchkrow); aparência: sprite importada -->
-<monster name="Honchkrow" nameDescription="a Honchkrow" race="blood" experience="354" speed="171">
+<monster name="Honchkrow" nameDescription="a Honchkrow" race="blood" experience="354" speed="322">
 	<health now="906" max="906" />
 	<look type="1509" corpse="11250" />
 	<targetchange interval="4000" chance="10" />

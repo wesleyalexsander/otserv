@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#463 Lickilicky); aparência: sprite importada -->
-<monster name="Lickilicky" nameDescription="a Lickilicky" race="blood" experience="360" speed="150">
+<monster name="Lickilicky" nameDescription="a Lickilicky" race="blood" experience="360" speed="280">
 	<health now="948" max="948" />
 	<look type="1612" corpse="5975" />
 	<targetchange interval="4000" chance="10" />

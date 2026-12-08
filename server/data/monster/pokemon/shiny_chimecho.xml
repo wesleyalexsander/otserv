@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#358 Shiny Chimecho); aparência: sprite importada -->
-<monster name="Shiny Chimecho" nameDescription="a Shiny Chimecho" race="blood" experience="318" speed="165">
+<monster name="Shiny Chimecho" nameDescription="a Shiny Chimecho" race="blood" experience="318" speed="310">
 	<health now="771" max="771" />
 	<look type="2347" corpse="6324" />
 	<targetchange interval="4000" chance="10" />

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#355 Duskull); aparência: sprite importada -->
-<monster name="Duskull" nameDescription="a Duskull" race="blood" experience="118" speed="125">
+<monster name="Duskull" nameDescription="a Duskull" race="blood" experience="118" speed="230">
 	<health now="414" max="414" />
 	<look type="1211" corpse="6019" />
 	<targetchange interval="4000" chance="10" />

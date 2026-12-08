@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#375 Shiny Metang); aparência: sprite importada -->
-<monster name="Shiny Metang" nameDescription="a Shiny Metang" race="blood" experience="294" speed="150">
+<monster name="Shiny Metang" nameDescription="a Shiny Metang" race="blood" experience="294" speed="280">
 	<health now="684" max="684" />
 	<look type="2659" corpse="9801" />
 	<targetchange interval="4000" chance="10" />

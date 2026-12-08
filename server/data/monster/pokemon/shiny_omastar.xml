@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#139 Shiny Omastar); aparência: sprite importada -->
-<monster name="Shiny Omastar" nameDescription="a Shiny Omastar" race="blood" experience="346" speed="155">
+<monster name="Shiny Omastar" nameDescription="a Shiny Omastar" race="blood" experience="346" speed="290">
 	<health now="804" max="804" />
 	<look type="2729" corpse="6005" />
 	<targetchange interval="4000" chance="10" />

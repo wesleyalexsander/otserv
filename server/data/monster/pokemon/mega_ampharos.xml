@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#181 Mega Ampharos); aparência: sprite importada -->
-<monster name="Mega Ampharos" nameDescription="a Mega Ampharos" race="blood" experience="550" speed="145">
+<monster name="Mega Ampharos" nameDescription="a Mega Ampharos" race="blood" experience="550" speed="270">
 	<health now="1002" max="1002" />
 	<look type="1728" corpse="8966" />
 	<targetchange interval="4000" chance="10" />

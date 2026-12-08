@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#571 Zoroark); aparência: sprite importada -->
-<monster name="Zoroark" nameDescription="a Zoroark" race="blood" experience="358" speed="205">
+<monster name="Zoroark" nameDescription="a Zoroark" race="blood" experience="358" speed="390">
 	<health now="792" max="792" />
 	<look type="3148" corpse="6340" />
 	<targetchange interval="4000" chance="10" />

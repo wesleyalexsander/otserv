@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#187 Hoppip); aparência: sprite importada -->
-<monster name="Hoppip" nameDescription="a Hoppip" race="blood" experience="100" speed="150">
+<monster name="Hoppip" nameDescription="a Hoppip" race="blood" experience="100" speed="280">
 	<health now="405" max="405" />
 	<look type="1511" corpse="6062" />
 	<targetchange interval="4000" chance="10" />

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#6 Charicard Y); aparência: sprite importada -->
-<monster name="Charicard Y" nameDescription="a Charicard Y" race="blood" experience="480" speed="200">
+<monster name="Charicard Y" nameDescription="a Charicard Y" race="blood" experience="480" speed="380">
 	<health now="875" max="875" />
 	<look type="1062" corpse="5973" />
 	<targetchange interval="4000" chance="10" />

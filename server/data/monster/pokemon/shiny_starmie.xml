@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#121 Shiny Starmie); aparência: sprite importada -->
-<monster name="Shiny Starmie" nameDescription="a Shiny Starmie" race="blood" experience="364" speed="215">
+<monster name="Shiny Starmie" nameDescription="a Shiny Starmie" race="blood" experience="364" speed="410">
 	<health now="804" max="804" />
 	<look type="2869" corpse="6066" />
 	<targetchange interval="4000" chance="10" />

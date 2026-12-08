@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#141 Demon Kabutops); aparência: sprite importada -->
-<monster name="Demon Kabutops" nameDescription="a Demon Kabutops" race="blood" experience="346" speed="180">
+<monster name="Demon Kabutops" nameDescription="a Demon Kabutops" race="blood" experience="346" speed="340">
 	<health now="774" max="774" />
 	<look type="1163" corpse="6005" />
 	<targetchange interval="4000" chance="10" />

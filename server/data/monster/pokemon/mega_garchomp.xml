@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#445 Mega Garchomp); aparência: sprite importada -->
-<monster name="Mega Garchomp" nameDescription="a Mega Garchomp" race="blood" experience="630" speed="192">
+<monster name="Mega Garchomp" nameDescription="a Mega Garchomp" race="blood" experience="630" speed="364">
 	<health now="1164" max="1164" />
 	<look type="1818" corpse="5984" />
 	<targetchange interval="4000" chance="10" />

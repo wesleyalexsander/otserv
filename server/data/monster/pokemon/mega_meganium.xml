@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#154 Mega Meganium); aparência: sprite importada -->
-<monster name="Mega Meganium" nameDescription="a Mega Meganium" race="blood" experience="120" speed="180">
+<monster name="Mega Meganium" nameDescription="a Mega Meganium" race="blood" experience="120" speed="340">
 	<health now="990" max="990" />
 	<look type="1913" corpse="9867" />
 	<targetchange interval="4000" chance="10" />

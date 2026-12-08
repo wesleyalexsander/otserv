@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#158 Shiny Totodile); aparência: sprite importada -->
-<monster name="Shiny Totodile" nameDescription="a Shiny Totodile" race="blood" experience="126" speed="143">
+<monster name="Shiny Totodile" nameDescription="a Shiny Totodile" race="blood" experience="126" speed="266">
 	<health now="527" max="527" />
 	<look type="2914" corpse="6077" />
 	<targetchange interval="4000" chance="10" />

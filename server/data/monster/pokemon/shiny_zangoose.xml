@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#335 Shiny Zangoose); aparência: sprite importada -->
-<monster name="Shiny Zangoose" nameDescription="a Shiny Zangoose" race="blood" experience="320" speed="190">
+<monster name="Shiny Zangoose" nameDescription="a Shiny Zangoose" race="blood" experience="320" speed="360">
 	<health now="769" max="769" />
 	<look type="2978" corpse="5971" />
 	<targetchange interval="4000" chance="10" />

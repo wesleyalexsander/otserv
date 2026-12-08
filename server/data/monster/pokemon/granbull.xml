@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#210 Granbull); aparência: sprite importada -->
-<monster name="Granbull" nameDescription="a Granbull" race="blood" experience="316" speed="145">
+<monster name="Granbull" nameDescription="a Granbull" race="blood" experience="316" speed="270">
 	<health now="810" max="810" />
 	<look type="1467" corpse="7637" />
 	<targetchange interval="4000" chance="10" />

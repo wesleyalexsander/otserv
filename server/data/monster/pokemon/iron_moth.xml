@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#994 Iron Moth); aparência: sprite importada -->
-<monster name="Iron Moth" nameDescription="an Iron Moth" race="blood" experience="570" speed="210">
+<monster name="Iron Moth" nameDescription="an Iron Moth" race="blood" experience="570" speed="400">
 	<health now="924" max="924" />
 	<look type="1541" corpse="13859" />
 	<targetchange interval="4000" chance="10" />

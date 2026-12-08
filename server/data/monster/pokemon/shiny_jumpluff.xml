@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#189 Shiny Jumpluff); aparência: sprite importada -->
-<monster name="Shiny Jumpluff" nameDescription="a Shiny Jumpluff" race="blood" experience="414" speed="210">
+<monster name="Shiny Jumpluff" nameDescription="a Shiny Jumpluff" race="blood" experience="414" speed="400">
 	<health now="777" max="777" />
 	<look type="2548" corpse="6047" />
 	<targetchange interval="4000" chance="10" />

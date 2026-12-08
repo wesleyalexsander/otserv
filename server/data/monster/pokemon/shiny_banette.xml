@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#354 Shiny Banette); aparência: sprite importada -->
-<monster name="Shiny Banette" nameDescription="a Shiny Banette" race="blood" experience="318" speed="165">
+<monster name="Shiny Banette" nameDescription="a Shiny Banette" race="blood" experience="318" speed="310">
 	<health now="738" max="738" />
 	<look type="2319" corpse="6019" />
 	<targetchange interval="4000" chance="10" />

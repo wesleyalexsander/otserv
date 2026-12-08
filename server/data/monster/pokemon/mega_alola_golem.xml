@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#76 Mega Alola Golem); aparência: sprite importada -->
-<monster name="Mega Alola Golem" nameDescription="a Mega Alola Golem" race="blood" experience="446" speed="145">
+<monster name="Mega Alola Golem" nameDescription="a Mega Alola Golem" race="blood" experience="446" speed="270">
 	<health now="834" max="834" />
 	<look type="1707" corpse="6005" />
 	<targetchange interval="4000" chance="10" />

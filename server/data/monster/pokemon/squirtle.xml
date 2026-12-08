@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#7 Squirtle); aparência: sprite importada -->
-<monster name="Squirtle" nameDescription="a Squirtle" race="blood" experience="126" speed="143">
+<monster name="Squirtle" nameDescription="a Squirtle" race="blood" experience="126" speed="266">
 	<health now="509" max="509" />
 	<look type="3025" corpse="6072" />
 	<targetchange interval="4000" chance="10" />

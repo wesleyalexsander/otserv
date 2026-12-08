@@ -56,7 +56,7 @@ local function send(player, data)
 end
 
 local function message(player, text)
-	player:sendTextMessage(MESSAGE_INFO_DESCR, text)
+	player:sendToast("Grupo", text)
 end
 
 -- Texto de um campo do JSON do client: o json.lua do OTCv8 manda UTF-8 cru e escapa só aspas, barra e controle

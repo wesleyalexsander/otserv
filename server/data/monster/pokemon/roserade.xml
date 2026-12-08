@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#407 Roserade); aparência: sprite importada -->
-<monster name="Roserade" nameDescription="a Roserade" race="blood" experience="464" speed="190">
+<monster name="Roserade" nameDescription="a Roserade" race="blood" experience="464" speed="360">
 	<health now="798" max="798" />
 	<look type="2251" corpse="6047" />
 	<targetchange interval="4000" chance="10" />

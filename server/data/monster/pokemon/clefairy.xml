@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#35 Clefairy); aparência: sprite importada -->
-<monster name="Clefairy" nameDescription="a Clefairy" race="blood" experience="226" speed="135">
+<monster name="Clefairy" nameDescription="a Clefairy" race="blood" experience="226" speed="250">
 	<health now="598" max="598" />
 	<look type="1104" corpse="7338" />
 	<targetchange interval="4000" chance="10" />

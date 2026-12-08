@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#45 Vileplume); aparência: sprite importada -->
-<monster name="Vileplume" nameDescription="a Vileplume" race="blood" experience="442" speed="150">
+<monster name="Vileplume" nameDescription="a Vileplume" race="blood" experience="442" speed="280">
 	<health now="813" max="813" />
 	<look type="3110" corpse="6047" />
 	<targetchange interval="4000" chance="10" />

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#111 Shiny Rhyhorn); aparência: sprite importada -->
-<monster name="Shiny Rhyhorn" nameDescription="a Shiny Rhyhorn" race="blood" experience="138" speed="125">
+<monster name="Shiny Rhyhorn" nameDescription="a Shiny Rhyhorn" race="blood" experience="138" speed="230">
 	<health now="654" max="654" />
 	<look type="2780" corpse="6024" />
 	<targetchange interval="4000" chance="10" />

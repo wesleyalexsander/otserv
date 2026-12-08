@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#281 Kirlia); aparência: sprite importada -->
-<monster name="Kirlia" nameDescription="a Kirlia" race="blood" experience="194" speed="150">
+<monster name="Kirlia" nameDescription="a Kirlia" race="blood" experience="194" speed="280">
 	<health now="448" max="448" />
 	<look type="1572" corpse="6044" />
 	<targetchange interval="4000" chance="10" />

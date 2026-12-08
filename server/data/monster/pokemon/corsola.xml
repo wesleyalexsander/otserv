@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#222 Corsola); aparência: sprite importada -->
-<monster name="Corsola" nameDescription="a Corsola" race="blood" experience="288" speed="135">
+<monster name="Corsola" nameDescription="a Corsola" race="blood" experience="288" speed="250">
 	<health now="687" max="687" />
 	<look type="1123" corpse="6077" />
 	<targetchange interval="4000" chance="10" />

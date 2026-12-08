@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#285 Shiny Shroomish); aparência: sprite importada -->
-<monster name="Shiny Shroomish" nameDescription="a Shiny Shroomish" race="blood" experience="118" speed="135">
+<monster name="Shiny Shroomish" nameDescription="a Shiny Shroomish" race="blood" experience="118" speed="250">
 	<health now="534" max="534" />
 	<look type="2831" corpse="6062" />
 	<targetchange interval="4000" chance="10" />

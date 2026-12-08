@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#100 Voltorb); aparência: sprite importada -->
-<monster name="Voltorb" nameDescription="a Voltorb" race="blood" experience="132" speed="200">
+<monster name="Voltorb" nameDescription="a Voltorb" race="blood" experience="132" speed="380">
 	<health now="516" max="516" />
 	<look type="3115" corpse="7338" />
 	<targetchange interval="4000" chance="10" />

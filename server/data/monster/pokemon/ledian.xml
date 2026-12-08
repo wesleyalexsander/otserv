@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#166 Ledian); aparência: sprite importada -->
-<monster name="Ledian" nameDescription="a Ledian" race="blood" experience="274" speed="185">
+<monster name="Ledian" nameDescription="a Ledian" race="blood" experience="274" speed="350">
 	<health now="633" max="633" />
 	<look type="1610" corpse="5989" />
 	<targetchange interval="4000" chance="10" />

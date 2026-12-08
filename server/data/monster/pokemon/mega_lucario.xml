@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#448 Mega Lucario); aparência: sprite importada -->
-<monster name="Mega Lucario" nameDescription="a Mega Lucario" race="blood" experience="438" speed="212">
+<monster name="Mega Lucario" nameDescription="a Mega Lucario" race="blood" experience="438" speed="404">
 	<health now="960" max="960" />
 	<look type="1885" corpse="20371" />
 	<targetchange interval="4000" chance="10" />

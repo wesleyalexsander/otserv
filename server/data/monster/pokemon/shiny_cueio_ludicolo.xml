@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#272 Shiny Cueio Ludicolo); aparência: sprite importada -->
-<monster name="Shiny Cueio Ludicolo" nameDescription="a Shiny Cueio Ludicolo" race="blood" experience="432" speed="170">
+<monster name="Shiny Cueio Ludicolo" nameDescription="a Shiny Cueio Ludicolo" race="blood" experience="432" speed="320">
 	<health now="816" max="816" />
 	<look type="2374" corpse="6066" />
 	<targetchange interval="4000" chance="10" />

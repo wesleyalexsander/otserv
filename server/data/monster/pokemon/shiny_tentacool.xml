@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#72 Shiny Tentacool); aparência: sprite importada -->
-<monster name="Shiny Tentacool" nameDescription="a Shiny Tentacool" race="blood" experience="134" speed="170">
+<monster name="Shiny Tentacool" nameDescription="a Shiny Tentacool" race="blood" experience="134" speed="320">
 	<health now="522" max="522" />
 	<look type="2897" corpse="6066" />
 	<targetchange interval="4000" chance="10" />

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#229 Monster Cerberution); aparência: sprite importada -->
-<monster name="Monster Cerberution" nameDescription="a Monster Cerberution" race="blood" experience="350" speed="195">
+<monster name="Monster Cerberution" nameDescription="a Monster Cerberution" race="blood" experience="350" speed="370">
 	<health now="825" max="825" />
 	<look type="2063" corpse="20371" />
 	<targetchange interval="4000" chance="10" />

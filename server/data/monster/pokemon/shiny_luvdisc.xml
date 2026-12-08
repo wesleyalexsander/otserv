@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#370 Shiny Luvdisc); aparência: sprite importada -->
-<monster name="Shiny Luvdisc" nameDescription="a Shiny Luvdisc" race="blood" experience="232" speed="197">
+<monster name="Shiny Luvdisc" nameDescription="a Shiny Luvdisc" race="blood" experience="232" speed="374">
 	<health now="525" max="525" />
 	<look type="2590" corpse="6077" />
 	<targetchange interval="4000" chance="10" />

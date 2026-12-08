@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#345 Shiny Lileep); aparência: sprite importada -->
-<monster name="Shiny Lileep" nameDescription="a Shiny Lileep" race="blood" experience="142" speed="123">
+<monster name="Shiny Lileep" nameDescription="a Shiny Lileep" race="blood" experience="142" speed="226">
 	<health now="624" max="624" />
 	<look type="2580" corpse="6005" />
 	<targetchange interval="4000" chance="10" />

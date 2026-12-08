@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#37 Vulpix); aparência: sprite importada -->
-<monster name="Vulpix" nameDescription="a Vulpix" race="blood" experience="120" speed="165">
+<monster name="Vulpix" nameDescription="a Vulpix" race="blood" experience="120" speed="310">
 	<health now="473" max="473" />
 	<look type="3116" corpse="7621" />
 	<targetchange interval="4000" chance="10" />

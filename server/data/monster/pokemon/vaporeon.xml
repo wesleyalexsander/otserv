@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#134 Vaporeon); aparência: sprite importada -->
-<monster name="Vaporeon" nameDescription="a Vaporeon" race="blood" experience="368" speed="165">
+<monster name="Vaporeon" nameDescription="a Vaporeon" race="blood" experience="368" speed="310">
 	<health now="1020" max="1020" />
 	<look type="3101" corpse="6066" />
 	<targetchange interval="4000" chance="10" />

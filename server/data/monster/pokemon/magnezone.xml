@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#462 Magnezone); aparência: sprite importada -->
-<monster name="Magnezone" nameDescription="a Magnezone" race="blood" experience="482" speed="160">
+<monster name="Magnezone" nameDescription="a Magnezone" race="blood" experience="482" speed="300">
 	<health now="852" max="852" />
 	<look type="1659" corpse="8966" />
 	<targetchange interval="4000" chance="10" />

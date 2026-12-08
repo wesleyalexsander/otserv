@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#990 Iron Treads); aparência: sprite importada -->
-<monster name="Iron Treads" nameDescription="an Iron Treads" race="blood" experience="570" speed="206">
+<monster name="Iron Treads" nameDescription="an Iron Treads" race="blood" experience="570" speed="392">
 	<health now="954" max="954" />
 	<look type="1545" corpse="6024" />
 	<targetchange interval="4000" chance="10" />

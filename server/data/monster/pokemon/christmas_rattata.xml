@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#19 Christmas Rattata); aparência: sprite importada -->
-<monster name="Christmas Rattata" nameDescription="a Christmas Rattata" race="blood" experience="102" speed="172">
+<monster name="Christmas Rattata" nameDescription="a Christmas Rattata" race="blood" experience="102" speed="324">
 	<health now="394" max="394" />
 	<look type="1093" corpse="5964" />
 	<targetchange interval="4000" chance="10" />

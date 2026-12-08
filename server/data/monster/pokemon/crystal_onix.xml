@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#95 Crystal Onix); aparência: sprite importada -->
-<monster name="Crystal Onix" nameDescription="a Crystal Onix" race="blood" experience="154" speed="170">
+<monster name="Crystal Onix" nameDescription="a Crystal Onix" race="blood" experience="154" speed="320">
 	<health now="567" max="567" />
 	<look type="1140" corpse="6061" />
 	<targetchange interval="4000" chance="10" />

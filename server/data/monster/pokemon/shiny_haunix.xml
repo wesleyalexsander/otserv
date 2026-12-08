@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#95 Shiny Haunix); aparência: sprite importada -->
-<monster name="Shiny Haunix" nameDescription="a Shiny Haunix" race="blood" experience="154" speed="170">
+<monster name="Shiny Haunix" nameDescription="a Shiny Haunix" race="blood" experience="154" speed="320">
 	<health now="567" max="567" />
 	<look type="2507" corpse="6061" />
 	<targetchange interval="4000" chance="10" />

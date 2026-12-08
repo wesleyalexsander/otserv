@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#301 Shiny Delcatty); aparência: sprite importada -->
-<monster name="Shiny Delcatty" nameDescription="a Shiny Delcatty" race="blood" experience="280" speed="190">
+<monster name="Shiny Delcatty" nameDescription="a Shiny Delcatty" race="blood" experience="280" speed="360">
 	<health now="690" max="690" />
 	<look type="2377" corpse="5971" />
 	<targetchange interval="4000" chance="10" />

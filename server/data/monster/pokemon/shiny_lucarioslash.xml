@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#448 Shiny Lucarioslash); aparência: sprite importada -->
-<monster name="Shiny Lucarioslash" nameDescription="a Shiny Lucarioslash" race="blood" experience="368" speed="190">
+<monster name="Shiny Lucarioslash" nameDescription="a Shiny Lucarioslash" race="blood" experience="368" speed="360">
 	<health now="840" max="840" />
 	<look type="2586" corpse="20371" />
 	<targetchange interval="4000" chance="10" />

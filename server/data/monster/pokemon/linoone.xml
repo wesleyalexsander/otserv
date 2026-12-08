@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#264 Linoone); aparência: sprite importada -->
-<monster name="Linoone" nameDescription="a Linoone" race="blood" experience="294" speed="200">
+<monster name="Linoone" nameDescription="a Linoone" race="blood" experience="294" speed="380">
 	<health now="738" max="738" />
 	<look type="1615" corpse="6017" />
 	<targetchange interval="4000" chance="10" />

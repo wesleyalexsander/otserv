@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#261 Shiny Poochyena); aparência: sprite importada -->
-<monster name="Shiny Poochyena" nameDescription="a Shiny Poochyena" race="blood" experience="112" speed="135">
+<monster name="Shiny Poochyena" nameDescription="a Shiny Poochyena" race="blood" experience="112" speed="250">
 	<health now="369" max="369" />
 	<look type="2758" corpse="7637" />
 	<targetchange interval="4000" chance="10" />

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#25 Shiny Pikachu); aparência: sprite importada -->
-<monster name="Shiny Pikachu" nameDescription="a Shiny Pikachu" race="blood" experience="224" speed="190">
+<monster name="Shiny Pikachu" nameDescription="a Shiny Pikachu" race="blood" experience="224" speed="360">
 	<health now="489" max="489" />
 	<look type="2739" corpse="7338" />
 	<targetchange interval="4000" chance="10" />

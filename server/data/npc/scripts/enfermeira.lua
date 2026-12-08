@@ -46,6 +46,9 @@ local function heal(cid, message, keywords, parameters, node)
 	end
 	-- MP do Pokémon que está fora: o ciclo do Domador enche quando esta storage muda (lib/tamer.lua, Tamer.think)
 	player:setStorageValue(TAMER.mpRefillStorage, os.time())
+	-- o NPC roda em outro ambiente Lua (não conhece a criatura que está fora): pede ao client para buscar a equipe de
+	-- novo, e o Domador responde com as vidas curadas (Poke Inventário e barra de golpes)
+	player:sendExtendedOpcode(TAMER.opcode, '{"action":"refresh"}')
 	player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
 	if count == 0 then
 		npcHandler:say(Tamer.latin1("Pronto! Você está totalmente recuperado."), cid)

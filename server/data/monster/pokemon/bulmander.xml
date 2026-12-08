@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#1 Bulmander); aparência: sprite importada -->
-<monster name="Bulmander" nameDescription="a Bulmander" race="blood" experience="128" speed="145">
+<monster name="Bulmander" nameDescription="a Bulmander" race="blood" experience="128" speed="270">
 	<health now="517" max="517" />
 	<look type="1031" corpse="6062" />
 	<targetchange interval="4000" chance="10" />

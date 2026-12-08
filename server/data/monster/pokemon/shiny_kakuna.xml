@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#14 Shiny Kakuna); aparência: sprite importada -->
-<monster name="Shiny Kakuna" nameDescription="a Shiny Kakuna" race="blood" experience="144" speed="135">
+<monster name="Shiny Kakuna" nameDescription="a Shiny Kakuna" race="blood" experience="144" speed="250">
 	<health now="381" max="381" />
 	<look type="2553" corpse="6023" />
 	<targetchange interval="4000" chance="10" />

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#516 Simipour); aparência: sprite importada -->
-<monster name="Simipour" nameDescription="a Simipour" race="blood" experience="348" speed="201">
+<monster name="Simipour" nameDescription="a Simipour" race="blood" experience="348" speed="382">
 	<health now="823" max="823" />
 	<look type="2988" corpse="6066" />
 	<targetchange interval="4000" chance="10" />

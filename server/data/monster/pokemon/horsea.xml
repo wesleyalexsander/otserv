@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#116 Horsea); aparência: sprite importada -->
-<monster name="Horsea" nameDescription="a Horsea" race="blood" experience="118" speed="160">
+<monster name="Horsea" nameDescription="a Horsea" race="blood" experience="118" speed="300">
 	<health now="444" max="444" />
 	<look type="1512" corpse="6077" />
 	<targetchange interval="4000" chance="10" />

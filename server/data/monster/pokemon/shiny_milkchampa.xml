@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#241 Shiny Milkchampa); aparência: sprite importada -->
-<monster name="Shiny Milkchampa" nameDescription="a Shiny Milkchampa" race="blood" experience="344" speed="200">
+<monster name="Shiny Milkchampa" nameDescription="a Shiny Milkchampa" race="blood" experience="344" speed="380">
 	<health now="873" max="873" />
 	<look type="2664" corpse="5971" />
 	<targetchange interval="4000" chance="10" />

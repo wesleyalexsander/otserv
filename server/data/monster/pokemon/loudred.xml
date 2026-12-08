@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#294 Loudred); aparência: sprite importada -->
-<monster name="Loudred" nameDescription="a Loudred" race="blood" experience="252" speed="148">
+<monster name="Loudred" nameDescription="a Loudred" race="blood" experience="252" speed="276">
 	<health now="684" max="684" />
 	<look type="1621" corpse="5971" />
 	<targetchange interval="4000" chance="10" />

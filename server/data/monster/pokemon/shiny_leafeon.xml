@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#470 Shiny Leafeon); aparência: sprite importada -->
-<monster name="Shiny Leafeon" nameDescription="a Shiny Leafeon" race="blood" experience="368" speed="195">
+<monster name="Shiny Leafeon" nameDescription="a Shiny Leafeon" race="blood" experience="368" speed="370">
 	<health now="825" max="825" />
 	<look type="2572" corpse="6047" />
 	<targetchange interval="4000" chance="10" />

@@ -82,6 +82,8 @@ class Condition
 		int64_t getEndTime() const {
 			return endTime;
 		}
+		// ms que faltam para a condição acabar (-1: sem fim); a de dano conta pela lista de danos que ainda faltam
+		virtual int32_t getRemainingTime() const;
 		int32_t getTicks() const {
 			return ticks;
 		}
@@ -271,6 +273,7 @@ class ConditionDamage final : public Condition
 			return forceUpdate;
 		}
 		int32_t getTotalDamage() const;
+		int32_t getRemainingTime() const override;
 
 		void setInitDamage(int32_t initDamage) {
 			this->initDamage = initDamage;

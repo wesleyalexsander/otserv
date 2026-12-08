@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#9 Mega Blastoise); aparência: sprite importada -->
-<monster name="Mega Blastoise" nameDescription="a Mega Blastoise" race="blood" experience="568" speed="178">
+<monster name="Mega Blastoise" nameDescription="a Mega Blastoise" race="blood" experience="568" speed="336">
 	<health now="993" max="993" />
 	<look type="1752" corpse="6073" />
 	<targetchange interval="4000" chance="10" />

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#123 Undead Scyther); aparência: sprite importada -->
-<monster name="Undead Scyther" nameDescription="an Undead Scyther" race="blood" experience="200" speed="205">
+<monster name="Undead Scyther" nameDescription="an Undead Scyther" race="blood" experience="200" speed="390">
 	<health now="810" max="810" />
 	<look type="979" corpse="5989" />
 	<targetchange interval="4000" chance="10" />

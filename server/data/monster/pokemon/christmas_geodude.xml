@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#74 Christmas Geodude); aparência: sprite importada -->
-<monster name="Christmas Geodude" nameDescription="a Christmas Geodude" race="blood" experience="120" speed="120">
+<monster name="Christmas Geodude" nameDescription="a Christmas Geodude" race="blood" experience="120" speed="220">
 	<health now="480" max="480" />
 	<look type="1082" corpse="8933" />
 	<targetchange interval="4000" chance="10" />

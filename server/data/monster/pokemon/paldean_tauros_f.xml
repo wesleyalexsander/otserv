@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#128 Paldean Tauros F); aparência: sprite importada -->
-<monster name="Paldean Tauros F" nameDescription="a Paldean Tauros F" race="blood" experience="344" speed="210">
+<monster name="Paldean Tauros F" nameDescription="a Paldean Tauros F" race="blood" experience="344" speed="400">
 	<health now="813" max="813" />
 	<look type="2152" corpse="6074" />
 	<targetchange interval="4000" chance="10" />

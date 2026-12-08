@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#235 Shiny Smeargle); aparência: sprite importada -->
-<monster name="Shiny Smeargle" nameDescription="a Shiny Smeargle" race="blood" experience="176" speed="175">
+<monster name="Shiny Smeargle" nameDescription="a Shiny Smeargle" race="blood" experience="176" speed="330">
 	<health now="465" max="465" />
 	<look type="2854" corpse="5971" />
 	<targetchange interval="4000" chance="10" />

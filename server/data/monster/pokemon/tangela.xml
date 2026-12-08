@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#114 Tangela); aparência: sprite importada -->
-<monster name="Tangela" nameDescription="a Tangela" race="blood" experience="174" speed="160">
+<monster name="Tangela" nameDescription="a Tangela" race="blood" experience="174" speed="300">
 	<health now="717" max="717" />
 	<look type="3046" corpse="6047" />
 	<targetchange interval="4000" chance="10" />

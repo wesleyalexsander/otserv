@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#900 Dreavor); aparência: sprite importada -->
-<monster name="Dreavor" nameDescription="a Dreavor" race="blood" experience="350" speed="185">
+<monster name="Dreavor" nameDescription="a Dreavor" race="blood" experience="350" speed="350">
 	<health now="810" max="810" />
 	<look type="1200" corpse="6060" />
 	<targetchange interval="4000" chance="10" />

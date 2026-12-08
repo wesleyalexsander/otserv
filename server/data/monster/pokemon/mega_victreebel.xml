@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#71 Mega Victreebel); aparência: sprite importada -->
-<monster name="Mega Victreebel" nameDescription="a Mega Victreebel" race="blood" experience="120" speed="170">
+<monster name="Mega Victreebel" nameDescription="a Mega Victreebel" race="blood" experience="120" speed="320">
 	<health now="948" max="948" />
 	<look type="2022" corpse="9867" />
 	<targetchange interval="4000" chance="10" />

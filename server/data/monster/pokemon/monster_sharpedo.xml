@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#319 Monster Sharpedo); aparência: sprite importada -->
-<monster name="Monster Sharpedo" nameDescription="a Monster Sharpedo" race="blood" experience="322" speed="195">
+<monster name="Monster Sharpedo" nameDescription="a Monster Sharpedo" race="blood" experience="322" speed="370">
 	<health now="762" max="762" />
 	<look type="2089" corpse="8307" />
 	<targetchange interval="4000" chance="10" />

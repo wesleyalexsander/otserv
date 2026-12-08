@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#596 Shiny Galveon); aparência: sprite importada -->
-<monster name="Shiny Galveon" nameDescription="a Shiny Galveon" race="blood" experience="330" speed="208">
+<monster name="Shiny Galveon" nameDescription="a Shiny Galveon" race="blood" experience="330" speed="396">
 	<health now="776" max="776" />
 	<look type="2456" corpse="5989" />
 	<targetchange interval="4000" chance="10" />

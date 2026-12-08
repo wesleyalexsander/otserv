@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#60 Shiny Poliwag); aparência: sprite importada -->
-<monster name="Shiny Poliwag" nameDescription="a Shiny Poliwag" race="blood" experience="120" speed="190">
+<monster name="Shiny Poliwag" nameDescription="a Shiny Poliwag" race="blood" experience="120" speed="360">
 	<health now="480" max="480" />
 	<look type="2754" corpse="6077" />
 	<targetchange interval="4000" chance="10" />

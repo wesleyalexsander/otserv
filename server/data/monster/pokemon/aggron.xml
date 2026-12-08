@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#306 Aggron); aparência: sprite importada -->
-<monster name="Aggron" nameDescription="an Aggron" race="blood" experience="478" speed="150">
+<monster name="Aggron" nameDescription="an Aggron" race="blood" experience="478" speed="280">
 	<health now="846" max="846" />
 	<look type="917" corpse="7282" />
 	<targetchange interval="4000" chance="10" />

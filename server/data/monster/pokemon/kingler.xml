@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#99 Kingler); aparência: sprite importada -->
-<monster name="Kingler" nameDescription="a Kingler" race="blood" experience="332" speed="175">
+<monster name="Kingler" nameDescription="a Kingler" race="blood" experience="332" speed="330">
 	<health now="735" max="735" />
 	<look type="1571" corpse="6039" />
 	<targetchange interval="4000" chance="10" />

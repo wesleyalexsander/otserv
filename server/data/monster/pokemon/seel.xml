@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#86 Seel); aparência: sprite importada -->
-<monster name="Seel" nameDescription="a Seel" race="blood" experience="130" speed="145">
+<monster name="Seel" nameDescription="a Seel" race="blood" experience="130" speed="270">
 	<health now="585" max="585" />
 	<look type="2285" corpse="6066" />
 	<targetchange interval="4000" chance="10" />

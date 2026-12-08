@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#469 Yanmega); aparência: sprite importada -->
-<monster name="Yanmega" nameDescription="a Yanmega" race="blood" experience="360" speed="195">
+<monster name="Yanmega" nameDescription="a Yanmega" race="blood" experience="360" speed="370">
 	<health now="876" max="876" />
 	<look type="3140" corpse="6060" />
 	<targetchange interval="4000" chance="10" />

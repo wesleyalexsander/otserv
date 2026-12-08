@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#131 Shiny Lapras); aparência: sprite importada -->
-<monster name="Shiny Lapras" nameDescription="a Shiny Lapras" race="blood" experience="374" speed="160">
+<monster name="Shiny Lapras" nameDescription="a Shiny Lapras" race="blood" experience="374" speed="300">
 	<health now="1032" max="1032" />
 	<look type="2569" corpse="8307" />
 	<targetchange interval="4000" chance="10" />

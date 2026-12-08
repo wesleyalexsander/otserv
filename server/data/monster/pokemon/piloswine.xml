@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#221 Piloswine); aparência: sprite importada -->
-<monster name="Piloswine" nameDescription="a Piloswine" race="blood" experience="316" speed="150">
+<monster name="Piloswine" nameDescription="a Piloswine" race="blood" experience="316" speed="280">
 	<health now="840" max="840" />
 	<look type="2191" corpse="5997" />
 	<targetchange interval="4000" chance="10" />

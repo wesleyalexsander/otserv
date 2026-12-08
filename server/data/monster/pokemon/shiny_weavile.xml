@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#461 Shiny Weavile); aparência: sprite importada -->
-<monster name="Shiny Weavile" nameDescription="a Shiny Weavile" race="blood" experience="358" speed="225">
+<monster name="Shiny Weavile" nameDescription="a Shiny Weavile" race="blood" experience="358" speed="430">
 	<health now="822" max="822" />
 	<look type="2955" corpse="11250" />
 	<targetchange interval="4000" chance="10" />

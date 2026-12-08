@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#518 Musharna); aparência: sprite importada -->
-<monster name="Musharna" nameDescription="a Musharna" race="blood" experience="340" speed="129">
+<monster name="Musharna" nameDescription="a Musharna" race="blood" experience="340" speed="238">
 	<health now="932" max="932" />
 	<look type="2109" corpse="6044" />
 	<targetchange interval="4000" chance="10" />

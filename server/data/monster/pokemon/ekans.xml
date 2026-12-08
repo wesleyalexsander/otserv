@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#23 Ekans); aparência: sprite importada -->
-<monster name="Ekans" nameDescription="an Ekans" race="blood" experience="116" speed="155">
+<monster name="Ekans" nameDescription="an Ekans" race="blood" experience="116" speed="290">
 	<health now="451" max="451" />
 	<look type="1226" corpse="2817" />
 	<targetchange interval="4000" chance="10" />

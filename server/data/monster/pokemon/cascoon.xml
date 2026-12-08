@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#268 Cascoon); aparência: sprite importada -->
-<monster name="Cascoon" nameDescription="a Cascoon" race="blood" experience="144" speed="115">
+<monster name="Cascoon" nameDescription="a Cascoon" race="blood" experience="144" speed="210">
 	<health now="396" max="396" />
 	<look type="1040" corpse="6023" />
 	<targetchange interval="4000" chance="10" />

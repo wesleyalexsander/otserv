@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- gerado por tools/pokeapi/generate_pokemon.py (#286 Breloom); aparência: sprite importada -->
-<monster name="Breloom" nameDescription="a Breloom" race="blood" experience="322" speed="170">
+<monster name="Breloom" nameDescription="a Breloom" race="blood" experience="322" speed="320">
 	<health now="732" max="732" />
 	<look type="1025" corpse="6047" />
 	<targetchange interval="4000" chance="10" />
