@@ -381,9 +381,9 @@ void Creature::drawInformation(const Point& point, bool useGray, const Rect& par
     if (g_game.getFeature(Otc::GameBlueNpcNameColor) && isNpc() && m_healthPercent == 100 && !useGray)
         fillColor = Color(0x66, 0xcc, 0xff);
 
-    // cor do nome fixa (não muda com a vida, só a barra muda): verde, NPC azul, cinza quando coberto e a cor que o
-    // servidor mandar (setInformationColor)
-    Color nameColor = Color(0x4C, 0xDC, 0x6A);
+    // cor do nome fixa (não muda com a vida, só a barra muda): branco (treinador e Pokémon), NPC azul, cinza quando
+    // coberto e a cor que o servidor mandar (setInformationColor)
+    Color nameColor = Color::white;
     if (useGray)
         nameColor = Color(96, 96, 96);
     else if (g_game.getFeature(Otc::GameBlueNpcNameColor) && isNpc())

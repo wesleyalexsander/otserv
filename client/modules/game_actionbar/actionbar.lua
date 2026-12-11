@@ -204,6 +204,10 @@ function terminate()
   })
   disconnect(g_ui, { onMousePress = onGlobalMousePress })
   mouseBinds = {}
+  if mouseGrabberWidget then
+    mouseGrabberWidget:destroy()
+    mouseGrabberWidget = nil
+  end
 end
 
 function createActionBars()
@@ -246,7 +250,8 @@ function offline()
 
   -- destroy windows
   destroyAssignWindows()
-  mouseGrabberWidget:destroy()
+  -- o grabber é criado uma vez no init e reaproveitado entre logins; aqui só solta o mouse
+  mouseGrabberWidget:ungrabMouse()
 
   -- remove binds
   for index, actionbar in ipairs(actionBars) do

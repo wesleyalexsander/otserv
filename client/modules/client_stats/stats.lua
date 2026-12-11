@@ -16,6 +16,7 @@ local slowPackets
 
 local updateEvent = nil
 local monitorEvent = nil
+local sendEvent = nil
 local iter = 0
 local lastSend = 0
 local sendInterval = 60 -- 1 m
@@ -49,8 +50,12 @@ function init()
   g_stats.resetSleepTime()
   lastSleepTimeReset = g_clock.micros()
 
-  updateEvent = scheduleEvent(update, 2000)
-  monitorEvent = scheduleEvent(monitor, 1000)
+  -- o painel so e atualizado com a janela aberta (ver toggle); fps/ping so sao coletados
+  -- quando ha um endpoint proprio para receber as estatisticas
+  sendEvent = scheduleEvent(sendStats, sendInterval * 1000)
+  if hasStatsEndpoint() then
+    monitorEvent = scheduleEvent(monitor, 1000)
+  end
 end
 
 function terminate()
@@ -61,22 +66,34 @@ function terminate()
   
   removeEvent(updateEvent)
   removeEvent(monitorEvent)
+  removeEvent(sendEvent)
 end
 
 function onClose()
   statsButton:setOn(false)
+  removeEvent(updateEvent)
+  updateEvent = nil
 end
 
 function toggle()
   if statsButton:isOn() then
     statsWindow:hide()
     statsButton:setOn(false)
+    removeEvent(updateEvent)
+    updateEvent = nil
   else
     statsWindow:show()
     statsWindow:raise()
     statsWindow:focus()
     statsButton:setOn(true)
+    if not updateEvent then
+      updateEvent = scheduleEvent(update, 20)
+    end
   end
+end
+
+function hasStatsEndpoint()
+  return Services and Services.stats ~= nil and Services.stats:len() > 3
 end
 
 function monitor()
@@ -91,8 +108,20 @@ function monitor()
   monitorEvent = scheduleEvent(monitor, 1000)
 end
 
+-- a cada sendInterval: zera as estatisticas (o painel mostra o ultimo minuto) e, so se houver
+-- um endpoint proprio em Services.stats, envia para ele; nada vai para servidores de terceiros
 function sendStats()
+  sendEvent = scheduleEvent(sendStats, sendInterval * 1000)
   lastSend = os.time()
+  if not hasStatsEndpoint() then
+    lastSleepTimeReset = g_clock.micros()
+    g_stats.resetSleepTime()
+    for i = 1, g_stats.types() do
+      g_stats.clear(i - 1)
+      g_stats.clearSlow(i - 1)
+    end
+    return
+  end
   local localPlayer = g_game.getLocalPlayer()
   local playerData = nil
   if localPlayer ~= nil then
@@ -163,23 +192,17 @@ function sendStats()
   end
   data.widgets = g_stats.getWidgetsInfo(10, false)
   data = json.encode(data, 1)
-  if Services.stats ~= nil and Services.stats:len() > 3 then
-    g_http.post(Services.stats, data)
-  end
-  g_http.post("http://otclient.ovh/api/stats.php", data)
+  g_http.post(Services.stats, data)
   fps = {}
   ping = {}
 end
 
 function update()
-  updateEvent = scheduleEvent(update, 20)
-  if lastSend + sendInterval < os.time() then
-    sendStats()
-  end
-  
   if not statsWindow:isVisible() then
+    updateEvent = nil
     return
   end
+  updateEvent = scheduleEvent(update, 20)
   
   iter = (iter + 1) % 9 -- some functions are slow (~5ms), it will avoid lags
   if iter == 0 then

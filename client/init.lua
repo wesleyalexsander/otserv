@@ -4,13 +4,15 @@ APP_VERSION = 1341       -- client version for updater and login to identify out
 DEFAULT_LAYOUT = "retro" -- on android it's forced to "mobile", check code bellow
 
 -- If you don't use updater or other service, set it to updater = ""
+-- Todos vazios: o client não fala com nenhum serviço externo (updater, crash, feedback, status, stats).
+-- Para usar um serviço próprio, coloque a URL do seu servidor aqui.
 Services = {
-  website = "http://otclient.ovh", -- currently not used
-  updater = "http://otclient.ovh/api/updater.php",
+  website = "",
+  updater = "",
   stats = "",
-  crash = "http://otclient.ovh/api/crash.php",
-  feedback = "http://otclient.ovh/api/feedback.php",
-  status = "http://otclient.ovh/api/status.php"
+  crash = "",
+  feedback = "",
+  status = ""
 }
 
 -- Servers accept http login url, websocket login url or ip:port:version
