@@ -1,0 +1,418 @@
+DlSmall < Label
+  font: gacha-small
+  color: #8a91a3
+  text-auto-resize: true
+
+DlBold < Label
+  font: gacha-bold
+  color: #f1f3f8
+  text-auto-resize: true
+
+DlIconButton < UIButton
+  size: 30 30
+  image-source: /images/game/eggbanner/iconbutton
+  image-border: 8
+  change-cursor-image: true
+  cursor: pointer
+  $hover:
+    image-source: /images/game/eggbanner/iconbutton_hover
+
+DlCloseButton < DlIconButton
+  UIWidget
+    id: glyph
+    size: 16 16
+    anchors.centerIn: parent
+    phantom: true
+    image-source: /images/game/eggbanner/icon_close
+
+DlTimeChip < UIWidget
+  height: 26
+  image-source: /images/game/eggbanner/chip
+  image-border: 12
+
+  UIWidget
+    id: icon
+    size: 14 14
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 10
+    image-source: /images/game/dailylogin/icon_clock
+    image-color: #aab1c2
+    phantom: true
+
+  Label
+    id: text
+    anchors.left: icon.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 6
+    font: gacha-small
+    color: #d5d9e3
+    text-auto-resize: true
+    phantom: true
+
+DlClaimButton < UIButton
+  size: 220 36
+  font: eggbanner-16
+  color: #2a1a00
+  text-offset: 0 1
+  image-source: /images/game/dailylogin/button_gold
+  change-cursor-image: true
+  cursor: pointer
+  $hover !disabled:
+    image-source: /images/game/dailylogin/button_gold_hover
+  $pressed:
+    image-source: /images/game/dailylogin/button_gold_down
+  $disabled:
+    image-source: /images/game/dailylogin/button_disabled
+    color: #9aa0ae
+
+DlRecoverButton < UIButton
+  size: 170 36
+  font: gacha-bold
+  color: #ffffff
+  text-offset: 0 1
+  image-source: /images/game/dailylogin/button_blue
+  change-cursor-image: true
+  cursor: pointer
+  $hover !disabled:
+    image-source: /images/game/dailylogin/button_blue_hover
+  $pressed:
+    image-source: /images/game/dailylogin/button_blue_down
+  $disabled:
+    image-source: /images/game/dailylogin/button_disabled_recover
+    color: #9aa0ae
+
+DlWideButton < UIButton
+  size: 360 36
+  font: eggbanner-16
+  color: #2a1a00
+  text-offset: 0 1
+  image-source: /images/game/dailylogin/button_gold_wide
+  change-cursor-image: true
+  cursor: pointer
+  $hover !disabled:
+    image-source: /images/game/dailylogin/button_gold_hover_wide
+  $pressed:
+    image-source: /images/game/dailylogin/button_gold_down_wide
+  $disabled:
+    image-source: /images/game/dailylogin/button_disabled_wide
+    color: #9aa0ae
+
+DlRewardCell < UIWidget
+  size: 32 32
+  anchors.top: parent.top
+  anchors.left: parent.left
+  phantom: true
+
+  UIItem
+    id: item
+    size: 32 32
+    anchors.top: parent.top
+    anchors.left: parent.left
+    virtual: true
+    phantom: true
+
+  UIWidget
+    id: coin
+    size: 32 32
+    anchors.top: parent.top
+    anchors.left: parent.left
+    image-source: /images/game/dailylogin/coin
+    visible: false
+    phantom: true
+
+DlDaySlot < UIWidget
+  size: 86 88
+  image-source: /images/game/eggbanner/panel
+  image-border: 8
+
+  UIWidget
+    id: sweep
+    anchors.fill: parent
+    visible: false
+    phantom: true
+
+  DlSmall
+    id: day
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin: 7 0 0 9
+    phantom: true
+
+  UIWidget
+    id: status
+    size: 14 14
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin: 7 8 0 0
+    phantom: true
+
+  UIWidget
+    id: items
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 9
+    size: 32 32
+    phantom: true
+
+DlMiniReward < UIWidget
+  size: 44 44
+  image-source: /images/game/eggbanner/panel
+  image-border: 8
+  phantom: false
+
+  UIItem
+    id: item
+    size: 32 32
+    anchors.centerIn: parent
+    virtual: true
+    phantom: true
+
+  UIWidget
+    id: coin
+    size: 32 32
+    anchors.centerIn: parent
+    image-source: /images/game/dailylogin/coin
+    visible: false
+    phantom: true
+
+  UIWidget
+    id: more
+    anchors.fill: parent
+    font: gacha-bold
+    color: #aab1c2
+    text-align: center
+    text-offset: 0 1
+    phantom: true
+
+UIWindow
+  id: dailyLoginWindow
+  size: 780 638
+  anchors.centerIn: parent
+  image-source: /images/game/gacha/card
+  image-border: 8
+
+  UIWidget
+    id: banner
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 10 10 0 10
+    height: 170
+    image-source: /images/game/dailylogin/banner
+    phantom: true
+
+  UIWidget
+    anchors.fill: banner
+    image-source: /images/game/eggbanner/corners
+    image-border: 8
+    image-color: #161923
+    phantom: true
+
+  Label
+    id: tag
+    anchors.top: banner.top
+    anchors.left: banner.left
+    margin: 22 0 0 22
+    font: gacha-bold
+    color: #ffcb05
+    text-auto-resize: true
+
+  Label
+    id: monthName
+    anchors.top: tag.bottom
+    anchors.left: tag.left
+    font: eggbanner-24
+    color: #ffffff
+    text-auto-resize: true
+
+  DlTimeChip
+    id: monthTime
+    anchors.top: monthName.bottom
+    anchors.left: tag.left
+    margin-top: 8
+
+  DlCloseButton
+    id: closeButton
+    anchors.top: banner.top
+    anchors.right: banner.right
+    margin: 12 12 0 0
+    @onClick: modules.game_dailylogin.hide()
+
+  ModernBar10Gold
+    id: progressBar
+    anchors.right: banner.right
+    anchors.bottom: banner.bottom
+    margin: 0 22 26 0
+    width: 200
+
+  DlBold
+    id: progressText
+    anchors.left: progressBar.left
+    anchors.bottom: progressBar.top
+    margin-bottom: 5
+
+  DlSmall
+    id: progressLabel
+    anchors.right: progressBar.right
+    anchors.bottom: progressBar.top
+    margin-bottom: 6
+
+  UIWidget
+    id: calendar
+    anchors.top: banner.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 14
+    size: 744 376
+    layout:
+      type: grid
+      cell-size: 86 88
+      cell-spacing: 8
+      num-columns: 8
+
+  DlClaimButton
+    id: claimButton
+    anchors.right: calendar.right
+    anchors.bottom: parent.bottom
+    margin-bottom: 20
+    @onClick: modules.game_dailylogin.claim()
+
+  DlRecoverButton
+    id: recoverButton
+    anchors.right: claimButton.left
+    anchors.verticalCenter: claimButton.verticalCenter
+    margin-right: 10
+    @onClick: modules.game_dailylogin.openRecover()
+
+  DlBold
+    id: status
+    anchors.left: calendar.left
+    anchors.top: claimButton.top
+    margin-top: 1
+
+  DlSmall
+    id: hint
+    anchors.left: calendar.left
+    anchors.top: status.bottom
+    margin-top: 2
+
+  Label
+    id: watermark
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    margin: 0 12 4 0
+    font: gacha-small
+    color: #ffffff1f
+    text: by Klauszera
+    text-auto-resize: true
+    phantom: true
+
+  UIWidget
+    id: overlay
+    anchors.fill: parent
+    margin: 1
+    image-source: /images/game/eggbanner/round
+    image-border: 8
+    image-color: #05060ab8
+    visible: false
+    @onClick: modules.game_dailylogin.closeModal()
+
+    UIWidget
+      id: recover
+      size: 420 290
+      anchors.centerIn: parent
+      image-source: /images/game/eggbanner/modal
+      image-border: 12
+
+      Label
+        id: title
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin: 12 0 0 18
+        font: eggbanner-16
+        color: #f1f3f8
+        text-auto-resize: true
+
+      DlSmall
+        id: subtitle
+        anchors.top: title.bottom
+        anchors.left: title.left
+
+      DlCloseButton
+        id: close
+        anchors.top: parent.top
+        anchors.right: parent.right
+        margin: 12 12 0 0
+        @onClick: modules.game_dailylogin.closeModal()
+
+      UIWidget
+        id: divider
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 58
+        height: 1
+        background-color: #2c3242
+
+      UIWidget
+        id: rewards
+        anchors.top: divider.bottom
+        anchors.horizontalCenter: parent.horizontalCenter
+        margin-top: 18
+        size: 44 44
+        layout:
+          type: horizontalBox
+          spacing: 6
+
+      UIWidget
+        id: total
+        anchors.top: rewards.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin: 18 18 0 18
+        height: 62
+        image-source: /images/game/dailylogin/slot_today
+        image-border: 8
+
+        DlBold
+          id: label
+          anchors.top: parent.top
+          anchors.left: parent.left
+          margin: 14 0 0 14
+
+        DlSmall
+          id: math
+          anchors.top: label.bottom
+          anchors.left: label.left
+          margin-top: 2
+
+        Label
+          id: cost
+          anchors.right: parent.right
+          anchors.verticalCenter: parent.verticalCenter
+          margin-right: 14
+          margin-top: 1
+          font: eggbanner-24
+          color: #ffcb05
+          text-auto-resize: true
+
+        UIWidget
+          id: coin
+          size: 20 20
+          anchors.right: cost.left
+          anchors.verticalCenter: parent.verticalCenter
+          margin-right: 6
+          image-source: /images/game/dailylogin/coin_medium
+
+      DlSmall
+        id: balance
+        anchors.top: total.bottom
+        anchors.right: total.right
+        margin-top: 6
+
+      DlWideButton
+        id: confirm
+        anchors.bottom: parent.bottom
+        anchors.horizontalCenter: parent.horizontalCenter
+        margin-bottom: 18
+        @onClick: modules.game_dailylogin.confirmRecover()

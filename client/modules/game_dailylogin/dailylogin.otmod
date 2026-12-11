@@ -1,0 +1,9 @@
+Module
+  name: game_dailylogin
+  description: Login Diário: calendário do mês com uma recompensa por dia e recuperação dos dias perdidos com coins
+  author: Klauszera
+  sandboxed: true
+  scripts: [ dailylogin ]
+  dependencies: [ client_topmenu, game_interface ]
+  @onLoad: init()
+  @onUnload: terminate()

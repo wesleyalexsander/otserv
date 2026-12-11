@@ -42,6 +42,7 @@ Module
     - game_outfitshaders
     - game_titles
     - game_raffle
+    - game_dailylogin
     - game_party
     - game_npcdialog
     - game_creatureforms
