@@ -71,6 +71,8 @@ Se trocar a senha, mude em `docker-compose.yml` e `server/config.lua`. A troca s
 | Lista de servidores do client | `client/init.lua` (`Servers`) |
 | Interface do client | `client/modules/`, `client/data/` |
 | Domador (criaturas, golpes, esferas, itens) | `server/data/scripts/lib/tamer_data.lua` |
+| Login Diário, Donate Goal, Sorteio, Battle Pass (valores e recompensas) | config no topo de cada script em `server/data/scripts/creaturescripts/` |
+| Imagens das janelas novas | geradores em `client/tools/modern-ui/generate_*.py` (rodar na pasta `client`) |
 
 ## Domador (criaturas capturáveis)
 
@@ -99,6 +101,48 @@ no nível 50, com IV médio e sem EV, a criatura domada tem a força do monstro 
 
 Os itens usam sprites do Tibia, com os nomes oficiais no `items.xml`; trocar IDs e preços é só no
 `tamer_data.lua`. A lógica fica em `server/data/scripts/lib/tamer.lua`.
+
+## Coins, eventos e recompensas
+
+As coins ficam na account storage 1 (a mesma em todos os sistemas). R$ 1 = 1 coin. Cada sistema tem um botão no
+menu do topo do client e responde por um opcode estendido próprio. Os avisos aparecem no canto da tela (toast).
+
+| Sistema | Script do servidor | Módulo do client | Comandos de GM |
+|---|---|---|---|
+| Coins | `talkactions/coins.lua` | — | `/coins <qtd>[, personagem]` |
+| Battle Pass | `creaturescripts/battlepass.lua` | `game_battlepass` | `/bp xp <n> [nome]`, `/bp premium [tipo] [nome]`, `/bp reset [nome]` |
+| Login Diário | `creaturescripts/dailylogin.lua` | `game_dailylogin` | `/daily reset [nome]`, `/daily day <n> [nome]` |
+| Donate Goal | `creaturescripts/donategoal.lua` | `game_donategoal` | `/goal start`, `/goal desc`, `/goal end`, `/goal add`, `/donate` |
+| Sorteio | `creaturescripts/raffle.lua` | `game_raffle` | — |
+
+### Login Diário
+
+Calendário do mês com as recompensas de cada dia (de 1 a 3 itens ou coins por dia). No dia 11 o jogador resgata
+o dia 11; os dias que passaram sem resgate podem ser recuperados com coins (`recoverPrice` por dia). Mês com
+menos de 31 dias usa as primeiras recompensas e a última da lista fica sempre no último dia. Os dias ficam em
+`DAILY_LOGIN.rewards` (`highlight = true` deixa o dia dourado).
+
+### Donate Goal
+
+Meta de doação da comunidade, aberta por `duration` (2 dias). Conta só dinheiro doado ao servidor, nunca as coins
+que o jogador já tem. Tem duas metas:
+
+- **Global**: a soma das doações de todos (ex.: R$ 1.000).
+- **Pessoal**: quanto cada personagem precisa doar (ex.: R$ 10).
+
+Batida a global, todo personagem que bateu a pessoal resgata as recompensas (de 1 a 3) uma vez. As doações contam
+até o fim do prazo, então dá para bater a pessoal depois da global.
+
+| Comando | O que faz |
+|---|---|
+| `/goal start` | Abre a meta pela config (`DONATE_GOAL.default`): mudar a config e reiniciar o servidor muda a meta aberta e os textos. |
+| `/goal start <global> <pessoal> <id:qtd> [id:qtd] [id:qtd]` | Abre a meta com esses valores (`coins:qtd` dá coins). |
+| `/goal desc <texto>` | Descrição da meta mostrada na janela. Sem texto, volta para a automática. |
+| `/donate <qtd>, <personagem>` | Registra uma doação: credita as coins e soma nas duas metas. |
+| `/goal end` / `/goal add <n>` | Encerra a meta / soma na global (teste). |
+
+Um sistema de pagamento pode registrar doações chamando `DonateGoal.registerDonation(playerId, accountId, nome, qtd)`
+(as coins são creditadas por quem chama).
 
 ## Liberar para outras pessoas
 

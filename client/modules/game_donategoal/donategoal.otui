@@ -1,0 +1,372 @@
+DgSmall < Label
+  font: gacha-small
+  color: #8a91a3
+  text-auto-resize: true
+
+DgBold < Label
+  font: gacha-bold
+  color: #f1f3f8
+  text-auto-resize: true
+
+DgPanel < UIWidget
+  image-source: /images/game/eggbanner/panel
+  image-border: 8
+
+DgIconButton < UIButton
+  size: 30 30
+  image-source: /images/game/eggbanner/iconbutton
+  image-border: 8
+  change-cursor-image: true
+  cursor: pointer
+  $hover:
+    image-source: /images/game/eggbanner/iconbutton_hover
+
+DgCloseButton < DgIconButton
+  UIWidget
+    id: glyph
+    size: 16 16
+    anchors.centerIn: parent
+    phantom: true
+    image-source: /images/game/eggbanner/icon_close
+
+DgInfoButton < DgIconButton
+  UIWidget
+    id: glyph
+    size: 16 16
+    anchors.centerIn: parent
+    phantom: true
+    image-source: /images/game/eggbanner/icon_info
+
+DgTimeChip < UIWidget
+  height: 26
+  image-source: /images/game/eggbanner/chip
+  image-border: 12
+
+  UIWidget
+    id: icon
+    size: 14 14
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 10
+    image-source: /images/game/donategoal/icon_clock
+    image-color: #aab1c2
+    phantom: true
+
+  Label
+    id: text
+    anchors.left: icon.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 6
+    font: gacha-small
+    color: #d5d9e3
+    text-auto-resize: true
+    phantom: true
+
+DgClaimButton < UIButton
+  size: 160 34
+  font: eggbanner-16
+  color: #2a1a00
+  text-offset: 0 1
+  image-source: /images/game/donategoal/button_gold_claim
+  change-cursor-image: true
+  cursor: pointer
+  $hover !disabled:
+    image-source: /images/game/donategoal/button_gold_hover_claim
+  $pressed:
+    image-source: /images/game/donategoal/button_gold_down_claim
+  $disabled:
+    image-source: /images/game/donategoal/button_disabled_claim
+    color: #9aa0ae
+
+DgClusterCell < UIWidget
+  size: 32 32
+  anchors.top: parent.top
+  anchors.left: parent.left
+
+  UIItem
+    id: item
+    size: 32 32
+    anchors.top: parent.top
+    anchors.left: parent.left
+    virtual: true
+    phantom: true
+
+  UIWidget
+    id: coin
+    size: 32 32
+    anchors.top: parent.top
+    anchors.left: parent.left
+    image-source: /images/game/donategoal/coin
+    visible: false
+    phantom: true
+
+DgInfoRow < UIWidget
+  height: 22
+  phantom: true
+
+  UIWidget
+    id: icon
+    size: 14 14
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    image-source: /images/game/donategoal/icon_check
+    image-color: #4ec9a0
+    phantom: true
+
+  Label
+    id: text
+    anchors.left: icon.right
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 10
+    margin-top: 1
+    font: gacha-body
+    color: #d5d9e3
+    phantom: true
+
+UIWindow
+  id: donateGoalWindow
+  size: 600 364
+  anchors.centerIn: parent
+  image-source: /images/game/gacha/card
+  image-border: 8
+
+  UIWidget
+    id: banner
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 10 10 0 10
+    height: 130
+    image-source: /images/game/donategoal/banner
+    phantom: true
+
+  UIWidget
+    anchors.fill: banner
+    image-source: /images/game/eggbanner/corners
+    image-border: 8
+    image-color: #161923
+    phantom: true
+
+  Label
+    id: tag
+    anchors.top: banner.top
+    anchors.left: banner.left
+    margin: 16 0 0 18
+    font: gacha-bold
+    color: #ffcb05
+    text-auto-resize: true
+
+  Label
+    id: title
+    anchors.top: tag.bottom
+    anchors.left: tag.left
+    font: eggbanner-24
+    color: #ffffff
+    text-auto-resize: true
+
+  DgTimeChip
+    id: timeChip
+    anchors.top: title.bottom
+    anchors.left: tag.left
+    margin-top: 6
+
+  DgCloseButton
+    id: closeButton
+    anchors.top: banner.top
+    anchors.right: banner.right
+    margin: 10 10 0 0
+    @onClick: modules.game_donategoal.hide()
+
+  DgInfoButton
+    id: infoButton
+    anchors.top: closeButton.top
+    anchors.right: closeButton.left
+    margin-right: 6
+    @onClick: modules.game_donategoal.openInfo()
+
+  ModernBar10Gold
+    id: progressBar
+    anchors.right: banner.right
+    anchors.bottom: banner.bottom
+    margin: 0 18 20 0
+    width: 180
+
+  DgBold
+    id: progressText
+    anchors.left: progressBar.left
+    anchors.bottom: progressBar.top
+    margin-bottom: 5
+
+  DgSmall
+    id: progressLabel
+    anchors.right: progressBar.right
+    anchors.bottom: progressBar.top
+    margin-bottom: 6
+
+  DgPanel
+    id: rewardsCard
+    anchors.top: banner.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 12 16 0 16
+    height: 146
+
+    DgBold
+      id: title
+      anchors.top: parent.top
+      anchors.left: parent.left
+      margin: 12 0 0 14
+
+    UIWidget
+      id: eligible
+      height: 24
+      anchors.top: parent.top
+      anchors.right: parent.right
+      margin: 9 12 0 0
+      image-source: /images/game/eggbanner/chip
+      image-border: 12
+
+      UIWidget
+        id: icon
+        size: 14 14
+        anchors.left: parent.left
+        anchors.verticalCenter: parent.verticalCenter
+        margin-left: 9
+        phantom: true
+
+      Label
+        id: text
+        anchors.left: icon.right
+        anchors.verticalCenter: parent.verticalCenter
+        margin-left: 6
+        font: gacha-small
+        text-auto-resize: true
+        phantom: true
+
+    UIWidget
+      id: main
+      size: 96 96
+      anchors.top: title.bottom
+      anchors.left: title.left
+      margin-top: 10
+      image-source: /images/game/donategoal/main_card
+
+      UIWidget
+        id: cluster
+        anchors.centerIn: parent
+        size: 32 32
+        phantom: true
+
+    DgSmall
+      id: aboutTag
+      anchors.top: main.top
+      anchors.left: main.right
+      margin-top: 4
+      margin-left: 16
+      color: #ffcb05
+
+    Label
+      id: about
+      anchors.top: aboutTag.bottom
+      anchors.left: aboutTag.left
+      anchors.right: parent.right
+      margin-top: 6
+      margin-right: 14
+      height: 72
+      font: gacha-body
+      color: #d5d9e3
+      text-wrap: true
+      text-align: topLeft
+
+    DgSmall
+      id: empty
+      anchors.centerIn: parent
+
+  DgClaimButton
+    id: claimButton
+    anchors.right: rewardsCard.right
+    anchors.bottom: parent.bottom
+    margin-bottom: 18
+    @onClick: modules.game_donategoal.claim()
+
+  DgBold
+    id: status
+    anchors.left: rewardsCard.left
+    anchors.top: claimButton.top
+    margin-top: 1
+
+  DgSmall
+    id: hint
+    anchors.left: rewardsCard.left
+    anchors.top: status.bottom
+    margin-top: 2
+
+  Label
+    id: watermark
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    margin: 0 12 4 0
+    font: gacha-small
+    color: #ffffff1f
+    text: by Klauszera
+    text-auto-resize: true
+    phantom: true
+
+  UIWidget
+    id: overlay
+    anchors.fill: parent
+    margin: 1
+    image-source: /images/game/eggbanner/round
+    image-border: 8
+    image-color: #05060ab8
+    visible: false
+    @onClick: modules.game_donategoal.closeInfo()
+
+    UIWidget
+      id: info
+      size: 540 178
+      anchors.centerIn: parent
+      image-source: /images/game/eggbanner/modal
+      image-border: 12
+
+      Label
+        id: title
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin: 12 0 0 18
+        font: eggbanner-16
+        color: #f1f3f8
+        text-auto-resize: true
+
+      DgSmall
+        id: subtitle
+        anchors.top: title.bottom
+        anchors.left: title.left
+
+      DgCloseButton
+        id: close
+        anchors.top: parent.top
+        anchors.right: parent.right
+        margin: 12 12 0 0
+        @onClick: modules.game_donategoal.closeInfo()
+
+      UIWidget
+        id: divider
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 58
+        height: 1
+        background-color: #2c3242
+
+      UIWidget
+        id: list
+        anchors.top: divider.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin: 12 18 0 18
+        height: 88
+        phantom: true
+        layout:
+          type: verticalBox

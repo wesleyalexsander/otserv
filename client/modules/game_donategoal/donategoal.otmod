@@ -1,0 +1,9 @@
+Module
+  name: game_donategoal
+  description: Donate Goal: meta de doação da comunidade (2 dias) com recompensas para quem doar
+  author: Klauszera
+  sandboxed: true
+  scripts: [ donategoal ]
+  dependencies: [ client_topmenu, game_interface ]
+  @onLoad: init()
+  @onUnload: terminate()
