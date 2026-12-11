@@ -41,6 +41,7 @@ Module
     - game_pokepc
     - game_outfitshaders
     - game_titles
+    - game_raffle
     - game_party
     - game_npcdialog
     - game_creatureforms

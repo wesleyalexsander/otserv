@@ -190,6 +190,16 @@ local function onInfo(data)
   end
 end
 
+-- card com dados que já vieram do servidor (ex.: o item do sorteio, modules/game_raffle); ownerHovered diz se o
+-- mouse ainda está em cima de quem abriu o card
+function showItemTooltip(info, item, ownerHovered)
+  show(info, item, ownerHovered)
+end
+
+function hideItemTooltip()
+  hide()
+end
+
 function attachItemTooltip(itemWidget, container, slot)
   itemWidget.container = container
   itemWidget.slot = slot

@@ -1,0 +1,9 @@
+Module
+  name: game_raffle
+  description: Sorteios entre jogadores: deposite um item e venda tickets em coins
+  author: Klauszera
+  sandboxed: true
+  scripts: [ raffle ]
+  dependencies: [ client_topmenu, game_interface ]
+  @onLoad: init()
+  @onUnload: terminate()

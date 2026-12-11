@@ -1,0 +1,430 @@
+RfSmall < Label
+  font: gacha-small
+  color: #8a91a3
+  text-auto-resize: true
+
+RfBold < Label
+  font: gacha-bold
+  color: #f1f3f8
+  text-auto-resize: true
+
+RfButton < UIButton
+  height: 28
+  font: gacha-bold
+  color: #c9d1e2
+  text-offset: 0 1
+  image-source: /images/game/pokebuild/tab
+  image-border: 8
+  change-cursor-image: true
+  cursor: pointer
+  $hover !disabled:
+    image-source: /images/game/pokebuild/tab_hover
+    color: #ffffff
+  $pressed:
+    image-source: /images/game/pokebuild/tab_on
+  $disabled:
+    color: #5a6072
+
+RfGoldButton < UIButton
+  size: 288 38
+  font: gacha-bold
+  color: #2a1a00
+  text-offset: 0 1
+  image-source: /images/game/raffle/button_gold
+  change-cursor-image: true
+  cursor: pointer
+  $hover !disabled:
+    image-source: /images/game/raffle/button_gold_hover
+  $pressed:
+    image-source: /images/game/raffle/button_gold_down
+  $disabled:
+    image-source: /images/game/raffle/button_disabled
+    color: #9aa0ae
+
+RfIconButton < UIButton
+  size: 30 30
+  image-source: /images/game/eggbanner/iconbutton
+  image-border: 8
+  change-cursor-image: true
+  cursor: pointer
+  $hover:
+    image-source: /images/game/eggbanner/iconbutton_hover
+
+RfStat < UIWidget
+  height: 58
+  image-source: /images/game/pokebuild/row
+  image-border: 8
+
+  Label
+    id: value
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 10
+    font: eggbanner-16
+    color: #ffcb05
+    text-auto-resize: true
+
+  Label
+    id: caption
+    anchors.top: value.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 2
+    font: gacha-small
+    color: #8a91a3
+    text-auto-resize: true
+
+RfInput < ModernInput
+  height: 36
+
+RfRankRow < UIWidget
+  height: 30
+  image-source: /images/game/pokebuild/row
+  image-border: 8
+  $on:
+    image-source: /images/game/pokebuild/row_on
+
+  Label
+    id: position
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 10
+    margin-top: 1
+    width: 24
+    font: gacha-bold
+    color: #8a91a3
+
+  Label
+    id: name
+    anchors.left: position.right
+    anchors.right: tickets.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 4
+    margin-right: 8
+    margin-top: 1
+    font: gacha-body
+    color: #f1f3f8
+
+  Label
+    id: tickets
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 10
+    margin-top: 1
+    font: gacha-small
+    color: #ffcb05
+    text-auto-resize: true
+
+UIWindow
+  id: raffleWindow
+  size: 320 458
+  anchors.centerIn: parent
+  image-source: /images/game/pokebuild/window
+  image-border: 10
+  visible: false
+
+  Label
+    id: title
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 14
+    margin-left: 16
+    font: gacha-title
+    color: #f1f3f8
+    text: Sorteio
+    text-auto-resize: true
+
+  RfSmall
+    id: subtitle
+    anchors.top: title.bottom
+    anchors.left: title.left
+    margin-top: 1
+
+  RfIconButton
+    id: closeButton
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 14
+    margin-right: 14
+    @onClick: modules.game_raffle.hide()
+
+    UIWidget
+      size: 16 16
+      anchors.centerIn: parent
+      phantom: true
+      image-source: /images/game/eggbanner/icon_close
+
+  RfIconButton
+    id: infoButton
+    anchors.top: closeButton.top
+    anchors.right: closeButton.left
+    margin-right: 6
+    @onClick: modules.game_raffle.toggleInfo()
+
+    UIWidget
+      size: 16 16
+      anchors.centerIn: parent
+      phantom: true
+      image-source: /images/game/eggbanner/icon_info
+
+  RfIconButton
+    id: rankingButton
+    anchors.top: closeButton.top
+    anchors.right: infoButton.left
+    margin-right: 6
+    @onClick: modules.game_raffle.toggleRanking()
+
+    UIWidget
+      size: 16 16
+      anchors.centerIn: parent
+      phantom: true
+      image-source: /images/game/raffle/icon_ranking
+
+  UIWidget
+    id: slot
+    size: 112 112
+    anchors.top: subtitle.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 14
+    image-source: /images/game/pokebuild/slot
+    image-border: 9
+
+    UIItem
+      id: item
+      size: 64 64
+      anchors.centerIn: parent
+      virtual: true
+      phantom: true
+
+    UICreature
+      id: creature
+      size: 96 96
+      anchors.centerIn: parent
+      creature-fit: true
+      phantom: true
+      visible: false
+
+  RfBold
+    id: name
+    anchors.top: slot.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 10
+
+  Label
+    id: info
+    anchors.top: name.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 2 16 0 16
+    font: gacha-small
+    color: #8a91a3
+    text-align: center
+
+  RfStat
+    id: totalStat
+    anchors.top: info.bottom
+    anchors.left: parent.left
+    anchors.right: parent.horizontalCenter
+    margin: 12 4 0 16
+
+  RfStat
+    id: mineStat
+    anchors.top: totalStat.top
+    anchors.left: parent.horizontalCenter
+    anchors.right: parent.right
+    margin: 0 16 0 4
+
+  UIWidget
+    id: amountRow
+    anchors.top: totalStat.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 36
+    margin: 10 16 0 16
+
+    RfIconButton
+      id: minus
+      size: 36 36
+      anchors.top: parent.top
+      anchors.left: parent.left
+      font: gacha-title
+      color: #f1f3f8
+      text: -
+      @onClick: modules.game_raffle.stepAmount(-1)
+
+    RfInput
+      id: amount
+      anchors.top: parent.top
+      anchors.left: minus.right
+      anchors.right: plus.left
+      margin: 0 6 0 6
+
+    RfIconButton
+      id: plus
+      size: 36 36
+      anchors.top: parent.top
+      anchors.right: maxButton.left
+      margin-right: 6
+      font: gacha-title
+      color: #f1f3f8
+      text: +
+      @onClick: modules.game_raffle.stepAmount(1)
+
+    RfIconButton
+      id: maxButton
+      size: 56 36
+      anchors.top: parent.top
+      anchors.right: parent.right
+      font: gacha-bold
+      color: #f1f3f8
+      text: Máx
+      @onClick: modules.game_raffle.maxAmount()
+
+  RfGoldButton
+    id: mainButton
+    anchors.top: amountRow.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 10
+    @onClick: modules.game_raffle.mainAction()
+
+  UIWidget
+    id: footer
+    anchors.top: mainButton.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 28
+    margin: 8 16 0 16
+    phantom: true
+
+    RfSmall
+      id: balance
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-top: 1
+
+    RfButton
+      id: claimButton
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      width: 130
+      visible: false
+      phantom: false
+      @onClick: modules.game_raffle.claim()
+
+  UIWidget
+    id: infoPanel
+    anchors.fill: parent
+    margin: 1
+    image-source: /images/game/eggbanner/modal
+    image-border: 12
+    visible: false
+
+    Label
+      id: infoTitle
+      anchors.top: parent.top
+      anchors.left: parent.left
+      margin-top: 14
+      margin-left: 16
+      font: gacha-title
+      color: #f1f3f8
+      text: Como funciona
+      text-auto-resize: true
+
+    RfIconButton
+      id: infoClose
+      anchors.top: parent.top
+      anchors.right: parent.right
+      margin-top: 13
+      margin-right: 13
+      @onClick: modules.game_raffle.toggleInfo()
+
+      UIWidget
+        size: 16 16
+        anchors.centerIn: parent
+        phantom: true
+        image-source: /images/game/eggbanner/icon_close
+
+    Label
+      id: infoText
+      anchors.top: infoTitle.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin: 14 16 0 16
+      font: gacha-small
+      color: #aab1c2
+      text-wrap: true
+      text-auto-resize: true
+
+    RfButton
+      id: infoOk
+      anchors.bottom: parent.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-bottom: 16
+      width: 140
+      text: Entendi
+      @onClick: modules.game_raffle.toggleInfo()
+
+  UIWidget
+    id: rankingPanel
+    anchors.fill: parent
+    margin: 1
+    image-source: /images/game/eggbanner/modal
+    image-border: 12
+    visible: false
+
+    Label
+      id: rankingTitle
+      anchors.top: parent.top
+      anchors.left: parent.left
+      margin-top: 14
+      margin-left: 16
+      font: gacha-title
+      color: #f1f3f8
+      text: Ranking de tickets
+      text-auto-resize: true
+
+    RfSmall
+      id: rankingSubtitle
+      anchors.top: rankingTitle.bottom
+      anchors.left: rankingTitle.left
+      margin-top: 1
+
+    RfIconButton
+      id: rankingClose
+      anchors.top: parent.top
+      anchors.right: parent.right
+      margin-top: 13
+      margin-right: 13
+      @onClick: modules.game_raffle.toggleRanking()
+
+      UIWidget
+        size: 16 16
+        anchors.centerIn: parent
+        phantom: true
+        image-source: /images/game/eggbanner/icon_close
+
+    UIWidget
+      id: list
+      anchors.top: rankingSubtitle.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin: 12 16 0 16
+      layout:
+        type: verticalBox
+        spacing: 4
+        fit-children: true
+
+    RfSmall
+      id: rankingEmpty
+      anchors.top: rankingSubtitle.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 60
+      text: Ninguém comprou tickets ainda.
+      visible: false
+
+    RfRankRow
+      id: me
+      anchors.bottom: parent.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin: 0 16 16 16
+      visible: false

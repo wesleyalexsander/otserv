@@ -357,6 +357,9 @@ end
 
 -- ---------------------------------------------------------------- eventos
 
+-- os mesmos dados do card para outros scripts (ex.: o item do sorteio, creaturescripts/raffle.lua)
+ItemTooltip = { buildInfo = buildInfo }
+
 local opcodeEvent = CreatureEvent("ItemTooltipOpcode")
 
 local function number(buffer, field)

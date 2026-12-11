@@ -570,6 +570,7 @@ class LuaScriptInterface
 		static int luaGameGetReturnMessage(lua_State* L);
 
 		static int luaGameCreateItem(lua_State* L);
+		static int luaGameUnserializeItem(lua_State* L);
 		static int luaGameCreateContainer(lua_State* L);
 		static int luaGameCreateMonster(lua_State* L);
 		static int luaGameCreateNpc(lua_State* L);
@@ -716,6 +717,7 @@ class LuaScriptInterface
 		static int luaItemGetId(lua_State* L);
 
 		static int luaItemClone(lua_State* L);
+		static int luaItemSerialize(lua_State* L);
 		static int luaItemSplit(lua_State* L);
 		static int luaItemRemove(lua_State* L);
 

@@ -2034,6 +2034,7 @@ void LuaScriptInterface::registerFunctions()
 	registerMethod("Game", "getReturnMessage", LuaScriptInterface::luaGameGetReturnMessage);
 
 	registerMethod("Game", "createItem", LuaScriptInterface::luaGameCreateItem);
+	registerMethod("Game", "unserializeItem", LuaScriptInterface::luaGameUnserializeItem);
 	registerMethod("Game", "createContainer", LuaScriptInterface::luaGameCreateContainer);
 	registerMethod("Game", "createMonster", LuaScriptInterface::luaGameCreateMonster);
 	registerMethod("Game", "createNpc", LuaScriptInterface::luaGameCreateNpc);
@@ -2186,6 +2187,7 @@ void LuaScriptInterface::registerFunctions()
 	registerMethod("Item", "getId", LuaScriptInterface::luaItemGetId);
 
 	registerMethod("Item", "clone", LuaScriptInterface::luaItemClone);
+	registerMethod("Item", "serialize", LuaScriptInterface::luaItemSerialize);
 	registerMethod("Item", "split", LuaScriptInterface::luaItemSplit);
 	registerMethod("Item", "remove", LuaScriptInterface::luaItemRemove);
 
@@ -4439,6 +4441,79 @@ int LuaScriptInterface::luaGameCreateItem(lua_State* L)
 	return 1;
 }
 
+// formato de Item:serialize(): id (u16), atributos (os mesmos do save do jogador) terminados em 0 e, se for
+// container, a quantidade de itens (u32) seguida de cada item no mesmo formato
+static void serializeItemTree(const Item* item, PropWriteStream& stream)
+{
+	stream.write<uint16_t>(item->getID());
+	item->serializeAttr(stream);
+	stream.write<uint8_t>(0);
+
+	const Container* container = item->getContainer();
+	stream.write<uint32_t>(container ? container->size() : 0);
+	if (container) {
+		for (const Item* child : container->getItemList()) {
+			serializeItemTree(child, stream);
+		}
+	}
+}
+
+static Item* unserializeItemTree(PropStream& stream, int depth = 0)
+{
+	uint16_t id;
+	if (depth > 32 || !stream.read<uint16_t>(id) || Item::items[id].id == 0) {
+		return nullptr;
+	}
+
+	Item* item = Item::CreateItem(id, 1);
+	if (!item) {
+		return nullptr;
+	}
+	uint32_t count;
+	if (!item->unserializeAttr(stream) || !stream.read<uint32_t>(count)) {
+		delete item;
+		return nullptr;
+	}
+
+	Container* container = item->getContainer();
+	for (uint32_t i = 0; i < count; ++i) {
+		Item* child = unserializeItemTree(stream, depth + 1);
+		if (!child || !container) {
+			delete child;
+			delete item;
+			return nullptr;
+		}
+		container->internalAddThing(child);
+	}
+	return item;
+}
+
+int LuaScriptInterface::luaGameUnserializeItem(lua_State* L)
+{
+	// Game.unserializeItem(data) -- data vem de item:serialize(); devolve um item temporário (fora do mapa)
+	size_t size;
+	const char* data = lua_tolstring(L, 1, &size);
+	if (!data || size == 0) {
+		lua_pushnil(L);
+		return 1;
+	}
+
+	PropStream stream;
+	stream.init(data, size);
+	Item* item = unserializeItemTree(stream);
+	if (!item) {
+		lua_pushnil(L);
+		return 1;
+	}
+
+	getScriptEnv()->addTempItem(item);
+	item->setParent(VirtualCylinder::virtualCylinder);
+
+	pushUserdata<Item>(L, item);
+	setItemMetatable(L, -1, item);
+	return 1;
+}
+
 int LuaScriptInterface::luaGameCreateContainer(lua_State* L)
 {
 	// Game.createContainer(itemId, size[, position])
@@ -6212,6 +6287,23 @@ int LuaScriptInterface::luaItemClone(lua_State* L)
 
 	pushUserdata<Item>(L, clone);
 	setItemMetatable(L, -1, clone);
+	return 1;
+}
+
+int LuaScriptInterface::luaItemSerialize(lua_State* L)
+{
+	// item:serialize() -- o item inteiro (atributos e conteúdo) numa string binária; volta com Game.unserializeItem
+	Item* item = getUserdata<Item>(L, 1);
+	if (!item) {
+		lua_pushnil(L);
+		return 1;
+	}
+
+	PropWriteStream stream;
+	serializeItemTree(item, stream);
+	size_t size;
+	const char* data = stream.getStream(size);
+	lua_pushlstring(L, data, size);
 	return 1;
 }
 
