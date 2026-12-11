@@ -30,7 +30,9 @@ function init()
       "kyuubi", "susanoo", "gearfive", "geartwo", "hollow", "blackflash", "waterbreath", "thunderbreath",
       "flash", "reverseflash", "zoom", "savitar",
       "sage", "sharingan", "rinnegan", "chidori", "rasengan", "eightgates", "cursemark", "amaterasu",
-      "ssjtwo", "ssjfour", "ssjgod", "ssjblue", "ultrainstinct", "ultraego", "legendary", "kamehameha" }) do
+      "ssjtwo", "ssjfour", "ssjgod", "ssjblue", "ultrainstinct", "ultraego", "legendary", "kamehameha",
+      "flashvibrate",
+      "halloween", "natal", "anonovo", "pascoa", "namorados", "carnaval", "festajunina" }) do
     g_shaders.createOutfitShader("outfit_" .. id, "/shaders/outfit_outline_ultra", "/shaders/outfit_" .. id)
   end
   -- variantes por direção (o rastro fica atrás de quem anda): o game_creatureforms usa "outfit_<id>_<direção>"

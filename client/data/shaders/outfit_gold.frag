@@ -1,4 +1,5 @@
-// Ouro: o corpo vira ouro polido (tons pela luminosidade), um brilho passa na diagonal e um halo quente em volta.
+// Ouro: o corpo vira ouro polido (tons pela luminosidade), um brilho passa na diagonal, um halo quente em volta e
+// pontos de brilho (estrelinhas de 4 raios) acendendo e apagando nas partes claras do corpo.
 // Vertex: outfit_outline_ultra.frag (sprite isolada com margem, DrawQueueItemOutfitWithShader). Lista no
 // servidor em data/scripts/creaturescripts/outfitshaders.lua; registro em modules/game_shaders.
 uniform mat4 u_Color;
@@ -54,6 +55,37 @@ vec4 outfitBase(vec2 px) {
 float luma(vec3 c) {
     return dot(c, vec3(0.299, 0.587, 0.114));
 }
+// ponto de brilho: estrelinha de 4 raios que acende e apaga; uma por célula (size pixels), só se o centro dela cair
+// numa parte clara do corpo. p em pixels inteiros da sprite (centro do pixel); shift desloca a grade das células
+float glintAt(vec2 p, vec2 shift, vec2 px, float size, float seed, float t) {
+    vec2 q = p + shift;
+    vec2 cell = floor(q / size);
+    float h = hash(cell + seed);
+    if (h < 0.45)
+        return 0.0;
+    // centro no meio da célula, num pixel inteiro, com um desvio pequeno
+    vec2 c = floor((cell + 0.5) * size + (vec2(hash(cell + seed + 2.3), hash(cell + seed + 5.9)) - 0.5) * size * 0.3) + 0.5;
+    vec4 tex = texture2D(u_Tex0, (c - shift) * px);
+    if (tex.a < 0.5 || luma(tex.rgb) < 0.3)
+        return 0.0;
+    // pisca rápido: aceso só numa fração do ciclo, cada um no seu tempo
+    float b = pow(max(sin(t * (1.6 + h * 1.4) + h * 60.0), 0.0), 4.0);
+    if (b < 0.02)
+        return 0.0;
+    vec2 d = q - c;
+    float len = 1.5 + 3.5 * b;
+    float ray = 0.0;
+    if (abs(d.y) < 0.5)
+        ray = max(ray, 1.0 - abs(d.x) / (len + 0.5));
+    if (abs(d.x) < 0.5)
+        ray = max(ray, 1.0 - abs(d.y) / (len + 0.5));
+    // miolo de 3x3 com as pontas da diagonal mais fracas
+    float core = (abs(d.x) < 0.5 && abs(d.y) < 0.5) ? 1.0 : (abs(d.x) < 1.5 && abs(d.y) < 1.5 ? 0.35 * b : 0.0);
+    // halo claro em volta do ponto, para destacar do ouro claro
+    float halo = smoothstep(4.0, 0.0, length(d)) * 0.55;
+    return clamp(max(max(ray, core), halo), 0.0, 1.0) * b;
+}
+
 void main()
 {
     vec2 px = vec2(u_TextureMatrix[0][0], u_TextureMatrix[1][1]);
@@ -63,6 +95,9 @@ void main()
     vec4 base = outfitBase(px);
     float near = ring(uv, px, 1.0);
     float glow = ring(uv, px, 2.5) * 0.6 + ring(uv, px, 4.5) * 0.4;
+    vec2 pc = floor(p) + 0.5;
+    float glint = max(glintAt(pc, vec2(0.0), px, 9.0, 0.0, t), glintAt(pc, vec2(4.0, 5.0), px, 11.0, 17.0, t * 0.9));
+    vec3 glintColor = vec3(1.0, 1.0, 0.92);
 
     if (base.a > 0.1) {
         float lum = pow(luma(base.rgb), 0.8);
@@ -74,11 +109,15 @@ void main()
         float d = (p.x + p.y * 0.5) - (mod(t * 90.0, 320.0) - 60.0);
         col += vec3(1.0, 0.95, 0.75) * smoothstep(7.0, 0.0, abs(d)) * 0.55;
         col += light * clamp(1.0 - near, 0.0, 1.0) * 0.22;
+        col = mix(col, glintColor, glint);
         gl_FragColor = vec4(min(col, vec3(1.0)), base.a);
         return;
     }
     float alpha = smoothstep(0.04, 0.6, glow) * 0.42 * (0.8 + 0.2 * sin(t * 3.0));
+    // as pontas dos raios podem passar para fora do corpo
+    vec3 col = mix(vec3(1.0, 0.78, 0.25), glintColor, glint);
+    alpha = max(alpha, glint);
     if (alpha < 0.02)
         discard;
-    gl_FragColor = vec4(1.0, 0.78, 0.25, alpha);
+    gl_FragColor = vec4(col, alpha);
 }

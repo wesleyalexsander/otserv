@@ -62,6 +62,16 @@ OUTFIT_SHADERS = {
 		{id = "ultraego", name = "Ultra Ego", desc = "Dragon Ball: chama magenta e roxa forte."},
 		{id = "legendary", name = "Lendário", desc = "Dragon Ball: chama verde brutal com raios."},
 		{id = "kamehameha", name = "Kamehameha", desc = "Dragon Ball: energia azul pulsando em volta."},
+		-- novos entram sempre no fim (a storage guarda a posição na lista)
+		{id = "flashvibrate", name = "Vibração", desc = "O corpo vibrando rápido, com borrão de movimento."},
+		-- datas comemorativas
+		{id = "halloween", name = "Halloween", desc = "Morcegos, fantasminhas e névoa roxa e laranja."},
+		{id = "natal", name = "Natal", desc = "Neve caindo e luzinhas coloridas piscando no contorno."},
+		{id = "anonovo", name = "Ano Novo", desc = "Fogos de artifício estourando e purpurina dourada."},
+		{id = "pascoa", name = "Páscoa", desc = "Ovos pintados flutuando e contorno em tons pastel."},
+		{id = "namorados", name = "Dia dos Namorados", desc = "Corações subindo e brilho rosa pulsando."},
+		{id = "carnaval", name = "Carnaval", desc = "Confete colorido caindo e contorno arco-íris."},
+		{id = "festajunina", name = "Festa Junina", desc = "Bandeirinhas, brasas da fogueira e luz quente."},
 	},
 }
 
