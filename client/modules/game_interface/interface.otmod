@@ -44,6 +44,7 @@ Module
     - game_raffle
     - game_dailylogin
     - game_donategoal
+    - game_pokewheel
     - game_party
     - game_npcdialog
     - game_creatureforms

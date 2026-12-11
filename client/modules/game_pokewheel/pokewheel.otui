@@ -1,0 +1,561 @@
+PwSmall < Label
+  font: gacha-small
+  color: #8a91a3
+  text-auto-resize: true
+
+PwBold < Label
+  font: gacha-bold
+  color: #f1f3f8
+  text-auto-resize: true
+
+PwPanel < UIWidget
+  image-source: /images/game/eggbanner/panel
+  image-border: 8
+
+PwIconButton < UIButton
+  size: 30 30
+  image-source: /images/game/eggbanner/iconbutton
+  image-border: 8
+  change-cursor-image: true
+  cursor: pointer
+  $hover:
+    image-source: /images/game/eggbanner/iconbutton_hover
+
+PwCloseButton < PwIconButton
+  UIWidget
+    id: glyph
+    size: 16 16
+    anchors.centerIn: parent
+    phantom: true
+    image-source: /images/game/eggbanner/icon_close
+
+PwInfoButton < PwIconButton
+  UIWidget
+    id: glyph
+    size: 16 16
+    anchors.centerIn: parent
+    phantom: true
+    image-source: /images/game/eggbanner/icon_info
+
+PwStepButton < PwIconButton
+  size: 24 24
+  $disabled:
+    opacity: 0.4
+
+  UIWidget
+    id: glyph
+    size: 10 10
+    anchors.centerIn: parent
+    image-color: #d5d9e3
+    phantom: true
+
+PwBuyButton < UIButton
+  size: 312 34
+  font: eggbanner-16
+  color: #ffffff
+  text-offset: 0 1
+  image-source: /images/game/pokewheel/button_blue
+  change-cursor-image: true
+  cursor: pointer
+  $hover !disabled:
+    image-source: /images/game/pokewheel/button_blue_hover
+  $pressed:
+    image-source: /images/game/pokewheel/button_blue_down
+  $disabled:
+    image-source: /images/game/pokewheel/button_buy_disabled
+    color: #9aa0ae
+
+PwShopButton < UIButton
+  size: 340 34
+  font: gacha-bold
+  color: #ffffff
+  text-offset: 0 1
+  image-source: /images/game/pokewheel/button_blue_shop
+  change-cursor-image: true
+  cursor: pointer
+  $hover:
+    image-source: /images/game/pokewheel/button_blue_hover_shop
+  $pressed:
+    image-source: /images/game/pokewheel/button_blue_down_shop
+
+PwModal < UIWidget
+  anchors.centerIn: parent
+  image-source: /images/game/eggbanner/modal
+  image-border: 12
+  visible: false
+
+  Label
+    id: title
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin: 12 0 0 16
+    font: eggbanner-16
+    color: #f1f3f8
+    text-auto-resize: true
+
+  PwSmall
+    id: subtitle
+    anchors.top: title.bottom
+    anchors.left: title.left
+
+  PwCloseButton
+    id: close
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin: 12 12 0 0
+    @onClick: modules.game_pokewheel.closeModal()
+
+  UIWidget
+    id: divider
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 58
+    height: 1
+    background-color: #2c3242
+
+PwSlider < UIWidget
+  height: 20
+  change-cursor-image: true
+  cursor: pointer
+
+  UIWidget
+    id: track
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin: 0 10 0 10
+    height: 10
+    image-source: /images/ui/bar/track_10
+    image-border: 5
+    phantom: true
+
+  UIWidget
+    id: fill
+    anchors.left: track.left
+    anchors.top: track.top
+    anchors.bottom: track.bottom
+    width: 0
+    image-source: /images/ui/bar/fill_10
+    image-border: 5
+    image-color: #f9c322
+    phantom: true
+
+  UIWidget
+    id: knob
+    size: 20 20
+    anchors.left: track.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: -10
+    image-source: /images/game/pokewheel/knob
+    phantom: true
+
+PwSpinButton < UIButton
+  size: 340 42
+  font: eggbanner-16
+  color: #2a1a00
+  text-offset: 0 1
+  image-source: /images/game/pokewheel/button_gold
+  change-cursor-image: true
+  cursor: pointer
+  $hover !disabled:
+    image-source: /images/game/pokewheel/button_gold_hover
+  $pressed:
+    image-source: /images/game/pokewheel/button_gold_down
+  $disabled:
+    image-source: /images/game/pokewheel/button_disabled
+    color: #9aa0ae
+
+PwPrize < UIWidget
+  size: 32 32
+  anchors.top: parent.top
+  anchors.left: parent.left
+
+  UICreature
+    id: creature
+    size: 44 44
+    anchors.centerIn: parent
+    visible: false
+    phantom: true
+
+  UIItem
+    id: item
+    size: 32 32
+    anchors.centerIn: parent
+    virtual: true
+    phantom: true
+
+  UIWidget
+    id: coin
+    size: 32 32
+    anchors.centerIn: parent
+    image-source: /images/game/pokewheel/coin
+    visible: false
+    phantom: true
+
+PwWedge < UIWidget
+  size: 341 341
+  anchors.centerIn: parent
+  phantom: true
+
+PwRateRow < UIWidget
+  height: 38
+  phantom: true
+
+  UIWidget
+    id: box
+    size: 32 32
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    phantom: true
+
+    UICreature
+      id: creature
+      size: 34 34
+      anchors.centerIn: parent
+      visible: false
+      phantom: true
+
+    UIItem
+      id: item
+      size: 32 32
+      anchors.centerIn: parent
+      virtual: true
+      phantom: true
+
+    UIWidget
+      id: coin
+      size: 32 32
+      anchors.centerIn: parent
+      image-source: /images/game/pokewheel/coin
+      visible: false
+      phantom: true
+
+  Label
+    id: name
+    anchors.left: box.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 10
+    margin-top: 1
+    font: gacha-body
+    color: #d5d9e3
+    text-auto-resize: true
+
+  PwBold
+    id: chance
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-top: 1
+    color: #ffcb05
+
+UIWindow
+  id: pokeWheelWindow
+  size: 372 596
+  anchors.centerIn: parent
+  image-source: /images/game/gacha/card
+  image-border: 8
+
+  Label
+    id: title
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin: 16 0 0 18
+    font: eggbanner-24
+    color: #ffffff
+    text-auto-resize: true
+
+  PwSmall
+    id: subtitle
+    anchors.top: title.bottom
+    anchors.left: title.left
+
+  PwCloseButton
+    id: closeButton
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin: 14 14 0 0
+    @onClick: modules.game_pokewheel.hide()
+
+  PwInfoButton
+    id: infoButton
+    anchors.top: closeButton.top
+    anchors.right: closeButton.left
+    margin-right: 6
+    @onClick: modules.game_pokewheel.openInfo()
+
+  UIWidget
+    id: ticketChip
+    height: 30
+    anchors.top: closeButton.top
+    anchors.right: infoButton.left
+    margin-right: 6
+    image-source: /images/game/eggbanner/chip
+    image-border: 12
+
+    UIWidget
+      id: icon
+      size: 16 16
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 10
+      image-source: /images/game/pokewheel/ticket_small
+      phantom: true
+
+    Label
+      id: count
+      anchors.left: icon.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 6
+      margin-top: 1
+      font: gacha-bold
+      color: #ffcb05
+      text-auto-resize: true
+      phantom: true
+
+  UIWidget
+    id: selector
+    anchors.top: subtitle.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 14
+    size: 340 28
+
+    PwIconButton
+      id: prev
+      size: 28 28
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      @onClick: modules.game_pokewheel.switchWheel(-1)
+      $disabled:
+        opacity: 0.4
+
+      UIWidget
+        id: glyph
+        size: 10 10
+        anchors.centerIn: parent
+        image-source: /images/game/pokewheel/icon_prev
+        image-color: #d5d9e3
+        phantom: true
+
+    PwIconButton
+      id: next
+      size: 28 28
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      @onClick: modules.game_pokewheel.switchWheel(1)
+      $disabled:
+        opacity: 0.4
+
+      UIWidget
+        id: glyph
+        size: 10 10
+        anchors.centerIn: parent
+        image-source: /images/game/pokewheel/icon_next
+        image-color: #d5d9e3
+        phantom: true
+
+    Label
+      id: name
+      anchors.centerIn: parent
+      margin-top: 1
+      font: eggbanner-16
+      color: #ffcb05
+      text-auto-resize: true
+
+  UIWidget
+    id: wheel
+    size: 341 341
+    anchors.top: selector.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 10
+
+    UIWidget
+      id: disc
+      anchors.fill: parent
+      image-source: /images/game/pokewheel/wheel
+      phantom: true
+
+    UIWidget
+      id: wedges
+      anchors.fill: parent
+      phantom: true
+
+    UIWidget
+      id: prizes
+      anchors.fill: parent
+      phantom: true
+
+    UIWidget
+      id: pointer
+      anchors.fill: parent
+      image-source: /images/game/pokewheel/pointer
+      phantom: true
+
+    UIWidget
+      id: hub
+      size: 46 46
+      anchors.centerIn: parent
+      image-source: /images/game/pokewheel/hub
+      phantom: true
+
+  Label
+    id: result
+    anchors.top: wheel.bottom
+    anchors.left: wheel.left
+    anchors.right: wheel.right
+    margin-top: 8
+    height: 20
+    font: gacha-bold
+    color: #d5d9e3
+    text-align: center
+
+  PwSpinButton
+    id: spinButton
+    anchors.top: result.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 6
+    @onClick: modules.game_pokewheel.spin()
+
+  PwShopButton
+    id: shopButton
+    anchors.top: spinButton.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 8
+    @onClick: modules.game_pokewheel.openBuy()
+
+  Label
+    id: watermark
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    margin: 0 12 2 0
+    font: gacha-small
+    color: #ffffff1f
+    text: by Klauszera
+    text-auto-resize: true
+    phantom: true
+
+  UIWidget
+    id: overlay
+    anchors.fill: parent
+    margin: 1
+    image-source: /images/game/eggbanner/round
+    image-border: 8
+    image-color: #05060ab8
+    visible: false
+    @onClick: modules.game_pokewheel.closeModal()
+
+    PwModal
+      id: buy
+      size: 344 286
+
+      Label
+        id: quantity
+        anchors.top: divider.bottom
+        anchors.horizontalCenter: parent.horizontalCenter
+        margin-top: 12
+        font: eggbanner-24
+        color: #f1f3f8
+        text-auto-resize: true
+
+      UIWidget
+        id: costRow
+        anchors.top: quantity.bottom
+        anchors.horizontalCenter: parent.horizontalCenter
+        margin-top: 2
+        size: 60 18
+        phantom: true
+
+        UIWidget
+          id: icon
+          size: 16 16
+          anchors.left: parent.left
+          anchors.verticalCenter: parent.verticalCenter
+          image-source: /images/game/pokewheel/gold
+
+        PwBold
+          id: cost
+          anchors.left: icon.right
+          anchors.verticalCenter: parent.verticalCenter
+          margin-left: 6
+          margin-top: 1
+          color: #ffcb05
+
+      PwStepButton
+        id: minus
+        anchors.top: costRow.bottom
+        anchors.left: parent.left
+        margin: 14 0 0 16
+        @onClick: modules.game_pokewheel.step(-1)
+
+      PwStepButton
+        id: plus
+        anchors.top: minus.top
+        anchors.right: parent.right
+        margin-right: 16
+        @onClick: modules.game_pokewheel.step(1)
+
+      PwSlider
+        id: slider
+        anchors.left: minus.right
+        anchors.right: plus.left
+        anchors.verticalCenter: minus.verticalCenter
+        margin: 0 6 0 6
+
+      PwSmall
+        id: minLabel
+        anchors.top: slider.bottom
+        anchors.left: slider.left
+        margin: 4 0 0 4
+
+      PwSmall
+        id: maxLabel
+        anchors.top: slider.bottom
+        anchors.right: slider.right
+        margin: 4 4 0 0
+
+      UIWidget
+        id: goldIcon
+        size: 16 16
+        anchors.top: minus.bottom
+        anchors.left: minus.left
+        margin-top: 26
+        image-source: /images/game/pokewheel/gold
+
+      PwSmall
+        id: gold
+        anchors.left: goldIcon.right
+        anchors.verticalCenter: goldIcon.verticalCenter
+        margin-left: 6
+        color: #d5d9e3
+
+      PwBuyButton
+        id: confirm
+        anchors.top: goldIcon.bottom
+        anchors.horizontalCenter: parent.horizontalCenter
+        margin-top: 12
+        @onClick: modules.game_pokewheel.buy()
+
+      Label
+        id: status
+        anchors.top: confirm.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin: 8 16 0 16
+        height: 16
+        font: gacha-small
+        color: #8a91a3
+        text-align: center
+
+    PwModal
+      id: info
+      size: 344 398
+
+      UIWidget
+        id: list
+        anchors.top: divider.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin: 10 16 0 16
+        height: 304
+        phantom: true
+        layout:
+          type: verticalBox

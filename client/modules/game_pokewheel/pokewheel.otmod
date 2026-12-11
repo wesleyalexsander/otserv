@@ -1,0 +1,9 @@
+Module
+  name: game_pokewheel
+  description: Pokémon Wheel: roleta com 8 prêmios, tickets comprados com kks ou coins
+  author: Klauszera
+  sandboxed: true
+  scripts: [ pokewheel ]
+  dependencies: [ client_topmenu, game_interface ]
+  @onLoad: init()
+  @onUnload: terminate()

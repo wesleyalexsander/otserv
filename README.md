@@ -114,6 +114,7 @@ menu do topo do client e responde por um opcode estendido próprio. Os avisos ap
 | Login Diário | `creaturescripts/dailylogin.lua` | `game_dailylogin` | `/daily reset [nome]`, `/daily day <n> [nome]` |
 | Donate Goal | `creaturescripts/donategoal.lua` | `game_donategoal` | `/goal start`, `/goal desc`, `/goal end`, `/goal add`, `/donate` |
 | Sorteio | `creaturescripts/raffle.lua` | `game_raffle` | — |
+| Pokémon Wheel | `creaturescripts/pokewheel.lua` | `game_pokewheel` | `/wheel tickets <n> [nome]` |
 
 ### Login Diário
 
@@ -143,6 +144,14 @@ até o fim do prazo, então dá para bater a pessoal depois da global.
 
 Um sistema de pagamento pode registrar doações chamando `DonateGoal.registerDonation(playerId, accountId, nome, qtd)`
 (as coins são creditadas por quem chama).
+
+### Pokémon Wheel
+
+Roletas de 8 prêmios (itens, coins ou criaturas). O jogador escolhe a roleta no seletor da janela e cada giro gasta
+1 ticket; os tickets valem para todas e são comprados só com kks da mochila (`ticketKk`, 15kk). O prêmio sai pelo
+peso de cada um e é entregue quando a roleta para (deslogou no meio: recebe no próximo login). `tier = "hard"` e
+`"mythic"` pintam a fatia de dourado e roxo e avisam o servidor todo. As roletas ficam em `POKE_WHEEL.wheels`: para
+criar outra, basta um bloco novo com `id`, `name` e 8 prêmios somando 100%.
 
 ## Liberar para outras pessoas
 
