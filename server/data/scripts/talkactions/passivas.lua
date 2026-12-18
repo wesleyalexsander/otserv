@@ -7,8 +7,8 @@ function talk.onSay(player, words, param)
 	if player:getAccountType() < ACCOUNT_TYPE_GOD then
 		return true
 	end
-	local on = player:getStorageValue(TAMER_BUILD.debugStorage) ~= 1
-	player:setStorageValue(TAMER_BUILD.debugStorage, on and 1 or 0)
+	local on = player:getStorageValue(POKEMON_BUILD.debugStorage) ~= 1
+	player:setStorageValue(POKEMON_BUILD.debugStorage, on and 1 or 0)
 	player:sendToast("Passivas", on and "Aviso das passivas ligado: veja o console." or "Aviso das passivas desligado.", "info")
 	return false
 end

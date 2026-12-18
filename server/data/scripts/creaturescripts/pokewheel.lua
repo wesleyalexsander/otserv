@@ -22,7 +22,7 @@ local function coins(count, chance, tier)
 	return { kind = "coins", count = count, name = "coins", chance = chance, tier = tier or "common" }
 end
 
--- species = nome do monstro (como em TAMER_SPECIES); ball = id interno da esfera (simples, superior, suprema, absoluta)
+-- species = nome do monstro (como em POKEMON_SPECIES); ball = id interno da esfera (simples, superior, suprema, absoluta)
 local function creature(species, level, ball, chance, tier)
 	return { kind = "creature", species = species, level = level, ball = ball, count = 1, chance = chance,
 		tier = tier or "common" }
@@ -90,12 +90,12 @@ local function setTickets(player, value)
 end
 
 local function send(player, data)
-	player:sendExtendedOpcode(POKE_WHEEL.opcode, Tamer.encode(data))
+	player:sendExtendedOpcode(POKE_WHEEL.opcode, Pokemon.encode(data))
 end
 
 local function prizeName(prize)
 	if prize.kind == "creature" then
-		return Tamer.speciesName(prize.species)
+		return Pokemon.speciesName(prize.species)
 	end
 	return prize.name
 end
@@ -192,18 +192,18 @@ local function deliver(player, prize)
 		return true
 	end
 	if prize.kind == "creature" then
-		local ball = Tamer.ballByKey(prize.ball)
-		local data = ball and Tamer.newCreature(prize.species, prize.level, ball.id, player:getName())
+		local ball = Pokemon.ballByKey(prize.ball)
+		local data = ball and Pokemon.newCreature(prize.species, prize.level, ball.id, player:getName())
 		if not data then
 			return false
 		end
-		if Tamer.giveBall(player, ball.filled, data) then
+		if Pokemon.giveBall(player, ball.filled, data) then
 			return true
 		end
 		local inbox = player:getInbox()
 		local item = inbox and inbox:addItem(ball.filled, 1, -1, FLAG_NOLIMIT)
 		if item then
-			Tamer.write(item, data)
+			Pokemon.write(item, data)
 		end
 		return item ~= nil
 	end

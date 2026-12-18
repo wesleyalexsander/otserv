@@ -10,19 +10,19 @@ Espécies:
     na PokeAPI, herdam do Pokémon normal
 
 Golpes: os reais de cada Pokémon (os que ele aprende por nível na geração mais nova da PokeAPI), até MAX_MOVES,
-convertidos para o Domador (ver tamer_move). Os customizados usam os golpes do base e, se aparecerem no
+convertidos para o Domador (ver game_move). Os customizados usam os golpes do base e, se aparecerem no
 PokedexTierList.lua da base de origem, o tipo de lá.
 
 Gera:
-  data/scripts/lib/tamer_pokemon.lua   espécies (atributos, tipos, golpes, habilidades, evoluções)
-  data/scripts/lib/tamer_moves_pokemon.lua  golpes reais convertidos (entram em TAMER_MOVES)
+  data/scripts/lib/pokemon_species.lua   espécies (atributos, tipos, golpes, habilidades, evoluções)
+  data/scripts/lib/pokemon_moves.lua  golpes reais convertidos (entram em POKEMON_MOVES)
   data/monster/pokemon/<nome>.xml      monstro base de cada espécie (o Domador usa vida e aparência dele)
   data/monster/monsters.xml            bloco entre os marcadores "pokemon (gerado)"
-  data/scripts/lib/tamer_looks.lua     aparências de cada espécie (forma normal + addons), para o Set Addon
-  data/scripts/lib/tamer_pokemon_abilities.lua  habilidades reais (PokeAPI), cada uma com um efeito do Domador
+  data/scripts/lib/pokemon_looks.lua     aparências de cada espécie (forma normal + addons), para o Set Addon
+  data/scripts/lib/pokemon_species_abilities.lua  habilidades reais (PokeAPI), cada uma com um efeito do Domador
 
-Habilidades: as reais de cada Pokémon (as normais e a oculta). Cada criatura nasce com uma delas (Tamer.newCreature);
-o efeito no combate é um dos de TAMER_ABILITIES (ver ability_effect).
+Habilidades: as reais de cada Pokémon (as normais e a oculta). Cada criatura nasce com uma delas (Pokemon.newCreature);
+o efeito no combate é um dos de POKEMON_ABILITIES (ver ability_effect).
 
 Aparência: o sprite do Pokémon importado da base de origem (client/modules/gamelib/pokelooktypes.lua, gerado por
 client/tools/pokesprites/import_outfits.py; o primeiro looktype da lista é a forma normal). Quem não estiver lá usa
@@ -47,11 +47,11 @@ API = 'https://pokeapi.co/api/v2/'
 # geração 1 inteira + os lendários/míticos dos banners
 IDS = list(range(1, 152)) + [249, 250, 251, 384, 385]
 
-# tipo da PokeAPI -> tipo do Domador (TAMER_TYPES): são os 18 tipos Pokémon, com o mesmo nome
+# tipo da PokeAPI -> tipo do Domador (POKEMON_TYPES): são os 18 tipos Pokémon, com o mesmo nome
 TYPE_MAP = {t: t for t in ('normal', 'fire', 'water', 'electric', 'grass', 'ice', 'fighting', 'poison', 'ground',
                            'flying', 'psychic', 'bug', 'rock', 'ghost', 'dragon', 'dark', 'steel', 'fairy')}
 
-# golpes (TAMER_MOVES) por tipo da PokeAPI, do mais fraco ao mais forte
+# golpes (POKEMON_MOVES) por tipo da PokeAPI, do mais fraco ao mais forte
 MOVES_BY_TYPE = {
     'normal': ['mordida', 'garra_feroz', 'furia_selvagem'],
     'fighting': ['pancada_sismica', 'garra_feroz', 'furia_selvagem'],
@@ -73,7 +73,7 @@ MOVES_BY_TYPE = {
     'dark': ['mordida', 'drenar_vida', 'ceifar'],
 }
 
-# habilidade (TAMER_ABILITIES) pelo tipo principal e pelo maior atributo base
+# habilidade (POKEMON_ABILITIES) pelo tipo principal e pelo maior atributo base
 ABILITY_BY_TYPE = {
     'fire': 'corpo_igneo', 'water': 'corpo_gelido', 'ice': 'corpo_gelido', 'electric': 'condutor',
     'grass': 'raizes', 'ground': 'raizes', 'poison': 'toxina', 'bug': 'toxina',
@@ -86,7 +86,7 @@ ABILITY_BY_STAT = {
     'spatk': 'olho_critico', 'spdef': 'carapaca', 'speed': 'pes_ligeiros',
 }
 
-# pedras da PokeAPI -> itens do Domador (TAMER.items, kind = "stone"), uma por pedra real
+# pedras da PokeAPI -> itens do Domador (POKEMON.items, kind = "stone"), uma por pedra real
 STONES = {
     'fire-stone': 9980,     # Fire Stone (crystal of power)
     'thunder-stone': 9941,  # Thunder Stone (crystal of focus)
@@ -339,7 +339,7 @@ def fetch(path):
         with open(file, encoding='utf-8') as f:
             return json.load(f)
     url = path if path.startswith('http') else API + path
-    req = urllib.request.Request(url, headers={'User-Agent': 'otserv-tamer-generator'})
+    req = urllib.request.Request(url, headers={'User-Agent': 'otserv-pokemon-generator'})
     with urllib.request.urlopen(req, timeout=30) as r:
         data = json.loads(r.read().decode('utf-8'))
     with open(file, 'w', encoding='utf-8') as f:
@@ -540,18 +540,18 @@ def pokemon_look(name, poke_looks):
     return looks[0] if looks else None
 
 
-def write_tamer_looks(names, poke_looks):
-    """data/scripts/lib/tamer_looks.lua: TAMER_LOOKS[espécie] = {normal, addon 1, ...} (espécie em minúsculo, como no
-    TAMER_SPECIES). O Domador usa no Set Addon (Tamer.setAddon) e quando a criatura sai da esfera."""
+def write_pokemon_looks(names, poke_looks):
+    """data/scripts/lib/pokemon_looks.lua: POKEMON_LOOKS[espécie] = {normal, addon 1, ...} (espécie em minúsculo, como no
+    POKEMON_SPECIES). O Domador usa no Set Addon (Pokemon.setAddon) e quando a criatura sai da esfera."""
     lines = ['-- Aparências das espécies do Domador: a forma normal e os addons (looktypes do nosso .dat). GERADO por',
              '-- tools/pokeapi/generate_pokemon.py a partir de client/modules/gamelib/pokelooktypes.lua: não edite à mão.',
-             'TAMER_LOOKS = {']
+             'POKEMON_LOOKS = {']
     for name in sorted(names, key=str.lower):
         looks = pokemon_looks(name, poke_looks)
         if looks:
             lines.append('\t["%s"] = { %s },' % (name.lower().replace('"', '\\"'), ', '.join(map(str, looks))))
     lines.append('}')
-    with open(os.path.join(DATA, 'scripts', 'lib', 'tamer_looks.lua'), 'w', encoding='utf-8', newline='\n') as f:
+    with open(os.path.join(DATA, 'scripts', 'lib', 'pokemon_looks.lua'), 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(lines) + '\n')
 
 
@@ -578,9 +578,9 @@ def apply_pokemon_looks():
         if new != xml:
             open(path, 'w', encoding='utf-8', newline='\n').write(new)
             changed += 1
-    write_tamer_looks(names, poke_looks)
+    write_pokemon_looks(names, poke_looks)
     print(f'{changed} XMLs com o sprite importado' + (f'; sem sprite: {", ".join(missing)}' if missing else ''))
-    print('aparências em data/scripts/lib/tamer_looks.lua')
+    print('aparências em data/scripts/lib/pokemon_looks.lua')
 
 
 def read_tibia_looks():
@@ -624,7 +624,7 @@ WILD_MOVES = 4  # golpes reais de cada selvagem (os mais fortes que ele aprende 
 
 
 # boss: os lendários e míticos da PokeAPI viram chefes (boss = true na espécie; não dá para capturar, ver
-# Tamer.capture). "boss" e não "lendário" para não confundir com o tier Lendário das criaturas. Muito mais vida e
+# Pokemon.capture). "boss" e não "lendário" para não confundir com o tier Lendário das criaturas. Muito mais vida e
 # dano, golpes em área maiores (o de alvo único vira explosão em volta do alvo), um círculo e uma onda do tipo deles,
 # cura e imunidade a paralisia
 BOSS = {'health': 25, 'melee': 3.5, 'spell': 4, 'exp': 10, 'grow': 3, 'heal': (4, 8), 'armor': 3,
@@ -843,8 +843,8 @@ def lua_value(value):
 MOVES_OUT = {}  # id -> golpe do Domador (só os que alguém usa)
 
 
-def tamer_move(slug):
-    """Converte um golpe da PokeAPI para TAMER_MOVES. Devolve o id ou None (golpe de status sem uso no Domador)."""
+def game_move(slug):
+    """Converte um golpe da PokeAPI para POKEMON_MOVES. Devolve o id ou None (golpe de status sem uso no Domador)."""
     move_id = 'pk_' + slug.replace('-', '_')
     if move_id in MOVES_OUT:
         return move_id
@@ -916,7 +916,7 @@ def real_learnset(poke):
     learned = next((by_group[g] for g in VERSION_GROUPS if g in by_group), [])
     moves, seen = [], set()
     for level, slug in sorted(learned):
-        move_id = tamer_move(slug)
+        move_id = game_move(slug)
         if move_id and move_id not in seen:
             seen.add(move_id)
             moves.append((level, move_id))
@@ -938,7 +938,7 @@ def pick_passives(poke, poke_types, learned, count):
     used = {m for _, m in learned}
     options = []
     for entry in poke['moves']:
-        move_id = tamer_move(entry['move']['name'])
+        move_id = game_move(entry['move']['name'])
         move = MOVES_OUT.get(move_id) if move_id else None
         if move and move.get('power') and move.get('power', 0) > 25 and move_id not in used and move_id not in options:
             options.append(move_id)
@@ -982,7 +982,7 @@ def read_source_types():
 
 def link_megas(result):
     """Liga cada Mega ao Pokémon que mega evolui nela: o base ganha megas = {...} (o golpe Mega Evolução, ver
-    Tamer.megaEvolve) e a Mega ganha megaOf. 'Mega Charizard X' -> 'charizard'; 'Shiny Mega Gengar' -> 'shiny gengar'."""
+    Pokemon.megaEvolve) e a Mega ganha megaOf. 'Mega Charizard X' -> 'charizard'; 'Shiny Mega Gengar' -> 'shiny gengar'."""
     by_key = {sp['key']: sp for sp in result}
     for sp in result:
         key = sp['key']
@@ -1185,7 +1185,7 @@ def main():
     # espécies
     out = [
         '-- Pokémon do Domador. GERADO por tools/pokeapi/generate_pokemon.py a partir da PokeAPI: não edite à mão,',
-        '-- mude o gerador e rode de novo. Os campos são os mesmos de TAMER_SPECIES (ver tamer_data.lua);',
+        '-- mude o gerador e rode de novo. Os campos são os mesmos de POKEMON_SPECIES (ver pokemon_data.lua);',
         '-- dex = número da Pokédex, pokemon = true separa estas espécies dos monstros do Tibia; variant = true marca as',
         '-- formas regionais e os customizados da base de origem (repetem o dex do Pokémon base).',
         '-- O monstro base de cada um fica em data/monster/pokemon/.',
@@ -1194,40 +1194,40 @@ def main():
     ]
     link_megas(result)
     out += [species_lua(sp) for sp in result]
-    out += ['}', '', 'for key, species in pairs(POKEMON) do', '\tTAMER_SPECIES[key] = species', 'end', '']
-    with open(os.path.join(DATA, 'scripts', 'lib', 'tamer_pokemon.lua'), 'w', encoding='utf-8', newline='\n') as f:
+    out += ['}', '', 'for key, species in pairs(POKEMON) do', '\tPOKEMON_SPECIES[key] = species', 'end', '']
+    with open(os.path.join(DATA, 'scripts', 'lib', 'pokemon_species.lua'), 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(out))
 
     # golpes reais
     out = ['-- Golpes reais dos Pokémon (PokeAPI) convertidos para o Domador. GERADO por tools/pokeapi/generate_pokemon.py:',
-           '-- não edite à mão. Mesmos campos de TAMER_MOVES (ver tamer_data.lua).', '']
+           '-- não edite à mão. Mesmos campos de POKEMON_MOVES (ver pokemon_data.lua).', '']
     for move_id in sorted(MOVES_OUT):
-        out.append(f'TAMER_MOVES[{lua_str(move_id)}] = {lua_value(MOVES_OUT[move_id])}')
-    # ícones possíveis por tipo: a barra troca um ícone repetido no mesmo Pokémon pelo próximo livre (Tamer.describe)
-    out += ['', 'TAMER_ICON_POOLS = {']
+        out.append(f'POKEMON_MOVES[{lua_str(move_id)}] = {lua_value(MOVES_OUT[move_id])}')
+    # ícones possíveis por tipo: a barra troca um ícone repetido no mesmo Pokémon pelo próximo livre (Pokemon.describe)
+    out += ['', 'POKEMON_ICON_POOLS = {']
     for t, pool in ICON_POOLS.items():
         out.append('	%s = { %s },' % (t, ', '.join(lua_str(i) for i in pool)))
     out.append('}')
-    with open(os.path.join(DATA, 'scripts', 'lib', 'tamer_moves_pokemon.lua'), 'w', encoding='utf-8', newline='\n') as f:
+    with open(os.path.join(DATA, 'scripts', 'lib', 'pokemon_moves.lua'), 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(out) + '\n')
 
     # habilidades reais
     out = ['-- Habilidades reais dos Pokémon (PokeAPI). GERADO por tools/pokeapi/generate_pokemon.py: não edite à mão.',
-           '-- spec: o efeito no combate (tools/pokeapi/ability_specs.py, lido pelo motor de habilidades de tamer.lua).',
-           '-- Sem spec, effect aponta para um dos efeitos antigos de TAMER_ABILITIES (tamer_data.lua).', '']
+           '-- spec: o efeito no combate (tools/pokeapi/ability_specs.py, lido pelo motor de habilidades de pokemon.lua).',
+           '-- Sem spec, effect aponta para um dos efeitos antigos de POKEMON_ABILITIES (pokemon_data.lua).', '']
     for slug in sorted(ABILITIES_OUT):
         info = ABILITIES_OUT[slug]
         if slug in ABILITY_SPECS:
             # efeito revisado (ability_specs.py): a ficha que o motor de habilidades aplica e a descrição do efeito no jogo
             text, spec = ABILITY_SPECS[slug]
-            out.append(f'TAMER_ABILITIES[{lua_str(slug)}] = {{ name = {lua_str(info["name"])}, description = {lua_str(text)}, '
+            out.append(f'POKEMON_ABILITIES[{lua_str(slug)}] = {{ name = {lua_str(info["name"])}, description = {lua_str(text)}, '
                        f'spec = {spec} }}')
         else:
             # sem ficha: o efeito aproximado pelas palavras do efeito (ver ability_effect)
             print(f'  habilidade sem ficha em ability_specs.py: {slug} (usando {info["effect"]})')
-            out.append(f'TAMER_ABILITIES[{lua_str(slug)}] = {{ name = {lua_str(info["name"])}, effect = {lua_str(info["effect"])}, '
-                       f'description = TAMER_ABILITIES[{lua_str(info["effect"])}].description }}')
-    with open(os.path.join(DATA, 'scripts', 'lib', 'tamer_pokemon_abilities.lua'), 'w', encoding='utf-8', newline='\n') as f:
+            out.append(f'POKEMON_ABILITIES[{lua_str(slug)}] = {{ name = {lua_str(info["name"])}, effect = {lua_str(info["effect"])}, '
+                       f'description = POKEMON_ABILITIES[{lua_str(info["effect"])}].description }}')
+    with open(os.path.join(DATA, 'scripts', 'lib', 'pokemon_species_abilities.lua'), 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(out) + '\n')
 
     # monstros
@@ -1249,10 +1249,10 @@ def main():
     with open(os.path.join(DATA, 'monster', 'monsters.xml'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(index)
 
-    write_tamer_looks([sp['name'] for sp in result], poke_looks)
+    write_pokemon_looks([sp['name'] for sp in result], poke_looks)
     print(f'{len(result)} Pokémon gerados ({len(real)} espécies, {len(regional)} regionais, {len(shiny)} shiny, '
           f'{len(mega)} mega, {len(result) - len(real) - len(regional) - len(shiny) - len(mega)} customizados)')
-    print(f'{len(MOVES_OUT)} golpes reais em data/scripts/lib/tamer_moves_pokemon.lua')
+    print(f'{len(MOVES_OUT)} golpes reais em data/scripts/lib/pokemon_moves.lua')
     for line in skipped:
         print('  fora: ' + line)
 

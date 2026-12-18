@@ -44,7 +44,7 @@ local function loadHunts()
 		local z = tonumber(head:match('centerz="(%d+)"'))
 		local count, order = {}, {}
 		for name in body:gmatch('<monster name="([^"]+)"') do
-			local species = TAMER_SPECIES[name:lower()]
+			local species = POKEMON_SPECIES[name:lower()]
 			if species and species.pokemon then
 				if not count[name] then
 					order[#order + 1] = name
@@ -78,7 +78,7 @@ local function loadHunts()
 				group.x = math.floor(group.sumX / group.count + 0.5)
 				group.y = math.floor(group.sumY / group.count + 0.5)
 			else
-				local species = TAMER_SPECIES[main:lower()]
+				local species = POKEMON_SPECIES[main:lower()]
 				hunts[#hunts + 1] = { x = x, y = y, z = z, look = looks[main], name = main, dex = species.dex or 0,
 					firstX = x, firstY = y, sumX = x, sumY = y, count = 1 }
 			end
@@ -99,7 +99,7 @@ function opcodeEvent.onExtendedOpcode(player, opcode, buffer)
 		for _, portal in ipairs(MAP_PORTALS or {}) do
 			list[#list + 1] = { x = portal.x, y = portal.y, z = portal.z, t = portal.text }
 		end
-		player:sendExtendedOpcode(MINIMAP_RADAR.opcode, Tamer.encode({ action = "portals", list = list }))
+		player:sendExtendedOpcode(MINIMAP_RADAR.opcode, Pokemon.encode({ action = "portals", list = list }))
 		return
 	end
 	local now = os.mtime()
@@ -121,7 +121,7 @@ function opcodeEvent.onExtendedOpcode(player, opcode, buffer)
 	local playerId = player:getId()
 	local part, list, size = 1, {}, 0
 	local function flush(last)
-		local buffer = Tamer.encode({ action = "atlas", part = part, last = last, towns = part == 1 and towns or {},
+		local buffer = Pokemon.encode({ action = "atlas", part = part, last = last, towns = part == 1 and towns or {},
 			hunts = list })
 		addEvent(function()
 			local target = Player(playerId)
@@ -134,7 +134,7 @@ function opcodeEvent.onExtendedOpcode(player, opcode, buffer)
 	for _, hunt in ipairs(loadHunts()) do
 		if hunt.look > 0 then
 			local entry = { n = hunt.name, d = hunt.dex, l = hunt.look, x = hunt.x, y = hunt.y, z = hunt.z }
-			local bytes = #Tamer.encode(entry) + 1
+			local bytes = #Pokemon.encode(entry) + 1
 			if size + bytes > MINIMAP_RADAR.partBytes then
 				flush(false)
 			end

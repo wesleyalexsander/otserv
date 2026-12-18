@@ -402,7 +402,7 @@ void Creature::drawInformation(const Point& point, bool useGray, const Rect& par
             drawInformationBar(backgroundRect, m_healthPercent / 100.f, fillColor);
         }
 
-        // MP so do Pokemon (o game_tamer manda o percentual com setManaPercent); o treinador nao usa mana
+        // MP so do Pokemon (o game_pokemon manda o percentual com setManaPercent); o treinador nao usa mana
         if (!isLocalPlayer()) {
             int8 manaPercent = m_manaPercent;
             if (manaPercent >= 0) {

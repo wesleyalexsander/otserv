@@ -51,7 +51,7 @@ local function sendCounts(player, force)
 	for _, clientId in ipairs(ids) do
 		items[#items + 1] = { id = clientId, count = countFor(player, clientId) }
 	end
-	local json = Tamer.encode({ action = "counts", items = items })
+	local json = Pokemon.encode({ action = "counts", items = items })
 	if not force and lastSent[player:getId()] == json then
 		return
 	end

@@ -1,13 +1,13 @@
 -- Domador: criaturas capturaveis com nivel, IV/EV, natureza, habilidade, golpes e evolucao.
--- Este arquivo so tem dados (o que da para balancear sem mexer na logica); a logica fica em tamer.lua.
+-- Este arquivo so tem dados (o que da para balancear sem mexer na logica); a logica fica em pokemon.lua.
 --
 -- Escala de forca: a criatura domada usa o proprio monstro do Tibia como base (vida, ataques do XML,
 -- armadura e elementos). Os atributos calculados (nivel, IV, EV e natureza) viram um multiplicador
 -- sobre essa base: uma criatura no nivel de referencia (refLevel), com IV medio, sem EV e natureza
 -- neutra, tem a mesma forca do monstro selvagem. Abaixo disso e mais fraca, acima e mais forte.
 
-TAMER = {
-	opcode = 211, -- extended opcode do modulo game_tamer do client
+POKEMON = {
+	opcode = 211, -- extended opcode do modulo game_pokemon do client
 
 	maxLevel = 100,
 	refLevel = 50,
@@ -40,13 +40,13 @@ TAMER = {
 	peaceStorage = 45103, -- storage do jogador: modo paz (/paz), Pokémon selvagem não ataca (1) ou ataca
 	autoTargetRange = 6, -- alvo automático: distância máxima (em sqm) do selvagem até a criatura
 	maxMoves = 13,
-	-- Mega Evolução (golpe "Mega Evolução" dos Pokémon com species.megas, ver Tamer.megaEvolve)
+	-- Mega Evolução (golpe "Mega Evolução" dos Pokémon com species.megas, ver Pokemon.megaEvolve)
 	megaCooldown = 60000, -- ms até poder mega evoluir de novo (conta a partir da transformação)
 	megaDuration = 0, -- ms que a forma Mega dura; 0 = até voltar para a esfera ou desmaiar
 
 	-- cura dentro da esfera: % da vida maxima por minuto guardada (nao revive desmaiada)
 	ballRegenPerMinute = 2,
-	-- MP: golpe gasta MP (Tamer.moveMpCost); máximo mpBase + mpPerLevel * nível. Regenera mpRegenPercent do máximo
+	-- MP: golpe gasta MP (Pokemon.moveMpCost); máximo mpBase + mpPerLevel * nível. Regenera mpRegenPercent do máximo
 	-- por segundo fora da esfera e mpBallRegenPercent por segundo guardado; a Enfermeira Joy enche (mpRefillStorage)
 	mpBase = 100,
 	mpPerLevel = 2,
@@ -104,15 +104,15 @@ TAMER = {
 		{ id = 5022, price = 1200 },
 		{ id = 4839, price = 150 },
 		{ id = 5885, price = 600 },
-		{ id = 25377, price = 5000 }, -- IV Reroll Ticket (lib/tamer_build.lua)
+		{ id = 25377, price = 5000 }, -- IV Reroll Ticket (lib/pokemon_build.lua)
 	},
 }
 
-TAMER_STATS = { "hp", "atk", "def", "spatk", "spdef", "speed" }
+POKEMON_STATS = { "hp", "atk", "def", "spatk", "spdef", "speed" }
 
 -- tier da criatura (campo tier da esfera, índice nesta lista; 0 = esfera antiga, vale como o primeiro). Por enquanto
 -- só aparece no tooltip, com a cor do tier
-TAMER_TIERS = {
+POKEMON_TIERS = {
 	{ name = "Comum", color = "#c8c8c8" },
 	{ name = "Incomum", color = "#4cd964" },
 	{ name = "Raro", color = "#3ea8ff" },
@@ -120,14 +120,14 @@ TAMER_TIERS = {
 	{ name = "Lendário", color = "#ffa31a" },
 	{ name = "Mítico", color = "#ff3d6e" },
 }
-TAMER_STAT_NAMES = {
+POKEMON_STAT_NAMES = {
 	hp = "PV", atk = "Ataque", def = "Defesa", spatk = "At. Especial", spdef = "Def. Especial", speed = "Velocidade",
 }
 
 -- tipos: cada um e um tipo de dano do Tibia (a resistencia do alvo vem do XML do monstro)
 -- os 18 tipos Pokémon. combat = tipo de dano do TFS (cor do número e habilidades de absorver); a efetividade é a de
--- TAMER_TYPE_CHART (aplicada em Tamer.onHealthChange no golpe de uma criatura domada)
-TAMER_TYPES = {
+-- POKEMON_TYPE_CHART (aplicada em Pokemon.onHealthChange no golpe de uma criatura domada)
+POKEMON_TYPES = {
 	normal = { name = "Normal", combat = COMBAT_PHYSICALDAMAGE, color = "#a8a77a" },
 	fire = { name = "Fogo", combat = COMBAT_FIREDAMAGE, color = "#ee8130" },
 	water = { name = "Água", combat = COMBAT_DROWNDAMAGE, color = "#6390f0" },
@@ -148,8 +148,8 @@ TAMER_TYPES = {
 	fairy = { name = "Fada", combat = COMBAT_HOLYDAMAGE, color = "#d685ad" },
 }
 
--- efetividade: TAMER_TYPE_CHART[tipo do golpe][tipo de quem recebe] (o que não está aqui é 1). Com dois tipos, multiplica.
-TAMER_TYPE_CHART = {
+-- efetividade: POKEMON_TYPE_CHART[tipo do golpe][tipo de quem recebe] (o que não está aqui é 1). Com dois tipos, multiplica.
+POKEMON_TYPE_CHART = {
 	normal = { rock = 0.5, ghost = 0, steel = 0.5 },
 	fire = { fire = 0.5, water = 0.5, grass = 2, ice = 2, bug = 2, rock = 0.5, dragon = 0.5, steel = 2 },
 	water = { fire = 2, water = 0.5, grass = 0.5, ground = 2, rock = 2, dragon = 0.5 },
@@ -171,7 +171,7 @@ TAMER_TYPE_CHART = {
 }
 
 -- natureza: +10% em um atributo e -10% em outro (iguais = neutra)
-TAMER_NATURES = {
+POKEMON_NATURES = {
 	{ name = "Equilibrada" },
 	{ name = "Impulsiva", up = "atk", down = "def" },
 	{ name = "Bruta", up = "atk", down = "spatk" },
@@ -199,8 +199,8 @@ TAMER_NATURES = {
 	{ name = "Estavel" },
 }
 
--- habilidades passivas (o efeito de cada uma esta em tamer.lua, procurando pelo id)
-TAMER_ABILITIES = {
+-- habilidades passivas (o efeito de cada uma esta em pokemon.lua, procurando pelo id)
+POKEMON_ABILITIES = {
 	couro_grosso = { name = "Couro Grosso", description = "Recebe 25% menos dano físico." },
 	carapaca = { name = "Carapaça", description = "Recebe 15% menos dano de todos os tipos." },
 	corpo_igneo = { name = "Corpo Ígneo", description = "Dano de fogo recebido cura metade do valor." },
@@ -227,7 +227,7 @@ TAMER_ABILITIES = {
 --   heal: % da vida maxima (golpe de cura); drain: % do dano que vira cura
 --   condition: { type = "poison"|"burn"|"slow", chance = %, power = % do dano base, ticks }
 --   buff: { stat = "def"|"dmg", value = multiplicador, duration = ms }
-TAMER_MOVES = {
+POKEMON_MOVES = {
 	investida = { name = "Investida", icon = "Brutal Strike", type = "normal", power = 60, range = 1, cooldown = 4000, effect = CONST_ME_HITAREA },
 	mordida = { name = "Mordida", icon = "Physical Strike", type = "normal", power = 85, range = 1, cooldown = 6000, effect = CONST_ME_DRAWBLOOD },
 	garra_feroz = { name = "Garra Feroz", icon = "Front Sweep", type = "normal", power = 120, range = 1, cooldown = 9000, effect = CONST_ME_DRAWBLOOD },
@@ -276,7 +276,7 @@ TAMER_MOVES = {
 --   moves: { nivel, golpe }; a criatura usa os ultimos 4 que aprendeu
 --   evolutions: { to = especie, level = n } ou { to = especie, item = id da pedra }
 --   damage: dano base dos golpes (sem isso: 12% da vida do monstro)
-TAMER_SPECIES = {
+POKEMON_SPECIES = {
 	-- ratos
 	["rat"] = {
 		types = { "normal" }, base = { hp = 30, atk = 56, def = 35, spatk = 25, spdef = 35, speed = 72 },

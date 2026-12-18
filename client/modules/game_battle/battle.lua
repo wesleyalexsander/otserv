@@ -304,9 +304,9 @@ function doCreatureFitFilters(creature)
     return false
   end
   -- a criatura do Domador que está fora (a sua) não aparece na lista
-  local tamer = modules.game_tamer
-  if tamer and tamer.getActive then
-    local _, activeCid = tamer.getActive()
+  local pokemon = modules.game_pokemon
+  if pokemon and pokemon.getActive then
+    local _, activeCid = pokemon.getActive()
     if activeCid and activeCid ~= 0 and creature:getId() == activeCid then
       return false
     end

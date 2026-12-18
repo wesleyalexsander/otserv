@@ -1,7 +1,7 @@
 """Efeito de cada habilidade real (PokeAPI) no combate do Domador.
 
-Cada entrada: slug -> (descrição em pt-BR do que ela faz NO JOGO, ficha em Lua lida por lib/tamer.lua).
-A ficha usa as chaves do motor de habilidades (ver "habilidades (efeitos)" em data/scripts/lib/tamer.lua):
+Cada entrada: slug -> (descrição em pt-BR do que ela faz NO JOGO, ficha em Lua lida por lib/pokemon.lua).
+A ficha usa as chaves do motor de habilidades (ver "habilidades (efeitos)" em data/scripts/lib/pokemon.lua):
 
   ataque   dmg, physical, special (multiplicadores), stab (golpe do mesmo tipo), stabAll (todo golpe conta como do
            mesmo tipo), typeBoost = { types, mult, lowHp }, normalTo = { type, mult } (golpe normal vira outro tipo),

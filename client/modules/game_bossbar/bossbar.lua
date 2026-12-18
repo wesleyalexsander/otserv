@@ -56,9 +56,9 @@ local function place()
   if topMenu and topMenu:isVisible() then
     top = math.max(top, topMenu:getY() + topMenu:getHeight())
   end
-  local tamerBar = parent:getChildById('tamerBar')
-  if tamerBar and tamerBar:isVisible() and tamerBar:getY() < top + 120 then
-    top = math.max(top, tamerBar:getY() + tamerBar:getHeight())
+  local pokemonBar = parent:getChildById('pokemonBar')
+  if pokemonBar and pokemonBar:isVisible() and pokemonBar:getY() < top + 120 then
+    top = math.max(top, pokemonBar:getY() + pokemonBar:getHeight())
   end
   bar:setMarginTop(top - parent:getY() + GAP)
 end

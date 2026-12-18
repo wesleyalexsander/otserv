@@ -49,7 +49,7 @@ Module
     - game_npcdialog
     - game_creatureforms
     - game_pokeinventory
-    - game_tamer
+    - game_pokemon
     - game_pokeaddon
     - game_bossbar
     - game_itemselector

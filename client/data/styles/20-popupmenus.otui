@@ -35,7 +35,7 @@ PopupMenuSeparator < UIWidget
 
 PopupMenu < UIPopupMenu
   width: 170
-  image-source: /images/game/tamer/card
+  image-source: /images/game/pokemon/card
   image-border: 8
   padding: 6
 
@@ -76,6 +76,6 @@ PopupScrollMenuSeparator < UIWidget
 
 PopupScrollMenu < UIPopupScrollMenu
   width: 170
-  image-source: /images/game/tamer/card
+  image-source: /images/game/pokemon/card
   image-border: 8
   padding: 6

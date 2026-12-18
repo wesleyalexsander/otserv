@@ -1,4 +1,4 @@
-# Gera as imagens da barra de golpes do Domador (modules/game_tamer) em data/images/game/tamer:
+# Gera as imagens da barra de golpes do Domador (modules/game_pokemon) em data/images/game/pokemon:
 #   bar.png                    fundo da barra (40x40, image-border 12): escuro translúcido com borda e brilho em cima
 #   move.png / move_hover.png / move_down.png  slot de golpe redondo (28x28; só os golpes que a criatura tem)
 #   passive.png                slot redondo (28x28) das passivas (golpes que disparam sozinhos), anel dourado
@@ -16,7 +16,7 @@
 #                              automática, alvo automático)
 # Os botões pequenos usam o tool.png do Poke Inventário (generate_pokeinventory.py).
 #
-# Uso (na raiz do client):  python tools/modern-ui/generate_tamer.py
+# Uso (na raiz do client):  python tools/modern-ui/generate_pokemon_ui.py
 import os
 import sys
 
@@ -26,7 +26,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from common import Canvas, WHITE, CLEAR, rgba  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-OUT = os.path.join(ROOT, 'data', 'images', 'game', 'tamer')
+OUT = os.path.join(ROOT, 'data', 'images', 'game', 'pokemon')
 
 EDGE = (60, 70, 92, 255)
 
@@ -229,4 +229,4 @@ if __name__ == '__main__':
     }
     for name, img in out.items():
         img.save(os.path.join(OUT, name + '.png'))
-        print('game/tamer/' + name + '.png')
+        print('game/pokemon/' + name + '.png')

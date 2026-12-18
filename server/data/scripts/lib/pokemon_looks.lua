@@ -1,6 +1,6 @@
 -- Aparências das espécies do Domador: a forma normal e os addons (looktypes do nosso .dat). GERADO por
 -- tools/pokeapi/generate_pokemon.py a partir de client/modules/gamelib/pokelooktypes.lua: não edite à mão.
-TAMER_LOOKS = {
+POKEMON_LOOKS = {
 	["abomasnow"] = { 904, 905 },
 	["abra"] = { 906 },
 	["absol"] = { 907 },

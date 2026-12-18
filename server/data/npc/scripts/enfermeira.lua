@@ -2,9 +2,9 @@
 -- tools/mapgen/pokemon_region.py). Quem vende os itens é o Mercador.
 -- usa as funcoes de esfera do Domador (carrega se o NPC subir antes dos scripts);
 -- a criatura que esta fora e curada direto no summon e o ciclo do servidor grava a vida na esfera
-if not Tamer then
-	dofile("data/scripts/lib/tamer_data.lua")
-	dofile("data/scripts/lib/tamer.lua")
+if not Pokemon then
+	dofile("data/scripts/lib/pokemon_data.lua")
+	dofile("data/scripts/lib/pokemon.lua")
 end
 
 local keywordHandler = KeywordHandler:new()
@@ -16,8 +16,8 @@ function onCreatureDisappear(cid)           npcHandler:onCreatureDisappear(cid) 
 function onCreatureSay(cid, type, msg)      npcHandler:onCreatureSay(cid, type, msg)    end
 function onThink()                          npcHandler:onThink()                        end
 
--- as falas passam por Tamer.latin1: o client desenha as mensagens em Latin-1 (os scripts são UTF-8)
-npcHandler:setMessage(MESSAGE_GREET, Tamer.latin1("Bem-vindo ao Centro Pokémon, |PLAYERNAME|! Quer que eu {cure} você e suas criaturas? O {pc} guarda os Pokémon que não cabem na equipe."))
+-- as falas passam por Pokemon.latin1: o client desenha as mensagens em Latin-1 (os scripts são UTF-8)
+npcHandler:setMessage(MESSAGE_GREET, Pokemon.latin1("Bem-vindo ao Centro Pokémon, |PLAYERNAME|! Quer que eu {cure} você e suas criaturas? O {pc} guarda os Pokémon que não cabem na equipe."))
 npcHandler:setMessage(MESSAGE_FAREWELL, "Volte sempre!")
 
 -- cura o treinador (vida e mana cheias, sem veneno, queimadura e lentidão) e todas as criaturas que ele carrega
@@ -32,28 +32,28 @@ local function heal(cid, message, keywords, parameters, node)
 	player:removeCondition(CONDITION_FIRE)
 	player:removeCondition(CONDITION_PARALYZE)
 	local count = 0
-	for _, ball in ipairs(Tamer.listBalls(player)) do
-		local data = Tamer.read(ball)
+	for _, ball in ipairs(Pokemon.listBalls(player)) do
+		local data = Pokemon.read(ball)
 		if data then
 			data.hp = 1
 			data.mpUsed = 0
-			Tamer.write(ball, data)
+			Pokemon.write(ball, data)
 			count = count + 1
 		end
 	end
 	for _, summon in ipairs(player:getSummons()) do
 		summon:addHealth(summon:getMaxHealth())
 	end
-	-- MP do Pokémon que está fora: o ciclo do Domador enche quando esta storage muda (lib/tamer.lua, Tamer.think)
-	player:setStorageValue(TAMER.mpRefillStorage, os.time())
+	-- MP do Pokémon que está fora: o ciclo do Domador enche quando esta storage muda (lib/pokemon.lua, Pokemon.think)
+	player:setStorageValue(POKEMON.mpRefillStorage, os.time())
 	-- o NPC roda em outro ambiente Lua (não conhece a criatura que está fora): pede ao client para buscar a equipe de
 	-- novo, e o Domador responde com as vidas curadas (Poke Inventário e barra de golpes)
-	player:sendExtendedOpcode(TAMER.opcode, '{"action":"refresh"}')
+	player:sendExtendedOpcode(POKEMON.opcode, '{"action":"refresh"}')
 	player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
 	if count == 0 then
-		npcHandler:say(Tamer.latin1("Pronto! Você está totalmente recuperado."), cid)
+		npcHandler:say(Pokemon.latin1("Pronto! Você está totalmente recuperado."), cid)
 	else
-		npcHandler:say(Tamer.latin1("Pronto! Você e suas criaturas estão totalmente recuperados."), cid)
+		npcHandler:say(Pokemon.latin1("Pronto! Você e suas criaturas estão totalmente recuperados."), cid)
 	end
 	return true
 end
@@ -67,7 +67,7 @@ local function openPC(cid, message, keywords, parameters, node)
 	end
 	local player = Player(cid)
 	player:sendExtendedOpcode(PC_OPCODE, '{"action":"openrequest"}')
-	npcHandler:say(Tamer.latin1("Aqui está o PC. Guarde ou retire seus Pokémon."), cid)
+	npcHandler:say(Pokemon.latin1("Aqui está o PC. Guarde ou retire seus Pokémon."), cid)
 	return true
 end
 

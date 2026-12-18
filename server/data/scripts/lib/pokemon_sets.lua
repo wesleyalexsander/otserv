@@ -2,9 +2,9 @@
 -- client/tools/pokesprites/equipments.json: não edite à mão, mude o JSON ou o gerador e rode de novo.
 -- stats em % (atk = Atk e Sp. Atk, def = Def e Sp. Def, hp, speed); elemental = % a mais nos golpes do tipo;
 -- full = efeitos do set completo (type, superEffective, guard) e fullText o texto da base de origem; drop = de quem cai.
--- As regras ficam em lib/tamer_build.lua.
+-- As regras ficam em lib/pokemon_build.lua.
 
-TAMER_EQUIP_ITEMS = {
+POKEMON_EQUIP_ITEMS = {
 	[30001] = { name = "Articuno Helmet", slot = "helmet", stats = { def = 72 }, elemental = { type = "ice", value = 11 }, elementalText = "+11% Ice" },
 	[30002] = { name = "Articuno Armor", slot = "armor", stats = { def = 72 }, elemental = { type = "ice", value = 11 }, elementalText = "+11% Ice" },
 	[30003] = { name = "Articuno Boots", slot = "boots", stats = { atk = 80, hp = 9 }, elemental = { type = "ice", value = 11 }, elementalText = "+11% Ice" },
@@ -141,7 +141,7 @@ TAMER_EQUIP_ITEMS = {
 	[30134] = { name = "kings crown", slot = "helmet", stats = { def = 25 }, elemental = { type = "fire", value = 10 }, elementalText = "+10% Fire" },
 }
 
-TAMER_SETS = {
+POKEMON_SETS = {
 	{ id = "articuno", name = "Articuno", category = "set", level = 280, tier = 6, source = "World Boss Articuno", full = {  }, drop = { species = { "articuno" } }, pieces = { 30001, 30002, 30003, 30004 } },
 	{ id = "mew", name = "Mew", category = "set", level = 280, tier = 6, source = "Mew Blackzone", full = {  }, drop = { species = { "mew" } }, pieces = { 30005, 30006, 30007, 30008 } },
 	{ id = "mewtwo", name = "Mewtwo", category = "set", level = 280, tier = 6, source = "Daily Mewtwo", full = {  }, drop = { species = { "mewtwo" } }, pieces = { 30009, 30010, 30011, 30012 } },
@@ -190,11 +190,11 @@ TAMER_SETS = {
 }
 
 -- item -> { set, piece }: um item pode estar em mais de um set (o primeiro vale)
-TAMER_SET_PIECES = {}
-for _, set in ipairs(TAMER_SETS) do
+POKEMON_SET_PIECES = {}
+for _, set in ipairs(POKEMON_SETS) do
 	for _, itemId in ipairs(set.pieces) do
-		if not TAMER_SET_PIECES[itemId] then
-			TAMER_SET_PIECES[itemId] = { set = set, piece = TAMER_EQUIP_ITEMS[itemId], slot = TAMER_EQUIP_ITEMS[itemId].slot }
+		if not POKEMON_SET_PIECES[itemId] then
+			POKEMON_SET_PIECES[itemId] = { set = set, piece = POKEMON_EQUIP_ITEMS[itemId], slot = POKEMON_EQUIP_ITEMS[itemId].slot }
 		end
 	end
 end

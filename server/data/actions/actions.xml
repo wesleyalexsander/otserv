@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <actions>
 	<!-- Enchanting -->
-	<!-- 2146 e 2150 (small sapphire e small amethyst) viraram Ice Stone e Moon Stone do Domador (tamer_data.lua) -->
+	<!-- 2146 e 2150 (small sapphire e small amethyst) viraram Ice Stone e Moon Stone do Domador (pokemon_data.lua) -->
 	<action itemid="2147" script="other/enchanting.lua" />
 	<action itemid="2149" script="other/enchanting.lua" />
 	<action itemid="2342" script="other/enchanting.lua" />

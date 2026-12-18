@@ -3,7 +3,7 @@
 -- sincroniza com quem está vendo é o CreatureForms (creatureforms.lua, campo shader); a aura, quando existe, tem
 -- prioridade no client e o shader volta quando ela acaba.
 -- Salvo: o do personagem na storage OUTFIT_SHADERS.storage (posição na lista), o do Pokémon na esfera (campo
--- shader do Tamer, volta quando ele sai).
+-- shader do Pokemon, volta quando ele sai).
 -- Protocolo (JSON):
 --   client -> servidor: {"action":"open"}                                   pede o estado
 --                       {"action":"set","target":"player"|"pokemon","shader":"gold"}   "" = sem shader
@@ -116,16 +116,16 @@ function OutfitShaders.saved(player)
 	return shader and shader.id or nil
 end
 
--- criatura que acabou de sair da esfera com o shader guardado nela (lib/tamer.lua)
+-- criatura que acabou de sair da esfera com o shader guardado nela (lib/pokemon.lua)
 function OutfitShaders.restore(creature, id)
 	if indexOf(id) then
 		CreatureForms.setShader(creature, id)
 	end
 end
 
-local function tamerSummon(player)
+local function pokemonSummon(player)
 	for _, summon in ipairs(player:getSummons()) do
-		local entry = Tamer and Tamer.entryBySummon and Tamer.entryBySummon(summon:getId())
+		local entry = Pokemon and Pokemon.entryBySummon and Pokemon.entryBySummon(summon:getId())
 		if entry then
 			return summon, entry
 		end
@@ -133,7 +133,7 @@ local function tamerSummon(player)
 	return nil
 end
 
--- estado da janela (também mandado pelo lib/tamer.lua quando o Pokémon sai ou volta para a esfera)
+-- estado da janela (também mandado pelo lib/pokemon.lua quando o Pokémon sai ou volta para a esfera)
 function OutfitShaders.sendState(player)
 	local shaders = {}
 	for _, shader in ipairs(OUTFIT_SHADERS.list) do
@@ -141,11 +141,11 @@ function OutfitShaders.sendState(player)
 			unlocked = OutfitShaders.isUnlocked(player, shader.id)}
 	end
 	local pokemon = false
-	local summon, entry = tamerSummon(player)
+	local summon, entry = pokemonSummon(player)
 	if summon then
-		pokemon = {cid = summon:getId(), name = Tamer.displayName(entry.data), shader = entry.data.shader or ""}
+		pokemon = {cid = summon:getId(), name = Pokemon.displayName(entry.data), shader = entry.data.shader or ""}
 	end
-	player:sendExtendedOpcode(OUTFIT_SHADERS.opcode, Tamer.encode({action = "state", shaders = shaders,
+	player:sendExtendedOpcode(OUTFIT_SHADERS.opcode, Pokemon.encode({action = "state", shaders = shaders,
 		player = OutfitShaders.saved(player) or "", pokemon = pokemon}))
 end
 
@@ -161,14 +161,14 @@ function OutfitShaders.apply(player, target, id)
 		end
 	end
 	if target == "pokemon" then
-		local summon, entry = tamerSummon(player)
+		local summon, entry = pokemonSummon(player)
 		if not summon then
 			return false, "Solte um Pokémon da esfera para aplicar o shader nele."
 		end
 		entry.data.shader = id
-		Tamer.save(player, entry)
+		Pokemon.save(player, entry)
 		CreatureForms.setShader(summon, id)
-		return true, Tamer.displayName(entry.data)
+		return true, Pokemon.displayName(entry.data)
 	end
 	player:setStorageValue(OUTFIT_SHADERS.storage, id ~= "" and indexOf(id) or 0)
 	CreatureForms.setShader(player, id)

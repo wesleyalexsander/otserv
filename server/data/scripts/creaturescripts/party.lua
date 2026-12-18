@@ -43,7 +43,7 @@ local lastAction = {}
 -- ---------------------------------------------------------------- envio
 
 local function send(player, data)
-	local json = Tamer.encode(data)
+	local json = Pokemon.encode(data)
 	local CHUNK = 8000
 	if #json <= CHUNK then
 		player:sendExtendedOpcode(PARTY.opcode, json)
@@ -365,7 +365,7 @@ local function sendLive(party)
 		lastLive[party.id] = nil
 		return
 	end
-	local json = Tamer.encode({ action = "live", members = members })
+	local json = Pokemon.encode({ action = "live", members = members })
 	if lastLive[party.id] == json then
 		return
 	end

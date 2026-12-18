@@ -19,8 +19,8 @@ local function resolveKiller(killer)
 	if not master or not master:isPlayer() then
 		return nil
 	end
-	local entry = Tamer and Tamer.entryBySummon(killer:getId())
-	local pokemon = entry and entry.data and Tamer.speciesName(entry.data.species) or killer:getName()
+	local entry = Pokemon and Pokemon.entryBySummon(killer:getId())
+	local pokemon = entry and entry.data and Pokemon.speciesName(entry.data.species) or killer:getName()
 	return master, pokemon
 end
 

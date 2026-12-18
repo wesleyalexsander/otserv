@@ -1,5 +1,5 @@
--- Build do Pokémon: o lado do servidor do módulo game_pokebuild (opcode TAMER_BUILD.opcode). Regras e sets em
--- lib/tamer_build.lua. O client manda JSON simples:
+-- Build do Pokémon: o lado do servidor do módulo game_pokebuild (opcode POKEMON_BUILD.opcode). Regras e sets em
+-- lib/pokemon_build.lua. O client manda JSON simples:
 --   {action="list"}                                  lista as esferas da mochila
 --   {action="reroll", uid}                           sorteia os IVs de novo (gasta 1 IV Reroll Ticket)
 --   {action="ev", uid, hp, atk, def, spatk, spdef, speed}   distribui pontos de EV livres
@@ -13,70 +13,70 @@ local COOLDOWN = 400 -- ms entre ações de um jogador
 local lastAction = {}
 
 local function send(player, data)
-	local json = Tamer.encode(data)
+	local json = Pokemon.encode(data)
 	if #json <= CHUNK then
-		player:sendExtendedOpcode(TAMER_BUILD.opcode, json)
+		player:sendExtendedOpcode(POKEMON_BUILD.opcode, json)
 		return
 	end
 	for i = 1, #json, CHUNK do
 		local prefix = (i == 1 and "S") or (i + CHUNK > #json and "E") or "P"
-		player:sendExtendedOpcode(TAMER_BUILD.opcode, prefix .. json:sub(i, i + CHUNK - 1))
+		player:sendExtendedOpcode(POKEMON_BUILD.opcode, prefix .. json:sub(i, i + CHUNK - 1))
 	end
 end
 
 -- status no formato da base de origem: { { stat = "ATK", value = 80 }, ... } (valores em %)
 local function statList(stats)
 	local out = {}
-	for _, key in ipairs(TAMER_BUILD.statOrder) do
+	for _, key in ipairs(POKEMON_BUILD.statOrder) do
 		if stats[key] and stats[key] > 0 then
-			out[#out + 1] = { stat = TAMER_BUILD.statLabels[key], value = stats[key] }
+			out[#out + 1] = { stat = POKEMON_BUILD.statLabels[key], value = stats[key] }
 		end
 	end
 	return out
 end
 
 local function pieceInfo(itemId)
-	local info = TAMER_SET_PIECES[itemId]
+	local info = POKEMON_SET_PIECES[itemId]
 	if not info then
 		return nil
 	end
 	local piece = info.piece
-	local tier = Tamer.setTier(info.set)
+	local tier = Pokemon.setTier(info.set)
 	return { id = itemId, clientId = ItemType(itemId):getClientId(), name = piece.name, slot = piece.slot,
 		set = info.set.name, category = info.set.category, source = info.set.source or "",
-		-- passiva já com o golpe real quando o nome da base de origem é outro (Tamer.passiveText)
-		bonus = statList(piece.stats), elemental = piece.elementalText or "", passive = Tamer.passiveText(piece),
+		-- passiva já com o golpe real quando o nome da base de origem é outro (Pokemon.passiveText)
+		bonus = statList(piece.stats), elemental = piece.elementalText or "", passive = Pokemon.passiveText(piece),
 		extra = piece.extra or "", tier = tier.name, tierColor = tier.color, tierIndex = info.set.tier,
-		chance = Tamer.setChance(info.set) }
+		chance = Pokemon.setChance(info.set) }
 end
 
 local function creatureInfo(player, data)
-	local info = Tamer.describe(data, player)
+	local info = Pokemon.describe(data, player)
 	local equip = {}
-	for _, slot in ipairs(TAMER_BUILD.slots) do
+	for _, slot in ipairs(POKEMON_BUILD.slots) do
 		equip[slot] = pieceInfo(data["eq_" .. slot] or 0) or false
 	end
 	local elemental = {}
-	for typeId, value in pairs(Tamer.equipElemental(data)) do
-		elemental[#elemental + 1] = { stat = TAMER_TYPES[typeId] and TAMER_TYPES[typeId].name or typeId, value = value }
+	for typeId, value in pairs(Pokemon.equipElemental(data)) do
+		elemental[#elemental + 1] = { stat = POKEMON_TYPES[typeId] and POKEMON_TYPES[typeId].name or typeId, value = value }
 	end
 	table.sort(elemental, function(a, b) return a.value > b.value end)
-	local set = Tamer.fullSet(data)
+	local set = Pokemon.fullSet(data)
 	local ivs, evs = {}, {}
 	local ivTotal = 0
-	for _, stat in ipairs(TAMER_STATS) do
-		ivs[#ivs + 1] = { id = stat, name = TAMER_STAT_SHORT[stat], value = data.iv[stat] }
-		evs[#evs + 1] = { id = stat, name = TAMER_STAT_SHORT[stat], value = data.ev[stat] }
+	for _, stat in ipairs(POKEMON_STATS) do
+		ivs[#ivs + 1] = { id = stat, name = POKEMON_STAT_SHORT[stat], value = data.iv[stat] }
+		evs[#evs + 1] = { id = stat, name = POKEMON_STAT_SHORT[stat], value = data.ev[stat] }
 		ivTotal = ivTotal + data.iv[stat]
 	end
 	return {
 		uid = data.uid, name = info.name, species = info.species, level = data.level, shiny = data.shiny,
-		lookType = info.lookType, tier = Tamer.getTier(data).name, tierColor = Tamer.getTier(data).color,
-		ivs = ivs, perfection = math.floor(ivTotal * 100 / (#TAMER_STATS * TAMER.maxIv) + 0.5),
-		evs = evs, evFree = Tamer.evFree(data), evTotal = info.evTotal,
-		equip = equip, totals = statList(Tamer.equipStats(data)), elemental = elemental,
+		lookType = info.lookType, tier = Pokemon.getTier(data).name, tierColor = Pokemon.getTier(data).color,
+		ivs = ivs, perfection = math.floor(ivTotal * 100 / (#POKEMON_STATS * POKEMON.maxIv) + 0.5),
+		evs = evs, evFree = Pokemon.evFree(data), evTotal = info.evTotal,
+		equip = equip, totals = statList(Pokemon.equipStats(data)), elemental = elemental,
 		fullSet = set and { name = set.name, text = set.fullText or "Sem bônus de set completo.",
-			tier = Tamer.setTier(set).name, tierColor = Tamer.setTier(set).color } or false,
+			tier = Pokemon.setTier(set).name, tierColor = Pokemon.setTier(set).color } or false,
 	}
 end
 
@@ -84,7 +84,7 @@ end
 local function ownedPieces(player)
 	local counts = {}
 	local function count(item)
-		if TAMER_SET_PIECES[item:getId()] then
+		if POKEMON_SET_PIECES[item:getId()] then
 			counts[item:getId()] = (counts[item:getId()] or 0) + math.max(1, item:getCount())
 		end
 	end
@@ -111,9 +111,9 @@ end
 
 local function sendList(player, selected)
 	local list = {}
-	local entry = Tamer.getEntry(player)
-	for _, ball in ipairs(Tamer.listBalls(player)) do
-		local data = Tamer.read(ball)
+	local entry = Pokemon.getEntry(player)
+	for _, ball in ipairs(Pokemon.listBalls(player)) do
+		local data = Pokemon.read(ball)
 		if data then
 			if entry and entry.data.uid == data.uid then
 				data = entry.data
@@ -122,8 +122,8 @@ local function sendList(player, selected)
 		end
 	end
 	send(player, {
-		action = "list", creatures = list, selected = selected or "", tickets = player:getItemCount(TAMER_BUILD.ticket),
-		ticketClientId = ItemType(TAMER_BUILD.ticket):getClientId(), evMaxStat = TAMER.maxEv, evMaxTotal = TAMER.maxEvTotal,
+		action = "list", creatures = list, selected = selected or "", tickets = player:getItemCount(POKEMON_BUILD.ticket),
+		ticketClientId = ItemType(POKEMON_BUILD.ticket):getClientId(), evMaxStat = POKEMON.maxEv, evMaxTotal = POKEMON.maxEvTotal,
 		pieces = ownedPieces(player),
 	})
 end
@@ -133,28 +133,28 @@ local function fail(player, text)
 end
 
 local function reroll(player, uid)
-	if player:getItemCount(TAMER_BUILD.ticket) < 1 then
+	if player:getItemCount(POKEMON_BUILD.ticket) < 1 then
 		return fail(player, "Você precisa de um IV Reroll Ticket.")
 	end
-	local ok, err = Tamer.modify(player, uid, function(data)
-		for _, stat in ipairs(TAMER_STATS) do
-			data.iv[stat] = math.random(0, TAMER.maxIv)
+	local ok, err = Pokemon.modify(player, uid, function(data)
+		for _, stat in ipairs(POKEMON_STATS) do
+			data.iv[stat] = math.random(0, POKEMON.maxIv)
 		end
 		return true
 	end)
 	if not ok then
 		return fail(player, err or "Não foi possível sortear.")
 	end
-	player:removeItem(TAMER_BUILD.ticket, 1)
+	player:removeItem(POKEMON_BUILD.ticket, 1)
 	player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
 	player:sendToast("IVs sorteados", "Os IVs do Pokémon foram sorteados de novo.", "success")
 end
 
 local function distribute(player, uid, wanted)
-	local ok, err = Tamer.modify(player, uid, function(data)
-		local free = Tamer.evFree(data)
+	local ok, err = Pokemon.modify(player, uid, function(data)
+		local free = Pokemon.evFree(data)
 		local asked = 0
-		for _, stat in ipairs(TAMER_STATS) do
+		for _, stat in ipairs(POKEMON_STATS) do
 			asked = asked + (wanted[stat] or 0)
 		end
 		if asked <= 0 then
@@ -163,12 +163,12 @@ local function distribute(player, uid, wanted)
 		if asked > free then
 			return nil, string.format("Só há %d pontos livres.", free)
 		end
-		for _, stat in ipairs(TAMER_STATS) do
-			if data.ev[stat] + (wanted[stat] or 0) > TAMER.maxEv then
-				return nil, string.format("%s passaria de %d.", TAMER_STAT_SHORT[stat], TAMER.maxEv)
+		for _, stat in ipairs(POKEMON_STATS) do
+			if data.ev[stat] + (wanted[stat] or 0) > POKEMON.maxEv then
+				return nil, string.format("%s passaria de %d.", POKEMON_STAT_SHORT[stat], POKEMON.maxEv)
 			end
 		end
-		for _, stat in ipairs(TAMER_STATS) do
+		for _, stat in ipairs(POKEMON_STATS) do
 			data.ev[stat] = data.ev[stat] + (wanted[stat] or 0)
 		end
 		data.evSpent = (data.evSpent or 0) + asked
@@ -182,7 +182,7 @@ local function distribute(player, uid, wanted)
 end
 
 local function validSlot(slot)
-	for _, s in ipairs(TAMER_BUILD.slots) do
+	for _, s in ipairs(POKEMON_BUILD.slots) do
 		if s == slot then
 			return true
 		end
@@ -191,11 +191,11 @@ local function validSlot(slot)
 end
 
 local function equip(player, uid, itemId)
-	local item = TAMER_SET_PIECES[itemId] and player:getItemById(itemId, true)
+	local item = POKEMON_SET_PIECES[itemId] and player:getItemById(itemId, true)
 	if not item then
 		return fail(player, "A peça precisa estar na sua mochila.")
 	end
-	local ok, err = Tamer.equipPiece(player, uid, item)
+	local ok, err = Pokemon.equipPiece(player, uid, item)
 	if not ok then
 		fail(player, err)
 	end
@@ -206,7 +206,7 @@ local function unequip(player, uid, slot)
 		return
 	end
 	local old
-	local ok, err = Tamer.modify(player, uid, function(data)
+	local ok, err = Pokemon.modify(player, uid, function(data)
 		old = data["eq_" .. slot] or 0
 		if old == 0 then
 			return nil, "Esse slot está vazio."
@@ -223,7 +223,7 @@ end
 local opcodeEvent = CreatureEvent("PokeBuildOpcode")
 
 function opcodeEvent.onExtendedOpcode(player, opcode, buffer)
-	if opcode ~= TAMER_BUILD.opcode then
+	if opcode ~= POKEMON_BUILD.opcode then
 		return
 	end
 	local action = buffer:match('"action"%s*:%s*"(%w+)"')
@@ -239,7 +239,7 @@ function opcodeEvent.onExtendedOpcode(player, opcode, buffer)
 		reroll(player, uid)
 	elseif action == "ev" and uid then
 		local wanted = {}
-		for _, stat in ipairs(TAMER_STATS) do
+		for _, stat in ipairs(POKEMON_STATS) do
 			wanted[stat] = math.max(0, tonumber(buffer:match('"' .. stat .. '"%s*:%s*(%d+)')) or 0)
 		end
 		distribute(player, uid, wanted)
@@ -249,7 +249,7 @@ function opcodeEvent.onExtendedOpcode(player, opcode, buffer)
 		unequip(player, uid, buffer:match('"slot"%s*:%s*"(%w+)"'))
 	end
 	sendList(player, uid)
-	Tamer.sendParty(player)
+	Pokemon.sendParty(player)
 end
 
 opcodeEvent:register()
@@ -258,22 +258,22 @@ opcodeEvent:register()
 local useAction = Action()
 
 function useAction.onUse(player, item, fromPosition, target, toPosition, isHotkey)
-	local entry = Tamer.getEntry(player)
+	local entry = Pokemon.getEntry(player)
 	if not entry then
 		fail(player, "Chame o seu Pokémon para fora da esfera para equipar a peça.")
 		return true
 	end
-	local ok, err = Tamer.equipPiece(player, entry.data.uid, item)
+	local ok, err = Pokemon.equipPiece(player, entry.data.uid, item)
 	if not ok then
 		fail(player, err)
 		return true
 	end
 	sendList(player, entry.data.uid)
-	Tamer.sendParty(player)
+	Pokemon.sendParty(player)
 	return true
 end
 
-for itemId in pairs(TAMER_SET_PIECES) do
+for itemId in pairs(POKEMON_SET_PIECES) do
 	useAction:id(itemId)
 end
 useAction:register()

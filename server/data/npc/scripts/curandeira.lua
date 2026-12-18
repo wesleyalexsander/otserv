@@ -1,10 +1,10 @@
--- Curandeira Lia: cura as criaturas do Domador e vende esferas e itens (precos em TAMER.shop).
+-- Curandeira Lia: cura as criaturas do Domador e vende esferas e itens (precos em POKEMON.shop).
 -- Para colocar no mapa: /s Curandeira Lia (conta god) ou adicione no spawn pelo editor de mapa.
 -- usa as funcoes de esfera do Domador (carrega se o NPC subir antes dos scripts);
 -- a criatura que esta fora e curada direto no summon e o ciclo do servidor grava a vida na esfera
-if not Tamer then
-	dofile("data/scripts/lib/tamer_data.lua")
-	dofile("data/scripts/lib/tamer.lua")
+if not Pokemon then
+	dofile("data/scripts/lib/pokemon_data.lua")
+	dofile("data/scripts/lib/pokemon.lua")
 end
 
 local keywordHandler = KeywordHandler:new()
@@ -21,9 +21,9 @@ npcHandler:setMessage(MESSAGE_FAREWELL, "Cuide bem delas!")
 
 local shopModule = ShopModule:new()
 npcHandler:addModule(shopModule)
-for _, offer in ipairs(TAMER.shop) do
-	local ball = TAMER.balls[offer.id]
-	local info = TAMER.items[offer.id]
+for _, offer in ipairs(POKEMON.shop) do
+	local ball = POKEMON.balls[offer.id]
+	local info = POKEMON.items[offer.id]
 	local name = (ball and ball.name or info and info.name or ItemType(offer.id):getName()):lower()
 	shopModule:addBuyableItem({ name }, offer.id, offer.price, 1, name)
 end
@@ -34,11 +34,11 @@ local function heal(cid, message, keywords, parameters, node)
 	end
 	local player = Player(cid)
 	local count = 0
-	for _, ball in ipairs(Tamer.listBalls(player)) do
-		local data = Tamer.read(ball)
+	for _, ball in ipairs(Pokemon.listBalls(player)) do
+		local data = Pokemon.read(ball)
 		if data then
 			data.hp = 1
-			Tamer.write(ball, data)
+			Pokemon.write(ball, data)
 			count = count + 1
 		end
 	end

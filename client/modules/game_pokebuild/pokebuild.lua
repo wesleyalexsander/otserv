@@ -1,6 +1,6 @@
 -- Build do Pokémon: sortear IVs (gasta um IV Reroll Ticket), distribuir os pontos de EV que ele ganha por nível e
 -- equipar o set (helmet, armor, weapon, shield, boots). Botão no menu do topo.
--- Servidor: data/scripts/creaturescripts/pokebuild.lua (regras, sets e tiers em data/scripts/lib/tamer_build.lua).
+-- Servidor: data/scripts/creaturescripts/pokebuild.lua (regras, sets e tiers em data/scripts/lib/pokemon_build.lua).
 -- O servidor sempre responde com a lista inteira ({action="list"}); o client só mostra e manda as ações.
 
 local OPCODE = 221
@@ -10,7 +10,7 @@ local STAT_ORDER = { 'hp', 'atk', 'def', 'spatk', 'spdef', 'speed' }
 local IV_MAX = 31
 local EV_COLOR = '#4a8cf0'
 local PENDING_COLOR = '#4cd964'
--- degradê da perfeição, o mesmo do servidor (Tamer.perfectionColor) e do olhar (game_textmessage)
+-- degradê da perfeição, o mesmo do servidor (Pokemon.perfectionColor) e do olhar (game_textmessage)
 local PERFECTION_STOPS = { { 232, 72, 72 }, { 240, 200, 60 }, { 76, 217, 100 } }
 
 local window = nil
@@ -101,7 +101,7 @@ local function pieceTooltip(piece)
   local stats = bonusList(piece.bonus)
   if #stats > 0 then lines[#lines + 1] = table.concat(stats, '  ·  ') end
   if (piece.elemental or '') ~= '' then lines[#lines + 1] = 'Elemental: ' .. piece.elemental end
-  -- o servidor já manda a passiva com o golpe real quando o nome é outro (Tamer.passiveText)
+  -- o servidor já manda a passiva com o golpe real quando o nome é outro (Pokemon.passiveText)
   if (piece.passive or '') ~= '' then lines[#lines + 1] = 'Passiva: ' .. piece.passive end
   if (piece.source or '') ~= '' then lines[#lines + 1] = 'Onde conseguir: ' .. piece.source end
   if (piece.chance or 0) > 0 then

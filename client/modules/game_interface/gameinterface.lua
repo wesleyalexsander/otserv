@@ -104,7 +104,7 @@ function bindClearTexts()
 end
 
 -- itens que o clique direito usa direto, sem a mira (as peças de set do Build, algumas são armas "usar com" do Tibia):
--- o servidor manda os ids e a criatura que está fora no party do Domador (game_tamer). Como o servidor não aceita
+-- o servidor manda os ids e a criatura que está fora no party do Domador (game_pokemon). Como o servidor não aceita
 -- "usar" simples num item "usar com", o client faz o "usar com" sozinho no Pokémon (ou no próprio personagem)
 local directUseIds = {}
 local directTargetId = 0

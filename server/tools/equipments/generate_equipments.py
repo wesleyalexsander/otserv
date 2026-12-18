@@ -4,7 +4,7 @@ Fonte: client/tools/pokesprites/equipments.json (transcrito da janela Equipament
 no .dat da base de origem, achado comparando o ícone com as sprites). Cada peça com sourceItemId vira um item novo:
   - data/items/items.otb   nó novo no fim (server id a partir de SERVER_BASE, client id logo depois dos itens do .dat)
   - data/items/items.xml   bloco entre os marcadores EQUIP-ITEMS (nome, peso)
-  - data/scripts/lib/tamer_sets.lua   TAMER_SETS (sets, peças, status, drop) e TAMER_SET_PIECES (item -> peça)
+  - data/scripts/lib/pokemon_sets.lua   POKEMON_SETS (sets, peças, status, drop) e POKEMON_SET_PIECES (item -> peça)
   - client/tools/pokesprites/equipment_items.json   server id, client id e item da base de origem de cada peça, para o
     client/tools/pokesprites/import_equipments.py colocar as sprites no .dat/.spr do client
 A primeira execução guarda items.antes-equip.otb e todas partem dele (e o client parte do Tibia.antes-equip.dat), então
@@ -30,7 +30,7 @@ OUT_ITEMS = os.path.join(CLIENT, 'tools', 'pokesprites', 'equipment_items.json')
 OTB = os.path.join(SERVER, 'data', 'items', 'items.otb')
 OTB_BASE = os.path.join(SERVER, 'data', 'items', 'items.antes-equip.otb')
 ITEMS_XML = os.path.join(SERVER, 'data', 'items', 'items.xml')
-LUA = os.path.join(SERVER, 'data', 'scripts', 'lib', 'tamer_sets.lua')
+LUA = os.path.join(SERVER, 'data', 'scripts', 'lib', 'pokemon_sets.lua')
 DAT = os.path.join(CLIENT, 'data', 'things', '1098', 'Tibia.dat')
 DAT_BASE = os.path.join(CLIENT, 'data', 'things', '1098', 'Tibia.antes-equip.dat')
 
@@ -57,7 +57,7 @@ TYPES = {'ice': 'ice', 'fire': 'fire', 'water': 'water', 'grass': 'grass', 'elec
          'ground': 'ground', 'poison': 'poison', 'flying': 'flying', 'flyng': 'flying'}
 
 
-# passivas da base de origem: cada nome vira o golpe de mesmo nome em tamer_moves_pokemon.lua ou em tamer_moves_equip.lua (os
+# passivas da base de origem: cada nome vira o golpe de mesmo nome em pokemon_moves.lua ou em pokemon_moves_equip.lua (os
 # golpes próprios das peças: Hakai, Articuno Glacie, Reflect...); os que sobram usam um golpe parecido daqui
 PASSIVE_ALIASES = {
     'mega absorb': 'pk_absorb', 'softboiled': 'pk_recover', 'focus energy': 'pk_bulk_up',
@@ -65,14 +65,14 @@ PASSIVE_ALIASES = {
 # chance e recarga das passivas "sorteada entre" (a base de origem não mostra)
 RANDOM_PASSIVE = {'trigger': 'attack', 'chance': 10, 'cooldown': 4000}
 MOVES_FILES = [os.path.join(SERVER, 'data', 'scripts', 'lib', name)
-               for name in ('tamer_moves_pokemon.lua', 'tamer_moves_equip.lua')]
+               for name in ('pokemon_moves.lua', 'pokemon_moves_equip.lua')]
 
 
 def load_move_names():
     names = {}
     for path in MOVES_FILES:
         text = open(path, encoding='utf-8').read()
-        for m in re.finditer(r'(?:TAMER_MOVES|M)\["([^"]+)"\]\s*=\s*\{\s*name\s*=\s*"([^"]+)"', text):
+        for m in re.finditer(r'(?:POKEMON_MOVES|M)\["([^"]+)"\]\s*=\s*\{\s*name\s*=\s*"([^"]+)"', text):
             names[m.group(2).lower()] = m.group(1)
     return names
 
@@ -103,7 +103,7 @@ def parse_passive(text, move_names):
 
 
 def tier_of(level):
-    # nível do set na base de origem -> tier (TAMER_TIERS: Comum, Incomum, Raro, Épico, Lendário, Mítico)
+    # nível do set na base de origem -> tier (POKEMON_TIERS: Comum, Incomum, Raro, Épico, Lendário, Mítico)
     if level is None or level <= 80:
         return 1
     if level <= 150:
@@ -266,12 +266,12 @@ def main():
         xml = xml.replace('\n', '\r\n')
     open(ITEMS_XML, 'wb').write(xml.encode('latin-1'))
 
-    # lib/tamer_sets.lua
+    # lib/pokemon_sets.lua
     out = ['-- Sets e tesouros de equipamento do Pokémon (da base de origem). GERADO por tools/equipments/generate_equipments.py a partir de',
            '-- client/tools/pokesprites/equipments.json: não edite à mão, mude o JSON ou o gerador e rode de novo.',
            '-- stats em % (atk = Atk e Sp. Atk, def = Def e Sp. Def, hp, speed); elemental = % a mais nos golpes do tipo;',
            '-- full = efeitos do set completo (type, superEffective, guard) e fullText o texto da base de origem; drop = de quem cai.',
-           '-- As regras ficam em lib/tamer_build.lua.', '', 'TAMER_EQUIP_ITEMS = {']
+           '-- As regras ficam em lib/pokemon_build.lua.', '', 'POKEMON_EQUIP_ITEMS = {']
     for p in pieces:
         out.append('\t[%d] = %s,' % (p['serverId'], lua({
             'name': p['name'], 'slot': p['slot'], 'stats': p['stats'], 'elemental': p['elemental'],
@@ -279,17 +279,17 @@ def main():
             'extra': ' / '.join(p['extra']) if isinstance(p['extra'], list) else p['extra']})))
     out.append('}')
     out.append('')
-    out.append('TAMER_SETS = {')
+    out.append('POKEMON_SETS = {')
     for s in sets:
         out.append('\t%s,' % lua(s))
     out.append('}')
     out.append('')
     out.append('-- item -> { set, piece }: um item pode estar em mais de um set (o primeiro vale)')
-    out.append('TAMER_SET_PIECES = {}')
-    out.append('for _, set in ipairs(TAMER_SETS) do')
+    out.append('POKEMON_SET_PIECES = {}')
+    out.append('for _, set in ipairs(POKEMON_SETS) do')
     out.append('\tfor _, itemId in ipairs(set.pieces) do')
-    out.append('\t\tif not TAMER_SET_PIECES[itemId] then')
-    out.append('\t\t\tTAMER_SET_PIECES[itemId] = { set = set, piece = TAMER_EQUIP_ITEMS[itemId], slot = TAMER_EQUIP_ITEMS[itemId].slot }')
+    out.append('\t\tif not POKEMON_SET_PIECES[itemId] then')
+    out.append('\t\t\tPOKEMON_SET_PIECES[itemId] = { set = set, piece = POKEMON_EQUIP_ITEMS[itemId], slot = POKEMON_EQUIP_ITEMS[itemId].slot }')
     out.append('\t\tend')
     out.append('\tend')
     out.append('end')

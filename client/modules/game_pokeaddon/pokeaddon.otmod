@@ -4,6 +4,6 @@ Module
   author: Klauszera
   sandboxed: true
   scripts: [ pokeaddon ]
-  dependencies: [ game_interface, game_tamer ]
+  dependencies: [ game_interface, game_pokemon ]
   @onLoad: init()
   @onUnload: terminate()

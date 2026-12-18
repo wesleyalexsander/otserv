@@ -97,7 +97,7 @@ local function setCoins(player, value)
 end
 
 local function send(player, data)
-	player:sendExtendedOpcode(MEW.opcode, Tamer.encode(data))
+	player:sendExtendedOpcode(MEW.opcode, Pokemon.encode(data))
 end
 
 local function sendInfo(player, message)

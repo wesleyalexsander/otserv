@@ -11,7 +11,7 @@
 --   servidor -> client: {"action":"info",...} | {"action":"error","message":...}
 --
 -- Outros sistemas somam progresso nas missões com BattlePass.addProgress(player, tipo, quantidade):
---   "kill" (monstro derrotado, aqui mesmo), "capture" (lib/tamer.lua), "egg" (eggbanner.lua), "donate" (mew.lua, em kk)
+--   "kill" (monstro derrotado, aqui mesmo), "capture" (lib/pokemon.lua), "egg" (eggbanner.lua), "donate" (mew.lua, em kk)
 -- GM: /bp xp <n> [nome] | /bp premium [tipo] [nome] | /bp reset [nome] (sem nome: no próprio personagem; reset
 -- também funciona com o personagem offline)
 
@@ -309,7 +309,7 @@ local function missionsInfo(player, list, base)
 end
 
 local function send(player, data)
-	local json = Tamer.encode(data)
+	local json = Pokemon.encode(data)
 	local CHUNK = 8000
 	if #json <= CHUNK then
 		player:sendExtendedOpcode(BATTLE_PASS.opcode, json)

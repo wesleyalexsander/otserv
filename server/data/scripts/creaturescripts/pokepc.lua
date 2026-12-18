@@ -1,4 +1,4 @@
--- PC Pokémon: o lado do servidor do módulo game_pokepc (opcode TAMER_PC.opcode). Regras em lib/tamer_pc.lua.
+-- PC Pokémon: o lado do servidor do módulo game_pokepc (opcode POKEMON_PC.opcode). Regras em lib/pokemon_pc.lua.
 -- Abre falando "pc" com a Enfermeira Joy (npc/scripts/enfermeira.lua) ou pelo Poke Inventário perto dela.
 --   client -> servidor: {action="open"} | {action="deposit", uid} | {action="withdraw", uid}
 --   servidor -> client: {action="list", team={...}, stored={...}, teamMax} | {action="close"}
@@ -7,45 +7,45 @@
 local CHUNK = 8000
 
 local function send(player, data)
-	local json = Tamer.encode(data)
+	local json = Pokemon.encode(data)
 	if #json <= CHUNK then
-		player:sendExtendedOpcode(TAMER_PC.opcode, json)
+		player:sendExtendedOpcode(POKEMON_PC.opcode, json)
 		return
 	end
 	for i = 1, #json, CHUNK do
 		local prefix = (i == 1 and "S") or (i + CHUNK > #json and "E") or "P"
-		player:sendExtendedOpcode(TAMER_PC.opcode, prefix .. json:sub(i, i + CHUNK - 1))
+		player:sendExtendedOpcode(POKEMON_PC.opcode, prefix .. json:sub(i, i + CHUNK - 1))
 	end
 end
 
 local function creatureInfo(data, out)
 	local mtype = MonsterType(data.species)
 	local outfit = mtype and mtype:outfit() or {}
-	local tier = Tamer.getTier(data)
+	local tier = Pokemon.getTier(data)
 	local ivTotal = 0
-	for _, stat in ipairs(TAMER_STATS) do
+	for _, stat in ipairs(POKEMON_STATS) do
 		ivTotal = ivTotal + data.iv[stat]
 	end
 	return {
-		uid = data.uid, name = Tamer.displayName(data), species = Tamer.speciesName(data.species), level = data.level,
-		lookType = Tamer.addonLook(data) or outfit.lookType or 0, shiny = data.shiny, fainted = data.hp <= 0,
+		uid = data.uid, name = Pokemon.displayName(data), species = Pokemon.speciesName(data.species), level = data.level,
+		lookType = Pokemon.addonLook(data) or outfit.lookType or 0, shiny = data.shiny, fainted = data.hp <= 0,
 		tier = tier.name, tierColor = tier.color, out = out or false,
-		perfection = math.floor(ivTotal * 100 / (#TAMER_STATS * TAMER.maxIv) + 0.5),
+		perfection = math.floor(ivTotal * 100 / (#POKEMON_STATS * POKEMON.maxIv) + 0.5),
 	}
 end
 
 local function sendList(player)
-	local entry = Tamer.getEntry(player)
+	local entry = Pokemon.getEntry(player)
 	local team, stored = {}, {}
-	for _, ball in ipairs(Tamer.listBalls(player)) do
-		local data = Tamer.read(ball)
+	for _, ball in ipairs(Pokemon.listBalls(player)) do
+		local data = Pokemon.read(ball)
 		if data then
 			local out = entry and entry.data.uid == data.uid
 			team[#team + 1] = creatureInfo(out and entry.data or data, out)
 		end
 	end
-	for _, ball in ipairs(Tamer.pcBalls(player)) do
-		local data = Tamer.read(ball)
+	for _, ball in ipairs(Pokemon.pcBalls(player)) do
+		local data = Pokemon.read(ball)
 		if data then
 			stored[#stored + 1] = creatureInfo(data)
 		end
@@ -56,7 +56,7 @@ local function sendList(player)
 		end
 		return a.name < b.name
 	end)
-	send(player, { action = "list", team = team, stored = stored, teamMax = TAMER_PC.teamMax })
+	send(player, { action = "list", team = team, stored = stored, teamMax = POKEMON_PC.teamMax })
 end
 
 local function fail(player, text)
@@ -64,8 +64,8 @@ local function fail(player, text)
 end
 
 -- abre o PC (também chamado pela Enfermeira Joy)
-function Tamer.openPC(player)
-	if not Tamer.nearCenter(player) then
+function Pokemon.openPC(player)
+	if not Pokemon.nearCenter(player) then
 		fail(player, "O PC fica no Centro Pokémon: fale com a Enfermeira Joy.")
 		send(player, { action = "close" })
 		return false
@@ -76,7 +76,7 @@ end
 
 local function findIn(list, uid)
 	for _, item in ipairs(list) do
-		local data = Tamer.read(item)
+		local data = Pokemon.read(item)
 		if data and data.uid == uid then
 			return item
 		end
@@ -85,29 +85,29 @@ local function findIn(list, uid)
 end
 
 local function deposit(player, uid)
-	local entry = Tamer.getEntry(player)
+	local entry = Pokemon.getEntry(player)
 	if entry and entry.data.uid == uid then
 		-- a criatura que está fora volta para a esfera antes de ir para o PC
-		Tamer.recall(player)
+		Pokemon.recall(player)
 	end
-	local ball = findIn(Tamer.listBalls(player), uid)
-	local chest = Tamer.pcChest(player)
+	local ball = findIn(Pokemon.listBalls(player), uid)
+	local chest = Pokemon.pcChest(player)
 	if not ball or not chest then
 		return fail(player, "Pokémon não encontrado na equipe.")
 	end
 	if not ball:moveTo(chest) then
 		return fail(player, "Não foi possível guardar no PC.")
 	end
-	local data = Tamer.read(ball)
-	player:sendToast("PC Pokémon", (data and Tamer.displayName(data) or "Pokémon") .. " foi guardado no PC.", "success")
+	local data = Pokemon.read(ball)
+	player:sendToast("PC Pokémon", (data and Pokemon.displayName(data) or "Pokémon") .. " foi guardado no PC.", "success")
 end
 
 local function withdraw(player, uid)
-	if Tamer.teamCount(player) >= TAMER_PC.teamMax then
-		return fail(player, string.format("A equipe está cheia (%d/%d). Guarde um Pokémon antes.", TAMER_PC.teamMax,
-			TAMER_PC.teamMax))
+	if Pokemon.teamCount(player) >= POKEMON_PC.teamMax then
+		return fail(player, string.format("A equipe está cheia (%d/%d). Guarde um Pokémon antes.", POKEMON_PC.teamMax,
+			POKEMON_PC.teamMax))
 	end
-	local ball = findIn(Tamer.pcBalls(player), uid)
+	local ball = findIn(Pokemon.pcBalls(player), uid)
 	if not ball then
 		return fail(player, "Pokémon não encontrado no PC.")
 	end
@@ -120,23 +120,23 @@ local function withdraw(player, uid)
 			"Não há espaço livre na mochila.")
 	end
 	ball:remove()
-	local data = Tamer.read(copy)
-	player:sendToast("PC Pokémon", (data and Tamer.displayName(data) or "Pokémon") .. " voltou para a equipe.", "success")
+	local data = Pokemon.read(copy)
+	player:sendToast("PC Pokémon", (data and Pokemon.displayName(data) or "Pokémon") .. " voltou para a equipe.", "success")
 end
 
 local opcodeEvent = CreatureEvent("PokePCOpcode")
 
 function opcodeEvent.onExtendedOpcode(player, opcode, buffer)
-	if opcode ~= TAMER_PC.opcode then
+	if opcode ~= POKEMON_PC.opcode then
 		return
 	end
 	local action = buffer:match('"action"%s*:%s*"(%w+)"')
 	local uid = buffer:match('"uid"%s*:%s*"([^"]+)"')
 	if action == "open" then
-		Tamer.openPC(player)
+		Pokemon.openPC(player)
 		return
 	end
-	if not Tamer.nearCenter(player) then
+	if not Pokemon.nearCenter(player) then
 		fail(player, "Você se afastou do Centro Pokémon.")
 		send(player, { action = "close" })
 		return
@@ -147,7 +147,7 @@ function opcodeEvent.onExtendedOpcode(player, opcode, buffer)
 		withdraw(player, uid)
 	end
 	sendList(player)
-	Tamer.sendParty(player)
+	Pokemon.sendParty(player)
 end
 
 opcodeEvent:register()

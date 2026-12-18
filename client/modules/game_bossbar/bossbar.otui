@@ -4,7 +4,7 @@ UIWidget
   anchors.top: parent.top
   anchors.horizontalCenter: parent.horizontalCenter
   margin-top: 8
-  image-source: /images/game/tamer/bar
+  image-source: /images/game/pokemon/bar
   image-border: 12
   phantom: true
   focusable: false

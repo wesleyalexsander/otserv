@@ -76,11 +76,11 @@ function calculateVisibleTime(text)
   return math.max(#text * 50, 3000)
 end
 
--- no olhar da esfera do Domador, alguns valores saem coloridos, nas mesmas cores do tooltip (servidor, lib/tamer.lua):
--- o sexo (TAMER_GENDER_COLORS) e a perfeição num degradê do vermelho (0%) pelo amarelo (50%) até o verde (100%),
--- a mesma conta de Tamer.perfectionColor; o resto fica na cor da mensagem
+-- no olhar da esfera do Domador, alguns valores saem coloridos, nas mesmas cores do tooltip (servidor, lib/pokemon.lua):
+-- o sexo (POKEMON_GENDER_COLORS) e a perfeição num degradê do vermelho (0%) pelo amarelo (50%) até o verde (100%),
+-- a mesma conta de Pokemon.perfectionColor; o resto fica na cor da mensagem
 local GENDER_COLORS = { ['Male'] = '#4aa3ff', ['Female'] = '#ff7eb6', ['Sexless'] = '#aab1c2' }
--- "[Mítico]" na linha do Pokémon: as cores de TAMER_TIERS (servidor, lib/tamer_data.lua)
+-- "[Mítico]" na linha do Pokémon: as cores de POKEMON_TIERS (servidor, lib/pokemon_data.lua)
 local TIER_COLORS = {
   ['Comum'] = '#c8c8c8', ['Incomum'] = '#4cd964', ['Raro'] = '#3ea8ff',
   ['Épico'] = '#b45cff', ['Lendário'] = '#ffa31a', ['Mítico'] = '#ff3d6e',

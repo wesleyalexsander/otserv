@@ -43,7 +43,7 @@ local function addCoins(accountId, amount)
 end
 
 local function send(player, data)
-	player:sendExtendedOpcode(RAFFLE.opcode, Tamer.encode(data))
+	player:sendExtendedOpcode(RAFFLE.opcode, Pokemon.encode(data))
 end
 
 local function toast(player, text, icon)
@@ -263,9 +263,9 @@ local function deliver(player, raffleId)
 		return false
 	end
 	local ret
-	local toPc = Tamer and Tamer.isFilledBall(item) and Tamer.teamCount(player) >= TAMER_PC.teamMax
+	local toPc = Pokemon and Pokemon.isFilledBall(item) and Pokemon.teamCount(player) >= POKEMON_PC.teamMax
 	if toPc then
-		local chest = Tamer.pcChest(player)
+		local chest = Pokemon.pcChest(player)
 		ret = chest and chest:addItemEx(item, INDEX_WHEREEVER, FLAG_NOLIMIT) or RETURNVALUE_NOTPOSSIBLE
 	else
 		ret = player:addItemEx(item, false)
@@ -284,8 +284,8 @@ local function deliver(player, raffleId)
 		toast(player, string.format("Você recebeu %s do sorteio%s!", name, toPc and " (no PC: a equipe está cheia)" or ""),
 			"success")
 	end
-	if Tamer and Tamer.sendParty then
-		Tamer.sendParty(player)
+	if Pokemon and Pokemon.sendParty then
+		Pokemon.sendParty(player)
 	end
 	return true
 end
@@ -420,8 +420,8 @@ local function create(player, item)
 	if item:isContainer() and item:getSize() > 0 then
 		return toast(player, "Esvazie a mochila antes de sorteá-la.", "error")
 	end
-	local data = Tamer and Tamer.read(item)
-	local entry = data and Tamer.getEntry(player)
+	local data = Pokemon and Pokemon.read(item)
+	local entry = data and Pokemon.getEntry(player)
 	if entry and entry.data.uid == data.uid then
 		return toast(player, "Recolha o Pokémon antes de sorteá-lo.", "error")
 	end
@@ -433,11 +433,11 @@ local function create(player, item)
 	local name, info, lookType = itemType:getName(), "", 0
 	local count = item:getCount()
 	if data then
-		name = Tamer.displayName(data)
-		local tier = Tamer.getTier(data)
+		name = Pokemon.displayName(data)
+		local tier = Pokemon.getTier(data)
 		info = string.format("%sLevel %d · %s", data.shiny and "Shiny · " or "", data.level, tier.name)
 		local mtype = MonsterType(data.species)
-		lookType = Tamer.addonLook(data) or (mtype and mtype:outfit().lookType) or 0
+		lookType = Pokemon.addonLook(data) or (mtype and mtype:outfit().lookType) or 0
 	elseif count > 1 then
 		name = string.format("%dx %s", count, itemType:getPluralName() ~= "" and itemType:getPluralName() or name)
 	end
@@ -456,8 +456,8 @@ local function create(player, item)
 	end
 	item:remove()
 	addCoins(accountId, -RAFFLE.createFee)
-	if data and Tamer.sendParty then
-		Tamer.sendParty(player)
+	if data and Pokemon.sendParty then
+		Pokemon.sendParty(player)
 	end
 	toast(player, string.format("Sorteio de %s criado! Termina em %dh.", name, RAFFLE.hours), "success")
 	send(player, { action = "created" })

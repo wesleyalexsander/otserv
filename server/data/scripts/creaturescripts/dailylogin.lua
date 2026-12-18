@@ -193,7 +193,7 @@ local function dayText(day)
 end
 
 local function send(player, data)
-	local json = Tamer.encode(data)
+	local json = Pokemon.encode(data)
 	local CHUNK = 8000
 	if #json <= CHUNK then
 		player:sendExtendedOpcode(DAILY_LOGIN.opcode, json)

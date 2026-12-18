@@ -1,7 +1,7 @@
 -- Set Addon: no menu do clique direito (Ctrl + clique direito no controle clássico) da criatura do Domador que está
 -- fora da esfera, escolhe a aparência dela: a forma normal ou um dos addons. As aparências e o addon atual vêm do
--- party do Domador (modules/game_tamer, campos addons e addon); a escolha vai para o servidor
--- ({"action":"addon","data":{"index":n}}, Tamer.setAddon), que troca o outfit e guarda na esfera.
+-- party do Domador (modules/game_pokemon, campos addons e addon); a escolha vai para o servidor
+-- ({"action":"addon","data":{"index":n}}, Pokemon.setAddon), que troca o outfit e guarda na esfera.
 -- Layout (pokeaddon.otui): opções de 64x82 numa grade de 4 colunas; a janela cresce uma linha (88) por linha.
 
 local MENU_CATEGORY = 'pokeaddon'
@@ -17,16 +17,16 @@ function hide()
 end
 
 local function isOwnCreature(creature)
-  if not creature or not modules.game_tamer then return false end
-  local active, cid = modules.game_tamer.getActive()
+  if not creature or not modules.game_pokemon then return false end
+  local active, cid = modules.game_pokemon.getActive()
   return active ~= nil and cid ~= 0 and creature:getId() == cid
 end
 
 -- a janela continua aberta depois de escolher: o destaque passa para a escolhida na hora (o party do servidor
 -- confirma em seguida)
 local function choose(index)
-  modules.game_tamer.send('addon', {index = index})
-  local active = modules.game_tamer.getActive()
+  modules.game_pokemon.send('addon', {index = index})
+  local active = modules.game_pokemon.getActive()
   if active then
     active.addon = index
     show()
@@ -35,7 +35,7 @@ end
 
 -- monta a lista da criatura que está fora; sem nenhuma, fecha
 local function fill()
-  local active = modules.game_tamer and modules.game_tamer.getActive()
+  local active = modules.game_pokemon and modules.game_pokemon.getActive()
   if not active then
     hide()
     return false
@@ -77,8 +77,8 @@ function show()
   window:focus()
 end
 
--- chamado pelo game_tamer a cada party: com a janela aberta, atualiza a lista sem roubar o foco. Trocar de Pokémon
--- fecha a janela: o servidor recolhe o que está fora antes de soltar o outro (Tamer.release -> Tamer.recall), e o party
+-- chamado pelo game_pokemon a cada party: com a janela aberta, atualiza a lista sem roubar o foco. Trocar de Pokémon
+-- fecha a janela: o servidor recolhe o que está fora antes de soltar o outro (Pokemon.release -> Pokemon.recall), e o party
 -- do meio, sem ninguém fora, faz o fill() fechar
 function onParty()
   if window and window:isVisible() then

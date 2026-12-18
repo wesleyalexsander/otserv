@@ -1,5 +1,5 @@
 # Gera os ícones de status (estados do jogador e condições do Pokémon) em data/images/game/states, no mesmo nome e
-# tamanho dos antigos (18x18), então quem já usa (game_actionbar/playerstatus.lua, game_tamer, game_healthinfo,
+# tamanho dos antigos (18x18), então quem já usa (game_actionbar/playerstatus.lua, game_pokemon, game_healthinfo,
 # game_inventory) troca sozinho:
 #   quadradinho arredondado na cor do tipo e, por cima, o símbolo em pixel art com contorno escuro de 1px
 #   (assets/states/<nome>.png, 16x16: os símbolos dos ícones clássicos recortados do fundo). A pomba da zona de proteção

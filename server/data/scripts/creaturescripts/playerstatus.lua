@@ -26,9 +26,9 @@ local CONDITIONS = {
 -- regra check (sem fim enquanto valer)
 PlayerStatus = PlayerStatus or {}
 PlayerStatus.CUSTOM = {
-	-- Despertar da Floresta: com um Shiny Torterra na equipe (bônus em lib/tamer.lua, valores em lib/tamer_data.lua)
+	-- Despertar da Floresta: com um Shiny Torterra na equipe (bônus em lib/pokemon.lua, valores em lib/pokemon_data.lua)
 	{ id = "forest", storage = 47200, check = function(player)
-		return Tamer and Tamer.hasSpecies and Tamer.hasSpecies(player, "shiny torterra")
+		return Pokemon and Pokemon.hasSpecies and Pokemon.hasSpecies(player, "shiny torterra")
 	end },
 }
 

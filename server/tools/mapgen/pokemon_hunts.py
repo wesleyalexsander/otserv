@@ -73,7 +73,7 @@ BOSSES = set()  # lendários e míticos (boss = true): a hunt deles tem um boss 
 
 def load_species():
     """{geração (índice): [(nome do monstro, número, 'min-max', tipos)]} na ordem da Pokédex."""
-    lua = open(os.path.join(SERVER, 'data', 'scripts', 'lib', 'tamer_pokemon.lua'), encoding='utf-8').read()
+    lua = open(os.path.join(SERVER, 'data', 'scripts', 'lib', 'pokemon_species.lua'), encoding='utf-8').read()
     monsters = open(os.path.join(SERVER, 'data', 'monster', 'monsters.xml'), encoding='utf-8').read()
     names = {n.lower(): n for n in re.findall(r'<monster name="([^"]+)" file="pokemon/', monsters)}
     rows = []

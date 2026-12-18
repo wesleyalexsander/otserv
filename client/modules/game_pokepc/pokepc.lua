@@ -1,12 +1,12 @@
 -- PC Pokémon: guarda os Pokémon que não cabem na equipe (máximo 6 carregados). Abre falando "pc" com a Enfermeira Joy
 -- ou pelo botão do Poke Inventário perto dela. Servidor: data/scripts/creaturescripts/pokepc.lua (regras em
--- data/scripts/lib/tamer_pc.lua); ele sempre responde com as duas listas inteiras.
+-- data/scripts/lib/pokemon_pc.lua); ele sempre responde com as duas listas inteiras.
 
 local OPCODE = 222
 local PERFECTION_STOPS = { { 232, 72, 72 }, { 240, 200, 60 }, { 76, 217, 100 } }
 
 local PAGE_SIZE = 6
--- filtro de tier: o primeiro é "Todos", os outros com o nome que o servidor manda (TAMER_TIERS)
+-- filtro de tier: o primeiro é "Todos", os outros com o nome que o servidor manda (POKEMON_TIERS)
 local TIERS = { 'Todos', 'Comum', 'Incomum', 'Raro', 'Épico', 'Lendário', 'Mítico' }
 
 local window = nil

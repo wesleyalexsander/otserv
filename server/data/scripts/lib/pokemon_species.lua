@@ -1,10 +1,10 @@
 -- Pokémon do Domador. GERADO por tools/pokeapi/generate_pokemon.py a partir da PokeAPI: não edite à mão,
--- mude o gerador e rode de novo. Os campos são os mesmos de TAMER_SPECIES (ver tamer_data.lua);
+-- mude o gerador e rode de novo. Os campos são os mesmos de POKEMON_SPECIES (ver pokemon_data.lua);
 -- dex = número da Pokédex, pokemon = true separa estas espécies dos monstros do Tibia; variant = true marca as
 -- formas regionais e os customizados da base de origem (repetem o dex do Pokémon base).
 -- O monstro base de cada um fica em data/monster/pokemon/.
 
-local POKEMON = {
+local SPECIES_LIST = {
 	-- #001 Bulbasaur (grass/poison)
 	["bulbasaur"] = {
 		dex = 1, pokemon = true,
@@ -11027,6 +11027,6 @@ local POKEMON = {
 	},
 }
 
-for key, species in pairs(POKEMON) do
-	TAMER_SPECIES[key] = species
+for key, species in pairs(SPECIES_LIST) do
+	POKEMON_SPECIES[key] = species
 end

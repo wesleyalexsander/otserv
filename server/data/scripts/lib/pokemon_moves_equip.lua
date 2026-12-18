@@ -1,9 +1,9 @@
 -- Golpes próprios das passivas das peças de set da base de origem (nomes que não existem como golpe Pokémon: Hakai, Articuno
--- Glacie, Reflect da base de origem...). Mesmos campos dos golpes de tamer_moves_pokemon.lua; o tools/equipments/generate_equipments.py
--- liga cada passiva a eles pelo nome. Disparam sozinhos (Tamer.triggerPassives) com a chance e a recarga da peça; os de
--- dano causam TAMER.passivePower do golpe, os de status (buff/heal) valem inteiros.
+-- Glacie, Reflect da base de origem...). Mesmos campos dos golpes de pokemon_moves.lua; o tools/equipments/generate_equipments.py
+-- liga cada passiva a eles pelo nome. Disparam sozinhos (Pokemon.triggerPassives) com a chance e a recarga da peça; os de
+-- dano causam POKEMON.passivePower do golpe, os de status (buff/heal) valem inteiros.
 
-local M = TAMER_MOVES
+local M = POKEMON_MOVES
 
 -- ---------------------------------------------------------------- ao causar dano
 
@@ -43,7 +43,7 @@ M["eq_kratos_slash"] = { name = "Kratos Slash", type = "dark", power = 120, icon
 	effect = CONST_ME_DRAWBLOOD, drain = 15 }
 M["eq_massacration"] = { name = "Massacration", type = "fighting", power = 130, icon = "Annihilation", shape = "circle", area = 2, cooldown = 2000,
 	effect = CONST_ME_GROUNDSHAKER }
--- raio de um tipo qualquer (o tipo muda a cada disparo, Tamer.triggerPassives)
+-- raio de um tipo qualquer (o tipo muda a cada disparo, Pokemon.triggerPassives)
 M["eq_random_beam"] = { name = "Random Beam", type = "normal", power = 100, icon = "Energy Beam", shape = "beam", length = 6, cooldown = 2000,
 	effect = CONST_ME_PURPLEENERGY, randomType = true }
 M["eq_surprise_present"] = { name = "Surprise Present", type = "fairy", power = 80, icon = "Holy Flash", shape = "burst", radius = 1, range = 5,

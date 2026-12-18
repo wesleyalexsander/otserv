@@ -1,7 +1,7 @@
 -- Títulos do treinador e do Pokémon: o lado do servidor do módulo game_titles (opcode TITLES.opcode). O título
 -- aparece acima do nome, para todo mundo que está vendo: quem sincroniza é o CreatureForms (creatureforms.lua, campo
 -- title, que manda o texto e a cor prontos).
--- Salvo: o do treinador na storage TITLES.storage (posição na lista), o do Pokémon na esfera (campo title do Tamer,
+-- Salvo: o do treinador na storage TITLES.storage (posição na lista), o do Pokémon na esfera (campo title do Pokemon,
 -- volta quando ele sai).
 -- Protocolo (JSON):
 --   client -> servidor: {"action":"open"}                                         pede o estado
@@ -140,16 +140,16 @@ function Titles.saved(player)
 	return title and title.id or nil
 end
 
--- criatura que acabou de sair da esfera com o título guardado nela (lib/tamer.lua)
+-- criatura que acabou de sair da esfera com o título guardado nela (lib/pokemon.lua)
 function Titles.restore(creature, id)
 	if indexOf(id) then
 		CreatureForms.setTitle(creature, id)
 	end
 end
 
-local function tamerSummon(player)
+local function pokemonSummon(player)
 	for _, summon in ipairs(player:getSummons()) do
-		local entry = Tamer and Tamer.entryBySummon and Tamer.entryBySummon(summon:getId())
+		local entry = Pokemon and Pokemon.entryBySummon and Pokemon.entryBySummon(summon:getId())
 		if entry then
 			return summon, entry
 		end
@@ -157,9 +157,9 @@ local function tamerSummon(player)
 	return nil
 end
 
--- estado da janela (também mandado pelo lib/tamer.lua quando o Pokémon sai ou volta para a esfera)
+-- estado da janela (também mandado pelo lib/pokemon.lua quando o Pokémon sai ou volta para a esfera)
 function Titles.sendState(player)
-	local summon, entry = tamerSummon(player)
+	local summon, entry = pokemonSummon(player)
 	local titles = {}
 	for _, title in ipairs(TITLES.list) do
 		-- o que falta é calculado para quem usaria: o treinador ou, nos títulos de Pokémon, o que está fora
@@ -172,10 +172,10 @@ function Titles.sendState(player)
 	end
 	local pokemon = false
 	if summon then
-		pokemon = {cid = summon:getId(), name = Tamer.displayName(entry.data), title = entry.data.title or "",
+		pokemon = {cid = summon:getId(), name = Pokemon.displayName(entry.data), title = entry.data.title or "",
 			level = entry.data.level}
 	end
-	player:sendExtendedOpcode(TITLES.opcode, Tamer.encode({action = "state", titles = titles,
+	player:sendExtendedOpcode(TITLES.opcode, Pokemon.encode({action = "state", titles = titles,
 		player = Titles.saved(player) or "", pokemon = pokemon}))
 end
 
@@ -183,7 +183,7 @@ end
 function Titles.apply(player, target, id, force)
 	local summon, entry
 	if target == "pokemon" then
-		summon, entry = tamerSummon(player)
+		summon, entry = pokemonSummon(player)
 		if not summon then
 			return false, "Solte um Pokémon da esfera para dar um título a ele."
 		end
@@ -203,9 +203,9 @@ function Titles.apply(player, target, id, force)
 	end
 	if target == "pokemon" then
 		entry.data.title = id
-		Tamer.save(player, entry)
+		Pokemon.save(player, entry)
 		CreatureForms.setTitle(summon, id)
-		return true, Tamer.displayName(entry.data)
+		return true, Pokemon.displayName(entry.data)
 	end
 	player:setStorageValue(TITLES.storage, id ~= "" and indexOf(id) or 0)
 	CreatureForms.setTitle(player, id)

@@ -1,9 +1,9 @@
-TamerSmallText < Label
+PokemonSmallText < Label
   font: gacha-small
   color: #9aa5bd
   text-auto-resize: true
 
-TamerTool < UIButton
+PokemonTool < UIButton
   size: 22 22
   image-source: /images/game/pokeinventory/tool
   icon-color: #c9d1e2
@@ -18,16 +18,16 @@ TamerTool < UIButton
     image-source: /images/game/pokeinventory/tool_hover
     icon-color: #7cc4ff
 
-TamerMove < UIButton
+PokemonMove < UIButton
   size: 28 28
   draggable: true
-  image-source: /images/game/tamer/move
+  image-source: /images/game/pokemon/move
   change-cursor-image: true
   cursor: pointer
   $hover:
-    image-source: /images/game/tamer/move_hover
+    image-source: /images/game/pokemon/move_hover
   $pressed:
-    image-source: /images/game/tamer/move_down
+    image-source: /images/game/pokemon/move_down
 
   UIWidget
     id: icon
@@ -39,7 +39,7 @@ TamerMove < UIButton
     id: typeRing
     size: 28 28
     anchors.centerIn: parent
-    image-source: /images/game/tamer/type_ring
+    image-source: /images/game/pokemon/type_ring
     image-color: #5a6378
     phantom: true
 
@@ -47,7 +47,7 @@ TamerMove < UIButton
     id: cooldown
     size: 24 24
     anchors.centerIn: parent
-    image-source: /images/game/tamer/cooldown_small
+    image-source: /images/game/pokemon/cooldown_small
     image-clip: 0 0 24 24
     visible: false
     phantom: true
@@ -60,9 +60,9 @@ TamerMove < UIButton
     text-auto-resize: true
     phantom: true
 
-TamerPassive < UIWidget
+PokemonPassive < UIWidget
   size: 28 28
-  image-source: /images/game/tamer/passive
+  image-source: /images/game/pokemon/passive
 
   UIWidget
     id: icon
@@ -74,7 +74,7 @@ TamerPassive < UIWidget
     id: cooldown
     size: 24 24
     anchors.centerIn: parent
-    image-source: /images/game/tamer/cooldown_small
+    image-source: /images/game/pokemon/cooldown_small
     image-clip: 0 0 24 24
     visible: false
     phantom: true
@@ -87,13 +87,13 @@ TamerPassive < UIWidget
     text-auto-resize: true
     phantom: true
 
-TamerBallLook < UICreature
+PokemonBallLook < UICreature
   size: 32 32
   anchors.centerIn: parent
   phantom: true
   creature-fit: true
 
-TamerStatusRow < UIWidget
+PokemonStatusRow < UIWidget
   height: 18
   phantom: true
   focusable: false
@@ -103,7 +103,7 @@ TamerStatusRow < UIWidget
     spacing: 3
     fit-children: true
 
-TamerStatus < UIWidget
+PokemonStatus < UIWidget
   size: 18 18
   focusable: false
 
@@ -120,10 +120,10 @@ TamerStatus < UIWidget
     text-align: center
     phantom: true
 
-TamerMoveCard < UIWidget
+PokemonMoveCard < UIWidget
   width: 200
   height: 80
-  image-source: /images/game/tamer/card
+  image-source: /images/game/pokemon/card
   image-border: 8
   phantom: true
   focusable: false
@@ -163,12 +163,12 @@ TamerMoveCard < UIWidget
     text-auto-resize: true
 
 UIWidget
-  id: tamerBar
+  id: pokemonBar
   size: 400 50
   anchors.top: parent.top
   anchors.horizontalCenter: parent.horizontalCenter
   margin-top: 8
-  image-source: /images/game/tamer/bar
+  image-source: /images/game/pokemon/bar
   image-border: 12
   draggable: true
   visible: false
@@ -194,32 +194,32 @@ UIWidget
       type: horizontalBox
       spacing: 4
 
-    TamerTool
+    PokemonTool
       id: targetButton
-      icon: /images/game/tamer/icon_target
+      icon: /images/game/pokemon/icon_target
       tooltip: Alvo automático (ataca o selvagem mais perto quando você não tem alvo)
-      @onClick: modules.game_tamer.toggleAutoTarget()
+      @onClick: modules.game_pokemon.toggleAutoTarget()
 
-    TamerTool
+    PokemonTool
       id: autoButton
-      icon: /images/game/tamer/icon_auto
+      icon: /images/game/pokemon/icon_auto
       tooltip: Golpes automáticos
-      @onClick: modules.game_tamer.toggleAuto()
+      @onClick: modules.game_pokemon.toggleAuto()
 
-    TamerTool
+    PokemonTool
       id: megaButton
-      icon: /images/game/tamer/icon_mega
+      icon: /images/game/pokemon/icon_mega
       tooltip: Mega Evolução automática (ao sair da esfera e ao entrar em combate)
-      @onClick: modules.game_tamer.toggleAutoMega()
+      @onClick: modules.game_pokemon.toggleAutoMega()
 
-    TamerTool
+    PokemonTool
       id: resetOrderButton
       icon: /images/game/pokeinventory/icon_refresh
       tooltip: Voltar os golpes para a ordem padrão
-      @onClick: modules.game_tamer.resetOrder()
+      @onClick: modules.game_pokemon.resetOrder()
 
-    TamerTool
+    PokemonTool
       id: rotateButton
-      icon: /images/game/tamer/icon_rotate
+      icon: /images/game/pokemon/icon_rotate
       tooltip: Barra na vertical / horizontal
-      @onClick: modules.game_tamer.toggleOrientation()
+      @onClick: modules.game_pokemon.toggleOrientation()

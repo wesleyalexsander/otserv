@@ -5,7 +5,7 @@
 --   perfeita            IV 31 em tudo, 252 EV no ataque mais forte e no PV, 6 na velocidade e natureza a favor
 --   brilhante           criatura rara
 --   iv=<0-31>           o mesmo IV em todos os atributos
---   natureza=<nome>     ex.: natureza=Bruta (veja TAMER_NATURES)
+--   natureza=<nome>     ex.: natureza=Bruta (veja POKEMON_NATURES)
 --   apelido=<nome>      so letras e espacos, ate 16
 --   esfera=<tipo>       poke, great, ultra ou master (padrao: poke; os nomes antigos simples...absoluta tambem valem)
 --   para=<jogador>      entrega para outro jogador online
@@ -18,8 +18,8 @@ local function trim(text)
 end
 
 local function findNature(name)
-	for index, nature in ipairs(TAMER_NATURES) do
-		if Tamer.ascii(nature.name):lower() == Tamer.ascii(name):lower() then
+	for index, nature in ipairs(POKEMON_NATURES) do
+		if Pokemon.ascii(nature.name):lower() == Pokemon.ascii(name):lower() then
 			return index
 		end
 	end
@@ -27,7 +27,7 @@ local function findNature(name)
 end
 
 local function natureIndex(up, down)
-	for index, nature in ipairs(TAMER_NATURES) do
+	for index, nature in ipairs(POKEMON_NATURES) do
 		if nature.up == up and nature.down == down then
 			return index
 		end
@@ -44,10 +44,10 @@ function talk.onSay(player, words, param)
 		args[#args + 1] = trim(part)
 	end
 	local speciesName = (args[1] or ""):lower()
-	local species = Tamer.getSpecies(speciesName)
+	local species = Pokemon.getSpecies(speciesName)
 	if not species then
 		local names = {}
-		for name in pairs(TAMER_SPECIES) do
+		for name in pairs(POKEMON_SPECIES) do
 			names[#names + 1] = name
 		end
 		table.sort(names)
@@ -70,7 +70,7 @@ function talk.onSay(player, words, param)
 	end
 
 	local ballKey = options.esfera and options.esfera:lower() or "poke"
-	local ball = Tamer.ballByKey(ballKey)
+	local ball = Pokemon.ballByKey(ballKey)
 	if not ball then
 		player:sendToast("GM", "Esfera inválida: use poke, great, ultra ou master.")
 		return false
@@ -85,24 +85,24 @@ function talk.onSay(player, words, param)
 		end
 	end
 
-	local data = Tamer.newCreature(speciesName, math.max(1, math.min(TAMER.maxLevel, level)), ball.id, receiver:getName())
+	local data = Pokemon.newCreature(speciesName, math.max(1, math.min(POKEMON.maxLevel, level)), ball.id, receiver:getName())
 	data.shiny = options.brilhante == true
 
 	if options.perfeita then
 		local attack = species.base.atk >= species.base.spatk and "atk" or "spatk"
 		local other = attack == "atk" and "spatk" or "atk"
-		for _, stat in ipairs(TAMER_STATS) do
-			data.iv[stat] = TAMER.maxIv
+		for _, stat in ipairs(POKEMON_STATS) do
+			data.iv[stat] = POKEMON.maxIv
 			data.ev[stat] = 0
 		end
-		data.ev[attack] = TAMER.maxEv
-		data.ev.hp = TAMER.maxEv
-		data.ev.speed = TAMER.maxEvTotal - 2 * TAMER.maxEv
+		data.ev[attack] = POKEMON.maxEv
+		data.ev.hp = POKEMON.maxEv
+		data.ev.speed = POKEMON.maxEvTotal - 2 * POKEMON.maxEv
 		data.nature = natureIndex(attack, other)
 	end
 	if options.iv then
-		local iv = math.max(0, math.min(TAMER.maxIv, tonumber(options.iv) or TAMER.maxIv))
-		for _, stat in ipairs(TAMER_STATS) do
+		local iv = math.max(0, math.min(POKEMON.maxIv, tonumber(options.iv) or POKEMON.maxIv))
+		for _, stat in ipairs(POKEMON_STATS) do
 			data.iv[stat] = iv
 		end
 	end
@@ -123,12 +123,12 @@ function talk.onSay(player, words, param)
 		data.nick = nick
 	end
 
-	-- equipe cheia (6): vai para o PC (Tamer.giveBall)
-	local item = Tamer.giveBall(receiver, ball.filled, data)
+	-- equipe cheia (6): vai para o PC (Pokemon.giveBall)
+	local item = Pokemon.giveBall(receiver, ball.filled, data)
 	if not item then
 		item = Game.createItem(ball.filled, 1, receiver:getPosition())
 		if item then
-			Tamer.write(item, data)
+			Pokemon.write(item, data)
 		end
 	end
 	if not item then
@@ -136,13 +136,13 @@ function talk.onSay(player, words, param)
 		return false
 	end
 	receiver:getPosition():sendMagicEffect(data.shiny and CONST_ME_FIREWORK_YELLOW or CONST_ME_MAGIC_GREEN)
-	Tamer.sendParty(receiver)
+	Pokemon.sendParty(receiver)
 
-	local stats = Tamer.calcStats(data)
+	local stats = Pokemon.calcStats(data)
 	player:sendToast("GM", string.format(
 		"Criada: %s%s nível %d para %s. Habilidade %s.\nPV %d | Atq %d | Def %d | AtE %d | DfE %d | Vel %d",
-		Tamer.displayName(data), data.shiny and " (brilhante)" or "", data.level, receiver:getName(),
-		Tamer.abilityNames(data), stats.hp, stats.atk, stats.def, stats.spatk, stats.spdef, stats.speed))
+		Pokemon.displayName(data), data.shiny and " (brilhante)" or "", data.level, receiver:getName(),
+		Pokemon.abilityNames(data), stats.hp, stats.atk, stats.def, stats.spatk, stats.spdef, stats.speed))
 	return false
 end
 
@@ -160,7 +160,7 @@ function tierTalk.onSay(player, words, param)
 	if not tierName then
 		tierName = trim(param)
 	end
-	local index = Tamer.tierIndex(tierName)
+	local index = Pokemon.tierIndex(tierName)
 	if not index then
 		player:sendCancelMessage("Use: /tier <comum|incomum|raro|epico|lendario|mitico>[, jogador]")
 		return false
@@ -174,12 +174,12 @@ function tierTalk.onSay(player, words, param)
 		end
 	end
 	local count = 0
-	for _, item in ipairs(Tamer.listBalls(target)) do
+	for _, item in ipairs(Pokemon.listBalls(target)) do
 		item:setCustomAttribute("t_tier", index)
 		count = count + 1
 	end
 	player:sendToast("GM", string.format("%d criatura(s) de %s agora são Tier %s.", count,
-		target:getName(), TAMER_TIERS[index].name))
+		target:getName(), POKEMON_TIERS[index].name))
 	return false
 end
 

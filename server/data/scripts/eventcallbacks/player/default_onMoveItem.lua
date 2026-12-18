@@ -2,13 +2,13 @@ local ec = EventCallback
 
 -- esferas cheias que vêm junto (a própria ou as de dentro de uma mochila)
 local function filledBallsIn(item)
-	if not Tamer then
+	if not Pokemon then
 		return 0
 	end
-	local count = Tamer.isFilledBall(item) and 1 or 0
+	local count = Pokemon.isFilledBall(item) and 1 or 0
 	if item:isContainer() then
 		for _, inner in ipairs(item:getItems(true)) do
-			if Tamer.isFilledBall(inner) then
+			if Pokemon.isFilledBall(inner) then
 				count = count + 1
 			end
 		end
@@ -17,9 +17,9 @@ local function filledBallsIn(item)
 end
 
 ec.onMoveItem = function(self, item, count, fromPosition, toPosition, fromCylinder, toCylinder)
-	-- equipe de no máximo TAMER_PC.teamMax Pokémon (lib/tamer_pc.lua): esfera de fora (chão, depot) não entra no
+	-- equipe de no máximo POKEMON_PC.teamMax Pokémon (lib/pokemon_pc.lua): esfera de fora (chão, depot) não entra no
 	-- inventário do treinador se passar do limite; o resto fica no PC
-	if TAMER_PC and toCylinder and item:getTopParent() ~= self then
+	if POKEMON_PC and toCylinder and item:getTopParent() ~= self then
 		local top
 		if toCylinder.isPlayer and toCylinder:isPlayer() then
 			top = toCylinder
@@ -27,9 +27,9 @@ ec.onMoveItem = function(self, item, count, fromPosition, toPosition, fromCylind
 			top = toCylinder:getTopParent()
 		end
 		local moving = top == self and filledBallsIn(item) or 0
-		if moving > 0 and Tamer.teamCount(self) + moving > TAMER_PC.teamMax then
+		if moving > 0 and Pokemon.teamCount(self) + moving > POKEMON_PC.teamMax then
 			self:sendToast("Equipe cheia", string.format("Você só pode carregar %d Pokémon. Guarde algum no PC.",
-				TAMER_PC.teamMax), "warning")
+				POKEMON_PC.teamMax), "warning")
 			return RETURNVALUE_NOTPOSSIBLE
 		end
 	end

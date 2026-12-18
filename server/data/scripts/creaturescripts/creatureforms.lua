@@ -14,7 +14,7 @@
 -- titles.lua): CreatureForms.set não mexe neles.
 -- Quem está vendo a criatura recebe na hora; quem chegar depois pergunta ao ver.
 -- A forma de um player fica salva (storage CREATURE_FORMS.storage) e volta no login; a da criatura do Domador fica na
--- esfera (campo form do Tamer) e volta quando ela sai.
+-- esfera (campo form do Pokemon) e volta quando ela sai.
 -- GM: /forma [baby] [ultra|ssj|kaioken|black|#rrggbb] | ambos | normal [eu|pokemon]
 --   cor livre: "#rrggbb" (meio da chama; as pontas saem dela) ou "#rrggbb#rrggbb/pulsação,intensidade,pontas,
 --   velocidade,tom", por exemplo /forma #33ccff ou /forma #ff00ff#440044/14,0.25
@@ -46,18 +46,18 @@ local lastRequest = {}
 CreatureForms = {}
 
 local function encodeList(list)
-	return Tamer.encode({action = "forms", list = list})
+	return Pokemon.encode({action = "forms", list = list})
 end
 
 -- Pokémon do tipo fantasma: o client desenha translúcido (e o monstro atravessa parede, flag passwalls do XML).
 -- A espécie vem da esfera (criatura domada, que tem apelido) ou do nome (selvagem)
 local function speciesOf(cid)
 	local creature = Creature(cid)
-	if not creature or not creature:isMonster() or not TAMER_SPECIES then
+	if not creature or not creature:isMonster() or not POKEMON_SPECIES then
 		return nil
 	end
-	local tamerEntry = Tamer and Tamer.entryBySummon and Tamer.entryBySummon(cid)
-	return tamerEntry and TAMER_SPECIES[tamerEntry.data.species] or TAMER_SPECIES[creature:getName():lower()]
+	local pokemonEntry = Pokemon and Pokemon.entryBySummon and Pokemon.entryBySummon(cid)
+	return pokemonEntry and POKEMON_SPECIES[pokemonEntry.data.species] or POKEMON_SPECIES[creature:getName():lower()]
 end
 
 local function isGhost(cid)
@@ -174,13 +174,13 @@ function CreatureForms.set(creature, form)
 	forms[cid] = not isEmpty(kept) and kept or nil
 	if creature:isPlayer() then
 		creature:setStorageValue(CREATURE_FORMS.storage, encodeForm(forms[cid]))
-	elseif Tamer and Tamer.entryBySummon then
+	elseif Pokemon and Pokemon.entryBySummon then
 		-- criatura do Domador: a forma vai para a esfera
-		local tamerEntry = Tamer.entryBySummon(cid)
+		local pokemonEntry = Pokemon.entryBySummon(cid)
 		local master = creature:getMaster()
-		if tamerEntry and master and master:isPlayer() then
-			tamerEntry.data.form = math.max(0, encodeForm(forms[cid]))
-			Tamer.save(master, tamerEntry)
+		if pokemonEntry and master and master:isPlayer() then
+			pokemonEntry.data.form = math.max(0, encodeForm(forms[cid]))
+			Pokemon.save(master, pokemonEntry)
 		end
 	end
 	broadcast(creature)

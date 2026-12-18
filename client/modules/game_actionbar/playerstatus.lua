@@ -1,4 +1,4 @@
--- Status do jogador em cima da barra de ações, no mesmo modelo dos status do Pokémon (game_tamer): ícone de 18 px com
+-- Status do jogador em cima da barra de ações, no mesmo modelo dos status do Pokémon (game_pokemon): ícone de 18 px com
 -- os segundos que faltam dentro. Quais ícones: os estados do jogador que o client já recebe (PlayerStates). Quanto
 -- falta: o servidor manda pelo opcode PLAYER_STATUS_OPCODE (server/data/scripts/creaturescripts/playerstatus.lua);
 -- estado sem tempo (PZ, em combate, fome, buff de party) fica só com o ícone.
@@ -25,7 +25,7 @@ local STATES = {
   {state = PlayerStates.Pz, id = 'pz', icon = 'protection_zone', name = 'Zona de proteção'},
   {state = PlayerStates.Hungry, id = 'hungry', icon = 'hungry', name = 'Com fome'},
   -- status próprios do jogo (não são PlayerStates): aparecem quando o servidor manda o id na lista
-  -- description: os bônus passivos, na linha de baixo do tooltip (valores em server/data/scripts/lib/tamer_data.lua)
+  -- description: os bônus passivos, na linha de baixo do tooltip (valores em server/data/scripts/lib/pokemon_data.lua)
   {custom = true, id = 'forest', icon = 'forest_awakening', name = 'Despertar da Floresta',
    description = 'Com um Shiny Torterra na equipe:\n' ..
                  '+2% de vida a cada 2s (Pokémon e treinador)\n' ..
@@ -66,9 +66,9 @@ local function update()
     else
       active = bit32.band(states, info.state) > 0
     end
-    -- com um Pokémon fora, o "em combate" aparece nos status dele (game_tamer), não aqui
-    if active and info.id == 'swords' and modules.game_tamer and modules.game_tamer.getActive
-       and modules.game_tamer.getActive() then
+    -- com um Pokémon fora, o "em combate" aparece nos status dele (game_pokemon), não aqui
+    if active and info.id == 'swords' and modules.game_pokemon and modules.game_pokemon.getActive
+       and modules.game_pokemon.getActive() then
       active = false
     end
     if active then

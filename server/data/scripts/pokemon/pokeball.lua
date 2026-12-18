@@ -5,7 +5,7 @@
 -- Troca o item pela Poké Ball cheia e o campo ball da criatura; o resto (nível, golpes, IV/EV...) fica igual. A criatura
 -- que está fora também é atualizada na memória, senão a esfera voltaria a ser a antiga quando ela fosse recolhida.
 
-local TARGET_KEY = "simples" -- id interno da Poké Ball em TAMER.balls
+local TARGET_KEY = "simples" -- id interno da Poké Ball em POKEMON.balls
 
 local talk = TalkAction("/pokeball")
 
@@ -23,24 +23,24 @@ function talk.onSay(player, words, param)
 		end
 	end
 
-	local pokeBall = Tamer.ballByKey(TARGET_KEY)
-	local entry = Tamer.getEntry(target)
+	local pokeBall = Pokemon.ballByKey(TARGET_KEY)
+	local entry = Pokemon.getEntry(target)
 	local changed = 0
-	for _, item in ipairs(Tamer.listBalls(target)) do
-		local data = Tamer.read(item)
+	for _, item in ipairs(Pokemon.listBalls(target)) do
+		local data = Pokemon.read(item)
 		if data and (data.ball ~= TARGET_KEY or item:getId() ~= pokeBall.filled) then
 			if item:getId() ~= pokeBall.filled then
 				item:transform(pokeBall.filled)
 			end
 			data.ball = TARGET_KEY
-			Tamer.write(item, data)
+			Pokemon.write(item, data)
 			if entry and entry.data.uid == data.uid then
 				entry.data.ball = TARGET_KEY
 			end
 			changed = changed + 1
 		end
 	end
-	Tamer.sendParty(target)
+	Pokemon.sendParty(target)
 
 	local whose = target == player and "da sua mochila" or ("de " .. target:getName())
 	if changed == 0 then

@@ -1,5 +1,5 @@
 -- Domador no client: barra de golpes da criatura que está fora da esfera (servidor em
--- server/data/scripts/lib/tamer.lua e scripts/tamer/tamer.lua). A barra aparece quando a criatura sai e some quando
+-- server/data/scripts/lib/pokemon.lua e scripts/pokemon/pokemon.lua). A barra aparece quando a criatura sai e some quando
 -- ela volta para a esfera.
 -- Protocolo: opcode estendido OPCODE com JSON (mensagens grandes chegam em partes e o ProtocolGame junta).
 --   servidor -> client: {"action":"party","creatures":[...],"active":uid,"auto":bool,"hold":bool}
@@ -15,17 +15,17 @@
 --   fica escondido e um UICreature (pokeLook) é desenhado no slot.
 -- Layout (layoutBar): os golpes que a criatura tem (slots de 28, até 13), um divisor, as passivas (slots de 28, anel
 -- dourado) e os 5 botões numa fila. Na horizontal fica tudo numa linha (botões lado a lado); na vertical, numa coluna
--- (botões um embaixo do outro); o botão de girar alterna e a escolha fica salva (g_settings 'game_tamer', vertical). O tamanho
+-- (botões um embaixo do outro); o botão de girar alterna e a escolha fica salva (g_settings 'game_pokemon', vertical). O tamanho
 -- da barra acompanha a quantidade de golpes e passivas; ela começa no topo do mapa, centralizada.
--- Arrastando o fundo, ela muda de lugar (sempre dentro do mapa) e a posição fica salva (g_settings 'game_tamer',
+-- Arrastando o fundo, ela muda de lugar (sempre dentro do mapa) e a posição fica salva (g_settings 'game_pokemon',
 -- relativa ao canto do mapa); duplo clique no fundo volta ao lugar padrão.
 
 local OPCODE = 211
 local MAX_MOVES = 13
 local TICK = 100 -- ms entre as atualizações da recarga
--- ícones e recarga redondos (tools/modern-ui/generate_tamer.py): a folha de magias recortada em círculo (mesmo
+-- ícones e recarga redondos (tools/modern-ui/generate_pokemon_ui.py): a folha de magias recortada em círculo (mesmo
 -- image-clip da defaultspells) e os quadros da recarga (pizza escura que some no sentido horário)
-local ROUND_SPELLS = '/images/game/tamer/spells_round_small' -- 24px, 12 por linha (a defaultspells reduzida)
+local ROUND_SPELLS = '/images/game/pokemon/spells_round_small' -- 24px, 12 por linha (a defaultspells reduzida)
 local ICON_SIZE = 24
 local SPELL_COLUMNS = 12
 local COOLDOWN_FRAMES = 40
@@ -38,9 +38,9 @@ local cooldowns = {} -- slot -> {finish, duration}
 local tickEvent = nil
 local active = nil -- criatura que está fora (como veio no party)
 -- ordem dos golpes na barra: order[posição na barra] = slot do golpe no servidor. Arrastar um golpe sobre outro troca
--- os dois; a ordem fica salva por criatura (g_settings 'game_tamer_order', uid -> "3,1,2,...")
+-- os dois; a ordem fica salva por criatura (g_settings 'game_pokemon_order', uid -> "3,1,2,...")
 local order = {}
-local ORDER_NODE = 'game_tamer_order'
+local ORDER_NODE = 'game_pokemon_order'
 local activeCid = 0 -- id dela no mapa (para o menu do clique direito, ver game_pokeaddon)
 local autoOn = false
 local autoMegaOn = false
@@ -88,7 +88,7 @@ end
 
 local card = nil
 local currentMp = nil -- MP da criatura que está fora (party e {"action":"mp"}); golpe sem MP fica apagado
-local vertical = false -- barra em pé (g_settings 'game_tamer', vertical)
+local vertical = false -- barra em pé (g_settings 'game_pokemon', vertical)
 
 local function hideCard()
   if card then card:hide() end
@@ -231,7 +231,7 @@ local function defaultPlace()
 end
 
 local function restorePlace()
-  local settings = g_settings.getNode('game_tamer')
+  local settings = g_settings.getNode('game_pokemon')
   if not settings or not settings.x then return defaultPlace() end
   local area = bar:getParent():getRect()
   bar:breakAnchors()
@@ -256,12 +256,12 @@ end
 local function onDragLeave()
   bar.moveReference = nil
   local area = bar:getParent():getRect()
-  g_settings.mergeNode('game_tamer', {x = bar:getX() - area.x, y = bar:getY() - area.y})
+  g_settings.mergeNode('game_pokemon', {x = bar:getX() - area.x, y = bar:getY() - area.y})
   return true
 end
 
 local function onDoubleClick()
-  g_settings.setNode('game_tamer', {vertical = vertical})
+  g_settings.setNode('game_pokemon', {vertical = vertical})
   defaultPlace()
   return true
 end
@@ -276,6 +276,11 @@ end
 
 -- ordem salva da criatura, se ainda for uma permutação dos golpes que ela tem
 local function loadOrder(uid, count)
+  -- a chave antiga (antes do módulo virar game_pokemon) passa para a nova uma vez
+  if not g_settings.getNode(ORDER_NODE) and g_settings.getNode('game_tamer_order') then
+    g_settings.setNode(ORDER_NODE, g_settings.getNode('game_tamer_order'))
+    g_settings.remove('game_tamer_order')
+  end
   local saved = g_settings.getNode(ORDER_NODE)
   local text = saved and saved[tostring(uid)]
   if type(text) ~= 'string' then return defaultOrder(count) end
@@ -376,11 +381,11 @@ end
 
 function toggleOrientation()
   vertical = not vertical
-  g_settings.mergeNode('game_tamer', {vertical = vertical})
+  g_settings.mergeNode('game_pokemon', {vertical = vertical})
   hideCard()
   layoutBar()
   -- a barra muda de tamanho: se estava num lugar salvo, continua dentro do mapa
-  local settings = g_settings.getNode('game_tamer')
+  local settings = g_settings.getNode('game_pokemon')
   if settings and settings.x then
     local x, y = clampToMap(bar:getX(), bar:getY())
     bar:setPosition({x = x, y = y})
@@ -432,7 +437,7 @@ local function renderPassives(creature)
   passiveWidgets = {}
   for _, passive in ipairs(creature.passives or {}) do
     if #bar.passives:getChildren() >= 4 then break end
-    local widget = g_ui.createWidget('TamerPassive', bar.passives)
+    local widget = g_ui.createWidget('PokemonPassive', bar.passives)
     setMoveIcon(widget.icon, passive.icon)
     passiveWidgets[passive.id] = widget
     widget.onHoverChange = function(self, hovered)
@@ -457,7 +462,7 @@ local function show(creature)
 end
 
 -- ---------------------------------------------------------------- condições de status (embaixo da barra)
--- {"action":"conditions","list":[{id,ms}]} do servidor (Tamer.sendConditions): um ícone com os segundos que faltam
+-- {"action":"conditions","list":[{id,ms}]} do servidor (Pokemon.sendConditions): um ícone com os segundos que faltam
 -- para cada condição da criatura que está fora, logo abaixo da barra a partir da borda esquerda (segue a barra arrastada)
 local STATUS_INFO = {
   burn = {icon = '/images/game/states/burning', name = 'Queimado'},
@@ -515,7 +520,7 @@ local function updateStatus()
     local widget = statusWidgets[status.id]
     if not widget then
       local info = STATUS_INFO[status.id]
-      widget = g_ui.createWidget('TamerStatus', statusRow)
+      widget = g_ui.createWidget('PokemonStatus', statusRow)
       widget.icon:setImageSource(info.icon)
       widget:setTooltip(info.name)
       statusWidgets[status.id] = widget
@@ -632,7 +637,7 @@ local function onBallLooks(list)
       local item = widget and widget:getItem()
       if item and item:getId() == tonumber(entry.id) and tonumber(entry.lookType) and tonumber(entry.lookType) > 0 then
         if not widget.pokeLook then
-          widget.pokeLook = g_ui.createWidget('TamerBallLook', widget)
+          widget.pokeLook = g_ui.createWidget('PokemonBallLook', widget)
         end
         widget.pokeLook:setOutfit({type = tonumber(entry.lookType)})
         widget:setItemVisible(false)
@@ -783,11 +788,11 @@ local function onGameStart()
 end
 
 function init()
-  bar = g_ui.loadUI('tamer', modules.game_interface.getMapPanel())
-  local settings = g_settings.getNode('game_tamer')
+  bar = g_ui.loadUI('pokemon', modules.game_interface.getMapPanel())
+  local settings = g_settings.getNode('game_pokemon')
   vertical = settings and (settings.vertical == true or settings.vertical == 'true') or false
-  card = g_ui.createWidget('TamerMoveCard', rootWidget)
-  statusRow = g_ui.createWidget('TamerStatusRow', bar:getParent())
+  card = g_ui.createWidget('PokemonMoveCard', rootWidget)
+  statusRow = g_ui.createWidget('PokemonStatusRow', bar:getParent())
   -- a fileira de status anda junto com a barra (arrastar, girar, mudar de tamanho)
   bar.onGeometryChange = placeStatus
   bar.onDragEnter = onDragEnter
@@ -795,7 +800,7 @@ function init()
   bar.onDragLeave = onDragLeave
   bar.onDoubleClick = onDoubleClick
   for position = 1, MAX_MOVES do
-    local button = g_ui.createWidget('TamerMove', bar.moves)
+    local button = g_ui.createWidget('PokemonMove', bar.moves)
     button:setId('move' .. position)
     button.movePosition = position
     button.onClick = function() useMove(position) end

@@ -1,20 +1,20 @@
--- Domador: logica das criaturas capturaveis (dados em tamer_data.lua).
+-- Domador: logica das criaturas capturaveis (dados em pokemon_data.lua).
 --
 -- A criatura vive na esfera cheia (atributos customizados do item, salvos com o personagem). Ao soltar,
--- vira um summon do jogador; a entrada em Tamer.active guarda o estado enquanto ela esta fora e e
+-- vira um summon do jogador; a entrada em Pokemon.active guarda o estado enquanto ela esta fora e e
 -- gravada de volta na esfera ao ganhar experiencia, a cada ciclo (vida) e ao recolher/deslogar/morrer.
 
-Tamer = Tamer or {}
-Tamer.active = Tamer.active or {} -- [playerId] = entrada da criatura que esta fora
-Tamer.bySummon = Tamer.bySummon or {} -- [summonId] = playerId
-Tamer.capturing = Tamer.capturing or {} -- [monsterId] = true enquanto a esfera balanca
+Pokemon = Pokemon or {}
+Pokemon.active = Pokemon.active or {} -- [playerId] = entrada da criatura que esta fora
+Pokemon.bySummon = Pokemon.bySummon or {} -- [summonId] = playerId
+Pokemon.capturing = Pokemon.capturing or {} -- [monsterId] = true enquanto a esfera balanca
 
 local PREFIX = "t_"
 -- form: forma da criatura fora da esfera (baby e aura, creaturescripts/creatureforms.lua; 0 = normal)
--- addon: aparência escolhida no Set Addon (posição em TAMER_LOOKS[espécie]; 0 = forma normal)
--- gender: TAMER_GENDER (1 macho, 2 fêmea, 3 sem sexo; 0 = esfera antiga, sorteado na primeira leitura)
--- tier: posição em TAMER_TIERS (0 = esfera antiga, vale como o primeiro)
--- eq_<slot> e evSpent: equipamento e EV distribuído no módulo de build (lib/tamer_build.lua)
+-- addon: aparência escolhida no Set Addon (posição em POKEMON_LOOKS[espécie]; 0 = forma normal)
+-- gender: POKEMON_GENDER (1 macho, 2 fêmea, 3 sem sexo; 0 = esfera antiga, sorteado na primeira leitura)
+-- tier: posição em POKEMON_TIERS (0 = esfera antiga, vale como o primeiro)
+-- eq_<slot> e evSpent: equipamento e EV distribuído no módulo de build (lib/pokemon_build.lua)
 -- shader: shader escolhido para a criatura (creaturescripts/outfitshaders.lua; "" = nenhum)
 -- title: título escolhido para a criatura (creaturescripts/titles.lua; "" = nenhum)
 local FIELDS_NUMBER = { "level", "exp", "hp", "nature", "abilitySlot", "recall", "form", "addon", "gender", "tier",
@@ -29,12 +29,12 @@ local ASCII = {
 	["ó"] = "o", ["ô"] = "o", ["õ"] = "o", ["ú"] = "u", ["ç"] = "c",
 	["Á"] = "A", ["É"] = "E", ["Í"] = "I", ["Ó"] = "O", ["Ú"] = "U", ["Ç"] = "C",
 }
-function Tamer.ascii(text)
+function Pokemon.ascii(text)
 	return (text:gsub("[\195][\128-\191]", function(c) return ASCII[c] or "" end))
 end
 
 -- texto UTF-8 (os scripts) -> Latin-1, que o console e as mensagens do client desenham certo ("é" em vez de "Ã©")
-function Tamer.latin1(text)
+function Pokemon.latin1(text)
 	-- só as letras de U+0080 a U+00FF (bytes C2/C3 + continuação), que são as do português
 	return (text:gsub("([\194\195])([\128-\191])", function(lead, cont)
 		return string.char(cont:byte() + (lead == "\195" and 64 or 0))
@@ -44,9 +44,9 @@ end
 -- avisos do Domador como toast (data/scripts/lib/toast.lua), não mais no meio da tela. kind: "info" (padrão),
 -- "success", "warning" ou "error"; MESSAGE_STATUS_SMALL continua a linha pequena de baixo (experiência a cada abate)
 -- e MESSAGE_EVENT_ADVANCE vira "success"
-function Tamer.message(player, text, kind)
+function Pokemon.message(player, text, kind)
 	if kind == MESSAGE_STATUS_SMALL then
-		player:sendTextMessage(kind, Tamer.latin1(text))
+		player:sendTextMessage(kind, Pokemon.latin1(text))
 		return
 	end
 	local icon = type(kind) == "string" and kind or (kind == MESSAGE_EVENT_ADVANCE and "success" or "info")
@@ -85,19 +85,19 @@ local function encode(value)
 	end
 	return "null"
 end
-Tamer.encode = encode
+Pokemon.encode = encode
 
 -- mensagens grandes vao em partes (prefixos S/P/E que o ProtocolGame do OTCv8 junta)
 local CHUNK = 8000
-function Tamer.send(player, data)
+function Pokemon.send(player, data)
 	local json = encode(data)
 	if #json <= CHUNK then
-		player:sendExtendedOpcode(TAMER.opcode, json)
+		player:sendExtendedOpcode(POKEMON.opcode, json)
 		return
 	end
 	for i = 1, #json, CHUNK do
 		local prefix = (i == 1 and "S") or (i + CHUNK > #json and "E") or "P"
-		player:sendExtendedOpcode(TAMER.opcode, prefix .. json:sub(i, i + CHUNK - 1))
+		player:sendExtendedOpcode(POKEMON.opcode, prefix .. json:sub(i, i + CHUNK - 1))
 	end
 end
 
@@ -107,38 +107,38 @@ end
 
 -- ---------------------------------------------------------------- especies, golpes e atributos
 
-function Tamer.getSpecies(name)
-	return name and TAMER_SPECIES[name:lower()]
+function Pokemon.getSpecies(name)
+	return name and POKEMON_SPECIES[name:lower()]
 end
 
-function Tamer.speciesName(name)
+function Pokemon.speciesName(name)
 	local mtype = MonsterType(name)
 	return mtype and mtype:name() or name
 end
 
-function Tamer.displayName(data)
-	return data.nick ~= "" and data.nick or Tamer.speciesName(data.species)
+function Pokemon.displayName(data)
+	return data.nick ~= "" and data.nick or Pokemon.speciesName(data.species)
 end
 
-function Tamer.expForLevel(level)
+function Pokemon.expForLevel(level)
 	if level <= 1 then
 		return 0
 	end
-	return math.floor(TAMER.expCurve * level ^ 3)
+	return math.floor(POKEMON.expCurve * level ^ 3)
 end
 
-function Tamer.getNature(data)
-	if not TAMER.useNatures then
-		return TAMER_NATURES[1]
+function Pokemon.getNature(data)
+	if not POKEMON.useNatures then
+		return POKEMON_NATURES[1]
 	end
-	return TAMER_NATURES[data.nature] or TAMER_NATURES[1]
+	return POKEMON_NATURES[data.nature] or POKEMON_NATURES[1]
 end
 
--- habilidade: o Pokémon tem UMA das habilidades reais da espécie (tamer_pokemon_abilities.lua), a de abilitySlot
+-- habilidade: o Pokémon tem UMA das habilidades reais da espécie (pokemon_species_abilities.lua), a de abilitySlot
 -- (1..#abilities = normais, #abilities + 1 = a oculta, hiddenAbility). Os monstros do Tibia continuam com todas as
 -- da espécie valendo juntas. Não ocupam os slots de golpe.
-function Tamer.getAbilities(data)
-	local species = Tamer.getSpecies(data.species)
+function Pokemon.getAbilities(data)
+	local species = Pokemon.getSpecies(data.species)
 	if not species then
 		return {}
 	end
@@ -153,14 +153,14 @@ function Tamer.getAbilities(data)
 	return { list[(math.max(1, slot) - 1) % #list + 1] }
 end
 
--- efeito no combate de uma habilidade (a real aponta para um dos efeitos de TAMER_ABILITIES)
-function Tamer.abilityEffect(id)
-	local info = TAMER_ABILITIES[id]
+-- efeito no combate de uma habilidade (a real aponta para um dos efeitos de POKEMON_ABILITIES)
+function Pokemon.abilityEffect(id)
+	local info = POKEMON_ABILITIES[id]
 	return info and info.effect or id
 end
 
 -- slot sorteado ao nascer: uma das normais; 5% de chance da oculta
-function Tamer.rollAbilitySlot(species)
+function Pokemon.rollAbilitySlot(species)
 	local count = math.max(1, #(species.abilities or {}))
 	if species.hiddenAbility and math.random(100) <= 5 then
 		return count + 1
@@ -169,13 +169,13 @@ function Tamer.rollAbilitySlot(species)
 end
 
 -- primeira passiva (para quem só mostra uma)
-function Tamer.getAbilityId(data)
-	return Tamer.getAbilities(data)[1]
+function Pokemon.getAbilityId(data)
+	return Pokemon.getAbilities(data)[1]
 end
 
-function Tamer.hasAbility(data, id)
-	for _, ability in ipairs(Tamer.getAbilities(data)) do
-		if ability == id or Tamer.abilityEffect(ability) == id then
+function Pokemon.hasAbility(data, id)
+	for _, ability in ipairs(Pokemon.getAbilities(data)) do
+		if ability == id or Pokemon.abilityEffect(ability) == id then
 			return true
 		end
 	end
@@ -183,10 +183,10 @@ function Tamer.hasAbility(data, id)
 end
 
 -- nomes das passivas separados por vírgula ("Fúria, Carapaça")
-function Tamer.abilityNames(data)
+function Pokemon.abilityNames(data)
 	local names = {}
-	for _, id in ipairs(Tamer.getAbilities(data)) do
-		names[#names + 1] = TAMER_ABILITIES[id] and TAMER_ABILITIES[id].name or id
+	for _, id in ipairs(Pokemon.getAbilities(data)) do
+		names[#names + 1] = POKEMON_ABILITIES[id] and POKEMON_ABILITIES[id].name or id
 	end
 	return #names > 0 and table.concat(names, ", ") or "-"
 end
@@ -199,29 +199,29 @@ local function statFormula(base, iv, ev, level, natureMult, isHp)
 	return math.floor((core + 5) * natureMult)
 end
 
--- atributos calculados e o multiplicador de cada um contra o monstro selvagem (ver tamer_data.lua)
-function Tamer.calcStats(data)
-	local species = Tamer.getSpecies(data.species)
-	local nature = Tamer.getNature(data)
+-- atributos calculados e o multiplicador de cada um contra o monstro selvagem (ver pokemon_data.lua)
+function Pokemon.calcStats(data)
+	local species = Pokemon.getSpecies(data.species)
+	local nature = Pokemon.getNature(data)
 	local stats, mult = {}, {}
-	for _, stat in ipairs(TAMER_STATS) do
+	for _, stat in ipairs(POKEMON_STATS) do
 		local base = species.base[stat]
 		local natureMult = (nature.up == stat and 1.1) or (nature.down == stat and 0.9) or 1
 		local isHp = stat == "hp"
 		stats[stat] = statFormula(base, data.iv[stat], data.ev[stat], data.level, natureMult, isHp)
-		-- equipamento e set completo (lib/tamer_build.lua)
-		local bonus = Tamer.equipBonus and Tamer.equipBonus(data)[stat]
+		-- equipamento e set completo (lib/pokemon_build.lua)
+		local bonus = Pokemon.equipBonus and Pokemon.equipBonus(data)[stat]
 		if bonus then
 			stats[stat] = math.floor(stats[stat] * (1 + bonus / 100) + 0.5)
 		end
-		local ref = statFormula(base, 15, 0, TAMER.refLevel, 1, isHp)
+		local ref = statFormula(base, 15, 0, POKEMON.refLevel, 1, isHp)
 		mult[stat] = stats[stat] / ref
 	end
 	return stats, mult
 end
 
-function Tamer.damageBase(speciesName)
-	local species = Tamer.getSpecies(speciesName)
+function Pokemon.damageBase(speciesName)
+	local species = Pokemon.getSpecies(speciesName)
 	if species and species.damage then
 		return species.damage
 	end
@@ -229,12 +229,12 @@ function Tamer.damageBase(speciesName)
 	return math.max(4, math.floor((mtype and mtype:maxHealth() or 100) * 0.12))
 end
 
--- os ultimos TAMER.maxMoves golpes aprendidos ate o nivel atual
-function Tamer.getMoves(data)
-	local species = Tamer.getSpecies(data.species)
+-- os ultimos POKEMON.maxMoves golpes aprendidos ate o nivel atual
+function Pokemon.getMoves(data)
+	local species = Pokemon.getSpecies(data.species)
 	local learned = {}
 	for _, entry in ipairs(species.moves) do
-		if entry[1] <= data.level and TAMER_MOVES[entry[2]] then
+		if entry[1] <= data.level and POKEMON_MOVES[entry[2]] then
 			for i = #learned, 1, -1 do
 				if learned[i] == entry[2] then
 					table.remove(learned, i)
@@ -244,13 +244,13 @@ function Tamer.getMoves(data)
 		end
 	end
 	local moves = {}
-	for i = math.max(1, #learned - TAMER.maxMoves + 1), #learned do
+	for i = math.max(1, #learned - POKEMON.maxMoves + 1), #learned do
 		moves[#moves + 1] = learned[i]
 	end
 	-- Mega Evolução: um golpe para cada Mega da espécie (Charizard tem X e Y); some enquanto está em forma Mega
 	if species.megas and not data.megaBase then
 		for _, megaKey in ipairs(species.megas) do
-			local id = Tamer.megaMoveId(megaKey, #species.megas > 1)
+			local id = Pokemon.megaMoveId(megaKey, #species.megas > 1)
 			if id then
 				moves[#moves + 1] = id
 			end
@@ -260,55 +260,55 @@ function Tamer.getMoves(data)
 end
 
 -- golpe "Mega Evolução" de uma Mega (criado na primeira vez que é pedido)
-function Tamer.megaMoveId(megaKey, withSuffix)
-	local mega = Tamer.getSpecies(megaKey)
+function Pokemon.megaMoveId(megaKey, withSuffix)
+	local mega = Pokemon.getSpecies(megaKey)
 	if not mega then
 		return nil
 	end
 	local id = "mega:" .. megaKey
-	if not TAMER_MOVES[id] then
+	if not POKEMON_MOVES[id] then
 		local suffix = withSuffix and megaKey:match(" ([xyz])$")
-		TAMER_MOVES[id] = {
+		POKEMON_MOVES[id] = {
 			name = "Mega Evolução" .. (suffix and (" " .. suffix:upper()) or ""),
-			icon = "Divine Caldera", type = mega.types[1], cooldown = TAMER.megaCooldown, mega = megaKey,
+			icon = "Divine Caldera", type = mega.types[1], cooldown = POKEMON.megaCooldown, mega = megaKey,
 		}
 	end
 	return id
 end
 
 -- tipos de uma criatura para a efetividade: a criatura domada pela espécie dela; o monstro selvagem pela espécie de
--- mesmo nome (TAMER_SPECIES); jogador e monstro sem espécie não têm tipo (efetividade 1)
-function Tamer.creatureTypes(creature)
-	local entry = Tamer.entryBySummon(creature:getId())
-	local species = entry and Tamer.getSpecies(entry.data.species)
+-- mesmo nome (POKEMON_SPECIES); jogador e monstro sem espécie não têm tipo (efetividade 1)
+function Pokemon.creatureTypes(creature)
+	local entry = Pokemon.entryBySummon(creature:getId())
+	local species = entry and Pokemon.getSpecies(entry.data.species)
 	if not species and creature:isMonster() then
-		species = TAMER_SPECIES[creature:getName():lower()]
+		species = POKEMON_SPECIES[creature:getName():lower()]
 	end
 	return species and species.types or nil
 end
 
--- Pokémon selvagem: monstro sem dono cuja espécie é um Pokémon (TAMER_SPECIES com pokemon = true)
-function Tamer.isWildPokemon(creature)
+-- Pokémon selvagem: monstro sem dono cuja espécie é um Pokémon (POKEMON_SPECIES com pokemon = true)
+function Pokemon.isWildPokemon(creature)
 	if not creature or not creature:isMonster() or creature:getMaster() then
 		return false
 	end
-	local species = TAMER_SPECIES[creature:getName():lower()]
+	local species = POKEMON_SPECIES[creature:getName():lower()]
 	return species ~= nil and species.pokemon == true
 end
 
 -- modo paz (/paz, conta GM/admin): Pokémon selvagem não ataca o jogador
-function Tamer.isPeaceful(player)
-	return player:getStorageValue(TAMER.peaceStorage) == 1
+function Pokemon.isPeaceful(player)
+	return player:getStorageValue(POKEMON.peaceStorage) == 1
 end
 
 -- criatura do Domador que o jogador tem fora (nil se nenhuma)
-function Tamer.activeSummon(player)
-	local entry = Tamer.active[player:getId()]
+function Pokemon.activeSummon(player)
+	local entry = Pokemon.active[player:getId()]
 	return entry and Creature(entry.cid) or nil
 end
 
-function Tamer.effectiveness(moveType, types)
-	local chart = TAMER_TYPE_CHART[moveType]
+function Pokemon.effectiveness(moveType, types)
+	local chart = POKEMON_TYPE_CHART[moveType]
 	if not chart or not types then
 		return 1
 	end
@@ -326,8 +326,8 @@ local EFFECTIVENESS_TEXT = {
 	{ 100, "É super efetivo!" },
 }
 
-function Tamer.isStab(speciesName, moveType)
-	local species = Tamer.getSpecies(speciesName)
+function Pokemon.isStab(speciesName, moveType)
+	local species = Pokemon.getSpecies(speciesName)
 	for _, t in ipairs(species.types) do
 		if t == moveType then
 			return true
@@ -337,9 +337,9 @@ function Tamer.isStab(speciesName, moveType)
 end
 
 -- ---------------------------------------------------------------- habilidades (efeitos)
--- Cada habilidade tem uma ficha (spec) com o que ela faz no combate: as reais vêm de tamer_pokemon_abilities.lua
+-- Cada habilidade tem uma ficha (spec) com o que ela faz no combate: as reais vêm de pokemon_species_abilities.lua
 -- (gerada a partir de tools/pokeapi/ability_specs.py, onde estão as chaves e o que cada uma faz); as antigas dos
--- monstros do Tibia (TAMER_ABILITIES de tamer_data.lua) usam LEGACY_SPECS. Os efeitos de várias habilidades somam.
+-- monstros do Tibia (POKEMON_ABILITIES de pokemon_data.lua) usam LEGACY_SPECS. Os efeitos de várias habilidades somam.
 
 local LEGACY_SPECS = {
 	couro_grosso = { physicalResist = 0.75 },
@@ -349,7 +349,7 @@ local LEGACY_SPECS = {
 	condutor = { absorb = { types = { "electric", "dragon" }, halfDamage = true } },
 	raizes = { absorb = { types = { "grass", "ground", "poison", "bug" }, halfDamage = true } },
 	aura_sagrada = { resist = { types = { "ghost", "dark" }, mult = 0.6 } },
-	regeneracao = { regen = -1 }, -- -1: TAMER.regenAbilityPercent (o TAMER carrega depois deste arquivo)
+	regeneracao = { regen = -1 }, -- -1: POKEMON.regenAbilityPercent (o POKEMON carrega depois deste arquivo)
 	sanguessuga = { leech = 15 },
 	furia = { typeBoost = { mult = 1.3, lowHp = 0.35 } },
 	ferocidade = { dmg = 1.1 },
@@ -373,18 +373,18 @@ local BASE_CRIT_CHANCE = 5
 local BASE_CRIT_MULT = 1.5
 local TIMED_BUFF = 10000 -- ms dos reforços que as habilidades dão (killBuff, hitTypeBuff...)
 
-function Tamer.abilitySpec(id)
-	local info = TAMER_ABILITIES[id]
+function Pokemon.abilitySpec(id)
+	local info = POKEMON_ABILITIES[id]
 	if info and info.spec then
 		return info.spec
 	end
 	return LEGACY_SPECS[info and info.effect or id] or NO_SPECS
 end
 
-function Tamer.abilitySpecs(data)
+function Pokemon.abilitySpecs(data)
 	local list = {}
-	for _, id in ipairs(Tamer.getAbilities(data)) do
-		list[#list + 1] = Tamer.abilitySpec(id)
+	for _, id in ipairs(Pokemon.getAbilities(data)) do
+		list[#list + 1] = Pokemon.abilitySpec(id)
 	end
 	return list
 end
@@ -467,77 +467,77 @@ end
 
 -- ---------------------------------------------------------------- esfera (item)
 
-function Tamer.isFilledBall(item)
+function Pokemon.isFilledBall(item)
 	return item and item:isItem() and item:getCustomAttribute(PREFIX .. "species") ~= nil
 end
 
-function Tamer.getTier(data)
-	return TAMER_TIERS[data.tier] or TAMER_TIERS[1]
+function Pokemon.getTier(data)
+	return POKEMON_TIERS[data.tier] or POKEMON_TIERS[1]
 end
 
 -- índice do tier pelo nome, sem diferenciar maiúsculas nem acentos ("mitico", "Épico"); nil se não existir
-function Tamer.tierIndex(name)
-	local wanted = Tamer.ascii(tostring(name)):lower()
-	for index, tier in ipairs(TAMER_TIERS) do
-		if Tamer.ascii(tier.name):lower() == wanted then
+function Pokemon.tierIndex(name)
+	local wanted = Pokemon.ascii(tostring(name)):lower()
+	for index, tier in ipairs(POKEMON_TIERS) do
+		if Pokemon.ascii(tier.name):lower() == wanted then
 			return index
 		end
 	end
 	return nil
 end
 
-TAMER_GENDER = { male = 1, female = 2, none = 3 }
-TAMER_GENDER_NAMES = { [1] = "Male", [2] = "Female", [3] = "Sexless" }
+POKEMON_GENDER = { male = 1, female = 2, none = 3 }
+POKEMON_GENDER_NAMES = { [1] = "Male", [2] = "Female", [3] = "Sexless" }
 -- cor do sexo no tooltip: azul, rosa e cinza
-TAMER_GENDER_COLORS = { [1] = "#4aa3ff", [2] = "#ff7eb6", [3] = "#aab1c2" }
+POKEMON_GENDER_COLORS = { [1] = "#4aa3ff", [2] = "#ff7eb6", [3] = "#aab1c2" }
 -- cor da perfeição (soma dos IVs): degradê do vermelho (0%) pelo amarelo (50%) até o verde (100%); o olhar no client
 -- faz a mesma conta (modules/game_textmessage/textmessage.lua)
-TAMER_PERFECTION_STOPS = { { 232, 72, 72 }, { 240, 200, 60 }, { 76, 217, 100 } }
+POKEMON_PERFECTION_STOPS = { { 232, 72, 72 }, { 240, 200, 60 }, { 76, 217, 100 } }
 
-function Tamer.perfectionColor(percent)
+function Pokemon.perfectionColor(percent)
 	local t = math.max(0, math.min(100, percent)) / 50
-	local from = TAMER_PERFECTION_STOPS[t < 1 and 1 or 2]
-	local to = TAMER_PERFECTION_STOPS[t < 1 and 2 or 3]
+	local from = POKEMON_PERFECTION_STOPS[t < 1 and 1 or 2]
+	local to = POKEMON_PERFECTION_STOPS[t < 1 and 2 or 3]
 	local k = t < 1 and t or t - 1
 	return string.format("#%02x%02x%02x", math.floor(from[1] + (to[1] - from[1]) * k + 0.5),
 		math.floor(from[2] + (to[2] - from[2]) * k + 0.5), math.floor(from[3] + (to[3] - from[3]) * k + 0.5))
 end
 
 -- nomes dos atributos nas linhas de IV
-TAMER_STAT_SHORT = { hp = "Hp", atk = "Atk", def = "Def", spatk = "Sp. Atk", spdef = "Sp. Def", speed = "Speed" }
+POKEMON_STAT_SHORT = { hp = "Hp", atk = "Atk", def = "Def", spatk = "Sp. Atk", spdef = "Sp. Def", speed = "Speed" }
 
--- linhas da criatura na esfera, as mesmas no tooltip (creaturescripts/itemtooltip.lua) e no olhar (tamer/tamer.lua):
+-- linhas da criatura na esfera, as mesmas no tooltip (creaturescripts/itemtooltip.lua) e no olhar (pokemon/pokemon.lua):
 -- { rótulo, valor, cor }. Tier, nível, sexo, IV de cada atributo com o EV ganho entre parênteses, a perfeição (soma
 -- dos IVs sobre o máximo) e a habilidade
-function Tamer.creatureRows(data)
+function Pokemon.creatureRows(data)
 	local rows = {}
-	local tier = Tamer.getTier(data)
+	local tier = Pokemon.getTier(data)
 	rows[#rows + 1] = { "Tier", tier.name, tier.color }
 	rows[#rows + 1] = { "Level", tostring(data.level) }
-	rows[#rows + 1] = { "Sex", TAMER_GENDER_NAMES[data.gender] or TAMER_GENDER_NAMES[3], TAMER_GENDER_COLORS[data.gender] or TAMER_GENDER_COLORS[3] }
+	rows[#rows + 1] = { "Sex", POKEMON_GENDER_NAMES[data.gender] or POKEMON_GENDER_NAMES[3], POKEMON_GENDER_COLORS[data.gender] or POKEMON_GENDER_COLORS[3] }
 	local ivTotal = 0
-	for _, stat in ipairs(TAMER_STATS) do
+	for _, stat in ipairs(POKEMON_STATS) do
 		ivTotal = ivTotal + data.iv[stat]
-		rows[#rows + 1] = { TAMER_STAT_SHORT[stat], string.format("%d (+%d)", data.iv[stat], data.ev[stat]) }
+		rows[#rows + 1] = { POKEMON_STAT_SHORT[stat], string.format("%d (+%d)", data.iv[stat], data.ev[stat]) }
 	end
-	local perfection = math.floor(ivTotal * 100 / (#TAMER_STATS * TAMER.maxIv) + 0.5)
-	rows[#rows + 1] = { "Perfection", string.format("%d%%", perfection), Tamer.perfectionColor(perfection) }
-	rows[#rows + 1] = { "Ability", Tamer.abilityNames(data) }
+	local perfection = math.floor(ivTotal * 100 / (#POKEMON_STATS * POKEMON.maxIv) + 0.5)
+	rows[#rows + 1] = { "Perfection", string.format("%d%%", perfection), Pokemon.perfectionColor(perfection) }
+	rows[#rows + 1] = { "Ability", Pokemon.abilityNames(data) }
 	return rows
 end
 
 -- sexo pela proporção da espécie (genderRate da PokeAPI: -1 sem sexo, 0 a 8 = oitavos de chance de ser fêmea)
-function Tamer.rollGender(speciesName)
-	local species = Tamer.getSpecies(speciesName)
+function Pokemon.rollGender(speciesName)
+	local species = Pokemon.getSpecies(speciesName)
 	local rate = species and species.genderRate or 4
 	if rate < 0 then
-		return TAMER_GENDER.none
+		return POKEMON_GENDER.none
 	end
-	return math.random(8) <= rate and TAMER_GENDER.female or TAMER_GENDER.male
+	return math.random(8) <= rate and POKEMON_GENDER.female or POKEMON_GENDER.male
 end
 
-function Tamer.read(item)
-	if not Tamer.isFilledBall(item) then
+function Pokemon.read(item)
+	if not Pokemon.isFilledBall(item) then
 		return nil
 	end
 	local data = { iv = {}, ev = {} }
@@ -548,23 +548,23 @@ function Tamer.read(item)
 		local v = item:getCustomAttribute(PREFIX .. k)
 		data[k] = v ~= nil and tostring(v) or ""
 	end
-	for _, stat in ipairs(TAMER_STATS) do
+	for _, stat in ipairs(POKEMON_STATS) do
 		data.iv[stat] = tonumber(item:getCustomAttribute(PREFIX .. "iv_" .. stat)) or 0
 		data.ev[stat] = tonumber(item:getCustomAttribute(PREFIX .. "ev_" .. stat)) or 0
 	end
 	data.shiny = item:getCustomAttribute(PREFIX .. "shiny") == 1
-	if not Tamer.getSpecies(data.species) then
+	if not Pokemon.getSpecies(data.species) then
 		return nil
 	end
-	data.level = clamp(data.level, 1, TAMER.maxLevel)
-	if not TAMER_GENDER_NAMES[data.gender] then
-		data.gender = Tamer.rollGender(data.species)
+	data.level = clamp(data.level, 1, POKEMON.maxLevel)
+	if not POKEMON_GENDER_NAMES[data.gender] then
+		data.gender = Pokemon.rollGender(data.species)
 		item:setCustomAttribute(PREFIX .. "gender", data.gender)
 	end
 	return data
 end
 
-function Tamer.write(item, data)
+function Pokemon.write(item, data)
 	-- em forma Mega a esfera guarda o Pokémon normal (a Mega só existe enquanto ele está fora)
 	local megaSpecies = data.megaBase and data.species
 	if megaSpecies then
@@ -576,7 +576,7 @@ function Tamer.write(item, data)
 	for _, k in ipairs(FIELDS_STRING) do
 		item:setCustomAttribute(PREFIX .. k, data[k] or "")
 	end
-	for _, stat in ipairs(TAMER_STATS) do
+	for _, stat in ipairs(POKEMON_STATS) do
 		item:setCustomAttribute(PREFIX .. "iv_" .. stat, data.iv[stat])
 		item:setCustomAttribute(PREFIX .. "ev_" .. stat, data.ev[stat])
 	end
@@ -590,41 +590,41 @@ function Tamer.write(item, data)
 	end
 end
 
-function Tamer.newCreature(speciesName, level, ballKey, otName)
-	local species = Tamer.getSpecies(speciesName)
+function Pokemon.newCreature(speciesName, level, ballKey, otName)
+	local species = Pokemon.getSpecies(speciesName)
 	local data = {
 		uid = string.format("%d%05d", os.time(), math.random(0, 99999)),
 		species = speciesName:lower(),
 		nick = "",
-		level = clamp(level, 1, TAMER.maxLevel),
+		level = clamp(level, 1, POKEMON.maxLevel),
 		hp = 1,
-		nature = math.random(#TAMER_NATURES),
-		abilitySlot = Tamer.rollAbilitySlot(species),
+		nature = math.random(#POKEMON_NATURES),
+		abilitySlot = Pokemon.rollAbilitySlot(species),
 		recall = os.time(),
 		ball = ballKey,
 		ot = otName or "",
-		shiny = math.random() < TAMER.shinyChance,
-		gender = Tamer.rollGender(speciesName),
+		shiny = math.random() < POKEMON.shinyChance,
+		gender = Pokemon.rollGender(speciesName),
 		iv = {}, ev = {},
 	}
-	data.exp = Tamer.expForLevel(data.level)
-	for _, stat in ipairs(TAMER_STATS) do
-		data.iv[stat] = math.random(0, TAMER.maxIv)
+	data.exp = Pokemon.expForLevel(data.level)
+	for _, stat in ipairs(POKEMON_STATS) do
+		data.iv[stat] = math.random(0, POKEMON.maxIv)
 		data.ev[stat] = 0
 	end
 	return data
 end
 
 -- todas as esferas cheias que o jogador carrega (equipamento e mochilas, com o que tem dentro)
-function Tamer.listBalls(player)
+function Pokemon.listBalls(player)
 	local balls = {}
 	local function visit(item)
-		if Tamer.isFilledBall(item) then
+		if Pokemon.isFilledBall(item) then
 			balls[#balls + 1] = item
 		end
 		if item:isContainer() then
 			for _, inner in ipairs(item:getItems(true)) do
-				if Tamer.isFilledBall(inner) then
+				if Pokemon.isFilledBall(inner) then
 					balls[#balls + 1] = inner
 				end
 			end
@@ -641,9 +641,9 @@ end
 
 -- alguma esfera da equipe (inventário e mochilas) guarda essa espécie? Lê só o atributo da espécie (é chamado a cada
 -- ciclo dos status do jogador, playerstatus.lua)
-function Tamer.hasSpecies(player, species)
+function Pokemon.hasSpecies(player, species)
 	species = species:lower()
-	for _, ball in ipairs(Tamer.listBalls(player)) do
+	for _, ball in ipairs(Pokemon.listBalls(player)) do
 		local value = ball:getCustomAttribute(PREFIX .. "species")
 		if value and tostring(value):lower() == species then
 			return true
@@ -652,8 +652,8 @@ function Tamer.hasSpecies(player, species)
 	return false
 end
 
-function Tamer.findBall(player, uid)
-	for _, item in ipairs(Tamer.listBalls(player)) do
+function Pokemon.findBall(player, uid)
+	for _, item in ipairs(Pokemon.listBalls(player)) do
 		if item:getCustomAttribute(PREFIX .. "uid") == uid then
 			return item
 		end
@@ -663,51 +663,51 @@ end
 
 -- ---------------------------------------------------------------- criatura fora da esfera
 
-function Tamer.getEntry(player)
-	return Tamer.active[player:getId()]
+function Pokemon.getEntry(player)
+	return Pokemon.active[player:getId()]
 end
 
 -- ---------------------------------------------------------------- MP
 -- a esfera guarda o MP gasto (mpUsed, fração do máximo: esfera antiga ou nova começa cheia); fora da esfera o MP fica
 -- em entry.mp (pontos)
 
-function Tamer.maxMp(data)
-	return TAMER.mpBase + TAMER.mpPerLevel * data.level
+function Pokemon.maxMp(data)
+	return POKEMON.mpBase + POKEMON.mpPerLevel * data.level
 end
 
 -- MP de quem está na esfera, com o que regenerou desde que voltou (data.recall)
-function Tamer.ballMp(data)
-	local max = Tamer.maxMp(data)
+function Pokemon.ballMp(data)
+	local max = Pokemon.maxMp(data)
 	local used = clamp(data.mpUsed or 0, 0, 1)
 	if used > 0 and (data.recall or 0) > 0 then
-		used = math.max(0, used - (os.time() - data.recall) * TAMER.mpBallRegenPercent / 100)
+		used = math.max(0, used - (os.time() - data.recall) * POKEMON.mpBallRegenPercent / 100)
 	end
 	return math.floor(max * (1 - used) + 0.5), max
 end
 
 -- custo em pontos: cura e buff gastam mpSupportCost% do máximo; dano, poder / 20 + 2 (entre mpMinCost e mpMaxCost)
-function Tamer.moveMpCost(data, move)
+function Pokemon.moveMpCost(data, move)
 	if move.mega then
 		return 0
 	end
 	local percent
 	if move.heal or move.buff then
-		percent = TAMER.mpSupportCost
+		percent = POKEMON.mpSupportCost
 	else
-		percent = clamp((move.power or 0) / 20 + 2, TAMER.mpMinCost, TAMER.mpMaxCost)
+		percent = clamp((move.power or 0) / 20 + 2, POKEMON.mpMinCost, POKEMON.mpMaxCost)
 	end
-	return math.max(1, math.floor(Tamer.maxMp(data) * percent / 100 + 0.5))
+	return math.max(1, math.floor(Pokemon.maxMp(data) * percent / 100 + 0.5))
 end
 
 local function syncMpUsed(entry)
-	local max = Tamer.maxMp(entry.data)
+	local max = Pokemon.maxMp(entry.data)
 	entry.mp = clamp(entry.mp or max, 0, max)
 	entry.data.mpUsed = 1 - entry.mp / max
 end
 
-function Tamer.entryBySummon(creatureId)
-	local playerId = Tamer.bySummon[creatureId]
-	return playerId and Tamer.active[playerId]
+function Pokemon.entryBySummon(creatureId)
+	local playerId = Pokemon.bySummon[creatureId]
+	return playerId and Pokemon.active[playerId]
 end
 
 -- as janelas de shader e de título mostram o Pokémon que está fora: avisa quando ele sai ou volta para a esfera
@@ -721,10 +721,10 @@ local function notifySummonChange(player)
 end
 
 local function clearEntry(playerId)
-	local entry = Tamer.active[playerId]
+	local entry = Pokemon.active[playerId]
 	if entry then
-		Tamer.bySummon[entry.cid] = nil
-		Tamer.active[playerId] = nil
+		Pokemon.bySummon[entry.cid] = nil
+		Pokemon.active[playerId] = nil
 		local player = Player(playerId)
 		if player then
 			notifySummonChange(player)
@@ -733,46 +733,46 @@ local function clearEntry(playerId)
 end
 
 -- grava o estado da criatura que esta fora na esfera (falso se a esfera nao estiver com o jogador)
-function Tamer.save(player, entry)
+function Pokemon.save(player, entry)
 	local summon = Creature(entry.cid)
 	if summon then
 		entry.data.hp = summon:getHealth() / math.max(1, summon:getMaxHealth())
 	end
 	syncMpUsed(entry)
-	local ball = Tamer.findBall(player, entry.data.uid)
+	local ball = Pokemon.findBall(player, entry.data.uid)
 	if not ball then
 		return false
 	end
-	Tamer.write(ball, entry.data)
+	Pokemon.write(ball, entry.data)
 	return true
 end
 
 -- aplica vida maxima e velocidade calculadas ao summon, mantendo a proporcao de vida
 local function applyStats(summon, entry, ratio)
 	local mtype = summon:getType()
-	entry.stats, entry.mult = Tamer.calcStats(entry.data)
+	entry.stats, entry.mult = Pokemon.calcStats(entry.data)
 	local maxHealth = math.max(1, math.floor(mtype:maxHealth() * entry.mult.hp))
 	ratio = ratio or summon:getHealth() / math.max(1, summon:getMaxHealth())
 	summon:setMaxHealth(maxHealth)
 	local wanted = clamp(math.floor(maxHealth * ratio + 0.5), 1, maxHealth)
 	summon:addHealth(wanted - summon:getHealth())
 
-	local speedMult = clamp(entry.mult.speed, 0.7, 1.5) * specProduct(Tamer.abilitySpecs(entry.data), "speed")
-	-- velocidade de combate; seguindo o jogador ela pode correr mais (Tamer.combatThink)
+	local speedMult = clamp(entry.mult.speed, 0.7, 1.5) * specProduct(Pokemon.abilitySpecs(entry.data), "speed")
+	-- velocidade de combate; seguindo o jogador ela pode correr mais (Pokemon.combatThink)
 	entry.speed = math.floor(mtype:baseSpeed() * speedMult)
 	summon:changeSpeed(entry.speed - summon:getSpeed())
 end
 
 -- muda os dados de uma criatura do jogador pela uid (módulo de build): fn(data) recebe os dados (os da criatura que
 -- está fora, se for ela), e depois grava na esfera e reaplica os atributos no summon. Devolve o retorno de fn ou nil
-function Tamer.modify(player, uid, fn)
-	local ball = Tamer.findBall(player, uid)
+function Pokemon.modify(player, uid, fn)
+	local ball = Pokemon.findBall(player, uid)
 	if not ball then
 		return nil, "Pokémon não encontrado."
 	end
-	local entry = Tamer.getEntry(player)
+	local entry = Pokemon.getEntry(player)
 	local out = entry and entry.data.uid == uid
-	local data = out and entry.data or Tamer.read(ball)
+	local data = out and entry.data or Pokemon.read(ball)
 	local result, err = fn(data)
 	if result == nil then
 		return nil, err
@@ -780,9 +780,9 @@ function Tamer.modify(player, uid, fn)
 	local summon = out and Creature(entry.cid)
 	if summon then
 		applyStats(summon, entry)
-		Tamer.save(player, entry)
+		Pokemon.save(player, entry)
 	else
-		Tamer.write(ball, data)
+		Pokemon.write(ball, data)
 	end
 	return result
 end
@@ -801,15 +801,15 @@ local function canEngage(summon, target)
 end
 
 -- sqm visíveis do centro da tela para cada lado: o client manda os dele ({"action":"view"}, muda com o tamanho da
--- janela); sem isso, TAMER.viewRange. Limitado à área que o servidor manda ao client (Map::maxClientViewport 16 x 9)
-Tamer.views = Tamer.views or {}
+-- janela); sem isso, POKEMON.viewRange. Limitado à área que o servidor manda ao client (Map::maxClientViewport 16 x 9)
+Pokemon.views = Pokemon.views or {}
 
-function Tamer.setViewRange(player, x, y)
-	Tamer.views[player:getId()] = { x = clamp(x, 1, 16), y = clamp(y, 1, 9) }
+function Pokemon.setViewRange(player, x, y)
+	Pokemon.views[player:getId()] = { x = clamp(x, 1, 16), y = clamp(y, 1, 9) }
 end
 
-function Tamer.viewRange(player)
-	return Tamer.views[player:getId()] or TAMER.viewRange
+function Pokemon.viewRange(player)
+	return Pokemon.views[player:getId()] or POKEMON.viewRange
 end
 
 -- fora de combate a criatura acompanha o jogador: anda pelo menos tao rapido quanto ele e, se ficar
@@ -818,7 +818,7 @@ local function followMaster(player, summon, entry, fighting)
 	local holding = summon:isHoldingPosition()
 	local wanted = entry.speed or summon:getSpeed()
 	if not fighting and not holding then
-		wanted = math.max(wanted, player:getSpeed() + TAMER.followSpeedBonus)
+		wanted = math.max(wanted, player:getSpeed() + POKEMON.followSpeedBonus)
 	end
 	if summon:getSpeed() ~= wanted then
 		summon:changeSpeed(wanted - summon:getSpeed())
@@ -826,7 +826,7 @@ local function followMaster(player, summon, entry, fighting)
 	local playerPos, summonPos = player:getPosition(), summon:getPosition()
 	local far
 	-- parado ou seguindo: saiu da tela do jogador, volta para o lado dele (enquanto aparece na tela, fica ou vai andando)
-	local view = Tamer.viewRange(player)
+	local view = Pokemon.viewRange(player)
 	far = math.abs(playerPos.x - summonPos.x) > view.x or math.abs(playerPos.y - summonPos.y) > view.y
 	if playerPos.z ~= summonPos.z or far then
 		-- fora da tela (ou outro andar): volta para o lado do jogador; se estava parada (Stop), continua parada ali
@@ -841,34 +841,34 @@ local function followMaster(player, summon, entry, fighting)
 end
 
 -- Stop: a criatura fica parada no lugar (continua atacando o que estiver ao alcance); de novo, volta a seguir
-function Tamer.toggleStop(player)
-	local entry = Tamer.getEntry(player)
+function Pokemon.toggleStop(player)
+	local entry = Pokemon.getEntry(player)
 	local summon = entry and Creature(entry.cid)
 	if not summon then
-		Tamer.message(player, "Você não tem uma criatura fora da esfera.", "warning")
+		Pokemon.message(player, "Você não tem uma criatura fora da esfera.", "warning")
 		return false
 	end
 	local hold = not summon:isHoldingPosition()
 	summon:setHoldPosition(hold)
 	summon:getPosition():sendMagicEffect(hold and CONST_ME_BLOCKHIT or CONST_ME_MAGIC_BLUE)
-	player:sendToast("Stop", hold and string.format("%s vai ficar parado aqui.", Tamer.displayName(entry.data))
-		or string.format("%s voltou a seguir você.", Tamer.displayName(entry.data)), "info")
-	Tamer.sendParty(player)
+	player:sendToast("Stop", hold and string.format("%s vai ficar parado aqui.", Pokemon.displayName(entry.data))
+		or string.format("%s voltou a seguir você.", Pokemon.displayName(entry.data)), "info")
+	Pokemon.sendParty(player)
 	return true
 end
 
 -- Ordem: num quadro vazio a criatura anda ate la e fica parada; num monstro, vai ataca-lo;
 -- no proprio jogador, volta a segui-lo
-function Tamer.order(player, position)
-	local entry = Tamer.getEntry(player)
+function Pokemon.order(player, position)
+	local entry = Pokemon.getEntry(player)
 	local summon = entry and Creature(entry.cid)
 	if not summon then
-		Tamer.message(player, "Você não tem uma criatura fora da esfera.", "warning")
+		Pokemon.message(player, "Você não tem uma criatura fora da esfera.", "warning")
 		return false
 	end
 	local playerPos = player:getPosition()
 	-- só dentro da tela: parada fora dela, a criatura seria puxada de volta (followMaster)
-	local view = Tamer.viewRange(player)
+	local view = Pokemon.viewRange(player)
 	if position.z ~= playerPos.z or math.abs(position.x - playerPos.x) > view.x
 			or math.abs(position.y - playerPos.y) > view.y then
 		player:sendToast("Order", "Longe demais para dar essa ordem.", "warning")
@@ -878,13 +878,13 @@ function Tamer.order(player, position)
 	if not tile then
 		return false
 	end
-	local name = Tamer.displayName(entry.data)
+	local name = Pokemon.displayName(entry.data)
 	local creature = tile:getTopCreature()
 	if creature and creature:getId() == player:getId() then
 		summon:setHoldPosition(false)
 		player:sendToast("Order", string.format("%s voltou a seguir você.", name), "info")
 	elseif creature and creature:getId() ~= summon:getId() then
-		if not creature:isMonster() or Tamer.bySummon[creature:getId()] == player:getId() or not canEngage(summon, creature) then
+		if not creature:isMonster() or Pokemon.bySummon[creature:getId()] == player:getId() or not canEngage(summon, creature) then
 			player:sendToast("Order", string.format("%s não pode atacar isso.", name), "warning")
 			return false
 		end
@@ -903,7 +903,7 @@ function Tamer.order(player, position)
 			position:sendMagicEffect(CONST_ME_TUTORIALARROW)
 		end
 	end
-	Tamer.sendParty(player)
+	Pokemon.sendParty(player)
 	return true
 end
 
@@ -937,9 +937,9 @@ local function spawnSummon(player, data, position, ratio)
 	end
 	summon:setMaster(player)
 	summon:setDropLoot(false)
-	summon:rename(Tamer.ascii(Tamer.displayName(data)), string.format("%s de %s", Tamer.ascii(Tamer.displayName(data)), player:getName()))
+	summon:rename(Pokemon.ascii(Pokemon.displayName(data)), string.format("%s de %s", Pokemon.ascii(Pokemon.displayName(data)), player:getName()))
 
-	local entry = Tamer.active[player:getId()] or { cooldowns = {}, buffs = {}, lastMove = 0 }
+	local entry = Pokemon.active[player:getId()] or { cooldowns = {}, buffs = {}, lastMove = 0 }
 	entry.cid = summon:getId()
 	entry.data = data
 	-- estado das habilidades: Intimidate/Download contam a partir daqui; Disguise e Flash Fire recomeçam
@@ -950,17 +950,17 @@ local function spawnSummon(player, data, position, ratio)
 	entry.sentStatus = nil
 	-- MP: o mesmo Pokémon (respawn, evolução) mantém o que tinha; outro sai com o da esfera
 	if entry.mpUid ~= data.uid then
-		entry.mp = Tamer.ballMp(data)
+		entry.mp = Pokemon.ballMp(data)
 		entry.mpUid = data.uid
 	end
-	entry.mpRefill = player:getStorageValue(TAMER.mpRefillStorage)
-	Tamer.active[player:getId()] = entry
-	Tamer.bySummon[summon:getId()] = player:getId()
+	entry.mpRefill = player:getStorageValue(POKEMON.mpRefillStorage)
+	Pokemon.active[player:getId()] = entry
+	Pokemon.bySummon[summon:getId()] = player:getId()
 	applyStats(summon, entry, ratio)
 	-- barra de MP embaixo da vida aparece já ao sair (o ciclo só manda quando o MP muda)
-	Tamer.sendMp(player, entry)
+	Pokemon.sendMp(player, entry)
 	-- addon e forma guardados na esfera voltam quando a criatura sai
-	local addonLook = Tamer.addonLook(data)
+	local addonLook = Pokemon.addonLook(data)
 	if addonLook then
 		local outfit = summon:getOutfit()
 		outfit.lookType = addonLook
@@ -981,32 +981,32 @@ end
 
 -- ---------------------------------------------------------------- addon (aparência)
 
--- aparências da espécie: {forma normal, addon 1, ...} (data/scripts/lib/tamer_looks.lua)
-function Tamer.addonLooks(data)
-	return TAMER_LOOKS and TAMER_LOOKS[data.species] or {}
+-- aparências da espécie: {forma normal, addon 1, ...} (data/scripts/lib/pokemon_looks.lua)
+function Pokemon.addonLooks(data)
+	return POKEMON_LOOKS and POKEMON_LOOKS[data.species] or {}
 end
 
 -- looktype do addon escolhido (nil na forma normal ou se o addon não existir mais)
-function Tamer.addonLook(data)
+function Pokemon.addonLook(data)
 	local index = data.addon or 0
 	if index <= 0 then
 		return nil
 	end
-	return Tamer.addonLooks(data)[index + 1]
+	return Pokemon.addonLooks(data)[index + 1]
 end
 
 -- Set Addon: troca a aparência da criatura que está fora (index 0 = forma normal) e guarda na esfera
-function Tamer.setAddon(player, index)
-	local entry = Tamer.getEntry(player)
+function Pokemon.setAddon(player, index)
+	local entry = Pokemon.getEntry(player)
 	local summon = entry and Creature(entry.cid)
 	if not summon then
-		Tamer.message(player, "Coloque a criatura para fora da esfera para trocar o addon.", "warning")
+		Pokemon.message(player, "Coloque a criatura para fora da esfera para trocar o addon.", "warning")
 		return false
 	end
-	local looks = Tamer.addonLooks(entry.data)
+	local looks = Pokemon.addonLooks(entry.data)
 	local look = looks[index + 1]
 	if index < 0 or not look then
-		Tamer.message(player, "Essa criatura não tem esse addon.", "warning")
+		Pokemon.message(player, "Essa criatura não tem esse addon.", "warning")
 		return false
 	end
 	entry.data.addon = index
@@ -1014,87 +1014,87 @@ function Tamer.setAddon(player, index)
 	outfit.lookType = look
 	summon:setOutfit(outfit)
 	summon:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
-	Tamer.save(player, entry)
-	Tamer.sendParty(player)
+	Pokemon.save(player, entry)
+	Pokemon.sendParty(player)
 	return true
 end
 
-function Tamer.release(player, ball)
-	local data = Tamer.read(ball)
+function Pokemon.release(player, ball)
+	local data = Pokemon.read(ball)
 	if not data then
 		return false
 	end
-	local entry = Tamer.getEntry(player)
+	local entry = Pokemon.getEntry(player)
 	if entry then
 		if entry.data.uid == data.uid then
-			return Tamer.recall(player)
+			return Pokemon.recall(player)
 		end
 		-- outra criatura fora: troca (recolhe a que está fora e solta esta), se esta não estiver desmaiada
 		if data.hp > 0 then
-			Tamer.recall(player)
+			Pokemon.recall(player)
 		end
 	end
 	if data.hp <= 0 then
-		Tamer.message(player, string.format("%s está desmaiada. Use uma %s ou visite a Enfermeira Joy.",
-			Tamer.displayName(data), "Revive"), "warning")
+		Pokemon.message(player, string.format("%s está desmaiada. Use uma %s ou visite a Enfermeira Joy.",
+			Pokemon.displayName(data), "Revive"), "warning")
 		player:getPosition():sendMagicEffect(CONST_ME_POFF)
 		return false
 	end
 	if #player:getSummons() > 0 then
-		Tamer.message(player, "Você já tem uma criatura invocada.", "warning")
+		Pokemon.message(player, "Você já tem uma criatura invocada.", "warning")
 		return false
 	end
 
 	-- descanso dentro da esfera
 	if data.hp < 1 and data.recall > 0 then
 		local minutes = (os.time() - data.recall) / 60
-		data.hp = math.min(1, data.hp + minutes * TAMER.ballRegenPerMinute / 100)
+		data.hp = math.min(1, data.hp + minutes * POKEMON.ballRegenPerMinute / 100)
 	end
 
 	local summon = spawnSummon(player, data, nil, data.hp)
 	if not summon then
-		Tamer.message(player, "Não há espaço para soltar a criatura aqui.", "warning")
+		Pokemon.message(player, "Não há espaço para soltar a criatura aqui.", "warning")
 		player:getPosition():sendMagicEffect(CONST_ME_POFF)
 		return false
 	end
 
-	local ballInfo = Tamer.ballByKey(data.ball)
+	local ballInfo = Pokemon.ballByKey(data.ball)
 	player:getPosition():sendDistanceEffect(summon:getPosition(), ballInfo and ballInfo.effect or CONST_ANI_SMALLHOLY)
 	summon:getPosition():sendMagicEffect(data.shiny and CONST_ME_FIREWORK_YELLOW or CONST_ME_TELEPORT)
-	player:say(string.format("Vai, %s!", Tamer.ascii(Tamer.displayName(data))), TALKTYPE_MONSTER_SAY)
-	Tamer.write(ball, data)
-	Tamer.sendParty(player)
+	player:say(string.format("Vai, %s!", Pokemon.ascii(Pokemon.displayName(data))), TALKTYPE_MONSTER_SAY)
+	Pokemon.write(ball, data)
+	Pokemon.sendParty(player)
 	-- Mega Evolução automática ligada: mega evolui assim que sai da esfera
-	entry = Tamer.getEntry(player)
-	if entry and Tamer.isAutoMega(player) then
-		Tamer.autoMega(player, entry)
+	entry = Pokemon.getEntry(player)
+	if entry and Pokemon.isAutoMega(player) then
+		Pokemon.autoMega(player, entry)
 	end
 	return true
 end
 
-function Tamer.recall(player, silent)
-	local entry = Tamer.getEntry(player)
+function Pokemon.recall(player, silent)
+	local entry = Pokemon.getEntry(player)
 	if not entry then
 		return false
 	end
 	local summon = Creature(entry.cid)
 	entry.data.recall = os.time()
-	local recallHeal = specSum(Tamer.abilitySpecs(entry.data), "recallHeal")
+	local recallHeal = specSum(Pokemon.abilitySpecs(entry.data), "recallHeal")
 	if summon and recallHeal > 0 and summon:getHealth() > 0 then
 		summon:addHealth(math.floor(summon:getMaxHealth() * recallHeal / 100))
 	end
-	Tamer.save(player, entry)
+	Pokemon.save(player, entry)
 	clearEntry(player:getId())
 	if summon then
 		if not silent then
 			player:getPosition():sendDistanceEffect(summon:getPosition(), CONST_ANI_SMALLHOLY)
 			summon:getPosition():sendMagicEffect(CONST_ME_POFF)
-			player:say(string.format("Volte, %s!", Tamer.ascii(Tamer.displayName(entry.data))), TALKTYPE_MONSTER_SAY)
+			player:say(string.format("Volte, %s!", Pokemon.ascii(Pokemon.displayName(entry.data))), TALKTYPE_MONSTER_SAY)
 		end
 		summon:remove()
 	end
 	if not silent then
-		Tamer.sendParty(player)
+		Pokemon.sendParty(player)
 	end
 	return true
 end
@@ -1107,17 +1107,17 @@ local function respawn(player, entry)
 	end
 	local position = summon:getPosition()
 	local ratio = summon:getHealth() / math.max(1, summon:getMaxHealth())
-	Tamer.bySummon[entry.cid] = nil
+	Pokemon.bySummon[entry.cid] = nil
 	summon:remove()
 	if not spawnSummon(player, entry.data, position, ratio) then
 		clearEntry(player:getId())
-		Tamer.message(player, string.format("%s voltou para a esfera.", Tamer.displayName(entry.data)))
+		Pokemon.message(player, string.format("%s voltou para a esfera.", Pokemon.displayName(entry.data)))
 	end
 end
 
-function Tamer.ballByKey(key)
+function Pokemon.ballByKey(key)
 	-- id interno (gravado nas esferas cheias: simples, superior...) ou o apelido do nome (poke, great, ultra, master)
-	for _, ball in pairs(TAMER.balls) do
+	for _, ball in pairs(POKEMON.balls) do
 		if ball.id == key or ball.alias == key then
 			return ball
 		end
@@ -1128,8 +1128,8 @@ end
 -- ---------------------------------------------------------------- experiencia, nivel e evolucao
 
 -- entry: a entrada da criatura que esta fora (nil se estiver na esfera)
-function Tamer.evolve(player, data, entry, toSpecies)
-	local fromName = Tamer.speciesName(data.species)
+function Pokemon.evolve(player, data, entry, toSpecies)
+	local fromName = Pokemon.speciesName(data.species)
 	local wasDefaultName = data.nick == ""
 	data.species = toSpecies
 	if entry then
@@ -1141,29 +1141,29 @@ function Tamer.evolve(player, data, entry, toSpecies)
 	else
 		player:getPosition():sendMagicEffect(CONST_ME_HOLYAREA)
 	end
-	Tamer.message(player, string.format("%s evoluiu para %s!", wasDefaultName and fromName or data.nick,
-		Tamer.speciesName(toSpecies)), "success")
+	Pokemon.message(player, string.format("%s evoluiu para %s!", wasDefaultName and fromName or data.nick,
+		Pokemon.speciesName(toSpecies)), "success")
 end
 
 -- Mega Evolução: a criatura que está fora vira a Mega (mesma vida proporcional, nível, IV/EV e habilidade pelo
--- mesmo slot). A esfera continua com o Pokémon normal (Tamer.write); ele volta ao normal ao ser recolhido, ao desmaiar
--- ou, com TAMER.megaDuration, quando o tempo acaba.
-function Tamer.megaEvolve(player, entry, megaKey)
+-- mesmo slot). A esfera continua com o Pokémon normal (Pokemon.write); ele volta ao normal ao ser recolhido, ao desmaiar
+-- ou, com POKEMON.megaDuration, quando o tempo acaba.
+function Pokemon.megaEvolve(player, entry, megaKey)
 	local data = entry.data
 	if data.megaBase then
-		return false, string.format("%s já está em forma Mega.", Tamer.displayName(data))
+		return false, string.format("%s já está em forma Mega.", Pokemon.displayName(data))
 	end
-	local species = Tamer.getSpecies(data.species)
+	local species = Pokemon.getSpecies(data.species)
 	local allowed = false
 	for _, key in ipairs(species and species.megas or {}) do
 		if key == megaKey then
 			allowed = true
 		end
 	end
-	if not allowed or not Tamer.getSpecies(megaKey) then
-		return false, string.format("%s não tem essa Mega Evolução.", Tamer.displayName(data))
+	if not allowed or not Pokemon.getSpecies(megaKey) then
+		return false, string.format("%s não tem essa Mega Evolução.", Pokemon.displayName(data))
 	end
-	local fromName = Tamer.displayName(data)
+	local fromName = Pokemon.displayName(data)
 	data.megaBase = data.species
 	data.species = megaKey
 	respawn(player, entry)
@@ -1174,23 +1174,23 @@ function Tamer.megaEvolve(player, entry, megaKey)
 		return false, "Não foi possível mega evoluir aqui."
 	end
 	summon:getPosition():sendMagicEffect(CONST_ME_HOLYAREA)
-	player:say(string.format("%s, Mega Evolua!", Tamer.ascii(fromName)), TALKTYPE_MONSTER_SAY)
-	Tamer.sendParty(player)
-	if (TAMER.megaDuration or 0) > 0 then
+	player:say(string.format("%s, Mega Evolua!", Pokemon.ascii(fromName)), TALKTYPE_MONSTER_SAY)
+	Pokemon.sendParty(player)
+	if (POKEMON.megaDuration or 0) > 0 then
 		local uid, playerId = data.uid, player:getId()
 		addEvent(function()
 			local owner = Player(playerId)
-			local current = owner and Tamer.getEntry(owner)
+			local current = owner and Pokemon.getEntry(owner)
 			if current and current.data.uid == uid and current.data.megaBase then
-				Tamer.megaRevert(owner, current)
+				Pokemon.megaRevert(owner, current)
 			end
-		end, TAMER.megaDuration)
+		end, POKEMON.megaDuration)
 	end
 	return true
 end
 
 -- volta da forma Mega para o Pokémon normal, com a criatura fora
-function Tamer.megaRevert(player, entry)
+function Pokemon.megaRevert(player, entry)
 	local data = entry.data
 	if not data.megaBase then
 		return false
@@ -1202,15 +1202,15 @@ function Tamer.megaRevert(player, entry)
 	if summon then
 		summon:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
 	end
-	Tamer.message(player, string.format("%s voltou à forma normal.", Tamer.displayName(data)))
-	Tamer.sendParty(player)
+	Pokemon.message(player, string.format("%s voltou à forma normal.", Pokemon.displayName(data)))
+	Pokemon.sendParty(player)
 	return true
 end
 
 local function levelEvolution(data)
-	local species = Tamer.getSpecies(data.species)
+	local species = Pokemon.getSpecies(data.species)
 	for _, evolution in ipairs(species.evolutions or {}) do
-		if evolution.level and data.level >= evolution.level and Tamer.getSpecies(evolution.to) then
+		if evolution.level and data.level >= evolution.level and Pokemon.getSpecies(evolution.to) then
 			return evolution.to
 		end
 	end
@@ -1218,30 +1218,30 @@ local function levelEvolution(data)
 end
 
 -- soma experiencia; sobe de nivel, aprende golpes e evolui. Grava na esfera (ball) ou na entrada.
-function Tamer.addExperience(player, data, amount, entry, ball)
-	if data.level >= TAMER.maxLevel or amount <= 0 then
+function Pokemon.addExperience(player, data, amount, entry, ball)
+	if data.level >= POKEMON.maxLevel or amount <= 0 then
 		return
 	end
 	data.exp = data.exp + math.floor(amount)
 	local oldLevel = data.level
-	local oldMoves = Tamer.getMoves(data)
-	while data.level < TAMER.maxLevel and data.exp >= Tamer.expForLevel(data.level + 1) do
+	local oldMoves = Pokemon.getMoves(data)
+	while data.level < POKEMON.maxLevel and data.exp >= Pokemon.expForLevel(data.level + 1) do
 		data.level = data.level + 1
 	end
-	if data.level >= TAMER.maxLevel then
-		data.exp = Tamer.expForLevel(TAMER.maxLevel)
+	if data.level >= POKEMON.maxLevel then
+		data.exp = Pokemon.expForLevel(POKEMON.maxLevel)
 	end
 
 	if data.level > oldLevel then
-		local name = Tamer.displayName(data)
-		Tamer.message(player, string.format("%s subiu para o nível %d!", name, data.level), "success")
+		local name = Pokemon.displayName(data)
+		Pokemon.message(player, string.format("%s subiu para o nível %d!", name, data.level), "success")
 		local known = {}
 		for _, id in ipairs(oldMoves) do
 			known[id] = true
 		end
-		for _, id in ipairs(Tamer.getMoves(data)) do
+		for _, id in ipairs(Pokemon.getMoves(data)) do
 			if not known[id] then
-				Tamer.message(player, string.format("%s aprendeu %s!", name, TAMER_MOVES[id].name), "success")
+				Pokemon.message(player, string.format("%s aprendeu %s!", name, POKEMON_MOVES[id].name), "success")
 			end
 		end
 		local summon = entry and Creature(entry.cid)
@@ -1251,26 +1251,26 @@ function Tamer.addExperience(player, data, amount, entry, ball)
 		end
 		local evolution = levelEvolution(data)
 		if evolution then
-			Tamer.evolve(player, data, entry, evolution)
+			Pokemon.evolve(player, data, entry, evolution)
 		end
 	end
 
 	if entry then
-		Tamer.save(player, entry)
+		Pokemon.save(player, entry)
 	elseif ball then
-		Tamer.write(ball, data)
+		Pokemon.write(ball, data)
 	end
-	Tamer.sendParty(player)
+	Pokemon.sendParty(player)
 end
 
-function Tamer.addEvs(data, yield)
+function Pokemon.addEvs(data, yield)
 	local total = 0
-	for _, stat in ipairs(TAMER_STATS) do
+	for _, stat in ipairs(POKEMON_STATS) do
 		total = total + data.ev[stat]
 	end
 	local changed = false
 	for stat, amount in pairs(yield or {}) do
-		local room = math.min(TAMER.maxEv - data.ev[stat], TAMER.maxEvTotal - total)
+		local room = math.min(POKEMON.maxEv - data.ev[stat], POKEMON.maxEvTotal - total)
 		local add = math.min(amount, room)
 		if add > 0 then
 			data.ev[stat] = data.ev[stat] + add
@@ -1290,7 +1290,7 @@ local function catchValue(hpRatio, species, ball)
 end
 
 -- devolve (capturou, balancos)
-function Tamer.rollCapture(hpRatio, species, ball)
+function Pokemon.rollCapture(hpRatio, species, ball)
 	local a = catchValue(hpRatio, species, ball)
 	if ball.guaranteed or a >= 255 then
 		return true, 3
@@ -1304,7 +1304,7 @@ function Tamer.rollCapture(hpRatio, species, ball)
 	return true, 3
 end
 
-function Tamer.captureChance(hpRatio, species, ball)
+function Pokemon.captureChance(hpRatio, species, ball)
 	if species and species.boss then
 		return 0
 	end
@@ -1316,11 +1316,11 @@ function Tamer.captureChance(hpRatio, species, ball)
 end
 
 -- melhor chance entre as esferas comuns (para a descricao ao olhar)
-function Tamer.bestChance(hpRatio, species)
+function Pokemon.bestChance(hpRatio, species)
 	local best
-	for _, ball in pairs(TAMER.balls) do
+	for _, ball in pairs(POKEMON.balls) do
 		if not ball.guaranteed then
-			local chance = Tamer.captureChance(hpRatio, species, ball)
+			local chance = Pokemon.captureChance(hpRatio, species, ball)
 			if not best or chance > best.chance then
 				best = { chance = chance, name = ball.name }
 			end
@@ -1329,27 +1329,27 @@ function Tamer.bestChance(hpRatio, species)
 	return best
 end
 
--- o corpo do monstro derrotado guarda a especie por TAMER.corpseTime segundos (ou ate ser capturado)
-function Tamer.corpseSpecies(item)
+-- o corpo do monstro derrotado guarda a especie por POKEMON.corpseTime segundos (ou ate ser capturado)
+function Pokemon.corpseSpecies(item)
 	local name = item and item:isItem() and item:getCustomAttribute(PREFIX .. "corpse")
 	local died = name and tonumber(item:getCustomAttribute(PREFIX .. "died")) or 0
-	if not name or os.time() - died > TAMER.corpseTime then
+	if not name or os.time() - died > POKEMON.corpseTime then
 		return nil
 	end
-	return Tamer.getSpecies(name) and name or nil
+	return Pokemon.getSpecies(name) and name or nil
 end
 
 -- alvo escolhido no client ("Usar com" em item do Domador): chega pelo opcode logo antes do "usar"
-Tamer.pendingTarget = Tamer.pendingTarget or {}
+Pokemon.pendingTarget = Pokemon.pendingTarget or {}
 
-function Tamer.setPendingTarget(player, info)
+function Pokemon.setPendingTarget(player, info)
 	info.time = os.mtime()
-	Tamer.pendingTarget[player:getId()] = info
+	Pokemon.pendingTarget[player:getId()] = info
 end
 
-function Tamer.takePendingTarget(player)
-	local info = Tamer.pendingTarget[player:getId()]
-	Tamer.pendingTarget[player:getId()] = nil
+function Pokemon.takePendingTarget(player)
+	local info = Pokemon.pendingTarget[player:getId()]
+	Pokemon.pendingTarget[player:getId()] = nil
 	if not info or os.mtime() - info.time > 3000 then
 		return nil
 	end
@@ -1382,20 +1382,20 @@ end
 
 -- alvo automatico ao "Usar" a esfera sem escolher: o monstro que o jogador esta atacando, senao o
 -- corpo capturavel mais perto (que o jogador possa pegar)
-function Tamer.findCaptureTarget(player)
+function Pokemon.findCaptureTarget(player)
 	local attacked = player:getTarget()
-	if attacked and attacked:isMonster() and not attacked:getMaster() and Tamer.getSpecies(attacked:getName()) then
+	if attacked and attacked:isMonster() and not attacked:getMaster() and Pokemon.getSpecies(attacked:getName()) then
 		return attacked
 	end
 	local pos = player:getPosition()
 	local best, bestDistance
-	local r = TAMER.captureRange
+	local r = POKEMON.captureRange
 	for dx = -r, r do
 		for dy = -r, r do
 			local tile = Tile(Position(pos.x + dx, pos.y + dy, pos.z))
 			local items = tile and tile:getItems() or {}
 			for _, item in ipairs(items) do
-				if Tamer.corpseSpecies(item) then
+				if Pokemon.corpseSpecies(item) then
 					local owner = item:isContainer() and item:getCorpseOwner() or 0
 					local distance = math.max(math.abs(dx), math.abs(dy))
 					if (owner == 0 or owner == player:getId() or not Player(owner)) and (not best or distance < bestDistance)
@@ -1410,49 +1410,49 @@ function Tamer.findCaptureTarget(player)
 end
 
 -- alvo: monstro selvagem vivo (enfraquecido) ou o corpo de um monstro derrotado
-function Tamer.throwBall(player, item, target)
-	local ball = TAMER.balls[item:getId()]
-	local corpse = target and Tamer.corpseSpecies(target) and target
+function Pokemon.throwBall(player, item, target)
+	local ball = POKEMON.balls[item:getId()]
+	local corpse = target and Pokemon.corpseSpecies(target) and target
 	local speciesName, hpRatio
 	if corpse then
 		local owner = corpse:isContainer() and corpse:getCorpseOwner() or 0
 		if owner ~= 0 and owner ~= player:getId() and Player(owner) then
-			Tamer.message(player, "Só quem derrotou a criatura pode capturá-la agora.", "warning")
+			Pokemon.message(player, "Só quem derrotou a criatura pode capturá-la agora.", "warning")
 			return false
 		end
-		speciesName, hpRatio = Tamer.corpseSpecies(corpse), 0
+		speciesName, hpRatio = Pokemon.corpseSpecies(corpse), 0
 	else
 		if not target or not target:isCreature() or not target:isMonster() then
-			Tamer.message(player, "Use a esfera em uma criatura selvagem ou no corpo dela.", "warning")
+			Pokemon.message(player, "Use a esfera em uma criatura selvagem ou no corpo dela.", "warning")
 			return false
 		end
 		if target:getMaster() then
-			Tamer.message(player, "Essa criatura já tem dono.", "warning")
+			Pokemon.message(player, "Essa criatura já tem dono.", "warning")
 			return false
 		end
-		if not Tamer.getSpecies(target:getName()) then
-			Tamer.message(player, "Essa criatura não pode ser capturada.", "warning")
+		if not Pokemon.getSpecies(target:getName()) then
+			Pokemon.message(player, "Essa criatura não pode ser capturada.", "warning")
 			return false
 		end
-		if Tamer.capturing[target:getId()] then
+		if Pokemon.capturing[target:getId()] then
 			return false
 		end
 		speciesName = target:getName():lower()
 		hpRatio = target:getHealth() / math.max(1, target:getMaxHealth())
 	end
-	local species = Tamer.getSpecies(speciesName)
+	local species = Pokemon.getSpecies(speciesName)
 	-- boss (os lendários e míticos, boss = true na espécie): não pode ser capturado; a esfera não é gasta
 	if species and species.boss then
-		Tamer.message(player, string.format("%s é um boss e não pode ser capturado.", Tamer.speciesName(speciesName)), "warning")
+		Pokemon.message(player, string.format("%s é um boss e não pode ser capturado.", Pokemon.speciesName(speciesName)), "warning")
 		return false
 	end
 	local from, to = player:getPosition(), target:getPosition()
-	if from.z ~= to.z or from:getDistance(to) > TAMER.captureRange or not from:isSightClear(to) then
-		Tamer.message(player, "A criatura está longe demais.", "warning")
+	if from.z ~= to.z or from:getDistance(to) > POKEMON.captureRange or not from:isSightClear(to) then
+		Pokemon.message(player, "A criatura está longe demais.", "warning")
 		return false
 	end
 
-	local captured, shakes = Tamer.rollCapture(hpRatio, species, ball)
+	local captured, shakes = Pokemon.rollCapture(hpRatio, species, ball)
 	local playerId = player:getId()
 	local monsterId, health
 	item:remove(1)
@@ -1465,34 +1465,34 @@ function Tamer.throwBall(player, item, target)
 		end
 	else
 		monsterId, health = target:getId(), target:getHealth()
-		Tamer.capturing[monsterId] = true
+		Pokemon.capturing[monsterId] = true
 		target:remove()
 	end
 
 	local function finish()
 		if monsterId then
-			Tamer.capturing[monsterId] = nil
+			Pokemon.capturing[monsterId] = nil
 		end
 		local p = Player(playerId)
 		if captured then
 			local level = math.random(species.wildLevel[1], species.wildLevel[2])
-			local data = Tamer.newCreature(speciesName, level, ball.id, p and p:getName() or "")
-			-- equipe cheia (6): a esfera vai direto para o PC (lib/tamer_pc.lua)
-			local filled = p and Tamer.giveBall and Tamer.giveBall(p, ball.filled, data) or nil
+			local data = Pokemon.newCreature(speciesName, level, ball.id, p and p:getName() or "")
+			-- equipe cheia (6): a esfera vai direto para o PC (lib/pokemon_pc.lua)
+			local filled = p and Pokemon.giveBall and Pokemon.giveBall(p, ball.filled, data) or nil
 			if not filled then
 				filled = Game.createItem(ball.filled, 1, p and p:getPosition() or to)
 				if filled then
-					Tamer.write(filled, data)
+					Pokemon.write(filled, data)
 				end
 			end
 			to:sendMagicEffect(data.shiny and CONST_ME_FIREWORK_YELLOW or CONST_ME_MAGIC_GREEN)
 			if p then
 				-- aviso no canto da tela (data/scripts/lib/toast.lua), não mais no meio
 				p:sendToast(data.shiny and "Captura brilhante!" or "Pokémon capturado!",
-					string.format("%s%s, nível %d, com a %s.", Tamer.speciesName(speciesName),
+					string.format("%s%s, nível %d, com a %s.", Pokemon.speciesName(speciesName),
 						data.shiny and " brilhante" or "", level, ball.name),
 					"capture", data.shiny and "#ffcb05" or "#ff3c48")
-				Tamer.sendParty(p)
+				Pokemon.sendParty(p)
 				-- missões "capturar" do Battle Pass (creaturescripts/battlepass.lua)
 				if BattlePass then
 					BattlePass.addProgress(p, "capture", 1)
@@ -1508,7 +1508,7 @@ function Tamer.throwBall(player, item, target)
 			to:sendMagicEffect(CONST_ME_POFF)
 			if p then
 				local hints = { "Escapou na hora!", "Quase!", "Por pouco!" }
-				p:sendToast("Escapou!", string.format("%s escapou da esfera. %s%s", Tamer.speciesName(speciesName),
+				p:sendToast("Escapou!", string.format("%s escapou da esfera. %s%s", Pokemon.speciesName(speciesName),
 					hints[shakes + 1] or "", corpse and " Tente de novo." or ""), "warning")
 			end
 		end
@@ -1524,11 +1524,11 @@ end
 
 -- ---------------------------------------------------------------- golpes
 
--- condições de status da criatura que está fora, mostradas embaixo da barra de golpes (game_tamer):
+-- condições de status da criatura que está fora, mostradas embaixo da barra de golpes (game_pokemon):
 -- {"action":"conditions","list":[{id,ms}]} (ms -1 = sem fim). Lê o que a criatura tem de fato (golpe do Domador, ataque
 -- de selvagem do XML, campo de fogo...) com condition:getRemainingTime() (C++: a de dano conta pelos danos que faltam).
 -- Chamado no ciclo de combate; só manda quando muda o conjunto ou quando uma é renovada. Tipos em STATUS_CONDITIONS
-function Tamer.syncConditions(player, entry, summon)
+function Pokemon.syncConditions(player, entry, summon)
 	local now, list = os.mtime(), {}
 	local sent = entry.sentStatus or {}
 	local changed = false
@@ -1548,7 +1548,7 @@ function Tamer.syncConditions(player, entry, summon)
 			end
 		end
 	end
-	-- em combate: o mesmo tempo do treinador (Tamer.markInFight), que não desloga enquanto durar
+	-- em combate: o mesmo tempo do treinador (Pokemon.markInFight), que não desloga enquanto durar
 	local fight = player:getCondition(CONDITION_INFIGHT)
 	local fightMs = fight and fight.getRemainingTime and fight:getRemainingTime() or 0
 	if fightMs ~= 0 then
@@ -1567,7 +1567,7 @@ function Tamer.syncConditions(player, entry, summon)
 	end
 	if changed then
 		entry.sentStatus = current
-		Tamer.send(player, { action = "conditions", list = list })
+		Pokemon.send(player, { action = "conditions", list = list })
 	end
 end
 
@@ -1576,9 +1576,9 @@ local function applyCondition(attacker, target, info, damageBase)
 		return
 	end
 	-- habilidade que impede o status (Immunity, Limber, Water Veil...)
-	local targetEntry = Tamer.entryBySummon(target:getId())
+	local targetEntry = Pokemon.entryBySummon(target:getId())
 	if targetEntry then
-		for _, spec in ipairs(Tamer.abilitySpecs(targetEntry.data)) do
+		for _, spec in ipairs(Pokemon.abilitySpecs(targetEntry.data)) do
 			if spec.statusImmune and inList(spec.statusImmune, info.type) then
 				return
 			end
@@ -1616,7 +1616,7 @@ end
 -- alvo dos golpes: o que a criatura ataca, senao o alvo do jogador (nunca uma criatura do proprio jogador)
 local function moveTarget(player, summon)
 	local target = summon:getTarget() or player:getTarget()
-	if target and (target:getId() == summon:getId() or Tamer.bySummon[target:getId()] == player:getId()) then
+	if target and (target:getId() == summon:getId() or Pokemon.bySummon[target:getId()] == player:getId()) then
 		return nil
 	end
 	return target
@@ -1624,7 +1624,7 @@ end
 
 -- auto: golpe disparado pelo modo automatico (sem mensagens; so usa quando faz sentido)
 -- ---------------------------------------------------------------- forma dos golpes
--- move.shape (tamer_moves_pokemon.lua): single (só o alvo), beam (raio em linha, length), wave (cone, length/spread),
+-- move.shape (pokemon_moves.lua): single (só o alvo), beam (raio em linha, length), wave (cone, length/spread),
 -- circle (em volta, area), burst (projétil que explode no alvo, radius), rain (chuva em volta do alvo, radius).
 -- Golpes sem shape: area = circle, senão single.
 
@@ -1704,7 +1704,7 @@ end
 -- executa o dano do golpe pela forma dele (golpe da barra e passiva). Devolve ok e o motivo quando não deu.
 local function executeMove(summon, player, entry, move, target, maxDamage, minDamage, damageBase, auto)
 	local pos = summon:getPosition()
-	local typeInfo = TAMER_TYPES[move.type] or TAMER_TYPES.normal
+	local typeInfo = POKEMON_TYPES[move.type] or POKEMON_TYPES.normal
 	local shape = moveShape(move)
 	if shape == "single" or shape == "burst" or shape == "rain" then
 		if not target then
@@ -1761,7 +1761,7 @@ local function executeMove(summon, player, entry, move, target, maxDamage, minDa
 
 	local condition = move.condition
 	if condition then
-		local specs = Tamer.abilitySpecs(entry.data)
+		local specs = Pokemon.abilitySpecs(entry.data)
 		if specAny(specs, "sheerForce") then
 			condition = nil
 		else
@@ -1786,15 +1786,15 @@ local function executeMove(summon, player, entry, move, target, maxDamage, minDa
 	return true
 end
 
-function Tamer.useMove(player, slot, auto)
-	local entry = Tamer.getEntry(player)
+function Pokemon.useMove(player, slot, auto)
+	local entry = Pokemon.getEntry(player)
 	local summon = entry and Creature(entry.cid)
 	local function fail(text, cancel)
 		if not auto and text then
 			if cancel then
 				player:sendCancelMessage(text)
 			else
-				Tamer.message(player, text, "warning")
+				Pokemon.message(player, text, "warning")
 			end
 		end
 		return false
@@ -1803,21 +1803,21 @@ function Tamer.useMove(player, slot, auto)
 		return fail("Você não tem uma criatura fora da esfera.")
 	end
 	local data = entry.data
-	local moveId = Tamer.getMoves(data)[slot]
-	local move = moveId and TAMER_MOVES[moveId]
+	local moveId = Pokemon.getMoves(data)[slot]
+	local move = moveId and POKEMON_MOVES[moveId]
 	if not move then
-		return fail(string.format("%s não conhece um golpe %d.", Tamer.displayName(data), slot))
+		return fail(string.format("%s não conhece um golpe %d.", Pokemon.displayName(data), slot))
 	end
 
 	local now = os.mtime()
-	if now - entry.lastMove < TAMER.moveGlobalCooldown then
+	if now - entry.lastMove < POKEMON.moveGlobalCooldown then
 		return false
 	end
 	local ready = entry.cooldowns[moveId] or 0
 	if ready > now then
 		return fail(string.format("%s fica pronto em %d s.", move.name, math.ceil((ready - now) / 1000)), true)
 	end
-	local mpCost = Tamer.moveMpCost(data, move)
+	local mpCost = Pokemon.moveMpCost(data, move)
 	if (entry.mp or 0) < mpCost then
 		return fail(string.format("MP insuficiente para %s (%d/%d).", move.name, math.floor(entry.mp or 0), mpCost), true)
 	end
@@ -1825,26 +1825,26 @@ function Tamer.useMove(player, slot, auto)
 		if auto then
 			return false
 		end
-		local ok, reason = Tamer.megaEvolve(player, entry, move.mega)
+		local ok, reason = Pokemon.megaEvolve(player, entry, move.mega)
 		if not ok then
 			return fail(reason, true)
 		end
 		entry.lastMove = now
 		entry.cooldowns[moveId] = now + move.cooldown
-		Tamer.send(player, { action = "cooldown", slot = slot, move = moveId, ms = move.cooldown })
+		Pokemon.send(player, { action = "cooldown", slot = slot, move = moveId, ms = move.cooldown })
 		return true
 	end
 
 	local pos = summon:getPosition()
 	if not move.heal and not move.buff and Tile(pos):hasFlag(TILESTATE_PROTECTIONZONE) then
-		return fail(string.format("%s está em zona de proteção.", Tamer.displayName(data)), true)
+		return fail(string.format("%s está em zona de proteção.", Pokemon.displayName(data)), true)
 	end
-	local typeInfo = TAMER_TYPES[move.type] or TAMER_TYPES.normal
-	local damageBase = Tamer.damageBase(data.species)
+	local typeInfo = POKEMON_TYPES[move.type] or POKEMON_TYPES.normal
+	local damageBase = Pokemon.damageBase(data.species)
 	local target = moveTarget(player, summon)
 
 	if move.heal then
-		if auto and summon:getHealth() > summon:getMaxHealth() * TAMER.autoHealBelow / 100 then
+		if auto and summon:getHealth() > summon:getMaxHealth() * POKEMON.autoHealBelow / 100 then
 			return false
 		end
 		summon:addHealth(math.floor(summon:getMaxHealth() * move.heal / 100))
@@ -1854,11 +1854,11 @@ function Tamer.useMove(player, slot, auto)
 		if auto and active and active.untilTime > now then
 			return false
 		end
-		local buffMult = specProduct(Tamer.abilitySpecs(data), "buffMult")
+		local buffMult = specProduct(Pokemon.abilitySpecs(data), "buffMult")
 		entry.buffs[move.buff.stat] = { value = 1 + (move.buff.value - 1) * buffMult, untilTime = now + move.buff.duration }
 		pos:sendMagicEffect(move.effect or CONST_ME_MAGIC_BLUE)
 	else
-		local stab = Tamer.isStab(data.species, move.type) and 1.5 or 1
+		local stab = Pokemon.isStab(data.species, move.type) and 1.5 or 1
 		entry.pendingMoveType = move.type
 		entry.pendingMove = move
 		entry.pendingMoveId = moveId
@@ -1876,37 +1876,37 @@ function Tamer.useMove(player, slot, auto)
 
 	entry.pendingMoveType = nil
 	entry.pendingMove = nil
-	Tamer.moveText(summon, move)
+	Pokemon.moveText(summon, move)
 	entry.lastMove = now
-	local specs = Tamer.abilitySpecs(data)
-	local cooldown = move.cooldown * TAMER.moveCooldownMult * specProduct(specs, "cooldownMult")
+	local specs = Pokemon.abilitySpecs(data)
+	local cooldown = move.cooldown * POKEMON.moveCooldownMult * specProduct(specs, "cooldownMult")
 	if move.heal or move.buff then
 		cooldown = cooldown * specProduct(specs, "supportCooldown")
 	end
 	cooldown = math.floor(cooldown)
 	entry.cooldowns[moveId] = now + cooldown
-	Tamer.send(player, { action = "cooldown", slot = slot, move = moveId, ms = cooldown })
+	Pokemon.send(player, { action = "cooldown", slot = slot, move = moveId, ms = cooldown })
 	if mpCost > 0 then
 		entry.mp = math.max(0, (entry.mp or 0) - mpCost)
-		Tamer.sendMp(player, entry)
+		Pokemon.sendMp(player, entry)
 	end
 	return true
 end
 
--- nome do golpe subindo em cima da criatura, na cor do tipo, para quem estiver vendo (client: game_tamer, texto
+-- nome do golpe subindo em cima da criatura, na cor do tipo, para quem estiver vendo (client: game_pokemon, texto
 -- flutuante; dá para desligar nas opções). Antes era uma fala em maiúsculas que empilhava
-function Tamer.moveText(summon, move)
-	local info = TAMER_TYPES[move.type] or TAMER_TYPES.normal
+function Pokemon.moveText(summon, move)
+	local info = POKEMON_TYPES[move.type] or POKEMON_TYPES.normal
 	local message = { action = "movetext", cid = summon:getId(), name = move.name, color = info and info.color or "#ffffff" }
 	for _, spectator in ipairs(Game.getSpectators(summon:getPosition(), false, true, 9, 9, 7, 7)) do
-		Tamer.send(spectator, message)
+		Pokemon.send(spectator, message)
 	end
 end
 
 -- MP da criatura que está fora para o client (barra do Poke Inventário, golpes sem MP na barra e a barra de MP embaixo
 -- da vida da criatura, pelo cid)
-function Tamer.sendMp(player, entry)
-	Tamer.send(player, { action = "mp", uid = entry.data.uid, cid = entry.cid, mp = math.floor(entry.mp or 0), maxMp = Tamer.maxMp(entry.data) })
+function Pokemon.sendMp(player, entry)
+	Pokemon.send(player, { action = "mp", uid = entry.data.uid, cid = entry.cid, mp = math.floor(entry.mp or 0), maxMp = Pokemon.maxMp(entry.data) })
 end
 
 -- ---------------------------------------------------------------- combate (ciclo rapido)
@@ -1915,13 +1915,13 @@ end
 -- ---------------------------------------------------------------- passivas (golpes que disparam sozinhos)
 -- species.passives = { { move = id, trigger = "hit"|"attack", chance = % }, ... }: "hit" dispara quando a criatura
 -- domada é atingida (em área em volta dela ou no agressor), "attack" quando ela causa dano (golpe extra no alvo).
--- Causam TAMER.passivePower do dano normal, com STAB e efetividade; uma passiva não dispara outra (entry.inPassive).
+-- Causam POKEMON.passivePower do dano normal, com STAB e efetividade; uma passiva não dispara outra (entry.inPassive).
 
 local function castPassive(summonId, otherId, moveId)
 	local summon = Creature(summonId)
-	local entry = summon and Tamer.entryBySummon(summonId)
+	local entry = summon and Pokemon.entryBySummon(summonId)
 	local player = summon and summon:getMaster()
-	local move = TAMER_MOVES[moveId]
+	local move = POKEMON_MOVES[moveId]
 	if not entry or not player or not move or not move.power then
 		return
 	end
@@ -1931,10 +1931,10 @@ local function castPassive(summonId, otherId, moveId)
 	end
 	local other = otherId and Creature(otherId)
 	local data = entry.data
-	local typeInfo = TAMER_TYPES[move.type] or TAMER_TYPES.normal
-	local damageBase = Tamer.damageBase(data.species)
-	local stab = Tamer.isStab(data.species, move.type) and 1.5 or 1
-	local maxDamage = math.max(1, math.floor(damageBase * move.power / 100 * stab * TAMER.passivePower))
+	local typeInfo = POKEMON_TYPES[move.type] or POKEMON_TYPES.normal
+	local damageBase = Pokemon.damageBase(data.species)
+	local stab = Pokemon.isStab(data.species, move.type) and 1.5 or 1
+	local maxDamage = math.max(1, math.floor(damageBase * move.power / 100 * stab * POKEMON.passivePower))
 	local minDamage = math.max(1, math.floor(maxDamage * 0.85))
 
 	entry.inPassive = true
@@ -1952,7 +1952,7 @@ local function castPassive(summonId, otherId, moveId)
 	entry.pendingMoveType = nil
 	entry.pendingMove = nil
 	entry.inPassive = false
-	Tamer.moveText(summon, move)
+	Pokemon.moveText(summon, move)
 end
 
 -- sorteia as passivas do gatilho (no máximo uma por evento); o disparo vai para depois do dano atual
@@ -1962,45 +1962,45 @@ local function castPassiveSelf(summon, entry, move)
 	if move.heal then
 		summon:addHealth(math.floor(summon:getMaxHealth() * move.heal / 100))
 	elseif move.buff then
-		local buffMult = specProduct(Tamer.abilitySpecs(entry.data), "buffMult")
+		local buffMult = specProduct(Pokemon.abilitySpecs(entry.data), "buffMult")
 		entry.buffs[move.buff.stat] = { value = 1 + (move.buff.value - 1) * buffMult, untilTime = os.mtime() + move.buff.duration }
 	else
 		return
 	end
 	pos:sendMagicEffect(move.effect or (move.heal and CONST_ME_MAGIC_GREEN or CONST_ME_MAGIC_BLUE))
-	Tamer.moveText(summon, move)
+	Pokemon.moveText(summon, move)
 end
 
--- passivas das peças de set equipadas (TAMER_EQUIP_ITEMS[item].passiveCast, lib/tamer_sets.lua): chance e recarga de
+-- passivas das peças de set equipadas (POKEMON_EQUIP_ITEMS[item].passiveCast, lib/pokemon_sets.lua): chance e recarga de
 -- cada peça; golpe de dano vai pelo castPassive, golpe de status (cura/buff) é aplicado na hora
 local function triggerEquipPassives(entry, summon, trigger, other, now)
-	if not TAMER_EQUIP_ITEMS or not TAMER_BUILD then
+	if not POKEMON_EQUIP_ITEMS or not POKEMON_BUILD then
 		return false
 	end
-	for _, slot in ipairs(TAMER_BUILD.slots) do
+	for _, slot in ipairs(POKEMON_BUILD.slots) do
 		local itemId = entry.data["eq_" .. slot] or 0
-		local piece = TAMER_EQUIP_ITEMS[itemId]
+		local piece = POKEMON_EQUIP_ITEMS[itemId]
 		local cast = piece and piece.passiveCast
 		local key = "eq" .. itemId
 		if cast and cast.trigger == trigger and (entry.passiveReady[key] or 0) <= now and math.random(100) <= cast.chance then
 			local moveId = cast.moves[math.random(#cast.moves)]
-			local move = TAMER_MOVES[moveId]
+			local move = POKEMON_MOVES[moveId]
 			if move then
 				-- Random Beam: um tipo sorteado a cada disparo
 				if move.randomType then
 					local types = {}
-					for typeId in pairs(TAMER_TYPES) do
+					for typeId in pairs(POKEMON_TYPES) do
 						types[#types + 1] = typeId
 					end
 					move.type = types[math.random(#types)]
 				end
-				entry.passiveReady[key] = now + (cast.cooldown or TAMER.passiveCooldown)
+				entry.passiveReady[key] = now + (cast.cooldown or POKEMON.passiveCooldown)
 				-- /passivas: aviso no console (azul) para testar
 				local owner = summon:getMaster()
-				if owner and owner:isPlayer() and owner:getStorageValue(TAMER_BUILD.debugStorage) == 1 then
+				if owner and owner:isPlayer() and owner:getStorageValue(POKEMON_BUILD.debugStorage) == 1 then
 					owner:sendTextMessage(MESSAGE_STATUS_CONSOLE_BLUE, string.format("[Passiva] %s -> %s (%s, %d%%, recarga %.1fs)",
 						piece.name, move.name, trigger == "attack" and "ao causar dano" or "ao receber dano", cast.chance,
-						(cast.cooldown or TAMER.passiveCooldown) / 1000))
+						(cast.cooldown or POKEMON.passiveCooldown) / 1000))
 				end
 				if move.power then
 					addEvent(castPassive, 100, summon:getId(), other and other:getId() or nil, moveId)
@@ -2014,7 +2014,7 @@ local function triggerEquipPassives(entry, summon, trigger, other, now)
 	return false
 end
 
-function Tamer.triggerPassives(entry, summon, trigger, other)
+function Pokemon.triggerPassives(entry, summon, trigger, other)
 	if entry.inPassive then
 		return
 	end
@@ -2023,42 +2023,42 @@ function Tamer.triggerPassives(entry, summon, trigger, other)
 	if triggerEquipPassives(entry, summon, trigger, other, now) then
 		return
 	end
-	local species = Tamer.getSpecies(entry.data.species)
+	local species = Pokemon.getSpecies(entry.data.species)
 	if not species or not species.passives then
 		return
 	end
 	for _, passive in ipairs(species.passives) do
 		if passive.trigger == trigger and (entry.passiveReady[passive.move] or 0) <= now
 				and math.random(100) <= (passive.chance or 15) then
-			entry.passiveReady[passive.move] = now + TAMER.passiveCooldown
+			entry.passiveReady[passive.move] = now + POKEMON.passiveCooldown
 			addEvent(castPassive, 100, summon:getId(), other and other:getId() or nil, passive.move)
 			-- o client mostra a passiva entrando em recarga
 			local owner = summon:getMaster()
 			if owner and owner:isPlayer() then
-				Tamer.send(owner, { action = "passivecd", move = passive.move, ms = TAMER.passiveCooldown })
+				Pokemon.send(owner, { action = "passivecd", move = passive.move, ms = POKEMON.passiveCooldown })
 			end
 			return
 		end
 	end
 end
 
-function Tamer.setAuto(player, enabled)
-	player:setStorageValue(TAMER.autoStorage, enabled and 1 or 0)
+function Pokemon.setAuto(player, enabled)
+	player:setStorageValue(POKEMON.autoStorage, enabled and 1 or 0)
 end
 
-function Tamer.isAuto(player)
-	return player:getStorageValue(TAMER.autoStorage) == 1
+function Pokemon.isAuto(player)
+	return player:getStorageValue(POKEMON.autoStorage) == 1
 end
 
-function Tamer.setAutoTarget(player, enabled)
-	player:setStorageValue(TAMER.autoTargetStorage, enabled and 1 or 0)
+function Pokemon.setAutoTarget(player, enabled)
+	player:setStorageValue(POKEMON.autoTargetStorage, enabled and 1 or 0)
 end
 
-function Tamer.isAutoTarget(player)
-	return player:getStorageValue(TAMER.autoTargetStorage) == 1
+function Pokemon.isAutoTarget(player)
+	return player:getStorageValue(POKEMON.autoTargetStorage) == 1
 end
 
--- alvo automático: o selvagem mais perto da criatura (até TAMER.autoTargetRange, à vista, fora de zona de proteção);
+-- alvo automático: o selvagem mais perto da criatura (até POKEMON.autoTargetRange, à vista, fora de zona de proteção);
 -- mantém o atual enquanto ele for válido
 local function autoTarget(summon)
 	local current = summon:getTarget()
@@ -2066,7 +2066,7 @@ local function autoTarget(summon)
 		return current
 	end
 	local pos = summon:getPosition()
-	local range = TAMER.autoTargetRange
+	local range = POKEMON.autoTargetRange
 	local best, bestDistance
 	for _, creature in ipairs(Game.getSpectators(pos, false, false, range, range, range, range)) do
 		if creature:isMonster() and not creature:getMaster() and canEngage(summon, creature) then
@@ -2080,29 +2080,29 @@ local function autoTarget(summon)
 	return best
 end
 
-function Tamer.setAutoMega(player, enabled)
-	player:setStorageValue(TAMER.autoMegaStorage, enabled and 1 or 0)
+function Pokemon.setAutoMega(player, enabled)
+	player:setStorageValue(POKEMON.autoMegaStorage, enabled and 1 or 0)
 end
 
-function Tamer.isAutoMega(player)
-	return player:getStorageValue(TAMER.autoMegaStorage) == 1
+function Pokemon.isAutoMega(player)
+	return player:getStorageValue(POKEMON.autoMegaStorage) == 1
 end
 
 -- Mega Evolução automática: usa o primeiro golpe de Mega Evolução que estiver pronto (Charizard: a X). Chamada ao
--- entrar em combate e ao sair da esfera (Tamer.release)
-function Tamer.autoMega(player, entry)
+-- entrar em combate e ao sair da esfera (Pokemon.release)
+function Pokemon.autoMega(player, entry)
 	if entry.data.megaBase then
 		return
 	end
 	local now = os.mtime()
-	if now - entry.lastMove < TAMER.moveGlobalCooldown then
+	if now - entry.lastMove < POKEMON.moveGlobalCooldown then
 		return
 	end
-	for slot, id in ipairs(Tamer.getMoves(entry.data)) do
-		local move = TAMER_MOVES[id]
+	for slot, id in ipairs(Pokemon.getMoves(entry.data)) do
+		local move = POKEMON_MOVES[id]
 		if move and move.mega then
 			if (entry.cooldowns[id] or 0) <= now then
-				Tamer.useMove(player, slot)
+				Pokemon.useMove(player, slot)
 			end
 			return
 		end
@@ -2110,14 +2110,14 @@ function Tamer.autoMega(player, entry)
 end
 
 -- a criatura vai ate o alvo do jogador e ataca; no modo automatico, solta os golpes sozinha
-function Tamer.combatThink()
-	for playerId, entry in pairs(Tamer.active) do
+function Pokemon.combatThink()
+	for playerId, entry in pairs(Pokemon.active) do
 		local player = Player(playerId)
 		local summon = player and Creature(entry.cid)
 		if summon then
 			-- Pokémon selvagem não ataca o jogador que tem criatura fora: quem estiver mirando nele vai na criatura
 			for _, wild in ipairs(Game.getSpectators(player:getPosition(), false, false, 9, 9, 7, 7)) do
-				if Tamer.isWildPokemon(wild) then
+				if Pokemon.isWildPokemon(wild) then
 					local current = wild:getTarget()
 					if current and current:getId() == playerId then
 						wild:selectTarget(summon)
@@ -2126,13 +2126,13 @@ function Tamer.combatThink()
 			end
 			local target = player:getTarget()
 			-- sem alvo do jogador, o alvo automático escolhe o selvagem mais perto
-			if not (target and canEngage(summon, target)) and Tamer.isAutoTarget(player) then
+			if not (target and canEngage(summon, target)) and Pokemon.isAutoTarget(player) then
 				target = autoTarget(summon)
 			end
 			local targetId = target and target:getId()
-			local engage = target and targetId ~= summon:getId() and Tamer.bySummon[targetId] ~= playerId and canEngage(summon, target)
+			local engage = target and targetId ~= summon:getId() and Pokemon.bySummon[targetId] ~= playerId and canEngage(summon, target)
 			followMaster(player, summon, entry, engage or summon:getTarget() ~= nil)
-			Tamer.syncConditions(player, entry, summon)
+			Pokemon.syncConditions(player, entry, summon)
 			if engage then
 				local current = summon:getTarget()
 				if not current or current:getId() ~= targetId then
@@ -2143,21 +2143,21 @@ function Tamer.combatThink()
 					summon:setFollowCreature(target)
 				end
 			end
-			if Tamer.isAutoMega(player) and moveTarget(player, summon) then
-				Tamer.autoMega(player, entry)
+			if Pokemon.isAutoMega(player) and moveTarget(player, summon) then
+				Pokemon.autoMega(player, entry)
 			end
-			if Tamer.isAuto(player) then
+			if Pokemon.isAuto(player) then
 				-- em sequência, m1 -> m13 e volta ao m1: tenta a partir do golpe seguinte ao último que saiu; o que está
 				-- em recarga ou não pode sair agora (cura com a vida cheia, golpe de alvo sem alvo: falham em silêncio no
 				-- modo automático) é pulado
-				local count = #Tamer.getMoves(entry.data)
+				local count = #Pokemon.getMoves(entry.data)
 				local start = entry.autoNextSlot or 1
 				if start > count then
 					start = 1
 				end
 				for i = 0, count - 1 do
 					local slot = (start - 1 + i) % count + 1
-					if Tamer.useMove(player, slot, true) then
+					if Pokemon.useMove(player, slot, true) then
 						entry.autoNextSlot = slot + 1
 						break
 					end
@@ -2184,8 +2184,8 @@ local function incomingType(attacker, attackerEntry, primaryType)
 		return attackerEntry.pendingMoveType
 	end
 	if attacker then
-		for _, t in ipairs(Tamer.creatureTypes(attacker) or {}) do
-			local info = TAMER_TYPES[t]
+		for _, t in ipairs(Pokemon.creatureTypes(attacker) or {}) do
+			local info = POKEMON_TYPES[t]
 			if info and info.combat == primaryType then
 				return t
 			end
@@ -2209,7 +2209,7 @@ end
 
 -- treinador em combate pelo tempo do pzLocked do config.lua, como quando ele mesmo luta: o client mostra as espadas e o
 -- servidor não deixa deslogar (Player::canLogout) enquanto durar
-function Tamer.markInFight(player)
+function Pokemon.markInFight(player)
 	if not player or not player:isPlayer() then
 		return
 	end
@@ -2224,7 +2224,7 @@ local function forestActive(player)
 	return player and player:isPlayer() and PlayerStatus and PlayerStatus.has(player, "forest")
 end
 
-function Tamer.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+function Pokemon.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
 	if primaryType == COMBAT_HEALING then
 		return primaryDamage, primaryType, secondaryDamage, secondaryType
 	end
@@ -2233,21 +2233,21 @@ function Tamer.onHealthChange(creature, attacker, primaryDamage, primaryType, se
 	local indirect = origin == ORIGIN_CONDITION
 	local now = os.mtime()
 
-	local attackerEntry = attacker and Tamer.entryBySummon(attacker:getId())
-	local targetEntry = Tamer.entryBySummon(creature:getId())
+	local attackerEntry = attacker and Pokemon.entryBySummon(attacker:getId())
+	local targetEntry = Pokemon.entryBySummon(creature:getId())
 	-- criatura domada em batalha (batendo ou apanhando): o treinador fica em combate (ícone de espadas e não desloga)
 	if attacker and attacker:getId() ~= creature:getId() then
 		if attackerEntry then
-			Tamer.markInFight(attacker:getMaster())
+			Pokemon.markInFight(attacker:getMaster())
 		end
 		if targetEntry then
-			Tamer.markInFight(creature:getMaster())
+			Pokemon.markInFight(creature:getMaster())
 		end
 	end
-	local attackerSpecs = attackerEntry and Tamer.abilitySpecs(attackerEntry.data) or NO_SPECS
+	local attackerSpecs = attackerEntry and Pokemon.abilitySpecs(attackerEntry.data) or NO_SPECS
 	-- Despertar da Floresta do dono: golpes precisos (a esquiva do alvo não funciona)
 	local attackerForest = attackerEntry and forestActive(attacker:getMaster())
-	local targetSpecs = targetEntry and Tamer.abilitySpecs(targetEntry.data) or NO_SPECS
+	local targetSpecs = targetEntry and Pokemon.abilitySpecs(targetEntry.data) or NO_SPECS
 	-- Mold Breaker e parecidas: as habilidades de defesa do alvo não valem
 	if specAny(attackerSpecs, "ignoreAbilities") then
 		targetSpecs = NO_SPECS
@@ -2258,9 +2258,9 @@ function Tamer.onHealthChange(creature, attacker, primaryDamage, primaryType, se
 
 	-- o treinador protegido pela criatura que está fora (Friend Guard)
 	if creature:isPlayer() then
-		local ownEntry = Tamer.getEntry(creature)
+		local ownEntry = Pokemon.getEntry(creature)
 		if ownEntry then
-			mult = mult * specProduct(Tamer.abilitySpecs(ownEntry.data), "ownerGuard")
+			mult = mult * specProduct(Pokemon.abilitySpecs(ownEntry.data), "ownerGuard")
 		end
 	end
 
@@ -2283,7 +2283,7 @@ function Tamer.onHealthChange(creature, attacker, primaryDamage, primaryType, se
 				mult = mult * normalizeAll
 			end
 			-- efetividade do tipo do golpe contra os tipos de quem recebe (o aviso vai para o dono, uma vez por golpe)
-			effect = Tamer.effectiveness(moveType, Tamer.creatureTypes(creature))
+			effect = Pokemon.effectiveness(moveType, Pokemon.creatureTypes(creature))
 			if effect == 0 and specAny(attackerSpecs, "scrappy") and (moveType == "normal" or moveType == "fighting") then
 				effect = 1
 			end
@@ -2308,7 +2308,7 @@ function Tamer.onHealthChange(creature, attacker, primaryDamage, primaryType, se
 			mult = mult * effect
 
 			-- golpe do mesmo tipo (o 1,5× já vem no dano do golpe): Adaptability aumenta; Protean dá a todos
-			if Tamer.isStab(data.species, attackerEntry.pendingMoveType) then
+			if Pokemon.isStab(data.species, attackerEntry.pendingMoveType) then
 				mult = mult * specProduct(attackerSpecs, "stab")
 			elseif specAny(attackerSpecs, "stabAll") then
 				mult = mult * 1.5
@@ -2345,9 +2345,9 @@ function Tamer.onHealthChange(creature, attacker, primaryDamage, primaryType, se
 		end
 
 		mult = mult * (physical and attackerEntry.mult.atk or attackerEntry.mult.spatk) * buffValue(attackerEntry, "dmg")
-		-- set completo com bônus no tipo do golpe (lib/tamer_build.lua)
-		if moveType and Tamer.equipDamageMult then
-			mult = mult * Tamer.equipDamageMult(data, moveType, effect)
+		-- set completo com bônus no tipo do golpe (lib/pokemon_build.lua)
+		if moveType and Pokemon.equipDamageMult then
+			mult = mult * Pokemon.equipDamageMult(data, moveType, effect)
 		end
 		mult = mult * specProduct(attackerSpecs, "dmg") * specProduct(attackerSpecs, physical and "physical" or "special")
 		if creature:getHealth() < creature:getMaxHealth() then
@@ -2375,7 +2375,7 @@ function Tamer.onHealthChange(creature, attacker, primaryDamage, primaryType, se
 		-- Rivalry: o sexo das duas criaturas domadas
 		if specAny(attackerSpecs, "rivalry") and targetEntry then
 			local mine, theirs = data.gender, targetEntry.data.gender
-			if mine ~= TAMER_GENDER.none and theirs ~= TAMER_GENDER.none and TAMER_GENDER_NAMES[mine] and TAMER_GENDER_NAMES[theirs] then
+			if mine ~= POKEMON_GENDER.none and theirs ~= POKEMON_GENDER.none and POKEMON_GENDER_NAMES[mine] and POKEMON_GENDER_NAMES[theirs] then
 				mult = mult * (mine == theirs and 1.25 or 0.75)
 			end
 		end
@@ -2389,7 +2389,7 @@ function Tamer.onHealthChange(creature, attacker, primaryDamage, primaryType, se
 			end
 			for _, spec in ipairs(attackerSpecs) do
 				if spec.inflict then
-					inflictAll(attacker, creature, spec.inflict, Tamer.damageBase(data.species), contact)
+					inflictAll(attacker, creature, spec.inflict, Pokemon.damageBase(data.species), contact)
 				end
 			end
 		end
@@ -2400,9 +2400,9 @@ function Tamer.onHealthChange(creature, attacker, primaryDamage, primaryType, se
 		local data = targetEntry.data
 		local defBuff = specAny(attackerSpecs, "ignoreBuffs") and 1 or buffValue(targetEntry, "def")
 		mult = mult / (physical and targetEntry.mult.def or targetEntry.mult.spdef) * defBuff
-		-- set completo que reduz o dano recebido (lib/tamer_build.lua)
-		if Tamer.equipGuardMult then
-			mult = mult * Tamer.equipGuardMult(targetEntry.data, physical)
+		-- set completo que reduz o dano recebido (lib/pokemon_build.lua)
+		if Pokemon.equipGuardMult then
+			mult = mult * Pokemon.equipGuardMult(targetEntry.data, physical)
 		end
 		local inType = incomingType(attacker, attackerEntry, primaryType)
 		if attackerEntry and moveType then
@@ -2450,7 +2450,7 @@ function Tamer.onHealthChange(creature, attacker, primaryDamage, primaryType, se
 			end
 		else
 			-- efetividade do que ela recebe: a do golpe domado; a do tipo do agressor selvagem
-			local incomingEffect = attackerEntry and moveType and effect or Tamer.effectiveness(inType, Tamer.creatureTypes(creature))
+			local incomingEffect = attackerEntry and moveType and effect or Pokemon.effectiveness(inType, Pokemon.creatureTypes(creature))
 			if specAny(targetSpecs, "wonderGuard") and incomingEffect <= 1 then
 				return blocked(creature, CONST_ME_BLOCKHIT, primaryType, secondaryType)
 			end
@@ -2531,15 +2531,15 @@ function Tamer.onHealthChange(creature, attacker, primaryDamage, primaryType, se
 	-- passivas de ataque: ao ser atingida e ao causar dano
 	if dealt > 0 then
 		if targetEntry and attacker and attacker ~= creature then
-			Tamer.triggerPassives(targetEntry, creature, "hit", attacker)
+			Pokemon.triggerPassives(targetEntry, creature, "hit", attacker)
 		end
 		if attackerEntry then
-			Tamer.triggerPassives(attackerEntry, attacker, "attack", creature)
+			Pokemon.triggerPassives(attackerEntry, attacker, "attack", creature)
 		end
 	end
-	-- set completo que reflete parte do dano recebido (lib/tamer_build.lua)
-	if targetEntry and attacker and attacker ~= creature and not indirect and dealt > 0 and Tamer.equipReflect then
-		local reflected = math.floor(dealt * Tamer.equipReflect(targetEntry.data) / 100)
+	-- set completo que reflete parte do dano recebido (lib/pokemon_build.lua)
+	if targetEntry and attacker and attacker ~= creature and not indirect and dealt > 0 and Pokemon.equipReflect then
+		local reflected = math.floor(dealt * Pokemon.equipReflect(targetEntry.data) / 100)
 		if reflected > 0 then
 			attacker:addHealth(-reflected)
 		end
@@ -2552,7 +2552,7 @@ function Tamer.onHealthChange(creature, attacker, primaryDamage, primaryType, se
 		end
 		for _, spec in ipairs(targetSpecs) do
 			if spec.contactInflict then
-				inflictAll(creature, attacker, spec.contactInflict, Tamer.damageBase(targetEntry.data.species), true)
+				inflictAll(creature, attacker, spec.contactInflict, Pokemon.damageBase(targetEntry.data.species), true)
 			end
 		end
 	end
@@ -2561,14 +2561,14 @@ end
 
 -- ---------------------------------------------------------------- morte
 
-function Tamer.onDeath(creature, corpse)
+function Pokemon.onDeath(creature, corpse)
 	local creatureId = creature:getId()
-	local playerId = Tamer.bySummon[creatureId]
+	local playerId = Pokemon.bySummon[creatureId]
 	if playerId then
 		-- criatura domada desmaiou
-		local entry = Tamer.active[playerId]
+		local entry = Pokemon.active[playerId]
 		local player = Player(playerId)
-		local blast = specSum(Tamer.abilitySpecs(entry.data), "deathBlast")
+		local blast = specSum(Pokemon.abilitySpecs(entry.data), "deathBlast")
 		local killer = blast > 0 and entry.lastAttackerId and Creature(entry.lastAttackerId)
 		if killer and killer:getHealth() > 0 then
 			killer:addHealth(-math.floor(creature:getMaxHealth() * blast / 100))
@@ -2577,48 +2577,48 @@ function Tamer.onDeath(creature, corpse)
 		entry.data.hp = 0
 		entry.data.recall = os.time()
 		if player then
-			local ball = Tamer.findBall(player, entry.data.uid)
+			local ball = Pokemon.findBall(player, entry.data.uid)
 			if ball then
-				Tamer.write(ball, entry.data)
+				Pokemon.write(ball, entry.data)
 			end
-			player:sendToast("Pokémon desmaiou", string.format("%s desmaiou!", Tamer.displayName(entry.data)), "error")
+			player:sendToast("Pokémon desmaiou", string.format("%s desmaiou!", Pokemon.displayName(entry.data)), "error")
 		end
 		clearEntry(playerId)
 		if player then
-			Tamer.sendParty(player)
+			Pokemon.sendParty(player)
 		end
 		return
 	end
 
 	-- monstro selvagem: experiencia e EV para as criaturas domadas que causaram dano
 	local mtype = creature:getType()
-	local yieldSpecies = Tamer.getSpecies(creature:getName())
+	local yieldSpecies = Pokemon.getSpecies(creature:getName())
 	if yieldSpecies and corpse and corpse:isItem() then
 		corpse:setCustomAttribute(PREFIX .. "corpse", creature:getName():lower())
 		corpse:setCustomAttribute(PREFIX .. "died", os.time())
-		-- peças de set que caem pelo tier (lib/tamer_build.lua)
-		if Tamer.rollSetDrop then
-			Tamer.rollSetDrop(creature, corpse, yieldSpecies)
+		-- peças de set que caem pelo tier (lib/pokemon_build.lua)
+		if Pokemon.rollSetDrop then
+			Pokemon.rollSetDrop(creature, corpse, yieldSpecies)
 		end
 	end
-	local experience = (mtype and mtype:experience() or 0) * TAMER.expRate
+	local experience = (mtype and mtype:experience() or 0) * POKEMON.expRate
 	for attackerId in pairs(creature:getDamageMap() or {}) do
-		local ownerId = Tamer.bySummon[attackerId]
-		local entry = ownerId and Tamer.active[ownerId]
+		local ownerId = Pokemon.bySummon[attackerId]
+		local entry = ownerId and Pokemon.active[ownerId]
 		local player = ownerId and Player(ownerId)
 		if entry and player then
 			if yieldSpecies then
-				Tamer.addEvs(entry.data, yieldSpecies.evYield)
+				Pokemon.addEvs(entry.data, yieldSpecies.evYield)
 				local summon = Creature(entry.cid)
 				if summon then
 					applyStats(summon, entry)
 				end
 			end
-			if experience > 0 and entry.data.level < TAMER.maxLevel then
-				Tamer.message(player, string.format("%s ganhou %d de experiência.", Tamer.displayName(entry.data), math.floor(experience)), MESSAGE_STATUS_SMALL)
-				Tamer.addExperience(player, entry.data, experience, entry)
+			if experience > 0 and entry.data.level < POKEMON.maxLevel then
+				Pokemon.message(player, string.format("%s ganhou %d de experiência.", Pokemon.displayName(entry.data), math.floor(experience)), MESSAGE_STATUS_SMALL)
+				Pokemon.addExperience(player, entry.data, experience, entry)
 			else
-				Tamer.save(player, entry)
+				Pokemon.save(player, entry)
 			end
 		end
 	end
@@ -2626,21 +2626,21 @@ end
 
 -- ---------------------------------------------------------------- ciclo (vida, regeneracao, esfera)
 
--- habilidades que agem com o tempo (a cada TAMER.thinkInterval): cura, perda de vida, status, Moody, Emergency Exit
-function Tamer.abilityThink(player, entry, summon)
-	local specs = Tamer.abilitySpecs(entry.data)
+-- habilidades que agem com o tempo (a cada POKEMON.thinkInterval): cura, perda de vida, status, Moody, Emergency Exit
+function Pokemon.abilityThink(player, entry, summon)
+	local specs = Pokemon.abilitySpecs(entry.data)
 	local maxHealth = summon:getMaxHealth()
 	local regen = 0
 	for _, spec in ipairs(specs) do
 		if spec.regen then
-			regen = regen + (spec.regen < 0 and TAMER.regenAbilityPercent or spec.regen)
+			regen = regen + (spec.regen < 0 and POKEMON.regenAbilityPercent or spec.regen)
 		end
 	end
 	-- Despertar da Floresta do dono: a criatura e o treinador regeneram vida
 	if forestActive(player) then
-		regen = regen + TAMER.forestHpRegenPercent
+		regen = regen + POKEMON.forestHpRegenPercent
 		if player:getHealth() < player:getMaxHealth() then
-			player:addHealth(math.max(1, math.floor(player:getMaxHealth() * TAMER.forestHpRegenPercent / 100)))
+			player:addHealth(math.max(1, math.floor(player:getMaxHealth() * POKEMON.forestHpRegenPercent / 100)))
 		end
 	end
 	if regen > 0 and summon:getHealth() < maxHealth then
@@ -2673,15 +2673,15 @@ function Tamer.abilityThink(player, entry, summon)
 	end
 	local autoRecall = specAny(specs, "autoRecall")
 	if autoRecall and summon:getHealth() < maxHealth * autoRecall then
-		Tamer.message(player, string.format("%s voltou sozinha para a esfera.", Tamer.displayName(entry.data)))
-		Tamer.recall(player)
+		Pokemon.message(player, string.format("%s voltou sozinha para a esfera.", Pokemon.displayName(entry.data)))
+		Pokemon.recall(player)
 		return false
 	end
 	return true
 end
 
-function Tamer.think()
-	for playerId, entry in pairs(Tamer.active) do
+function Pokemon.think()
+	for playerId, entry in pairs(Pokemon.active) do
 		local player = Player(playerId)
 		local summon = Creature(entry.cid)
 		if not player then
@@ -2689,47 +2689,47 @@ function Tamer.think()
 		elseif not summon then
 			-- sumiu sem morrer (ex.: removida pelo servidor num teleporte): reaparece do lado do jogador com a vida que
 			-- tinha; sem a esfera ou sem espaço, volta para a esfera
-			local ball = Tamer.findBall(player, entry.data.uid)
+			local ball = Pokemon.findBall(player, entry.data.uid)
 			local respawned = ball and entry.data.hp > 0 and spawnSummon(player, entry.data, nil, entry.data.hp)
 			if respawned then
 				respawned:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
 			else
 				entry.data.recall = os.time()
 				if ball then
-					Tamer.write(ball, entry.data)
+					Pokemon.write(ball, entry.data)
 				end
 				clearEntry(playerId)
 			end
-			Tamer.sendParty(player)
+			Pokemon.sendParty(player)
 		else
-			local ball = Tamer.findBall(player, entry.data.uid)
+			local ball = Pokemon.findBall(player, entry.data.uid)
 			if not ball then
 				-- a esfera saiu do inventario (chao, troca, deposito): a criatura volta sem gravar
 				clearEntry(playerId)
 				summon:getPosition():sendMagicEffect(CONST_ME_POFF)
 				summon:remove()
-				Tamer.message(player, string.format("A esfera de %s saiu do seu inventário e ela voltou para dentro.", Tamer.displayName(entry.data)))
-				Tamer.sendParty(player)
-			elseif Tamer.abilityThink(player, entry, summon) then
+				Pokemon.message(player, string.format("A esfera de %s saiu do seu inventário e ela voltou para dentro.", Pokemon.displayName(entry.data)))
+				Pokemon.sendParty(player)
+			elseif Pokemon.abilityThink(player, entry, summon) then
 				-- (abilityThink devolve false quando a criatura voltou para a esfera: Emergency Exit)
 				entry.data.hp = summon:getHealth() / math.max(1, summon:getMaxHealth())
 				ball:setCustomAttribute(PREFIX .. "hp", entry.data.hp)
 				-- MP: regenera e enche na Enfermeira Joy (o NPC marca a storage; ele roda em outro ambiente Lua)
-				local maxMp = Tamer.maxMp(entry.data)
-				local refill = player:getStorageValue(TAMER.mpRefillStorage)
+				local maxMp = Pokemon.maxMp(entry.data)
+				local refill = player:getStorageValue(POKEMON.mpRefillStorage)
 				if refill ~= entry.mpRefill then
 					entry.mpRefill = refill
 					entry.mp = maxMp
 				end
 				local before = math.floor(entry.mp or 0)
-				local mpRegen = TAMER.mpRegenPercent + (forestActive(player) and TAMER.forestMpRegenPercent or 0)
-				entry.mp = math.min(maxMp, (entry.mp or 0) + maxMp * mpRegen / 100 * TAMER.thinkInterval / 1000)
+				local mpRegen = POKEMON.mpRegenPercent + (forestActive(player) and POKEMON.forestMpRegenPercent or 0)
+				entry.mp = math.min(maxMp, (entry.mp or 0) + maxMp * mpRegen / 100 * POKEMON.thinkInterval / 1000)
 				syncMpUsed(entry)
 				ball:setCustomAttribute(PREFIX .. "mpUsed", entry.data.mpUsed)
 				if math.floor(entry.mp) ~= before then
-					Tamer.sendMp(player, entry)
+					Pokemon.sendMp(player, entry)
 				end
-				Tamer.send(player, { action = "status", uid = entry.data.uid, health = summon:getHealth(), maxHealth = summon:getMaxHealth() })
+				Pokemon.send(player, { action = "status", uid = entry.data.uid, health = summon:getHealth(), maxHealth = summon:getMaxHealth() })
 			end
 		end
 	end
@@ -2738,55 +2738,55 @@ end
 -- ---------------------------------------------------------------- itens usados na criatura
 
 -- alvo: esfera cheia ou a criatura que esta fora; devolve data, entry (se fora), ball
-function Tamer.resolveTarget(player, target)
+function Pokemon.resolveTarget(player, target)
 	if not target then
 		return nil
 	end
 	if target:isItem() then
-		local data = Tamer.read(target)
+		local data = Pokemon.read(target)
 		if not data then
 			return nil
 		end
-		local entry = Tamer.getEntry(player)
+		local entry = Pokemon.getEntry(player)
 		if entry and entry.data.uid == data.uid then
 			return entry.data, entry, target
 		end
 		return data, nil, target
 	end
 	if target:isCreature() then
-		local entry = Tamer.entryBySummon(target:getId())
-		if entry and Tamer.bySummon[target:getId()] == player:getId() then
-			return entry.data, entry, Tamer.findBall(player, entry.data.uid)
+		local entry = Pokemon.entryBySummon(target:getId())
+		if entry and Pokemon.bySummon[target:getId()] == player:getId() then
+			return entry.data, entry, Pokemon.findBall(player, entry.data.uid)
 		end
 	end
 	return nil
 end
 
-function Tamer.useItem(player, item, target)
-	local info = TAMER.items[item:getId()]
-	local data, entry, ball = Tamer.resolveTarget(player, target)
+function Pokemon.useItem(player, item, target)
+	local info = POKEMON.items[item:getId()]
+	local data, entry, ball = Pokemon.resolveTarget(player, target)
 	if not data then
-		Tamer.message(player, string.format("Use %s em uma esfera com criatura ou na sua criatura.", info.name), "warning")
+		Pokemon.message(player, string.format("Use %s em uma esfera com criatura ou na sua criatura.", info.name), "warning")
 		return false
 	end
-	local name = Tamer.displayName(data)
+	local name = Pokemon.displayName(data)
 	local summon = entry and Creature(entry.cid)
 	local effectPos = summon and summon:getPosition() or player:getPosition()
 
 	if info.kind == "heal" then
 		if data.hp <= 0 then
-			Tamer.message(player, string.format("%s está desmaiada; cure com um Revive.", name), "warning")
+			Pokemon.message(player, string.format("%s está desmaiada; cure com um Revive.", name), "warning")
 			return false
 		end
 		if summon then
 			if summon:getHealth() >= summon:getMaxHealth() then
-				Tamer.message(player, string.format("%s já está com a vida cheia.", name), "warning")
+				Pokemon.message(player, string.format("%s já está com a vida cheia.", name), "warning")
 				return false
 			end
 			summon:addHealth(math.floor(summon:getMaxHealth() * info.percent / 100))
 		else
 			if data.hp >= 1 then
-				Tamer.message(player, string.format("%s já está com a vida cheia.", name), "warning")
+				Pokemon.message(player, string.format("%s já está com a vida cheia.", name), "warning")
 				return false
 			end
 			data.hp = math.min(1, data.hp + info.percent / 100)
@@ -2794,144 +2794,144 @@ function Tamer.useItem(player, item, target)
 		effectPos:sendMagicEffect(CONST_ME_MAGIC_GREEN)
 	elseif info.kind == "revive" then
 		if data.hp > 0 then
-			Tamer.message(player, string.format("%s não está desmaiada.", name), "warning")
+			Pokemon.message(player, string.format("%s não está desmaiada.", name), "warning")
 			return false
 		end
 		data.hp = info.percent / 100
 		effectPos:sendMagicEffect(CONST_ME_HOLYAREA)
-		Tamer.message(player, string.format("%s se recuperou!", name), "success")
+		Pokemon.message(player, string.format("%s se recuperou!", name), "success")
 	elseif info.kind == "level" then
-		if data.level >= TAMER.maxLevel then
-			Tamer.message(player, string.format("%s já está no nível máximo.", name), "warning")
+		if data.level >= POKEMON.maxLevel then
+			Pokemon.message(player, string.format("%s já está no nível máximo.", name), "warning")
 			return false
 		end
 		item:remove(1)
-		Tamer.addExperience(player, data, Tamer.expForLevel(data.level + 1) - data.exp, entry, ball)
+		Pokemon.addExperience(player, data, Pokemon.expForLevel(data.level + 1) - data.exp, entry, ball)
 		return true
 	elseif info.kind == "vitamin" then
-		if not Tamer.addEvs(data, { [info.stat] = info.amount }) then
-			Tamer.message(player, string.format("%s não pode mais treinar %s.", name, TAMER_STAT_NAMES[info.stat]), "warning")
+		if not Pokemon.addEvs(data, { [info.stat] = info.amount }) then
+			Pokemon.message(player, string.format("%s não pode mais treinar %s.", name, POKEMON_STAT_NAMES[info.stat]), "warning")
 			return false
 		end
 		if summon then
 			applyStats(summon, entry)
 		end
 		effectPos:sendMagicEffect(CONST_ME_MAGIC_BLUE)
-		Tamer.message(player, string.format("%s: %s +%d EV (agora %d).", name, TAMER_STAT_NAMES[info.stat], info.amount, data.ev[info.stat]))
+		Pokemon.message(player, string.format("%s: %s +%d EV (agora %d).", name, POKEMON_STAT_NAMES[info.stat], info.amount, data.ev[info.stat]))
 	elseif info.kind == "stone" then
-		local species = Tamer.getSpecies(data.species)
+		local species = Pokemon.getSpecies(data.species)
 		local to
 		for _, evolution in ipairs(species.evolutions or {}) do
-			if evolution.item == item:getId() and Tamer.getSpecies(evolution.to) then
+			if evolution.item == item:getId() and Pokemon.getSpecies(evolution.to) then
 				to = evolution.to
 				break
 			end
 		end
 		if not to then
-			Tamer.message(player, string.format("%s não tem efeito em %s.", info.name, name), "warning")
+			Pokemon.message(player, string.format("%s não tem efeito em %s.", info.name, name), "warning")
 			return false
 		end
 		item:remove(1)
-		Tamer.evolve(player, data, entry, to)
+		Pokemon.evolve(player, data, entry, to)
 		if entry then
-			Tamer.save(player, entry)
+			Pokemon.save(player, entry)
 		elseif ball then
-			Tamer.write(ball, data)
+			Pokemon.write(ball, data)
 		end
-		Tamer.sendParty(player)
+		Pokemon.sendParty(player)
 		return true
 	end
 
 	item:remove(1)
 	if entry then
-		Tamer.save(player, entry)
+		Pokemon.save(player, entry)
 	elseif ball then
-		Tamer.write(ball, data)
+		Pokemon.write(ball, data)
 	end
-	Tamer.sendParty(player)
+	Pokemon.sendParty(player)
 	return true
 end
 
-function Tamer.rename(player, uid, name)
+function Pokemon.rename(player, uid, name)
 	name = (name or ""):gsub("^%s+", ""):gsub("%s+$", ""):gsub("%s+", " ")
 	if name ~= "" and (#name > 16 or not name:match("^[%a][%a ]*$")) then
-		Tamer.message(player, "Apelido inválido: use só letras sem acento e espaços (até 16).", "warning")
+		Pokemon.message(player, "Apelido inválido: use só letras sem acento e espaços (até 16).", "warning")
 		return false
 	end
-	local ball = Tamer.findBall(player, uid)
-	local data = ball and Tamer.read(ball)
+	local ball = Pokemon.findBall(player, uid)
+	local data = ball and Pokemon.read(ball)
 	if not data then
 		return false
 	end
-	local entry = Tamer.getEntry(player)
+	local entry = Pokemon.getEntry(player)
 	if entry and entry.data.uid == uid then
 		data = entry.data
 	end
 	if data.ot ~= "" and data.ot ~= player:getName() then
-		Tamer.message(player, "Só quem capturou a criatura pode dar apelido.", "warning")
+		Pokemon.message(player, "Só quem capturou a criatura pode dar apelido.", "warning")
 		return false
 	end
 	data.nick = name
-	Tamer.write(ball, data)
+	Pokemon.write(ball, data)
 	if entry and entry.data.uid == uid then
 		respawn(player, entry)
 	end
-	Tamer.message(player, name == "" and "Apelido removido." or string.format("Agora ela se chama %s.", name))
-	Tamer.sendParty(player)
+	Pokemon.message(player, name == "" and "Apelido removido." or string.format("Agora ela se chama %s.", name))
+	Pokemon.sendParty(player)
 	return true
 end
 
 -- ---------------------------------------------------------------- interface (client)
 
 local function moveInfo(id, slot)
-	local move = TAMER_MOVES[id]
-	local typeInfo = TAMER_TYPES[move.type] or TAMER_TYPES.normal
+	local move = POKEMON_MOVES[id]
+	local typeInfo = POKEMON_TYPES[move.type] or POKEMON_TYPES.normal
 	return {
 		slot = slot, id = id, name = move.name, type = typeInfo.name, color = typeInfo.color, icon = move.icon or "",
 		power = move.power or 0, range = move.range or 0, area = move.area or 0,
-		cooldown = math.floor((move.cooldown or 0) * TAMER.moveCooldownMult),
+		cooldown = math.floor((move.cooldown or 0) * POKEMON.moveCooldownMult),
 		shape = move.shape or "", length = move.length or 0, radius = move.radius or 0,
 		heal = move.heal or 0, drain = move.drain or 0,
 		buff = move.buff and (move.buff.stat == "def" and "Defesa" or "Dano") or "",
 	}
 end
 
-function Tamer.describe(data, player)
-	local species = Tamer.getSpecies(data.species)
-	local stats = Tamer.calcStats(data)
-	local nature = Tamer.getNature(data)
-	local abilityId = Tamer.getAbilityId(data)
-	local ability = TAMER_ABILITIES[abilityId] or { name = abilityId or "-", description = "" }
+function Pokemon.describe(data, player)
+	local species = Pokemon.getSpecies(data.species)
+	local stats = Pokemon.calcStats(data)
+	local nature = Pokemon.getNature(data)
+	local abilityId = Pokemon.getAbilityId(data)
+	local ability = POKEMON_ABILITIES[abilityId] or { name = abilityId or "-", description = "" }
 	local passives = {}
-	for _, id in ipairs(Tamer.getAbilities(data)) do
-		local info = TAMER_ABILITIES[id] or { name = id, description = "" }
+	for _, id in ipairs(Pokemon.getAbilities(data)) do
+		local info = POKEMON_ABILITIES[id] or { name = id, description = "" }
 		passives[#passives + 1] = { name = info.name, description = info.description }
 	end
 	local mtype = MonsterType(data.species)
 	local outfit = mtype and mtype:outfit() or {}
-	local ballInfo = Tamer.ballByKey(data.ball)
+	local ballInfo = Pokemon.ballByKey(data.ball)
 
 	local types = {}
 	for _, t in ipairs(species.types) do
-		local info = TAMER_TYPES[t]
+		local info = POKEMON_TYPES[t]
 		types[#types + 1] = { name = info.name, color = info.color }
 	end
 	local statList = {}
-	for _, stat in ipairs(TAMER_STATS) do
+	for _, stat in ipairs(POKEMON_STATS) do
 		statList[#statList + 1] = {
-			id = stat, name = TAMER_STAT_NAMES[stat], base = species.base[stat], iv = data.iv[stat], ev = data.ev[stat], value = stats[stat],
+			id = stat, name = POKEMON_STAT_NAMES[stat], base = species.base[stat], iv = data.iv[stat], ev = data.ev[stat], value = stats[stat],
 			nature = (nature.up == stat and 1) or (nature.down == stat and -1) or 0,
 		}
 	end
 	local moves = {}
-	for slot, id in ipairs(Tamer.getMoves(data)) do
+	for slot, id in ipairs(Pokemon.getMoves(data)) do
 		moves[#moves + 1] = moveInfo(id, slot)
 	end
 	-- ícones distintos na barra: um ícone repetido no mesmo Pokémon vira o próximo livre do tipo do golpe
 	local usedIcons = {}
 	local function uniqueIcon(info, moveId)
-		local move = TAMER_MOVES[moveId]
-		local pool = TAMER_ICON_POOLS and move and TAMER_ICON_POOLS[move.type]
+		local move = POKEMON_MOVES[moveId]
+		local pool = POKEMON_ICON_POOLS and move and POKEMON_ICON_POOLS[move.type]
 		if usedIcons[info.icon] and pool then
 			for _, icon in ipairs(pool) do
 				if not usedIcons[icon] then
@@ -2942,131 +2942,131 @@ function Tamer.describe(data, player)
 		end
 		usedIcons[info.icon] = true
 	end
-	for slot, id in ipairs(Tamer.getMoves(data)) do
+	for slot, id in ipairs(Pokemon.getMoves(data)) do
 		uniqueIcon(moves[slot], id)
-		moves[slot].mpCost = Tamer.moveMpCost(data, TAMER_MOVES[id])
+		moves[slot].mpCost = Pokemon.moveMpCost(data, POKEMON_MOVES[id])
 	end
 	local attackPassives = {}
 	for _, passive in ipairs(species.passives or {}) do
-		local move = TAMER_MOVES[passive.move]
+		local move = POKEMON_MOVES[passive.move]
 		if move then
 			local info = moveInfo(passive.move, 0)
 			info.trigger = passive.trigger
 			info.chance = passive.chance
-			info.power = math.floor((move.power or 0) * TAMER.passivePower)
-			info.cooldown = TAMER.passiveCooldown
+			info.power = math.floor((move.power or 0) * POKEMON.passivePower)
+			info.cooldown = POKEMON.passiveCooldown
 			uniqueIcon(info, passive.move)
 			attackPassives[#attackPassives + 1] = info
 		end
 	end
 	local nextMoves = {}
 	for _, entry in ipairs(species.moves) do
-		if entry[1] > data.level and TAMER_MOVES[entry[2]] then
-			nextMoves[#nextMoves + 1] = { level = entry[1], name = TAMER_MOVES[entry[2]].name }
+		if entry[1] > data.level and POKEMON_MOVES[entry[2]] then
+			nextMoves[#nextMoves + 1] = { level = entry[1], name = POKEMON_MOVES[entry[2]].name }
 		end
 	end
 	local evolutions = {}
 	for _, evolution in ipairs(species.evolutions or {}) do
-		local item = evolution.item and TAMER.items[evolution.item]
-		evolutions[#evolutions + 1] = { to = Tamer.speciesName(evolution.to), level = evolution.level or 0, item = item and item.name or "" }
+		local item = evolution.item and POKEMON.items[evolution.item]
+		evolutions[#evolutions + 1] = { to = Pokemon.speciesName(evolution.to), level = evolution.level or 0, item = item and item.name or "" }
 	end
 	local evTotal = 0
-	for _, stat in ipairs(TAMER_STATS) do
+	for _, stat in ipairs(POKEMON_STATS) do
 		evTotal = evTotal + data.ev[stat]
 	end
 
-	local entry = player and Tamer.getEntry(player)
+	local entry = player and Pokemon.getEntry(player)
 	local out = entry and entry.data.uid == data.uid
 	local summon = out and Creature(entry.cid)
 	return {
-		uid = data.uid, species = Tamer.speciesName(data.species), nick = data.nick, name = Tamer.displayName(data),
-		level = data.level, exp = data.exp, expLevel = Tamer.expForLevel(data.level),
-		expNext = data.level < TAMER.maxLevel and Tamer.expForLevel(data.level + 1) or data.exp,
+		uid = data.uid, species = Pokemon.speciesName(data.species), nick = data.nick, name = Pokemon.displayName(data),
+		level = data.level, exp = data.exp, expLevel = Pokemon.expForLevel(data.level),
+		expNext = data.level < POKEMON.maxLevel and Pokemon.expForLevel(data.level + 1) or data.exp,
 		hp = data.hp, fainted = data.hp <= 0, out = out and true or false, shiny = data.shiny, ot = data.ot,
 		health = summon and summon:getHealth() or math.floor(stats.hp * math.max(0, data.hp) + 0.5),
 		maxHealth = summon and summon:getMaxHealth() or stats.hp,
-		mp = out and math.floor(entry.mp or 0) or Tamer.ballMp(data), maxMp = Tamer.maxMp(data),
-		nature = { name = nature.name, up = nature.up and TAMER_STAT_NAMES[nature.up] or "", down = nature.down and TAMER_STAT_NAMES[nature.down] or "" },
+		mp = out and math.floor(entry.mp or 0) or Pokemon.ballMp(data), maxMp = Pokemon.maxMp(data),
+		nature = { name = nature.name, up = nature.up and POKEMON_STAT_NAMES[nature.up] or "", down = nature.down and POKEMON_STAT_NAMES[nature.down] or "" },
 		ability = { name = ability.name, description = ability.description }, abilities = passives,
 		passives = attackPassives,
-		types = types, stats = statList, evTotal = evTotal, evMax = TAMER.maxEvTotal,
+		types = types, stats = statList, evTotal = evTotal, evMax = POKEMON.maxEvTotal,
 		moves = moves, nextMoves = nextMoves, evolutions = evolutions,
 		catchRate = species.catchRate,
-		ball = ballInfo and ballInfo.name or "", lookType = Tamer.addonLook(data) or outfit.lookType or 0,
-		addons = Tamer.addonLooks(data), addon = data.addon or 0,
+		ball = ballInfo and ballInfo.name or "", lookType = Pokemon.addonLook(data) or outfit.lookType or 0,
+		addons = Pokemon.addonLooks(data), addon = data.addon or 0,
 		lookHead = outfit.lookHead or 0, lookBody = outfit.lookBody or 0, lookLegs = outfit.lookLegs or 0,
 		lookFeet = outfit.lookFeet or 0, lookAddons = outfit.lookAddons or 0,
 	}
 end
 
 -- ids (do client) das esferas cheias: na mochila o client troca o desenho delas pelo Pokémon parado (balllooks)
-function Tamer.filledClientIds()
-	if not Tamer.filledIds then
+function Pokemon.filledClientIds()
+	if not Pokemon.filledIds then
 		local ids, seen = {}, {}
-		for _, ball in pairs(TAMER.balls) do
+		for _, ball in pairs(POKEMON.balls) do
 			local clientId = ItemType(ball.filled):getClientId()
 			if not seen[clientId] then
 				seen[clientId] = true
 				ids[#ids + 1] = clientId
 			end
 		end
-		Tamer.filledIds = ids
+		Pokemon.filledIds = ids
 	end
-	return Tamer.filledIds
+	return Pokemon.filledIds
 end
 
 -- aparência do Pokémon de cada esfera pedida pelo client: items = { { cid, slot, id }, ... } (slot do container)
-function Tamer.sendBallLooks(player, items)
+function Pokemon.sendBallLooks(player, items)
 	local list = {}
 	for _, entry in ipairs(items) do
 		local container = player:getContainerById(entry.cid)
 		local item = container and container:getItem(entry.slot)
-		if item and item:getType():getClientId() == entry.id and Tamer.isFilledBall(item) then
-			local data = Tamer.read(item)
+		if item and item:getType():getClientId() == entry.id and Pokemon.isFilledBall(item) then
+			local data = Pokemon.read(item)
 			local mtype = data and MonsterType(data.species)
 			local outfit = mtype and mtype:outfit() or {}
 			if data then
 				list[#list + 1] = { cid = entry.cid, slot = entry.slot, id = entry.id,
-					lookType = Tamer.addonLook(data) or outfit.lookType or 0, fainted = data.hp <= 0, shiny = data.shiny }
+					lookType = Pokemon.addonLook(data) or outfit.lookType or 0, fainted = data.hp <= 0, shiny = data.shiny }
 			end
 		end
 	end
-	Tamer.send(player, { action = "balllooks", list = list })
+	Pokemon.send(player, { action = "balllooks", list = list })
 end
 
 -- ids (do client) dos itens que precisam de alvo: o client passa a oferecer "Usar com" neles
-function Tamer.useWithClientIds()
-	if not Tamer.clientIds then
+function Pokemon.useWithClientIds()
+	if not Pokemon.clientIds then
 		local ids = {}
-		for id in pairs(TAMER.balls) do
+		for id in pairs(POKEMON.balls) do
 			ids[#ids + 1] = ItemType(id):getClientId()
 		end
-		for id in pairs(TAMER.items) do
+		for id in pairs(POKEMON.items) do
 			ids[#ids + 1] = ItemType(id):getClientId()
 		end
-		Tamer.clientIds = ids
+		Pokemon.clientIds = ids
 	end
-	return Tamer.clientIds
+	return Pokemon.clientIds
 end
 
-function Tamer.sendParty(player)
+function Pokemon.sendParty(player)
 	local creatures = {}
-	for _, ball in ipairs(Tamer.listBalls(player)) do
-		local data = Tamer.read(ball)
+	for _, ball in ipairs(Pokemon.listBalls(player)) do
+		local data = Pokemon.read(ball)
 		if data then
-			local entry = Tamer.getEntry(player)
+			local entry = Pokemon.getEntry(player)
 			if entry and entry.data.uid == data.uid then
 				data = entry.data
 			end
-			local info = Tamer.describe(data, player)
+			local info = Pokemon.describe(data, player)
 			info.clientId = ball:getType():getClientId()
 			creatures[#creatures + 1] = info
 		end
 	end
-	local entry = Tamer.getEntry(player)
+	local entry = Pokemon.getEntry(player)
 	local summon = entry and Creature(entry.cid)
-	Tamer.send(player, { action = "party", creatures = creatures, active = entry and entry.data.uid or "",
-		activeCid = summon and summon:getId() or 0, useWith = Tamer.useWithClientIds(), filledIds = Tamer.filledClientIds(),
-		directUse = Tamer.directUseClientIds and Tamer.directUseClientIds() or {},
-		auto = Tamer.isAuto(player), autoMega = Tamer.isAutoMega(player), autoTarget = Tamer.isAutoTarget(player), hold = summon and summon:isHoldingPosition() or false })
+	Pokemon.send(player, { action = "party", creatures = creatures, active = entry and entry.data.uid or "",
+		activeCid = summon and summon:getId() or 0, useWith = Pokemon.useWithClientIds(), filledIds = Pokemon.filledClientIds(),
+		directUse = Pokemon.directUseClientIds and Pokemon.directUseClientIds() or {},
+		auto = Pokemon.isAuto(player), autoMega = Pokemon.isAutoMega(player), autoTarget = Pokemon.isAutoTarget(player), hold = summon and summon:isHoldingPosition() or false })
 end

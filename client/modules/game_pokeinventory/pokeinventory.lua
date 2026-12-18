@@ -1,9 +1,9 @@
--- Poke Inventário, no modelo do inventário da base de origem. Funciona com o party do Domador (game_tamer chama onParty): o
+-- Poke Inventário, no modelo do inventário da base de origem. Funciona com o party do Domador (game_pokemon chama onParty): o
 -- cartão mostra o Pokémon que está fora (vida ao vivo pelo "status" do servidor, MP), a equipe tem um slot por esfera
 -- carregada (máximo 6; clicar chama ou troca), o AVG é o nível médio da equipe, o relógio e o fundo dia/noite seguem a
 -- hora do jogo, o PC abre perto da Enfermeira Joy e a pokébola recolhe. O que ainda é de exemplo (clima, TM,
 -- evoluir, voar, Pokédex, chave, cabeça, autoball) continua pelos ids do otui. O Stop (luva) é o mesmo da barra de
--- golpes; o Order mira um sqm (game_interface.startPositionTarget) e manda a ordem ao Domador (Tamer.order):
+-- golpes; o Order mira um sqm (game_interface.startPositionTarget) e manda a ordem ao Domador (Pokemon.order):
 --   hero (image-source hero_day / hero_night pelo horário), name, level, portrait.creature, portrait.sleep (Zz),
 --   hpValue, hpMax, hpBar.fill, mpBar.fill (energia), clock, avg
 --   barra de atalhos (tools): climatic (ícone weather_<clima>), mochilaCap, avgInfo, tmButton, evolveButton, up, down
@@ -137,8 +137,8 @@ local function updateTeam()
       fill:setImageSource(ratio < 0.3 and '/images/game/pokeinventory/bar_mini_low' or '/images/game/pokeinventory/bar_mini_hp')
       setFill(slot.bar, creature.fainted and 0 or ratio, MINI_BAR)
       slot.onClick = function()
-        if modules.game_tamer and modules.game_tamer.send then
-          modules.game_tamer.send('release', {uid = creature.uid})
+        if modules.game_pokemon and modules.game_pokemon.send then
+          modules.game_pokemon.send('release', {uid = creature.uid})
         end
       end
     else
@@ -159,7 +159,7 @@ local function updateTeam()
   end
 end
 
--- vida do Pokémon que está fora ({"action":"status"} a cada ciclo do servidor, repassado pelo game_tamer)
+-- vida do Pokémon que está fora ({"action":"status"} a cada ciclo do servidor, repassado pelo game_pokemon)
 function onStatus(data)
   local creature = activeCreature()
   if creature and tostring(creature.uid) == tostring(data.uid) then
@@ -202,7 +202,7 @@ local function updateCapacity()
   end
 end
 
--- MP do Pokémon que está fora ({"action":"mp"} do Domador, repassado pelo game_tamer)
+-- MP do Pokémon que está fora ({"action":"mp"} do Domador, repassado pelo game_pokemon)
 function onMp(data)
   local creature = activeCreature()
   if creature and tostring(creature.uid) == tostring(data.uid) then
@@ -211,7 +211,7 @@ function onMp(data)
   end
 end
 
--- chamado pelo game_tamer a cada party (o servidor manda ao entrar, ao chamar/recolher e quando a vida muda)
+-- chamado pelo game_pokemon a cada party (o servidor manda ao entrar, ao chamar/recolher e quando a vida muda)
 function onParty(data)
   party = data
   updateHero()
@@ -291,19 +291,19 @@ function init()
   local pcButton = window:recursiveGetChildById('pcButton')
   if pcButton then pcButton.onClick = function() if modules.game_pokepc then modules.game_pokepc.open() end end end
   local stopButton = window:recursiveGetChildById('stopButton')
-  if stopButton then stopButton.onClick = function() if modules.game_tamer then modules.game_tamer.toggleHold() end end end
+  if stopButton then stopButton.onClick = function() if modules.game_pokemon then modules.game_pokemon.toggleHold() end end end
   local orderButton = window:recursiveGetChildById('orderButton')
   if orderButton then
     orderButton.onClick = function()
       modules.game_interface.startPositionTarget(function(pos)
-        if modules.game_tamer then modules.game_tamer.send('order', {x = pos.x, y = pos.y, z = pos.z}) end
+        if modules.game_pokemon then modules.game_pokemon.send('order', {x = pos.x, y = pos.y, z = pos.z}) end
       end)
     end
   end
   local avgInfo = window:recursiveGetChildById('avgInfo')
-  if avgInfo then avgInfo.onClick = function() if modules.game_tamer then modules.game_tamer.send('open') end end end
+  if avgInfo then avgInfo.onClick = function() if modules.game_pokemon then modules.game_pokemon.send('open') end end end
   local recallButton = window:recursiveGetChildById('recallButton')
-  if recallButton then recallButton.onClick = function() if modules.game_tamer then modules.game_tamer.recall() end end end
+  if recallButton then recallButton.onClick = function() if modules.game_pokemon then modules.game_pokemon.recall() end end end
   connect(g_game, {onGameStart = onGameStart})
   connect(LocalPlayer, {onInventoryChange = onInventoryChange, onFreeCapacityChange = updateCapacity})
   g_keyboard.bindKeyDown('Alt+B', openBag, modules.game_interface.getRootPanel())

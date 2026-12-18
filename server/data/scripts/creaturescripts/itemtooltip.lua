@@ -65,7 +65,7 @@ local function listNpcFiles()
 end
 
 -- lojas no XML (shop_buyable/shop_sellable: "nome,id,preço;...") e no script do NPC (addBuyableItem/addSellableItem
--- e a loja do Domador em TAMER.shop)
+-- e a loja do Domador em POKEMON.shop)
 local function loadPrices()
 	prices = { buy = {}, sell = {} }
 	for _, file in ipairs(listNpcFiles()) do
@@ -85,8 +85,8 @@ local function loadPrices()
 		for key, id, price in code:gmatch("add(%a+)ableItem%(%s*%b{}%s*,%s*(%d+)%s*,%s*(%d+)") do
 			addPrice(key == "Buy" and "buy" or "sell", tonumber(id), tonumber(price), npc)
 		end
-		if code:find("TAMER.shop", 1, true) and TAMER and TAMER.shop then
-			for _, offer in ipairs(TAMER.shop) do
+		if code:find("POKEMON.shop", 1, true) and POKEMON and POKEMON.shop then
+			for _, offer in ipairs(POKEMON.shop) do
 				addPrice("buy", offer.id, offer.price, npc)
 			end
 		end
@@ -105,7 +105,7 @@ local SLOT_NAMES = {
 	{ SLOTP_FEET, "Botas" }, { SLOTP_RING, "Anel" }, { SLOTP_BACKPACK, "Mochila" },
 }
 
-local TAMER_KINDS = {
+local POKEMON_KINDS = {
 	heal = "Remédio", revive = "Reanimação", level = "Doce de nível", vitamin = "Vitamina", stone = "Pedra de evolução",
 }
 
@@ -122,18 +122,18 @@ end
 
 local function category(item, itemType)
 	local id = item:getId()
-	if TAMER then
-		if Tamer.read(item) then
+	if POKEMON then
+		if Pokemon.read(item) then
 			return "Pokémon"
-		elseif TAMER.balls[id] then
+		elseif POKEMON.balls[id] then
 			return "Esfera de captura"
-		elseif TAMER.items[id] then
-			return TAMER_KINDS[TAMER.items[id].kind] or "Item do Domador"
-		elseif Tamer.corpseSpecies(item) then
+		elseif POKEMON.items[id] then
+			return POKEMON_KINDS[POKEMON.items[id].kind] or "Item do Domador"
+		elseif Pokemon.corpseSpecies(item) then
 			return "Pokémon derrotado"
-		elseif TAMER_SET_PIECES and TAMER_SET_PIECES[id] then
-			local slot = TAMER_SET_PIECES[id].slot
-			return "Equipamento de Pokémon · " .. (TAMER_BUILD.slotNames[slot] or slot)
+		elseif POKEMON_SET_PIECES and POKEMON_SET_PIECES[id] then
+			local slot = POKEMON_SET_PIECES[id].slot
+			return "Equipamento de Pokémon · " .. (POKEMON_BUILD.slotNames[slot] or slot)
 		end
 	end
 	if COIN_VALUES[id] then
@@ -168,28 +168,28 @@ local function details(item, itemType)
 		rows[#rows + 1] = { label, tostring(value), color }
 	end
 
-	-- peça de set do Build (lib/tamer_sets.lua): tier, set, status da base de origem, elemental e, nas notas, passiva e origem
-	local setInfo = TAMER_SET_PIECES and TAMER_SET_PIECES[item:getId()]
+	-- peça de set do Build (lib/pokemon_sets.lua): tier, set, status da base de origem, elemental e, nas notas, passiva e origem
+	local setInfo = POKEMON_SET_PIECES and POKEMON_SET_PIECES[item:getId()]
 	if setInfo then
 		local piece, set = setInfo.piece, setInfo.set
-		local tier = Tamer.setTier(set)
+		local tier = Pokemon.setTier(set)
 		row("Tier", tier.name, tier.color)
 		row(set.category == "set" and "Set" or "Tesouro", set.name)
-		for _, key in ipairs(TAMER_BUILD.statOrder) do
+		for _, key in ipairs(POKEMON_BUILD.statOrder) do
 			local value = piece.stats[key]
 			if value and value > 0 then
-				row(TAMER_BUILD.statLabels[key], string.format("+%d%%", value), "#4cd964")
+				row(POKEMON_BUILD.statLabels[key], string.format("+%d%%", value), "#4cd964")
 			end
 		end
 		if piece.elementalText then
 			row("Elemental", piece.elementalText, "#9cc2ff")
 		end
-		local chance = Tamer.setChance(set)
+		local chance = Pokemon.setChance(set)
 		if set.drop and chance > 0 then
 			row("Drop", (string.format("%s%%", tostring(chance)):gsub("%.", ",")))
 		end
 		if piece.passive then
-			notes[#notes + 1] = "Passiva: " .. Tamer.passiveText(piece)
+			notes[#notes + 1] = "Passiva: " .. Pokemon.passiveText(piece)
 		end
 		if set.fullText then
 			notes[#notes + 1] = "Set completo: " .. set.fullText
@@ -201,33 +201,33 @@ local function details(item, itemType)
 		return rows, notes
 	end
 
-	local data = TAMER and Tamer.read(item)
+	local data = POKEMON and Pokemon.read(item)
 	if data then
-		-- esfera com criatura: as mesmas linhas do olhar (Tamer.creatureRows). Espécie, vida, natureza e passivas ficam
+		-- esfera com criatura: as mesmas linhas do olhar (Pokemon.creatureRows). Espécie, vida, natureza e passivas ficam
 		-- de fora (a barra do Domador mostra)
-		for _, r in ipairs(Tamer.creatureRows(data)) do
+		for _, r in ipairs(Pokemon.creatureRows(data)) do
 			row(r[1], r[2], r[3])
 		end
 		return rows, notes
-	elseif TAMER and TAMER.balls[item:getId()] then
-		local ball = TAMER.balls[item:getId()]
+	elseif POKEMON and POKEMON.balls[item:getId()] then
+		local ball = POKEMON.balls[item:getId()]
 		row("Captura", ball.guaranteed and "Garantida" or string.format("Bônus x%.1f", ball.bonus):gsub("%.", ","))
 		notes[#notes + 1] = "Use em uma criatura selvagem derrotada para capturar."
-	elseif TAMER and TAMER.items[item:getId()] then
-		local info = TAMER.items[item:getId()]
+	elseif POKEMON and POKEMON.items[item:getId()] then
+		local info = POKEMON.items[item:getId()]
 		local text = {
 			heal = string.format("Cura %d%% da vida de uma criatura.", info.percent or 0),
 			revive = string.format("Reanima uma criatura desmaiada com %d%% da vida.", info.percent or 0),
 			level = "Sobe uma criatura de nível.",
-			vitamin = info.stat and string.format("+%d EV em %s.", info.amount, TAMER_STAT_NAMES[info.stat]) or "",
+			vitamin = info.stat and string.format("+%d EV em %s.", info.amount, POKEMON_STAT_NAMES[info.stat]) or "",
 			stone = "Faz certas criaturas evoluírem.",
 		}
 		notes[#notes + 1] = (text[info.kind] or "") .. " Use na esfera ou na criatura."
-	elseif TAMER and Tamer.corpseSpecies(item) then
-		local species = Tamer.corpseSpecies(item)
-		local best = Tamer.bestChance(0, Tamer.getSpecies(species))
-		row("Espécie", Tamer.speciesName(species))
-		if Tamer.getSpecies(species).boss then
+	elseif POKEMON and Pokemon.corpseSpecies(item) then
+		local species = Pokemon.corpseSpecies(item)
+		local best = Pokemon.bestChance(0, Pokemon.getSpecies(species))
+		row("Espécie", Pokemon.speciesName(species))
+		if Pokemon.getSpecies(species).boss then
 			notes[#notes + 1] = "Boss: não pode ser capturado."
 		else
 			notes[#notes + 1] = string.format("Use uma esfera para capturar (%.1f%% com %s).", best and best.chance or 0,
@@ -274,15 +274,15 @@ end
 
 local function itemName(item)
 	local id = item:getId()
-	local data = TAMER and Tamer.read(item)
+	local data = POKEMON and Pokemon.read(item)
 	if data then
-		return Tamer.displayName(data)
-	elseif TAMER and TAMER.balls[id] then
-		return TAMER.balls[id].name
-	elseif TAMER and TAMER.items[id] then
-		return TAMER.items[id].name
-	elseif TAMER_EQUIP_ITEMS and TAMER_EQUIP_ITEMS[id] then
-		return TAMER_EQUIP_ITEMS[id].name
+		return Pokemon.displayName(data)
+	elseif POKEMON and POKEMON.balls[id] then
+		return POKEMON.balls[id].name
+	elseif POKEMON and POKEMON.items[id] then
+		return POKEMON.items[id].name
+	elseif POKEMON_EQUIP_ITEMS and POKEMON_EQUIP_ITEMS[id] then
+		return POKEMON_EQUIP_ITEMS[id].name
 	end
 	return capitalize(item:getName())
 end
@@ -300,11 +300,11 @@ local function buildInfo(player, item)
 		notes = notes,
 	}
 	-- esfera cheia: a foto do tooltip é o Pokémon parado (com o addon escolhido), como na mochila
-	local data = TAMER and Tamer.read(item)
+	local data = POKEMON and Pokemon.read(item)
 	if data then
 		local mtype = MonsterType(data.species)
 		local outfit = mtype and mtype:outfit() or {}
-		info.lookType = Tamer.addonLook(data) or outfit.lookType or 0
+		info.lookType = Pokemon.addonLook(data) or outfit.lookType or 0
 	end
 	if not prices then
 		loadPrices()
@@ -367,7 +367,7 @@ local function number(buffer, field)
 end
 
 local function send(player, data)
-	player:sendExtendedOpcode(ITEM_TOOLTIP.opcode, Tamer.encode(data))
+	player:sendExtendedOpcode(ITEM_TOOLTIP.opcode, Pokemon.encode(data))
 end
 
 local function throttled(player, kind, cooldown)

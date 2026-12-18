@@ -1,9 +1,9 @@
 Module
-  name: game_tamer
+  name: game_pokemon
   description: Domador: barra de golpes da criatura que está fora da esfera
   author: Klauszera
   sandboxed: true
-  scripts: [ tamer ]
+  scripts: [ pokemon ]
   dependencies: [ game_interface ]
   @onLoad: init()
   @onUnload: terminate()

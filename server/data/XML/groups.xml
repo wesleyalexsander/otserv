@@ -138,7 +138,7 @@
 			<flag isalwayspremium="1" />
 		</flags>
 	</group>
-	<!-- igual ao god, mas os monstros atacam: o /paz troca o god entre o 6 e o 7 para testar (scripts/tamer/tamer.lua) -->
+	<!-- igual ao god, mas os monstros atacam: o /paz troca o god entre o 6 e o 7 para testar (scripts/pokemon/pokemon.lua) -->
 	<group id="7" name="god (atacavel)" access="1" maxdepotitems="0" maxvipentries="200">
 		<flags>
 			<flag cannotusecombat="0" />

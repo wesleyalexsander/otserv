@@ -165,7 +165,7 @@ local function rewardText(rewards)
 end
 
 local function send(player, data)
-	player:sendExtendedOpcode(DONATE_GOAL.opcode, Tamer.encode(data))
+	player:sendExtendedOpcode(DONATE_GOAL.opcode, Pokemon.encode(data))
 end
 
 local function sendInfo(player, message)

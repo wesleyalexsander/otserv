@@ -29,7 +29,7 @@ local EGG_BANNER = {
 		{ id = "legendary", name = "Lendário", chance = 1.8 },
 		{ id = "mythic", name = "Mítico", chance = 0.2 },
 	},
-	-- nível e esfera da criatura entregue (esfera = TAMER.balls, pelo id)
+	-- nível e esfera da criatura entregue (esfera = POKEMON.balls, pelo id)
 	reward = {
 		common = { level = { 5, 10 }, ball = "simples" },
 		rare = { level = { 10, 15 }, ball = "superior" },
@@ -51,7 +51,7 @@ local EGG_BANNER = {
 	storageGodEggsBase = 45250, -- + índice do banner: eggs abertos no God Banner desde a última piedade
 
 	-- a ordem dos banners define as storages acima: só acrescente no fim
-	-- pool: lista normal (1 lendário, 2 épicos, raros e comuns), espécies do Domador (chave de TAMER_SPECIES)
+	-- pool: lista normal (1 lendário, 2 épicos, raros e comuns), espécies do Domador (chave de POKEMON_SPECIES)
 	-- god = true liga o God Banner, que troca a lista pela godPool (1 mítico, 4 lendários, 1 épico) e tem piedade
 	-- shop: preço em pontos; só aparecem na loja as espécies da lista em uso
 	banners = {
@@ -137,7 +137,7 @@ end
 local function describe(species)
 	local mtype = MonsterType(species)
 	local outfit = mtype and mtype:outfit() or {}
-	local data = TAMER_SPECIES[species] or {}
+	local data = POKEMON_SPECIES[species] or {}
 	return {
 		species = species,
 		name = mtype and mtype:name() or species,
@@ -166,7 +166,7 @@ end
 -- JSON em partes, igual ao Domador (o ProtocolGame do OTCv8 junta os prefixos S/P/E)
 local CHUNK = 8000
 local function send(player, data)
-	local json = Tamer.encode(data)
+	local json = Pokemon.encode(data)
 	if #json <= CHUNK then
 		player:sendExtendedOpcode(EGG_BANNER.opcode, json)
 		return
@@ -332,13 +332,13 @@ local function forceTopRarity(banner, list)
 	end
 end
 
--- esfera cheia na mochila; com a equipe cheia (6) ou sem espaço vai para o PC (Tamer.giveBall, lib/tamer_pc.lua) e,
+-- esfera cheia na mochila; com a equipe cheia (6) ou sem espaço vai para o PC (Pokemon.giveBall, lib/pokemon_pc.lua) e,
 -- em último caso, para o inbox
 local function deliver(player, species, rarityId)
 	local reward = EGG_BANNER.reward[rarityId]
-	local ball = Tamer.ballByKey(reward.ball)
-	local data = Tamer.newCreature(species, math.random(reward.level[1], reward.level[2]), ball.id, player:getName())
-	local item, where = Tamer.giveBall(player, ball.filled, data)
+	local ball = Pokemon.ballByKey(reward.ball)
+	local data = Pokemon.newCreature(species, math.random(reward.level[1], reward.level[2]), ball.id, player:getName())
+	local item, where = Pokemon.giveBall(player, ball.filled, data)
 	if not item then
 		local inbox = player:getInbox()
 		item = inbox and inbox:addItem(ball.filled, 1, -1, FLAG_NOLIMIT)
@@ -346,7 +346,7 @@ local function deliver(player, species, rarityId)
 		if not item then
 			return nil, "lost"
 		end
-		Tamer.write(item, data)
+		Pokemon.write(item, data)
 	end
 	return data, where == "team" and "bag" or (where == "pc" and "depot" or where)
 end
@@ -355,7 +355,7 @@ local function updateBest(player, species, rarityId)
 	local current = player:getStorageValue(EGG_BANNER.storageBestRarity)
 	if rank[rarityId] >= current then
 		player:setStorageValue(EGG_BANNER.storageBestRarity, rank[rarityId])
-		player:setStorageValue(EGG_BANNER.storageBestDex, TAMER_SPECIES[species].dex or 0)
+		player:setStorageValue(EGG_BANNER.storageBestDex, POKEMON_SPECIES[species].dex or 0)
 	end
 end
 
@@ -445,7 +445,7 @@ local function pull(player, bannerId, count)
 	player:setStorageValue(pityKey, pity)
 	player:setStorageValue(EGG_BANNER.storagePoints, getStorage(player, EGG_BANNER.storagePoints) + count * EGG_BANNER.pointsPerEgg)
 	player:setStorageValue(EGG_BANNER.storageEggsOpened, getStorage(player, EGG_BANNER.storageEggsOpened) + count)
-	Tamer.sendParty(player)
+	Pokemon.sendParty(player)
 
 	send(player, {
 		action = "result",
@@ -483,7 +483,7 @@ local function buy(player, bannerId, species)
 	player:setStorageValue(EGG_BANNER.storagePoints, points - price)
 	player:setStorageValue(boughtKey, 1)
 	updateBest(player, species, rarityId)
-	Tamer.sendParty(player)
+	Pokemon.sendParty(player)
 	send(player, { action = "bought", reward = rewardInfo(species, rarityId, data, where), state = playerState(player) })
 end
 
@@ -506,7 +506,7 @@ local function claimPity(player, bannerId)
 		local data, where = deliver(player, species, "mythic")
 		reward = rewardInfo(species, "mythic", data, where)
 		updateBest(player, species, "mythic")
-		Tamer.sendParty(player)
+		Pokemon.sendParty(player)
 	end
 	send(player, { action = "pity", won = reward ~= nil, reward = reward, state = playerState(player) })
 end
@@ -563,7 +563,7 @@ logoutEvent:register()
 local startupEvent = GlobalEvent("EggBannerCheck")
 
 function startupEvent.onStartup()
-	for key, species in pairs(TAMER_SPECIES) do
+	for key, species in pairs(POKEMON_SPECIES) do
 		-- formas regionais e customizados repetem o número do Pokémon base: o número fica com a espécie original
 		if species.dex and not species.variant then
 			speciesByDex[species.dex] = key
@@ -578,7 +578,7 @@ function startupEvent.onStartup()
 			for rarityId, list in pairs(pool) do
 				for _, species in ipairs(list) do
 					known[species] = true
-					if not TAMER_SPECIES[species] or not MonsterType(species) then
+					if not POKEMON_SPECIES[species] or not MonsterType(species) then
 						print(string.format("[EggBanner] %s: espécie '%s' (%s) não existe no Domador", banner.id, species, rarityId))
 					end
 				end
@@ -594,7 +594,7 @@ function startupEvent.onStartup()
 		end
 	end
 	for _, species in ipairs(EGG_BANNER.pityMythics) do
-		if not TAMER_SPECIES[species] then
+		if not POKEMON_SPECIES[species] then
 			print(string.format("[EggBanner] piedade: espécie '%s' não existe no Domador", species))
 		end
 	end

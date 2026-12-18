@@ -70,7 +70,7 @@ Se trocar a senha, mude em `docker-compose.yml` e `server/config.lua`. A troca s
 | Itens | `server/data/items/items.xml` |
 | Lista de servidores do client | `client/init.lua` (`Servers`) |
 | Interface do client | `client/modules/`, `client/data/` |
-| Domador (criaturas, golpes, esferas, itens) | `server/data/scripts/lib/tamer_data.lua` |
+| Domador (criaturas, golpes, esferas, itens) | `server/data/scripts/lib/pokemon_data.lua` |
 | Login Diário, Donate Goal, Sorteio, Battle Pass (valores e recompensas) | config no topo de cada script em `server/data/scripts/creaturescripts/` |
 | Imagens das janelas novas | geradores em `client/tools/modern-ui/generate_*.py` (rodar na pasta `client`) |
 
@@ -100,7 +100,7 @@ no nível 50, com IV médio e sem EV, a criatura domada tem a força do monstro 
 | Sun / Shiny / Dusk / Dawn / Ice Stone | 9970 / 2145 / 2153 / 2158 / 2146 | evolução por pedra |
 
 Os itens usam sprites do Tibia, com os nomes oficiais no `items.xml`; trocar IDs e preços é só no
-`tamer_data.lua`. A lógica fica em `server/data/scripts/lib/tamer.lua`.
+`pokemon_data.lua`. A lógica fica em `server/data/scripts/lib/pokemon.lua`.
 
 ## Coins, eventos e recompensas
 
