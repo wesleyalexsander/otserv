@@ -1,0 +1,444 @@
+AssistantText < Label
+  font: verdana-11px-rounded
+  color: #b4abc8
+  text-auto-resize: true
+
+AssistantSectionHeader < UIWidget
+  height: 18
+  phantom: true
+
+  Label
+    id: title
+    anchors.top: parent.top
+    anchors.left: parent.left
+    font: verdana-11px-rounded
+    color: #776d8c
+    text-auto-resize: true
+    phantom: true
+
+  AssistantSwitch
+    id: lockSwitch
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 1
+    phantom: false
+    visible: false
+    change-cursor-image: true
+    cursor: pointer
+
+  Label
+    id: lockLabel
+    anchors.top: parent.top
+    anchors.right: lockSwitch.left
+    margin-top: 1
+    margin-right: 6
+    font: verdana-11px-rounded
+    color: #8a809e
+    text-auto-resize: true
+    visible: false
+    phantom: true
+
+AssistantIconButton < UIButton
+  size: 19 19
+  image-source: /modules/game_assistant/images/box_button
+  image-clip: 0 0 19 19
+  change-cursor-image: true
+  cursor: pointer
+  $hover:
+    image-clip: 19 0 19 19
+  $pressed:
+    image-clip: 38 0 19 19
+  $on:
+    image-clip: 57 0 19 19
+
+  UIWidget
+    id: glyph
+    size: 19 19
+    anchors.centerIn: parent
+    image-color: #ffffff
+    phantom: true
+
+AssistantCloseButton < UIButton
+  size: 19 19
+  image-source: /modules/game_assistant/images/close_button
+  image-clip: 0 0 19 19
+  change-cursor-image: true
+  cursor: pointer
+  $hover:
+    image-clip: 19 0 19 19
+  $pressed:
+    image-clip: 38 0 19 19
+
+AssistantSwitch < UIWidget
+  size: 26 14
+  image-source: /modules/game_assistant/images/switch_off
+  phantom: true
+  $on:
+    image-source: /modules/game_assistant/images/switch_on
+
+AssistantCheckBox < UICheckBox
+  height: 13
+  font: verdana-11px-rounded
+  color: #958ca8
+  text-align: left
+  text-offset: 18 0
+  text-auto-resize: true
+  image-source: /modules/game_assistant/images/checkbox
+  image-rect: 0 0 13 13
+  change-cursor-image: true
+  cursor: pointer
+  $!checked:
+    image-clip: 0 0 13 13
+  $hover !checked:
+    image-clip: 0 13 13 13
+    color: #ddd6ea
+  $checked:
+    image-clip: 0 26 13 13
+    color: #ebe6f5
+  $hover checked:
+    image-clip: 0 39 13 13
+
+AssistantField < UITextEdit
+  size: 40 16
+  font: verdana-9px
+  color: #f3f0fa
+  text-align: top
+  padding-top: 2
+  image-source: /modules/game_assistant/images/field
+  image-border: 6
+  selection-color: #ffffff
+  selection-background-color: #8456f0
+  change-cursor-image: true
+  cursor: text
+  $focus:
+    image-source: /modules/game_assistant/images/input_focus
+
+  Label
+    id: hint
+    anchors.centerIn: parent
+    margin-top: 1
+    font: verdana-9px
+    color: #635a78
+    text-auto-resize: true
+    phantom: true
+
+AssistantKeyField < UIWidget
+  size: 52 16
+  font: verdana-9px
+  color: #f3f0fa
+  text-align: center
+  text-offset: 0 1
+  image-source: /modules/game_assistant/images/field
+  image-border: 6
+  focusable: true
+  change-cursor-image: true
+  cursor: pointer
+  $on:
+    image-source: /modules/game_assistant/images/input_focus
+    color: #a27bff
+
+  Label
+    id: hint
+    anchors.centerIn: parent
+    margin-top: 1
+    font: verdana-9px
+    color: #635a78
+    text-auto-resize: true
+    phantom: true
+
+AssistantRow < UIWidget
+  height: 22
+  change-cursor-image: true
+  cursor: pointer
+
+  AssistantSwitch
+    id: switch
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 4
+
+  Label
+    id: title
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 4
+    font: verdana-11px-rounded
+    color: #cfc8de
+    text-auto-resize: true
+    phantom: true
+
+AssistantSlider < UIWidget
+  height: 18
+  phantom: false
+
+  Label
+    id: label
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    width: 52
+    font: verdana-11px-rounded
+    color: #958ca8
+    phantom: true
+
+  Label
+    id: valueLabel
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    width: 30
+    font: verdana-11px-rounded
+    color: #a27bff
+    text-align: right
+    phantom: true
+
+  UIWidget
+    id: area
+    anchors.left: label.right
+    anchors.right: valueLabel.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 6
+    height: 18
+    change-cursor-image: true
+    cursor: pointer
+
+    UIWidget
+      id: track
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 2
+      margin-right: 2
+      height: 4
+      background-color: #2e2840
+      phantom: true
+
+    UIWidget
+      id: fill
+      anchors.left: track.left
+      anchors.verticalCenter: track.verticalCenter
+      height: 4
+      width: 0
+      background-color: #8456f0
+      phantom: true
+
+    UIWidget
+      id: knob
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      size: 16 16
+      image-source: /modules/game_assistant/images/slider_knob
+      image-clip: 0 0 16 16
+      phantom: true
+
+AssistantItemFrame < UIWidget
+  size: 32 32
+  image-source: /modules/game_assistant/images/item_slot
+  change-cursor-image: true
+  cursor: pointer
+  $hover:
+    image-source: /modules/game_assistant/images/item_slot_hover
+  $on:
+    image-source: /modules/game_assistant/images/item_slot_hover
+
+  UIWidget
+    id: plus
+    size: 12 12
+    anchors.centerIn: parent
+    image-source: /modules/game_assistant/images/icon_plus
+    image-color: #635a78
+    phantom: true
+
+  UIItem
+    id: item
+    size: 32 32
+    anchors.centerIn: parent
+    virtual: true
+    phantom: true
+
+AssistantItemCard < UIWidget
+  height: 40
+  image-source: /modules/game_assistant/images/iconbutton
+  image-border: 8
+  change-cursor-image: true
+  cursor: pointer
+  $hover:
+    image-source: /modules/game_assistant/images/iconbutton_hover
+
+  UIWidget
+    id: highlight
+    anchors.fill: parent
+    image-source: /modules/game_assistant/images/card_highlight
+    image-border: 8
+    visible: false
+    phantom: true
+
+  UIWidget
+    id: frames
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 4
+    height: 32
+    phantom: true
+    layout:
+      type: horizontalBox
+      spacing: 4
+      fit-children: true
+
+  Label
+    id: title
+    anchors.top: parent.top
+    anchors.left: frames.right
+    margin-top: 5
+    margin-left: 8
+    font: verdana-11px-rounded
+    color: #cfc8de
+    text-auto-resize: true
+    phantom: true
+
+  Label
+    id: info
+    anchors.top: title.bottom
+    anchors.left: title.left
+    font: verdana-11px-rounded
+    color: #635a78
+    text-auto-resize: true
+    phantom: true
+
+AssistantColumn < UIWidget
+  image-source: /modules/game_assistant/images/panel
+  image-border: 8
+  padding: 6 10 6 10
+  layout:
+    type: verticalBox
+    fit-children: true
+
+UIWindow
+  id: assistant
+  size: 410 300
+  anchors.top: parent.top
+  anchors.horizontalCenter: parent.horizontalCenter
+  margin-top: 80
+  image-source: /modules/game_assistant/images/card
+  image-border: 8
+
+  UIWidget
+    id: header
+    height: 30
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 6 6 0 6
+    phantom: true
+
+  UIWidget
+    id: statusDot
+    size: 8 8
+    anchors.left: header.left
+    anchors.verticalCenter: header.verticalCenter
+    margin-left: 6
+    image-source: /modules/game_assistant/images/dot
+    image-color: #958ca8
+    phantom: true
+
+  Label
+    id: windowTitle
+    !text: tr('Assistant')
+    anchors.left: statusDot.right
+    anchors.verticalCenter: header.verticalCenter
+    margin-left: 8
+    font: verdana-11px-rounded
+    color: #ffffff
+    text-auto-resize: true
+
+  AssistantText
+    id: status
+    anchors.left: windowTitle.right
+    anchors.verticalCenter: header.verticalCenter
+    margin-left: 8
+    color: #776d8c
+    text: Offline
+
+  AssistantCloseButton
+    id: closeButton
+    anchors.right: header.right
+    anchors.verticalCenter: header.verticalCenter
+    margin-right: 2
+    @onClick: modules.game_assistant.hide()
+
+  AssistantIconButton
+    id: minimizeButton
+    anchors.right: closeButton.left
+    anchors.verticalCenter: header.verticalCenter
+    margin-right: 3
+    @onClick: modules.game_assistant.toggleMinimize()
+
+  AssistantIconButton
+    id: settingsButton
+    anchors.right: minimizeButton.left
+    anchors.verticalCenter: header.verticalCenter
+    margin-right: 3
+    @onClick: modules.game_assistant.toggleSettings()
+
+  UIWidget
+    id: settings
+    anchors.top: header.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 0 6 0 6
+    height: 232
+    image-source: /modules/game_assistant/images/panel
+    image-border: 8
+    padding: 6 10 8 10
+    visible: false
+
+    Label
+      id: settingsTitle
+      !text: tr('Itens')
+      anchors.top: parent.top
+      anchors.left: parent.left
+      font: verdana-11px-rounded
+      color: #776d8c
+      text-auto-resize: true
+
+    AssistantText
+      id: settingsHint
+      !text: tr('Clique no quadrado e depois no item. Botão direito limpa.')
+      anchors.top: settingsTitle.bottom
+      anchors.left: parent.left
+      margin-top: 2
+      color: #635a78
+
+    UIWidget
+      id: slots
+      anchors.top: settingsHint.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      margin-top: 8
+      layout:
+        type: grid
+        cell-size: 186 40
+        cell-spacing: 6
+        num-columns: 2
+
+  UIWidget
+    id: body
+    anchors.top: header.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 0 6 0 6
+    height: 200
+    phantom: true
+
+    AssistantColumn
+      id: leftColumn
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.horizontalCenter
+      margin-right: 3
+
+    AssistantColumn
+      id: rightColumn
+      anchors.top: parent.top
+      anchors.left: parent.horizontalCenter
+      anchors.right: parent.right
+      margin-left: 3

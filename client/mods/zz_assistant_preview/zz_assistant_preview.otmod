@@ -1,0 +1,8 @@
+Module
+  name: zz_assistant_preview
+  description: login automatico temporario para ver o game_assistant
+  author: claude
+  autoload: true
+  autoload-priority: 9999
+  scripts: [ autotest ]
+  @onLoad: init()

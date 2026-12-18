@@ -1,0 +1,11 @@
+Module
+  name: game_assistant
+  description: Assistant
+  author: Assistant
+  website: http://otclient.ovh
+  scripts: [ assistant ]
+  sandboxed: true
+  autoload: false
+  autoload-priority: 500
+  @onLoad: init()
+  @onUnload: terminate()
