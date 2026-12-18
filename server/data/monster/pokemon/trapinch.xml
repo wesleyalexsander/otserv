@@ -20,13 +20,9 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-64" />
 		<!-- Bite (dark, single) -->
-		<attack name="death" interval="2000" chance="27" min="-20" max="-30" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_bite" interval="2000" chance="27" min="-20" max="-30" range="1" target="1" />
 		<!-- Astonish (ghost, single) -->
-		<attack name="death" interval="2000" chance="30" min="-10" max="-15" range="1" target="1">
-			<attribute key="areaEffect" value="mortarea" />
-		</attack>
+		<attack name="death" move="pk_astonish" interval="2000" chance="30" min="-10" max="-15" range="1" target="1" />
 	</attacks>
 	<defenses armor="8" defense="8" />
 </monster>

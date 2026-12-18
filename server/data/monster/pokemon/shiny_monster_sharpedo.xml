@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-83" />
 		<!-- Night Slash (dark, single) -->
-		<attack name="death" interval="2000" chance="23" min="-45" max="-68" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_night_slash" interval="2000" chance="23" min="-45" max="-68" range="1" target="1" />
 		<!-- Slash (normal, single) -->
-		<attack name="physical" interval="2000" chance="23" min="-45" max="-68" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_slash" interval="2000" chance="23" min="-45" max="-68" range="1" target="1" />
 		<!-- Ice Fang (ice, single) -->
-		<attack name="ice" interval="2000" chance="25" min="-42" max="-64" range="1" target="1">
-			<attribute key="areaEffect" value="iceattack" />
-		</attack>
+		<attack name="ice" move="pk_ice_fang" interval="2000" chance="25" min="-42" max="-64" range="1" target="1" />
 		<!-- Bite (dark, single) -->
-		<attack name="death" interval="2000" chance="27" min="-39" max="-59" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_bite" interval="2000" chance="27" min="-39" max="-59" range="1" target="1" />
 	</attacks>
 	<defenses armor="7" defense="7" />
 </monster>

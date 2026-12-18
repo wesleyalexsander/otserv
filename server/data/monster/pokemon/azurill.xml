@@ -20,13 +20,9 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-20" />
 		<!-- Bubble Beam (water, beam) -->
-		<attack name="drown" interval="2000" chance="19" min="-11" max="-17" length="5" spread="0">
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_bubble_beam" interval="2000" chance="19" min="-11" max="-17" length="5" spread="0" />
 		<!-- Water Gun (water, beam) -->
-		<attack name="drown" interval="2000" chance="30" min="-7" max="-11" length="5" spread="0">
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_water_gun" interval="2000" chance="30" min="-7" max="-11" length="5" spread="0" />
 	</attacks>
 	<defenses armor="7" defense="7" />
 </monster>

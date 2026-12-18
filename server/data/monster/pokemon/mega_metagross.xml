@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-108" />
 		<!-- Hyper Beam (normal, beam) -->
-		<attack name="physical" interval="2000" chance="8" min="-120" max="-181" length="6" spread="0">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_hyper_beam" interval="2000" chance="8" min="-120" max="-181" length="6" spread="0" />
 		<!-- Hammer Arm (fighting, single) -->
-		<attack name="physical" interval="2000" chance="17" min="-80" max="-121" range="1" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_hammer_arm" interval="2000" chance="17" min="-80" max="-121" range="1" target="1" />
 		<!-- Take Down (normal, single) -->
-		<attack name="physical" interval="2000" chance="19" min="-72" max="-108" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_take_down" interval="2000" chance="19" min="-72" max="-108" range="1" target="1" />
 		<!-- Psychic (psychic, single) -->
-		<attack name="holy" interval="2000" chance="19" min="-72" max="-108" range="5" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_psychic" interval="2000" chance="19" min="-72" max="-108" range="5" target="1" />
 	</attacks>
 	<defenses armor="25" defense="25" />
 </monster>

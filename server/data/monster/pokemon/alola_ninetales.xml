@@ -20,18 +20,11 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-59" />
 		<!-- Blizzard (ice, rain) -->
-		<attack name="ice" interval="2000" chance="12" min="-66" max="-100" range="6" radius="3" target="1">
-			<attribute key="shootEffect" value="smallice" />
-			<attribute key="areaEffect" value="icetornado" />
-		</attack>
+		<attack name="ice" move="pk_blizzard" interval="2000" chance="12" min="-66" max="-100" range="6" radius="3" target="1" />
 		<!-- Dazzling Gleam (fairy, wave) -->
-		<attack name="holy" interval="2000" chance="16" min="-48" max="-73" length="4" spread="2">
-			<attribute key="areaEffect" value="holyarea" />
-		</attack>
+		<attack name="holy" move="pk_dazzling_gleam" interval="2000" chance="16" min="-48" max="-73" length="4" spread="2" />
 		<!-- Icy Wind (ice, wave) -->
-		<attack name="ice" interval="2000" chance="23" min="-33" max="-50" length="4" spread="2">
-			<attribute key="areaEffect" value="icetornado" />
-		</attack>
+		<attack name="ice" move="pk_icy_wind" interval="2000" chance="23" min="-33" max="-50" length="4" spread="2" />
 	</attacks>
 	<defenses armor="12" defense="12" />
 </monster>

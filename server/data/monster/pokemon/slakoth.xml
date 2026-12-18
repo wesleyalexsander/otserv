@@ -20,14 +20,9 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-44" />
 		<!-- Scratch (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-11" max="-17" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_scratch" interval="2000" chance="30" min="-11" max="-17" range="1" target="1" />
 		<!-- Yawn (normal, single) -->
-		<attack name="physical" interval="2000" chance="10" min="-6" max="-10" range="4" target="1">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_yawn" interval="2000" chance="10" min="-6" max="-10" range="4" target="1" />
 	</attacks>
 	<defenses armor="10" defense="10" />
 </monster>

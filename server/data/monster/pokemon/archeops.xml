@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-98" />
 		<!-- Thrash (normal, single) -->
-		<attack name="physical" interval="2000" chance="14" min="-92" max="-139" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_thrash" interval="2000" chance="14" min="-92" max="-139" range="1" target="1" />
 		<!-- Crunch (dark, single) -->
-		<attack name="death" interval="2000" chance="21" min="-62" max="-93" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_crunch" interval="2000" chance="21" min="-62" max="-93" range="1" target="1" />
 		<!-- Dragon Claw (dragon, single) -->
-		<attack name="energy" interval="2000" chance="21" min="-62" max="-93" range="1" target="1">
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="energy" move="pk_dragon_claw" interval="2000" chance="21" min="-62" max="-93" range="1" target="1" />
 		<!-- Rock Slide (rock, rain) -->
-		<attack name="physical" interval="2000" chance="17" min="-58" max="-87" range="6" radius="2" target="1">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="physical" move="pk_rock_slide" interval="2000" chance="17" min="-58" max="-87" range="6" radius="2" target="1" />
 	</attacks>
 	<defenses armor="11" defense="11" />
 </monster>

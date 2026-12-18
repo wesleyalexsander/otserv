@@ -20,25 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-65" />
 		<!-- Giga Drain (grass, single) -->
-		<attack name="earth" interval="2000" chance="21" min="-44" max="-67" range="4" target="1">
-			<attribute key="shootEffect" value="smallearth" />
-			<attribute key="areaEffect" value="smallplants" />
-		</attack>
+		<attack name="earth" move="pk_giga_drain" interval="2000" chance="21" min="-44" max="-67" range="4" target="1" />
 		<!-- Brine (water, single) -->
-		<attack name="drown" interval="2000" chance="25" min="-38" max="-58" range="4" target="1">
-			<attribute key="shootEffect" value="smallice" />
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_brine" interval="2000" chance="25" min="-38" max="-58" range="4" target="1" />
 		<!-- Ancient Power (rock, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-36" max="-54" range="4" target="1">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="physical" move="pk_ancient_power" interval="2000" chance="27" min="-36" max="-54" range="4" target="1" />
 		<!-- Spit Up (normal, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-36" max="-54" range="4" target="1">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_spit_up" interval="2000" chance="27" min="-36" max="-54" range="4" target="1" />
 	</attacks>
 	<defenses armor="16" defense="16" />
 </monster>

@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-117" />
 		<!-- Thrash (normal, single) -->
-		<attack name="physical" interval="2000" chance="14" min="-91" max="-137" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_thrash" interval="2000" chance="14" min="-91" max="-137" range="1" target="1" />
 		<!-- Earthquake (ground, circle) -->
-		<attack name="earth" interval="2000" chance="12" min="-76" max="-114" radius="3" target="0">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="earth" move="pk_earthquake" interval="2000" chance="12" min="-76" max="-114" radius="3" target="0" />
 		<!-- Dark Pulse (dark, beam) -->
-		<attack name="death" interval="2000" chance="16" min="-60" max="-91" length="5" spread="0">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_dark_pulse" interval="2000" chance="16" min="-60" max="-91" length="5" spread="0" />
 		<!-- Crunch (dark, single) -->
-		<attack name="death" interval="2000" chance="21" min="-60" max="-91" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_crunch" interval="2000" chance="21" min="-60" max="-91" range="1" target="1" />
 	</attacks>
 	<defenses armor="25" defense="25" />
 </monster>

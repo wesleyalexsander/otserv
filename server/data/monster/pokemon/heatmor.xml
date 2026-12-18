@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-73" />
 		<!-- Fire Lash (fire, single) -->
-		<attack name="fire" interval="2000" chance="21" min="-56" max="-85" range="1" target="1">
-			<attribute key="areaEffect" value="fireattack" />
-		</attack>
+		<attack name="fire" move="pk_fire_lash" interval="2000" chance="21" min="-56" max="-85" range="1" target="1" />
 		<!-- Slash (normal, single) -->
-		<attack name="physical" interval="2000" chance="23" min="-49" max="-74" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_slash" interval="2000" chance="23" min="-49" max="-74" range="1" target="1" />
 		<!-- Bug Bite (bug, single) -->
-		<attack name="earth" interval="2000" chance="27" min="-42" max="-63" range="1" target="1">
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_bug_bite" interval="2000" chance="27" min="-42" max="-63" range="1" target="1" />
 		<!-- Spit Up (normal, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-42" max="-63" range="4" target="1">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_spit_up" interval="2000" chance="27" min="-42" max="-63" range="4" target="1" />
 	</attacks>
 	<defenses armor="11" defense="11" />
 </monster>

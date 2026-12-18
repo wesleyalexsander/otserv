@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-51" />
 		<!-- Slash (normal, single) -->
-		<attack name="physical" interval="2000" chance="23" min="-46" max="-70" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_slash" interval="2000" chance="23" min="-46" max="-70" range="1" target="1" />
 		<!-- Night Slash (dark, single) -->
-		<attack name="death" interval="2000" chance="23" min="-46" max="-70" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_night_slash" interval="2000" chance="23" min="-46" max="-70" range="1" target="1" />
 		<!-- Freeze-Dry (ice, single) -->
-		<attack name="ice" interval="2000" chance="23" min="-46" max="-70" range="4" target="1">
-			<attribute key="shootEffect" value="smallice" />
-			<attribute key="areaEffect" value="iceattack" />
-		</attack>
+		<attack name="ice" move="pk_freeze_dry" interval="2000" chance="23" min="-46" max="-70" range="4" target="1" />
 		<!-- Aurora Beam (ice, beam) -->
-		<attack name="ice" interval="2000" chance="19" min="-44" max="-66" length="5" spread="0">
-			<attribute key="areaEffect" value="iceattack" />
-		</attack>
+		<attack name="ice" move="pk_aurora_beam" interval="2000" chance="19" min="-44" max="-66" length="5" spread="0" />
 	</attacks>
 	<defenses armor="8" defense="8" />
 </monster>

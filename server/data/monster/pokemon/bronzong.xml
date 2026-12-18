@@ -20,23 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-70" />
 		<!-- Extrasensory (psychic, single) -->
-		<attack name="holy" interval="2000" chance="21" min="-47" max="-71" range="5" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_extrasensory" interval="2000" chance="21" min="-47" max="-71" range="5" target="1" />
 		<!-- Gyro Ball (steel, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-35" max="-53" range="1" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_gyro_ball" interval="2000" chance="27" min="-35" max="-53" range="1" target="1" />
 		<!-- Heavy Slam (steel, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-35" max="-53" range="1" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_heavy_slam" interval="2000" chance="27" min="-35" max="-53" range="1" target="1" />
 		<!-- Confusion (psychic, single) -->
-		<attack name="holy" interval="2000" chance="30" min="-29" max="-44" range="4" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_confusion" interval="2000" chance="30" min="-29" max="-44" range="4" target="1" />
 	</attacks>
 	<defenses armor="19" defense="19" />
 </monster>

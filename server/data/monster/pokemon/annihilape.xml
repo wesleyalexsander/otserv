@@ -21,21 +21,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-84" />
 		<!-- Thrash (normal, single) -->
-		<attack name="physical" interval="2000" chance="14" min="-57" max="-86" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_thrash" interval="2000" chance="14" min="-57" max="-86" range="1" target="1" />
 		<!-- Close Combat (fighting, single) -->
-		<attack name="physical" interval="2000" chance="14" min="-57" max="-86" range="1" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_close_combat" interval="2000" chance="14" min="-57" max="-86" range="1" target="1" />
 		<!-- Cross Chop (fighting, single) -->
-		<attack name="physical" interval="2000" chance="17" min="-47" max="-71" range="1" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_cross_chop" interval="2000" chance="17" min="-47" max="-71" range="1" target="1" />
 		<!-- Counter (fighting, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-28" max="-43" range="1" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_counter" interval="2000" chance="27" min="-28" max="-43" range="1" target="1" />
 	</attacks>
 	<defenses armor="13" defense="13" />
 </monster>

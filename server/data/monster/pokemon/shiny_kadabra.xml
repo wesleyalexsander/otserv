@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-38" />
 		<!-- Psyshock (psychic, beam) -->
-		<attack name="holy" interval="2000" chance="16" min="-58" max="-88" length="5" spread="0">
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_psyshock" interval="2000" chance="16" min="-58" max="-88" length="5" spread="0" />
 		<!-- Psycho Cut (psychic, single) -->
-		<attack name="holy" interval="2000" chance="23" min="-51" max="-77" range="1" target="1">
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_psycho_cut" interval="2000" chance="23" min="-51" max="-77" range="1" target="1" />
 		<!-- Psybeam (psychic, beam) -->
-		<attack name="holy" interval="2000" chance="19" min="-48" max="-72" length="5" spread="0">
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_psybeam" interval="2000" chance="19" min="-48" max="-72" length="5" spread="0" />
 		<!-- Confusion (psychic, single) -->
-		<attack name="holy" interval="2000" chance="30" min="-36" max="-55" range="4" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_confusion" interval="2000" chance="30" min="-36" max="-55" range="4" target="1" />
 	</attacks>
 	<defenses armor="5" defense="5" />
 </monster>

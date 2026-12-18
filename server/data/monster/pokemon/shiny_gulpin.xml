@@ -20,23 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-37" />
 		<!-- Sludge (poison, burst) -->
-		<attack name="earth" interval="2000" chance="19" min="-22" max="-33" range="5" radius="1" target="1">
-			<attribute key="shootEffect" value="poison" />
-			<attribute key="areaEffect" value="greenbubble" />
-		</attack>
+		<attack name="earth" move="pk_sludge" interval="2000" chance="19" min="-22" max="-33" range="5" radius="1" target="1" />
 		<!-- Pound (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-13" max="-20" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_pound" interval="2000" chance="30" min="-13" max="-20" range="1" target="1" />
 		<!-- Acid Spray (poison, beam) -->
-		<attack name="earth" interval="2000" chance="30" min="-13" max="-20" length="5" spread="0">
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_acid_spray" interval="2000" chance="30" min="-13" max="-20" length="5" spread="0" />
 		<!-- Yawn (normal, single) -->
-		<attack name="physical" interval="2000" chance="10" min="-7" max="-11" range="4" target="1">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_yawn" interval="2000" chance="10" min="-7" max="-11" range="4" target="1" />
 	</attacks>
 	<defenses armor="9" defense="9" />
 </monster>

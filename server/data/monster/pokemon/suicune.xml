@@ -20,29 +20,16 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-233" />
 		<!-- Surf (water, circle) -->
-		<attack name="drown" interval="2000" chance="14" min="-244" max="-366" radius="5" target="0">
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_surf" interval="2000" chance="14" min="-244" max="-366" radius="5" target="0" />
 		<!-- Crunch (dark, burst) -->
-		<attack name="death" interval="2000" chance="21" min="-218" max="-327" range="4" radius="4" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_crunch" interval="2000" chance="21" min="-218" max="-327" range="4" radius="4" target="1" />
 		<!-- Extrasensory (psychic, burst) -->
-		<attack name="holy" interval="2000" chance="21" min="-218" max="-327" range="5" radius="4" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_extrasensory" interval="2000" chance="21" min="-218" max="-327" range="5" radius="4" target="1" />
 		<!-- Ice Fang (ice, burst) -->
-		<attack name="ice" interval="2000" chance="25" min="-177" max="-266" range="4" radius="4" target="1">
-			<attribute key="areaEffect" value="iceattack" />
-		</attack>
+		<attack name="ice" move="pk_ice_fang" interval="2000" chance="25" min="-177" max="-266" range="4" radius="4" target="1" />
 		<!-- poder do boss: círculo e onda (water) -->
-		<attack name="drown" interval="2000" chance="25" radius="5" target="0" min="-355" max="-568">
-			<attribute key="areaEffect" value="iceattack" />
-		</attack>
-		<attack name="drown" interval="2000" chance="20" length="8" spread="3" min="-355" max="-497">
-			<attribute key="areaEffect" value="iceattack" />
-		</attack>
+		<attack name="drown" move="wild_circle" interval="2000" chance="25" radius="5" target="0" min="-355" max="-568" />
+		<attack name="drown" move="wild_wave" interval="2000" chance="20" length="8" spread="3" min="-355" max="-497" />
 	</attacks>
 	<defenses armor="57" defense="57">
 		<defense name="healing" interval="2000" chance="8" min="996" max="1992">

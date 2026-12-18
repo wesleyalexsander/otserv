@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-46" />
 		<!-- Flail (normal, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-20" max="-30" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_flail" interval="2000" chance="27" min="-20" max="-30" range="1" target="1" />
 		<!-- Bulldoze (ground, circle) -->
-		<attack name="earth" interval="2000" chance="21" min="-20" max="-30" radius="2" target="0">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="earth" move="pk_bulldoze" interval="2000" chance="21" min="-20" max="-30" radius="2" target="0" />
 		<!-- Tackle (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-13" max="-20" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_tackle" interval="2000" chance="30" min="-13" max="-20" range="1" target="1" />
 		<!-- Rollout (rock, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-10" max="-15" range="1" target="1">
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="physical" move="pk_rollout" interval="2000" chance="30" min="-10" max="-15" range="1" target="1" />
 	</attacks>
 	<defenses armor="10" defense="10" />
 </monster>

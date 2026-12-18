@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-84" />
 		<!-- Earthquake (ground, circle) -->
-		<attack name="earth" interval="2000" chance="12" min="-53" max="-80" radius="3" target="0">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="earth" move="pk_earthquake" interval="2000" chance="12" min="-53" max="-80" radius="3" target="0" />
 		<!-- Foul Play (dark, single) -->
-		<attack name="death" interval="2000" chance="18" min="-50" max="-76" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_foul_play" interval="2000" chance="18" min="-50" max="-76" range="1" target="1" />
 		<!-- Dig (ground, single) -->
-		<attack name="earth" interval="2000" chance="21" min="-42" max="-64" range="1" target="1">
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="earth" move="pk_dig" interval="2000" chance="21" min="-42" max="-64" range="1" target="1" />
 		<!-- Crunch (dark, single) -->
-		<attack name="death" interval="2000" chance="21" min="-42" max="-64" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_crunch" interval="2000" chance="21" min="-42" max="-64" range="1" target="1" />
 	</attacks>
 	<defenses armor="13" defense="13" />
 </monster>

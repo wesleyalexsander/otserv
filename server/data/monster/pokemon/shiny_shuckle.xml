@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-30" />
 		<!-- Rock Slide (rock, rain) -->
-		<attack name="physical" interval="2000" chance="17" min="-20" max="-31" range="6" radius="2" target="1">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="physical" move="pk_rock_slide" interval="2000" chance="17" min="-20" max="-31" range="6" radius="2" target="1" />
 		<!-- Bug Bite (bug, single) -->
-		<attack name="earth" interval="2000" chance="27" min="-16" max="-25" range="1" target="1">
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_bug_bite" interval="2000" chance="27" min="-16" max="-25" range="1" target="1" />
 		<!-- Struggle Bug (bug, wave) -->
-		<attack name="earth" interval="2000" chance="25" min="-14" max="-21" length="4" spread="2">
-			<attribute key="areaEffect" value="carniphila" />
-		</attack>
+		<attack name="earth" move="pk_struggle_bug" interval="2000" chance="25" min="-14" max="-21" length="4" spread="2" />
 		<!-- Rock Throw (rock, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-14" max="-21" range="1" target="1">
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="physical" move="pk_rock_throw" interval="2000" chance="30" min="-14" max="-21" range="1" target="1" />
 	</attacks>
 	<defenses armor="38" defense="38" />
 </monster>

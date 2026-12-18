@@ -21,23 +21,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-66" />
 		<!-- Foul Play (dark, single) -->
-		<attack name="death" interval="2000" chance="18" min="-58" max="-87" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_foul_play" interval="2000" chance="18" min="-58" max="-87" range="1" target="1" />
 		<!-- Zen Headbutt (psychic, single) -->
-		<attack name="holy" interval="2000" chance="21" min="-49" max="-74" range="1" target="1">
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_zen_headbutt" interval="2000" chance="21" min="-49" max="-74" range="1" target="1" />
 		<!-- Power Gem (rock, single) -->
-		<attack name="physical" interval="2000" chance="21" min="-49" max="-74" range="5" target="1">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="physical" move="pk_power_gem" interval="2000" chance="21" min="-49" max="-74" range="5" target="1" />
 		<!-- Shadow Ball (ghost, burst) -->
-		<attack name="death" interval="2000" chance="16" min="-49" max="-74" range="5" radius="1" target="1">
-			<attribute key="shootEffect" value="death" />
-			<attribute key="areaEffect" value="mortarea" />
-		</attack>
+		<attack name="death" move="pk_shadow_ball" interval="2000" chance="16" min="-49" max="-74" range="5" radius="1" target="1" />
 	</attacks>
 	<defenses armor="21" defense="21" />
 </monster>

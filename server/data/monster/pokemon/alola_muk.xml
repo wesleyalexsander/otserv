@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-78" />
 		<!-- Gunk Shot (poison, single) -->
-		<attack name="earth" interval="2000" chance="14" min="-63" max="-95" range="1" target="1">
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_gunk_shot" interval="2000" chance="14" min="-63" max="-95" range="1" target="1" />
 		<!-- Crunch (dark, single) -->
-		<attack name="death" interval="2000" chance="21" min="-42" max="-63" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_crunch" interval="2000" chance="21" min="-42" max="-63" range="1" target="1" />
 		<!-- Knock Off (dark, single) -->
-		<attack name="death" interval="2000" chance="25" min="-34" max="-52" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_knock_off" interval="2000" chance="25" min="-34" max="-52" range="1" target="1" />
 		<!-- Bite (dark, single) -->
-		<attack name="death" interval="2000" chance="27" min="-32" max="-48" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_bite" interval="2000" chance="27" min="-32" max="-48" range="1" target="1" />
 	</attacks>
 	<defenses armor="12" defense="12" />
 </monster>

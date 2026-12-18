@@ -20,18 +20,11 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-74" />
 		<!-- Flame Burst (fire, single) -->
-		<attack name="fire" interval="2000" chance="23" min="-47" max="-71" range="4" target="1">
-			<attribute key="shootEffect" value="fire" />
-			<attribute key="areaEffect" value="fireattack" />
-		</attack>
+		<attack name="fire" move="pk_flame_burst" interval="2000" chance="23" min="-47" max="-71" range="4" target="1" />
 		<!-- Fury Swipes (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-20" max="-31" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_fury_swipes" interval="2000" chance="30" min="-20" max="-31" range="1" target="1" />
 		<!-- Lick (ghost, single) -->
-		<attack name="death" interval="2000" chance="30" min="-20" max="-31" range="1" target="1">
-			<attribute key="areaEffect" value="mortarea" />
-		</attack>
+		<attack name="death" move="pk_lick" interval="2000" chance="30" min="-20" max="-31" range="1" target="1" />
 	</attacks>
 	<defenses armor="10" defense="10" />
 </monster>

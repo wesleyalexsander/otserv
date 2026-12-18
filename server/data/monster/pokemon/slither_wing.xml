@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-96" />
 		<!-- Superpower (fighting, single) -->
-		<attack name="physical" interval="2000" chance="14" min="-78" max="-117" range="1" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_superpower" interval="2000" chance="14" min="-78" max="-117" range="1" target="1" />
 		<!-- Lunge (bug, single) -->
-		<attack name="earth" interval="2000" chance="21" min="-52" max="-78" range="1" target="1">
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_lunge" interval="2000" chance="21" min="-52" max="-78" range="1" target="1" />
 		<!-- Stomp (normal, single) -->
-		<attack name="physical" interval="2000" chance="25" min="-42" max="-64" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_stomp" interval="2000" chance="25" min="-42" max="-64" range="1" target="1" />
 		<!-- Low Sweep (fighting, single) -->
-		<attack name="physical" interval="2000" chance="25" min="-42" max="-64" range="1" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_low_sweep" interval="2000" chance="25" min="-42" max="-64" range="1" target="1" />
 	</attacks>
 	<defenses armor="13" defense="13" />
 </monster>

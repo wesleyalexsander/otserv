@@ -21,22 +21,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-61" />
 		<!-- Double-Edge (normal, single) -->
-		<attack name="physical" interval="2000" chance="14" min="-51" max="-77" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_double_edge" interval="2000" chance="14" min="-51" max="-77" range="1" target="1" />
 		<!-- Shadow Bone (ghost, single) -->
-		<attack name="death" interval="2000" chance="20" min="-36" max="-55" range="1" target="1">
-			<attribute key="areaEffect" value="mortarea" />
-		</attack>
+		<attack name="death" move="pk_shadow_bone" interval="2000" chance="20" min="-36" max="-55" range="1" target="1" />
 		<!-- Stomping Tantrum (ground, single) -->
-		<attack name="earth" interval="2000" chance="21" min="-32" max="-48" range="1" target="1">
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="earth" move="pk_stomping_tantrum" interval="2000" chance="21" min="-32" max="-48" range="1" target="1" />
 		<!-- Hex (ghost, single) -->
-		<attack name="death" interval="2000" chance="25" min="-28" max="-42" range="4" target="1">
-			<attribute key="shootEffect" value="death" />
-			<attribute key="areaEffect" value="mortarea" />
-		</attack>
+		<attack name="death" move="pk_hex" interval="2000" chance="25" min="-28" max="-42" range="4" target="1" />
 	</attacks>
 	<defenses armor="18" defense="18" />
 </monster>

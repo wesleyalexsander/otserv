@@ -20,27 +20,14 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-280" />
 		<!-- Magical Leaf (grass, burst) -->
-		<attack name="earth" interval="2000" chance="27" min="-176" max="-265" range="4" radius="4" target="1">
-			<attribute key="shootEffect" value="smallearth" />
-			<attribute key="areaEffect" value="smallplants" />
-		</attack>
+		<attack name="earth" move="pk_magical_leaf" interval="2000" chance="27" min="-176" max="-265" range="4" radius="4" target="1" />
 		<!-- Ancient Power (rock, burst) -->
-		<attack name="physical" interval="2000" chance="27" min="-176" max="-265" range="4" radius="4" target="1">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="physical" move="pk_ancient_power" interval="2000" chance="27" min="-176" max="-265" range="4" radius="4" target="1" />
 		<!-- Confusion (psychic, burst) -->
-		<attack name="holy" interval="2000" chance="30" min="-146" max="-219" range="4" radius="4" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_confusion" interval="2000" chance="30" min="-146" max="-219" range="4" radius="4" target="1" />
 		<!-- poder do boss: círculo e onda (psychic) -->
-		<attack name="holy" interval="2000" chance="25" radius="5" target="0" min="-384" max="-614">
-			<attribute key="areaEffect" value="holydamage" />
-		</attack>
-		<attack name="holy" interval="2000" chance="20" length="8" spread="3" min="-384" max="-538">
-			<attribute key="areaEffect" value="holydamage" />
-		</attack>
+		<attack name="holy" move="wild_circle" interval="2000" chance="25" radius="5" target="0" min="-384" max="-614" />
+		<attack name="holy" move="wild_wave" interval="2000" chance="20" length="8" spread="3" min="-384" max="-538" />
 	</attacks>
 	<defenses armor="51" defense="51">
 		<defense name="healing" interval="2000" chance="8" min="1020" max="2040">

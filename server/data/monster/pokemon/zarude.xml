@@ -20,30 +20,16 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-315" />
 		<!-- Energy Ball (grass, burst) -->
-		<attack name="earth" interval="2000" chance="14" min="-214" max="-321" range="5" radius="4" target="1">
-			<attribute key="shootEffect" value="smallearth" />
-			<attribute key="areaEffect" value="plantattack" />
-		</attack>
+		<attack name="earth" move="pk_energy_ball" interval="2000" chance="14" min="-214" max="-321" range="5" radius="4" target="1" />
 		<!-- U-turn (bug, burst) -->
-		<attack name="earth" interval="2000" chance="23" min="-166" max="-250" range="4" radius="4" target="1">
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_u_turn" interval="2000" chance="23" min="-166" max="-250" range="4" radius="4" target="1" />
 		<!-- Grass Knot (grass, burst) -->
-		<attack name="earth" interval="2000" chance="27" min="-143" max="-215" range="4" radius="4" target="1">
-			<attribute key="shootEffect" value="smallearth" />
-			<attribute key="areaEffect" value="smallplants" />
-		</attack>
+		<attack name="earth" move="pk_grass_knot" interval="2000" chance="27" min="-143" max="-215" range="4" radius="4" target="1" />
 		<!-- Bite (dark, burst) -->
-		<attack name="death" interval="2000" chance="27" min="-143" max="-215" range="4" radius="4" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_bite" interval="2000" chance="27" min="-143" max="-215" range="4" radius="4" target="1" />
 		<!-- poder do boss: círculo e onda (dark) -->
-		<attack name="death" interval="2000" chance="25" radius="5" target="0" min="-312" max="-499">
-			<attribute key="areaEffect" value="mortarea" />
-		</attack>
-		<attack name="death" interval="2000" chance="20" length="8" spread="3" min="-312" max="-437">
-			<attribute key="areaEffect" value="mortarea" />
-		</attack>
+		<attack name="death" move="wild_circle" interval="2000" chance="25" radius="5" target="0" min="-312" max="-499" />
+		<attack name="death" move="wild_wave" interval="2000" chance="20" length="8" spread="3" min="-312" max="-437" />
 	</attacks>
 	<defenses armor="54" defense="54">
 		<defense name="healing" interval="2000" chance="8" min="1035" max="2070">

@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-59" />
 		<!-- Take Down (normal, single) -->
-		<attack name="physical" interval="2000" chance="19" min="-67" max="-101" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_take_down" interval="2000" chance="19" min="-67" max="-101" range="1" target="1" />
 		<!-- Discharge (electric, circle) -->
-		<attack name="energy" interval="2000" chance="16" min="-60" max="-90" radius="2" target="0">
-			<attribute key="areaEffect" value="energyarea" />
-		</attack>
+		<attack name="energy" move="pk_discharge" interval="2000" chance="16" min="-60" max="-90" radius="2" target="0" />
 		<!-- Thunder Fang (electric, single) -->
-		<attack name="energy" interval="2000" chance="25" min="-49" max="-74" range="1" target="1">
-			<attribute key="areaEffect" value="energy" />
-		</attack>
+		<attack name="energy" move="pk_thunder_fang" interval="2000" chance="25" min="-49" max="-74" range="1" target="1" />
 		<!-- Bite (dark, single) -->
-		<attack name="death" interval="2000" chance="27" min="-45" max="-68" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_bite" interval="2000" chance="27" min="-45" max="-68" range="1" target="1" />
 	</attacks>
 	<defenses armor="10" defense="10" />
 </monster>

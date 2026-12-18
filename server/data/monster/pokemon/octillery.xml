@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-76" />
 		<!-- Gunk Shot (poison, single) -->
-		<attack name="earth" interval="2000" chance="14" min="-84" max="-127" range="1" target="1">
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_gunk_shot" interval="2000" chance="14" min="-84" max="-127" range="1" target="1" />
 		<!-- Hydro Pump (water, beam) -->
-		<attack name="drown" interval="2000" chance="12" min="-77" max="-116" length="6" spread="0">
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_hydro_pump" interval="2000" chance="12" min="-77" max="-116" length="6" spread="0" />
 		<!-- Ice Beam (ice, beam) -->
-		<attack name="ice" interval="2000" chance="14" min="-63" max="-95" length="5" spread="0">
-			<attribute key="areaEffect" value="iceattack" />
-		</attack>
+		<attack name="ice" move="pk_ice_beam" interval="2000" chance="14" min="-63" max="-95" length="5" spread="0" />
 		<!-- Octazooka (water, single) -->
-		<attack name="drown" interval="2000" chance="25" min="-46" max="-69" range="4" target="1">
-			<attribute key="shootEffect" value="smallice" />
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_octazooka" interval="2000" chance="25" min="-46" max="-69" range="4" target="1" />
 	</attacks>
 	<defenses armor="12" defense="12" />
 </monster>

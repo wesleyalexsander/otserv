@@ -20,24 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-41" />
 		<!-- Night Shade (ghost, single) -->
-		<attack name="death" interval="2000" chance="27" min="-28" max="-42" range="4" target="1">
-			<attribute key="shootEffect" value="death" />
-			<attribute key="areaEffect" value="mortarea" />
-		</attack>
+		<attack name="death" move="pk_night_shade" interval="2000" chance="27" min="-28" max="-42" range="4" target="1" />
 		<!-- Peck (flying, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-16" max="-24" range="1" target="1">
-			<attribute key="areaEffect" value="smallclouds" />
-		</attack>
+		<attack name="physical" move="pk_peck" interval="2000" chance="30" min="-16" max="-24" range="1" target="1" />
 		<!-- Stored Power (psychic, single) -->
-		<attack name="holy" interval="2000" chance="30" min="-14" max="-21" range="4" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_stored_power" interval="2000" chance="30" min="-14" max="-21" range="4" target="1" />
 		<!-- Confuse Ray (ghost, single) -->
-		<attack name="death" interval="2000" chance="10" min="-10" max="-15" range="4" target="1">
-			<attribute key="shootEffect" value="death" />
-			<attribute key="areaEffect" value="mortarea" />
-		</attack>
+		<attack name="death" move="pk_confuse_ray" interval="2000" chance="10" min="-10" max="-15" range="4" target="1" />
 	</attacks>
 	<defenses armor="8" defense="8" />
 </monster>

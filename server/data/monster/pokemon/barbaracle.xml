@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-78" />
 		<!-- Razor Shell (water, single) -->
-		<attack name="drown" interval="2000" chance="21" min="-35" max="-53" range="1" target="1">
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_razor_shell" interval="2000" chance="21" min="-35" max="-53" range="1" target="1" />
 		<!-- Slash (normal, single) -->
-		<attack name="physical" interval="2000" chance="23" min="-33" max="-50" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_slash" interval="2000" chance="23" min="-33" max="-50" range="1" target="1" />
 		<!-- Ancient Power (rock, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-28" max="-43" range="4" target="1">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="physical" move="pk_ancient_power" interval="2000" chance="27" min="-28" max="-43" range="4" target="1" />
 		<!-- Scratch (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-19" max="-29" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_scratch" interval="2000" chance="30" min="-19" max="-29" range="1" target="1" />
 	</attacks>
 	<defenses armor="19" defense="19" />
 </monster>

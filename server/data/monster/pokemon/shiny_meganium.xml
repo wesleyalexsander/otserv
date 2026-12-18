@@ -20,23 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-67" />
 		<!-- Petal Dance (grass, single) -->
-		<attack name="earth" interval="2000" chance="14" min="-74" max="-112" range="5" target="1">
-			<attribute key="shootEffect" value="smallearth" />
-			<attribute key="areaEffect" value="smallplants" />
-		</attack>
+		<attack name="earth" move="pk_petal_dance" interval="2000" chance="14" min="-74" max="-112" range="5" target="1" />
 		<!-- Petal Blizzard (grass, circle) -->
-		<attack name="earth" interval="2000" chance="14" min="-55" max="-83" radius="2" target="0">
-			<attribute key="areaEffect" value="plantattack" />
-		</attack>
+		<attack name="earth" move="pk_petal_blizzard" interval="2000" chance="14" min="-55" max="-83" radius="2" target="0" />
 		<!-- Magical Leaf (grass, single) -->
-		<attack name="earth" interval="2000" chance="27" min="-37" max="-56" range="4" target="1">
-			<attribute key="shootEffect" value="smallearth" />
-			<attribute key="areaEffect" value="smallplants" />
-		</attack>
+		<attack name="earth" move="pk_magical_leaf" interval="2000" chance="27" min="-37" max="-56" range="4" target="1" />
 		<!-- Razor Leaf (grass, wave) -->
-		<attack name="earth" interval="2000" chance="23" min="-34" max="-51" length="4" spread="2">
-			<attribute key="areaEffect" value="plantattack" />
-		</attack>
+		<attack name="earth" move="pk_razor_leaf" interval="2000" chance="23" min="-34" max="-51" length="4" spread="2" />
 	</attacks>
 	<defenses armor="17" defense="17" />
 </monster>

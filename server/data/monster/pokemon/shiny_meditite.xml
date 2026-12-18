@@ -20,10 +20,7 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-34" />
 		<!-- Confusion (psychic, single) -->
-		<attack name="holy" interval="2000" chance="30" min="-15" max="-23" range="4" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_confusion" interval="2000" chance="30" min="-15" max="-23" range="4" target="1" />
 	</attacks>
 	<defenses armor="9" defense="9" />
 </monster>

@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-69" />
 		<!-- Leaf Blade (grass, single) -->
-		<attack name="earth" interval="2000" chance="19" min="-65" max="-98" range="1" target="1">
-			<attribute key="areaEffect" value="smallplants" />
-		</attack>
+		<attack name="earth" move="pk_leaf_blade" interval="2000" chance="19" min="-65" max="-98" range="1" target="1" />
 		<!-- Slam (normal, single) -->
-		<attack name="physical" interval="2000" chance="21" min="-58" max="-87" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_slam" interval="2000" chance="21" min="-58" max="-87" range="1" target="1" />
 		<!-- Giga Drain (grass, single) -->
-		<attack name="earth" interval="2000" chance="21" min="-54" max="-82" range="4" target="1">
-			<attribute key="shootEffect" value="smallearth" />
-			<attribute key="areaEffect" value="smallplants" />
-		</attack>
+		<attack name="earth" move="pk_giga_drain" interval="2000" chance="21" min="-54" max="-82" range="4" target="1" />
 		<!-- Assurance (dark, single) -->
-		<attack name="death" interval="2000" chance="27" min="-44" max="-66" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_assurance" interval="2000" chance="27" min="-44" max="-66" range="1" target="1" />
 	</attacks>
 	<defenses armor="11" defense="11" />
 </monster>

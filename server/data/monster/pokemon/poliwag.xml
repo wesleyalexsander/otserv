@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-40" />
 		<!-- Bubble Beam (water, beam) -->
-		<attack name="drown" interval="2000" chance="19" min="-21" max="-32" length="5" spread="0">
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_bubble_beam" interval="2000" chance="19" min="-21" max="-32" length="5" spread="0" />
 		<!-- Mud Shot (ground, single) -->
-		<attack name="earth" interval="2000" chance="30" min="-17" max="-26" range="4" target="1">
-			<attribute key="shootEffect" value="smallstone" />
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="earth" move="pk_mud_shot" interval="2000" chance="30" min="-17" max="-26" range="4" target="1" />
 		<!-- Water Gun (water, beam) -->
-		<attack name="drown" interval="2000" chance="30" min="-12" max="-19" length="5" spread="0">
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_water_gun" interval="2000" chance="30" min="-12" max="-19" length="5" spread="0" />
 		<!-- Pound (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-12" max="-19" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_pound" interval="2000" chance="30" min="-12" max="-19" range="1" target="1" />
 	</attacks>
 	<defenses armor="7" defense="7" />
 </monster>

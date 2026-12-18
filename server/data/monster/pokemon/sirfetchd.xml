@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-93" />
 		<!-- First Impression (bug, single) -->
-		<attack name="earth" interval="2000" chance="19" min="-48" max="-73" range="1" target="1">
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_first_impression" interval="2000" chance="19" min="-48" max="-73" range="1" target="1" />
 		<!-- Brick Break (fighting, single) -->
-		<attack name="physical" interval="2000" chance="21" min="-40" max="-61" range="1" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_brick_break" interval="2000" chance="21" min="-40" max="-61" range="1" target="1" />
 		<!-- Knock Off (dark, single) -->
-		<attack name="death" interval="2000" chance="25" min="-35" max="-53" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_knock_off" interval="2000" chance="25" min="-35" max="-53" range="1" target="1" />
 		<!-- Brutal Swing (dark, circle) -->
-		<attack name="death" interval="2000" chance="21" min="-32" max="-49" radius="2" target="0">
-			<attribute key="areaEffect" value="blacksmoke" />
-		</attack>
+		<attack name="death" move="pk_brutal_swing" interval="2000" chance="21" min="-32" max="-49" radius="2" target="0" />
 	</attacks>
 	<defenses armor="16" defense="16" />
 </monster>

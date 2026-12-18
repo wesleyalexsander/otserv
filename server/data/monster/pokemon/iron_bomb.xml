@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-50" />
 		<!-- Self-Destruct (normal, circle) -->
-		<attack name="physical" interval="2000" chance="8" min="-102" max="-154" radius="3" target="0">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="physical" move="pk_self_destruct" interval="2000" chance="8" min="-102" max="-154" radius="3" target="0" />
 		<!-- Discharge (electric, circle) -->
-		<attack name="energy" interval="2000" chance="16" min="-47" max="-71" radius="2" target="0">
-			<attribute key="areaEffect" value="energyarea" />
-		</attack>
+		<attack name="energy" move="pk_discharge" interval="2000" chance="16" min="-47" max="-71" radius="2" target="0" />
 		<!-- Spark (electric, single) -->
-		<attack name="energy" interval="2000" chance="25" min="-38" max="-58" range="1" target="1">
-			<attribute key="areaEffect" value="energy" />
-		</attack>
+		<attack name="energy" move="pk_spark" interval="2000" chance="25" min="-38" max="-58" range="1" target="1" />
 		<!-- Swift (normal, wave) -->
-		<attack name="physical" interval="2000" chance="21" min="-35" max="-53" length="4" spread="2">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="physical" move="pk_swift" interval="2000" chance="21" min="-35" max="-53" length="4" spread="2" />
 	</attacks>
 	<defenses armor="12" defense="12" />
 </monster>

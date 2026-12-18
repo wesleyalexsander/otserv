@@ -584,6 +584,9 @@ struct CombatDamage
 	} primary = {}, secondary = {};
 
 	CombatOrigin origin = ORIGIN_NONE;
+	// origem de verdade do dano: combatChangeHealth zera origin depois dos onHealthChange e chama de novo, este não
+	// (FX do acerto: tique de queimadura/veneno, Creature:onHitFx)
+	CombatOrigin hitOrigin = ORIGIN_NONE;
 	BlockType_t blockType = BLOCK_NONE;
 	bool critical = false;
 	bool leeched = false;

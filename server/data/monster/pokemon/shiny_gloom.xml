@@ -20,24 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-52" />
 		<!-- Giga Drain (grass, single) -->
-		<attack name="earth" interval="2000" chance="21" min="-42" max="-64" range="4" target="1">
-			<attribute key="shootEffect" value="smallearth" />
-			<attribute key="areaEffect" value="smallplants" />
-		</attack>
+		<attack name="earth" move="pk_giga_drain" interval="2000" chance="21" min="-42" max="-64" range="4" target="1" />
 		<!-- Acid (poison, wave) -->
-		<attack name="earth" interval="2000" chance="30" min="-22" max="-34" length="4" spread="2">
-			<attribute key="areaEffect" value="greenbubble" />
-		</attack>
+		<attack name="earth" move="pk_acid" interval="2000" chance="30" min="-22" max="-34" length="4" spread="2" />
 		<!-- Mega Drain (grass, single) -->
-		<attack name="earth" interval="2000" chance="30" min="-22" max="-34" range="4" target="1">
-			<attribute key="shootEffect" value="smallearth" />
-			<attribute key="areaEffect" value="smallplants" />
-		</attack>
+		<attack name="earth" move="pk_mega_drain" interval="2000" chance="30" min="-22" max="-34" range="4" target="1" />
 		<!-- Absorb (grass, burst) -->
-		<attack name="earth" interval="2000" chance="30" min="-17" max="-26" range="5" radius="1" target="1">
-			<attribute key="shootEffect" value="smallearth" />
-			<attribute key="areaEffect" value="plantattack" />
-		</attack>
+		<attack name="earth" move="pk_absorb" interval="2000" chance="30" min="-17" max="-26" range="5" radius="1" target="1" />
 	</attacks>
 	<defenses armor="12" defense="12" />
 </monster>

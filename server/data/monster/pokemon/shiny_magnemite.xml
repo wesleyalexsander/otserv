@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-34" />
 		<!-- Spark (electric, single) -->
-		<attack name="energy" interval="2000" chance="25" min="-38" max="-57" range="1" target="1">
-			<attribute key="areaEffect" value="energy" />
-		</attack>
+		<attack name="energy" move="pk_spark" interval="2000" chance="25" min="-38" max="-57" range="1" target="1" />
 		<!-- Electro Ball (electric, burst) -->
-		<attack name="energy" interval="2000" chance="21" min="-34" max="-52" range="5" radius="1" target="1">
-			<attribute key="shootEffect" value="energy" />
-			<attribute key="areaEffect" value="energyarea" />
-		</attack>
+		<attack name="energy" move="pk_electro_ball" interval="2000" chance="21" min="-34" max="-52" range="5" radius="1" target="1" />
 		<!-- Gyro Ball (steel, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-34" max="-52" range="1" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_gyro_ball" interval="2000" chance="27" min="-34" max="-52" range="1" target="1" />
 		<!-- Tackle (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-23" max="-35" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_tackle" interval="2000" chance="30" min="-23" max="-35" range="1" target="1" />
 	</attacks>
 	<defenses armor="12" defense="12" />
 </monster>

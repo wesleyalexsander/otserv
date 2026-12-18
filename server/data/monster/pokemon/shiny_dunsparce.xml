@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-56" />
 		<!-- Hyper Drill (normal, single) -->
-		<attack name="physical" interval="2000" chance="17" min="-49" max="-74" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_hyper_drill" interval="2000" chance="17" min="-49" max="-74" range="1" target="1" />
 		<!-- Drill Run (ground, single) -->
-		<attack name="earth" interval="2000" chance="21" min="-39" max="-59" range="1" target="1">
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="earth" move="pk_drill_run" interval="2000" chance="21" min="-39" max="-59" range="1" target="1" />
 		<!-- Flail (normal, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-29" max="-44" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_flail" interval="2000" chance="27" min="-29" max="-44" range="1" target="1" />
 		<!-- Ancient Power (rock, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-29" max="-44" range="4" target="1">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="physical" move="pk_ancient_power" interval="2000" chance="27" min="-29" max="-44" range="4" target="1" />
 	</attacks>
 	<defenses armor="12" defense="12" />
 </monster>

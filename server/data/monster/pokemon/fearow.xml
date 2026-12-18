@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-67" />
 		<!-- Drill Run (ground, single) -->
-		<attack name="earth" interval="2000" chance="21" min="-38" max="-58" range="1" target="1">
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="earth" move="pk_drill_run" interval="2000" chance="21" min="-38" max="-58" range="1" target="1" />
 		<!-- Pluck (flying, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-28" max="-43" range="1" target="1">
-			<attribute key="areaEffect" value="smallclouds" />
-		</attack>
+		<attack name="physical" move="pk_pluck" interval="2000" chance="27" min="-28" max="-43" range="1" target="1" />
 		<!-- Aerial Ace (flying, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-28" max="-43" range="1" target="1">
-			<attribute key="areaEffect" value="smallclouds" />
-		</attack>
+		<attack name="physical" move="pk_aerial_ace" interval="2000" chance="27" min="-28" max="-43" range="1" target="1" />
 		<!-- Assurance (dark, single) -->
-		<attack name="death" interval="2000" chance="27" min="-28" max="-43" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_assurance" interval="2000" chance="27" min="-28" max="-43" range="1" target="1" />
 	</attacks>
 	<defenses armor="11" defense="11" />
 </monster>

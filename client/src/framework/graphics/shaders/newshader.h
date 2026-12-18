@@ -58,6 +58,17 @@ static const std::string newFragmentShader = "\n\
         gl_FragColor = texture2D(u_Atlas, v_TexCoord) * v_Color;\n\
     }\n";
 
+// textura comum (unidade 0) com cor por vértice: FX dos golpes (Painter::drawColoredTexture). O newFragmentShader lê
+// sempre o atlas (u_Atlas, unidade 6)
+static const std::string coloredTextureFragmentShader = "\n\
+    varying vec2 v_TexCoord;\n\
+    varying vec4 v_Color;\n\
+    uniform sampler2D u_Tex0;\n\
+    void main()\n\
+    {\n\
+        gl_FragColor = texture2D(u_Tex0, v_TexCoord) * v_Color;\n\
+    }\n";
+
 // TEXT
 static const std::string textFragmentShader = "\n\
     varying vec2 v_TexCoord;\n\

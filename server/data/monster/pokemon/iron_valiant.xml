@@ -20,23 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-94" />
 		<!-- Future Sight (psychic, single) -->
-		<attack name="holy" interval="2000" chance="14" min="-98" max="-148" range="5" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_future_sight" interval="2000" chance="14" min="-98" max="-148" range="5" target="1" />
 		<!-- Moonblast (fairy, burst) -->
-		<attack name="holy" interval="2000" chance="13" min="-78" max="-117" range="5" radius="1" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="holyarea" />
-		</attack>
+		<attack name="holy" move="pk_moonblast" interval="2000" chance="13" min="-78" max="-117" range="5" radius="1" target="1" />
 		<!-- Leaf Blade (grass, single) -->
-		<attack name="earth" interval="2000" chance="19" min="-73" max="-110" range="1" target="1">
-			<attribute key="areaEffect" value="smallplants" />
-		</attack>
+		<attack name="earth" move="pk_leaf_blade" interval="2000" chance="19" min="-73" max="-110" range="1" target="1" />
 		<!-- Dazzling Gleam (fairy, wave) -->
-		<attack name="holy" interval="2000" chance="16" min="-65" max="-98" length="4" spread="2">
-			<attribute key="areaEffect" value="holyarea" />
-		</attack>
+		<attack name="holy" move="pk_dazzling_gleam" interval="2000" chance="16" min="-65" max="-98" length="4" spread="2" />
 	</attacks>
 	<defenses armor="15" defense="15" />
 </monster>

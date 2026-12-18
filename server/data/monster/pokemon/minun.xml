@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-40" />
 		<!-- Discharge (electric, circle) -->
-		<attack name="energy" interval="2000" chance="16" min="-42" max="-63" radius="2" target="0">
-			<attribute key="areaEffect" value="energyarea" />
-		</attack>
+		<attack name="energy" move="pk_discharge" interval="2000" chance="16" min="-42" max="-63" radius="2" target="0" />
 		<!-- Spark (electric, single) -->
-		<attack name="energy" interval="2000" chance="25" min="-34" max="-52" range="1" target="1">
-			<attribute key="areaEffect" value="energy" />
-		</attack>
+		<attack name="energy" move="pk_spark" interval="2000" chance="25" min="-34" max="-52" range="1" target="1" />
 		<!-- Swift (normal, wave) -->
-		<attack name="physical" interval="2000" chance="21" min="-32" max="-48" length="4" spread="2">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="physical" move="pk_swift" interval="2000" chance="21" min="-32" max="-48" length="4" spread="2" />
 		<!-- Electro Ball (electric, burst) -->
-		<attack name="energy" interval="2000" chance="21" min="-32" max="-48" range="5" radius="1" target="1">
-			<attribute key="shootEffect" value="energy" />
-			<attribute key="areaEffect" value="energyarea" />
-		</attack>
+		<attack name="energy" move="pk_electro_ball" interval="2000" chance="21" min="-32" max="-48" range="5" radius="1" target="1" />
 	</attacks>
 	<defenses armor="8" defense="8" />
 </monster>

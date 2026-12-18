@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-66" />
 		<!-- Discharge (electric, circle) -->
-		<attack name="energy" interval="2000" chance="16" min="-52" max="-79" radius="2" target="0">
-			<attribute key="areaEffect" value="energyarea" />
-		</attack>
+		<attack name="energy" move="pk_discharge" interval="2000" chance="16" min="-52" max="-79" radius="2" target="0" />
 		<!-- Thunder Punch (electric, single) -->
-		<attack name="energy" interval="2000" chance="21" min="-49" max="-74" range="1" target="1">
-			<attribute key="areaEffect" value="energy" />
-		</attack>
+		<attack name="energy" move="pk_thunder_punch" interval="2000" chance="21" min="-49" max="-74" range="1" target="1" />
 		<!-- Swift (normal, wave) -->
-		<attack name="physical" interval="2000" chance="21" min="-39" max="-59" length="4" spread="2">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="physical" move="pk_swift" interval="2000" chance="21" min="-39" max="-59" length="4" spread="2" />
 		<!-- Shock Wave (electric, beam) -->
-		<attack name="energy" interval="2000" chance="21" min="-39" max="-59" length="5" spread="0">
-			<attribute key="areaEffect" value="energy" />
-		</attack>
+		<attack name="energy" move="pk_shock_wave" interval="2000" chance="21" min="-39" max="-59" length="5" spread="0" />
 	</attacks>
 	<defenses armor="10" defense="10" />
 </monster>

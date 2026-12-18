@@ -20,28 +20,16 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-233" />
 		<!-- Superpower (fighting, burst) -->
-		<attack name="physical" interval="2000" chance="14" min="-293" max="-440" range="4" radius="4" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_superpower" interval="2000" chance="14" min="-293" max="-440" range="4" radius="4" target="1" />
 		<!-- Hammer Arm (fighting, burst) -->
-		<attack name="physical" interval="2000" chance="17" min="-244" max="-367" range="4" radius="4" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_hammer_arm" interval="2000" chance="17" min="-244" max="-367" range="4" radius="4" target="1" />
 		<!-- Flash Cannon (steel, beam) -->
-		<attack name="physical" interval="2000" chance="16" min="-195" max="-293" length="11" spread="0">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_flash_cannon" interval="2000" chance="16" min="-195" max="-293" length="11" spread="0" />
 		<!-- Iron Head (steel, burst) -->
-		<attack name="physical" interval="2000" chance="21" min="-195" max="-293" range="4" radius="4" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_iron_head" interval="2000" chance="21" min="-195" max="-293" range="4" radius="4" target="1" />
 		<!-- poder do boss: círculo e onda (steel) -->
-		<attack name="physical" interval="2000" chance="25" radius="5" target="0" min="-319" max="-510">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
-		<attack name="physical" interval="2000" chance="20" length="8" spread="3" min="-319" max="-447">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="physical" move="wild_circle" interval="2000" chance="25" radius="5" target="0" min="-319" max="-510" />
+		<attack name="physical" move="wild_wave" interval="2000" chance="20" length="8" spread="3" min="-319" max="-447" />
 	</attacks>
 	<defenses armor="75" defense="75">
 		<defense name="healing" interval="2000" chance="8" min="936" max="1872">

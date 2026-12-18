@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-70" />
 		<!-- Foul Play (dark, single) -->
-		<attack name="death" interval="2000" chance="18" min="-70" max="-105" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_foul_play" interval="2000" chance="18" min="-70" max="-105" range="1" target="1" />
 		<!-- Thunder Fang (electric, single) -->
-		<attack name="energy" interval="2000" chance="25" min="-48" max="-72" range="1" target="1">
-			<attribute key="areaEffect" value="energy" />
-		</attack>
+		<attack name="energy" move="pk_thunder_fang" interval="2000" chance="25" min="-48" max="-72" range="1" target="1" />
 		<!-- Fire Fang (fire, single) -->
-		<attack name="fire" interval="2000" chance="25" min="-48" max="-72" range="1" target="1">
-			<attribute key="areaEffect" value="fireattack" />
-		</attack>
+		<attack name="fire" move="pk_fire_fang" interval="2000" chance="25" min="-48" max="-72" range="1" target="1" />
 		<!-- Bite (dark, single) -->
-		<attack name="death" interval="2000" chance="27" min="-44" max="-66" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_bite" interval="2000" chance="27" min="-44" max="-66" range="1" target="1" />
 	</attacks>
 	<defenses armor="8" defense="8" />
 </monster>

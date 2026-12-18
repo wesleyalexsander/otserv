@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-93" />
 		<!-- Double-Edge (normal, single) -->
-		<attack name="physical" interval="2000" chance="14" min="-64" max="-97" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_double_edge" interval="2000" chance="14" min="-64" max="-97" range="1" target="1" />
 		<!-- Iron Tail (steel, single) -->
-		<attack name="physical" interval="2000" chance="17" min="-53" max="-80" range="1" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_iron_tail" interval="2000" chance="17" min="-53" max="-80" range="1" target="1" />
 		<!-- Stone Edge (rock, rain) -->
-		<attack name="physical" interval="2000" chance="12" min="-53" max="-80" range="6" radius="3" target="1">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="physical" move="pk_stone_edge" interval="2000" chance="12" min="-53" max="-80" range="6" radius="3" target="1" />
 		<!-- Slam (normal, single) -->
-		<attack name="physical" interval="2000" chance="21" min="-42" max="-64" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_slam" interval="2000" chance="21" min="-42" max="-64" range="1" target="1" />
 	</attacks>
 	<defenses armor="38" defense="38" />
 </monster>

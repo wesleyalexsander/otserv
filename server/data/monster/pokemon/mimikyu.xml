@@ -21,21 +21,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-69" />
 		<!-- Wood Hammer (grass, single) -->
-		<attack name="earth" interval="2000" chance="14" min="-54" max="-81" range="1" target="1">
-			<attribute key="areaEffect" value="smallplants" />
-		</attack>
+		<attack name="earth" move="pk_wood_hammer" interval="2000" chance="14" min="-54" max="-81" range="1" target="1" />
 		<!-- Scratch (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-18" max="-27" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_scratch" interval="2000" chance="30" min="-18" max="-27" range="1" target="1" />
 		<!-- Shadow Sneak (ghost, single) -->
-		<attack name="death" interval="2000" chance="30" min="-18" max="-27" range="1" target="1">
-			<attribute key="areaEffect" value="mortarea" />
-		</attack>
+		<attack name="death" move="pk_shadow_sneak" interval="2000" chance="30" min="-18" max="-27" range="1" target="1" />
 		<!-- Astonish (ghost, single) -->
-		<attack name="death" interval="2000" chance="30" min="-14" max="-21" range="1" target="1">
-			<attribute key="areaEffect" value="mortarea" />
-		</attack>
+		<attack name="death" move="pk_astonish" interval="2000" chance="30" min="-14" max="-21" range="1" target="1" />
 	</attacks>
 	<defenses armor="13" defense="13" />
 </monster>

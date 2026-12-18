@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-76" />
 		<!-- Play Rough (fairy, single) -->
-		<attack name="holy" interval="2000" chance="19" min="-42" max="-64" range="1" target="1">
-			<attribute key="areaEffect" value="holydamage" />
-		</attack>
+		<attack name="holy" move="pk_play_rough" interval="2000" chance="19" min="-42" max="-64" range="1" target="1" />
 		<!-- Iron Head (steel, single) -->
-		<attack name="physical" interval="2000" chance="21" min="-38" max="-57" range="1" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_iron_head" interval="2000" chance="21" min="-38" max="-57" range="1" target="1" />
 		<!-- Crunch (dark, single) -->
-		<attack name="death" interval="2000" chance="21" min="-38" max="-57" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_crunch" interval="2000" chance="21" min="-38" max="-57" range="1" target="1" />
 		<!-- Sucker Punch (dark, single) -->
-		<attack name="death" interval="2000" chance="23" min="-33" max="-50" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_sucker_punch" interval="2000" chance="23" min="-33" max="-50" range="1" target="1" />
 	</attacks>
 	<defenses armor="21" defense="21" />
 </monster>

@@ -20,23 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-59" />
 		<!-- Petal Dance (grass, single) -->
-		<attack name="earth" interval="2000" chance="14" min="-80" max="-121" range="5" target="1">
-			<attribute key="shootEffect" value="smallearth" />
-			<attribute key="areaEffect" value="smallplants" />
-		</attack>
+		<attack name="earth" move="pk_petal_dance" interval="2000" chance="14" min="-80" max="-121" range="5" target="1" />
 		<!-- Solar Beam (grass, beam) -->
-		<attack name="earth" interval="2000" chance="10" min="-80" max="-121" length="6" spread="0">
-			<attribute key="areaEffect" value="smallplants" />
-		</attack>
+		<attack name="earth" move="pk_solar_beam" interval="2000" chance="10" min="-80" max="-121" length="6" spread="0" />
 		<!-- Giga Drain (grass, single) -->
-		<attack name="earth" interval="2000" chance="21" min="-50" max="-76" range="4" target="1">
-			<attribute key="shootEffect" value="smallearth" />
-			<attribute key="areaEffect" value="smallplants" />
-		</attack>
+		<attack name="earth" move="pk_giga_drain" interval="2000" chance="21" min="-50" max="-76" range="4" target="1" />
 		<!-- Razor Leaf (grass, wave) -->
-		<attack name="earth" interval="2000" chance="23" min="-36" max="-55" length="4" spread="2">
-			<attribute key="areaEffect" value="plantattack" />
-		</attack>
+		<attack name="earth" move="pk_razor_leaf" interval="2000" chance="23" min="-36" max="-55" length="4" spread="2" />
 	</attacks>
 	<defenses armor="9" defense="9" />
 </monster>

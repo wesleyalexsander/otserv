@@ -20,30 +20,16 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-276" />
 		<!-- Superpower (fighting, burst) -->
-		<attack name="physical" interval="2000" chance="14" min="-238" max="-357" range="4" radius="4" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_superpower" interval="2000" chance="14" min="-238" max="-357" range="4" radius="4" target="1" />
 		<!-- Hammer Arm (fighting, burst) -->
-		<attack name="physical" interval="2000" chance="17" min="-198" max="-298" range="4" radius="4" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_hammer_arm" interval="2000" chance="17" min="-198" max="-298" range="4" radius="4" target="1" />
 		<!-- Stone Edge (rock, rain) -->
-		<attack name="physical" interval="2000" chance="12" min="-198" max="-298" range="6" radius="6" target="1">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="physical" move="pk_stone_edge" interval="2000" chance="12" min="-198" max="-298" range="6" radius="6" target="1" />
 		<!-- Rock Slide (rock, rain) -->
-		<attack name="physical" interval="2000" chance="17" min="-148" max="-223" range="6" radius="5" target="1">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="physical" move="pk_rock_slide" interval="2000" chance="17" min="-148" max="-223" range="6" radius="5" target="1" />
 		<!-- poder do boss: círculo e onda (rock) -->
-		<attack name="physical" interval="2000" chance="25" radius="5" target="0" min="-259" max="-414">
-			<attribute key="areaEffect" value="stones" />
-		</attack>
-		<attack name="physical" interval="2000" chance="20" length="8" spread="3" min="-259" max="-363">
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="physical" move="wild_circle" interval="2000" chance="25" radius="5" target="0" min="-259" max="-414" />
+		<attack name="physical" move="wild_wave" interval="2000" chance="20" length="8" spread="3" min="-259" max="-363" />
 	</attacks>
 	<defenses armor="99" defense="99">
 		<defense name="healing" interval="2000" chance="8" min="936" max="1872">

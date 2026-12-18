@@ -20,17 +20,11 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-50" />
 		<!-- Psybeam (psychic, beam) -->
-		<attack name="holy" interval="2000" chance="19" min="-37" max="-56" length="5" spread="0">
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_psybeam" interval="2000" chance="19" min="-37" max="-56" length="5" spread="0" />
 		<!-- Tackle (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-22" max="-34" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_tackle" interval="2000" chance="30" min="-22" max="-34" range="1" target="1" />
 		<!-- Thunder Shock (electric, beam) -->
-		<attack name="energy" interval="2000" chance="30" min="-22" max="-34" length="5" spread="0">
-			<attribute key="areaEffect" value="energy" />
-		</attack>
+		<attack name="energy" move="pk_thunder_shock" interval="2000" chance="30" min="-22" max="-34" length="5" spread="0" />
 	</attacks>
 	<defenses armor="12" defense="12" />
 </monster>

@@ -20,23 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-60" />
 		<!-- Gunk Shot (poison, single) -->
-		<attack name="earth" interval="2000" chance="14" min="-66" max="-99" range="1" target="1">
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_gunk_shot" interval="2000" chance="14" min="-66" max="-99" range="1" target="1" />
 		<!-- Body Slam (normal, single) -->
-		<attack name="physical" interval="2000" chance="20" min="-47" max="-71" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_body_slam" interval="2000" chance="20" min="-47" max="-71" range="1" target="1" />
 		<!-- Sludge (poison, burst) -->
-		<attack name="earth" interval="2000" chance="19" min="-36" max="-54" range="5" radius="1" target="1">
-			<attribute key="shootEffect" value="poison" />
-			<attribute key="areaEffect" value="greenbubble" />
-		</attack>
+		<attack name="earth" move="pk_sludge" interval="2000" chance="19" min="-36" max="-54" range="5" radius="1" target="1" />
 		<!-- Spit Up (normal, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-33" max="-50" range="4" target="1">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_spit_up" interval="2000" chance="27" min="-33" max="-50" range="4" target="1" />
 	</attacks>
 	<defenses armor="14" defense="14" />
 </monster>

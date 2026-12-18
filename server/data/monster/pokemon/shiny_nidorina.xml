@@ -20,17 +20,11 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-49" />
 		<!-- Scratch (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-16" max="-25" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_scratch" interval="2000" chance="30" min="-16" max="-25" range="1" target="1" />
 		<!-- Poison Sting (poison, single) -->
-		<attack name="earth" interval="2000" chance="30" min="-12" max="-19" range="1" target="1">
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_poison_sting" interval="2000" chance="30" min="-12" max="-19" range="1" target="1" />
 		<!-- Fury Swipes (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-12" max="-19" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_fury_swipes" interval="2000" chance="30" min="-12" max="-19" range="1" target="1" />
 	</attacks>
 	<defenses armor="11" defense="11" />
 </monster>

@@ -19,10 +19,7 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-94" />
-		<attack name="death" interval="2000" chance="15" range="6" target="1" min="-34" max="-68">
-			<attribute key="shootEffect" value="death" />
-			<attribute key="areaEffect" value="mortarea" />
-		</attack>
+		<attack name="death" move="wild_single" interval="2000" chance="15" range="6" target="1" min="-34" max="-68" />
 	</attacks>
 	<defenses armor="22" defense="22" />
 </monster>

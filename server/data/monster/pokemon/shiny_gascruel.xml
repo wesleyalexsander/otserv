@@ -21,22 +21,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-61" />
 		<!-- Poison Jab (poison, single) -->
-		<attack name="earth" interval="2000" chance="21" min="-48" max="-73" range="1" target="1">
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_poison_jab" interval="2000" chance="21" min="-48" max="-73" range="1" target="1" />
 		<!-- Bubble Beam (water, beam) -->
-		<attack name="drown" interval="2000" chance="19" min="-39" max="-59" length="5" spread="0">
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_bubble_beam" interval="2000" chance="19" min="-39" max="-59" length="5" spread="0" />
 		<!-- Hex (ghost, single) -->
-		<attack name="death" interval="2000" chance="25" min="-39" max="-59" range="4" target="1">
-			<attribute key="shootEffect" value="death" />
-			<attribute key="areaEffect" value="mortarea" />
-		</attack>
+		<attack name="death" move="pk_hex" interval="2000" chance="25" min="-39" max="-59" range="4" target="1" />
 		<!-- Water Pulse (water, beam) -->
-		<attack name="drown" interval="2000" chance="21" min="-36" max="-55" length="5" spread="0">
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_water_pulse" interval="2000" chance="21" min="-36" max="-55" length="5" spread="0" />
 	</attacks>
 	<defenses armor="11" defense="11" />
 </monster>

@@ -20,29 +20,16 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-329" />
 		<!-- Fusion Flare (fire, burst) -->
-		<attack name="fire" interval="2000" chance="17" min="-400" max="-601" range="5" radius="4" target="1">
-			<attribute key="shootEffect" value="fire" />
-			<attribute key="areaEffect" value="fireattack" />
-		</attack>
+		<attack name="fire" move="pk_fusion_flare" interval="2000" chance="17" min="-400" max="-601" range="5" radius="4" target="1" />
 		<!-- Flamethrower (fire, beam) -->
-		<attack name="fire" interval="2000" chance="14" min="-359" max="-539" length="11" spread="0">
-			<attribute key="areaEffect" value="fireattack" />
-		</attack>
+		<attack name="fire" move="pk_flamethrower" interval="2000" chance="14" min="-359" max="-539" length="11" spread="0" />
 		<!-- Hyper Voice (normal, wave) -->
-		<attack name="physical" interval="2000" chance="14" min="-359" max="-539" length="10" spread="3">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="physical" move="pk_hyper_voice" interval="2000" chance="14" min="-359" max="-539" length="10" spread="3" />
 		<!-- Dragon Pulse (dragon, beam) -->
-		<attack name="energy" interval="2000" chance="15" min="-342" max="-513" length="11" spread="0">
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="energy" move="pk_dragon_pulse" interval="2000" chance="15" min="-342" max="-513" length="11" spread="0" />
 		<!-- poder do boss: círculo e onda (dragon) -->
-		<attack name="energy" interval="2000" chance="25" radius="5" target="0" min="-523" max="-837">
-			<attribute key="areaEffect" value="firearea" />
-		</attack>
-		<attack name="energy" interval="2000" chance="20" length="8" spread="3" min="-523" max="-732">
-			<attribute key="areaEffect" value="firearea" />
-		</attack>
+		<attack name="energy" move="wild_circle" interval="2000" chance="25" radius="5" target="0" min="-523" max="-837" />
+		<attack name="energy" move="wild_wave" interval="2000" chance="20" length="8" spread="3" min="-523" max="-732" />
 	</attacks>
 	<defenses armor="51" defense="51">
 		<defense name="healing" interval="2000" chance="8" min="1116" max="2232">

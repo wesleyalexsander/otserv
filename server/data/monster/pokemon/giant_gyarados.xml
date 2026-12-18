@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-90" />
 		<!-- Hydro Pump (water, beam) -->
-		<attack name="drown" interval="2000" chance="12" min="-57" max="-86" length="6" spread="0">
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_hydro_pump" interval="2000" chance="12" min="-57" max="-86" length="6" spread="0" />
 		<!-- Hurricane (flying, wave) -->
-		<attack name="physical" interval="2000" chance="12" min="-57" max="-86" length="5" spread="3">
-			<attribute key="areaEffect" value="bigclouds" />
-		</attack>
+		<attack name="physical" move="pk_hurricane" interval="2000" chance="12" min="-57" max="-86" length="5" spread="3" />
 		<!-- Aqua Tail (water, single) -->
-		<attack name="drown" interval="2000" chance="19" min="-46" max="-70" range="1" target="1">
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_aqua_tail" interval="2000" chance="19" min="-46" max="-70" range="1" target="1" />
 		<!-- Waterfall (water, rain) -->
-		<attack name="drown" interval="2000" chance="16" min="-42" max="-63" range="6" radius="2" target="1">
-			<attribute key="shootEffect" value="smallice" />
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_waterfall" interval="2000" chance="16" min="-42" max="-63" range="6" radius="2" target="1" />
 	</attacks>
 	<defenses armor="13" defense="13" />
 </monster>

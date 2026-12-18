@@ -20,29 +20,16 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-250" />
 		<!-- Extreme Speed (normal, burst) -->
-		<attack name="physical" interval="2000" chance="21" min="-254" max="-382" range="4" radius="4" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_extreme_speed" interval="2000" chance="21" min="-254" max="-382" range="4" radius="4" target="1" />
 		<!-- Crunch (dark, burst) -->
-		<attack name="death" interval="2000" chance="21" min="-254" max="-382" range="4" radius="4" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_crunch" interval="2000" chance="21" min="-254" max="-382" range="4" radius="4" target="1" />
 		<!-- Extrasensory (psychic, burst) -->
-		<attack name="holy" interval="2000" chance="21" min="-254" max="-382" range="5" radius="4" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_extrasensory" interval="2000" chance="21" min="-254" max="-382" range="5" radius="4" target="1" />
 		<!-- Discharge (electric, circle) -->
-		<attack name="energy" interval="2000" chance="16" min="-254" max="-382" radius="5" target="0">
-			<attribute key="areaEffect" value="energyarea" />
-		</attack>
+		<attack name="energy" move="pk_discharge" interval="2000" chance="16" min="-254" max="-382" radius="5" target="0" />
 		<!-- poder do boss: círculo e onda (electric) -->
-		<attack name="energy" interval="2000" chance="25" radius="5" target="0" min="-415" max="-664">
-			<attribute key="areaEffect" value="energyarea" />
-		</attack>
-		<attack name="energy" interval="2000" chance="20" length="8" spread="3" min="-415" max="-581">
-			<attribute key="areaEffect" value="energyarea" />
-		</attack>
+		<attack name="energy" move="wild_circle" interval="2000" chance="25" radius="5" target="0" min="-415" max="-664" />
+		<attack name="energy" move="wild_wave" interval="2000" chance="20" length="8" spread="3" min="-415" max="-581" />
 	</attacks>
 	<defenses armor="36" defense="36">
 		<defense name="healing" interval="2000" chance="8" min="966" max="1932">

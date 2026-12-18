@@ -725,6 +725,7 @@ local function clearEntry(playerId)
 	if entry then
 		Tamer.bySummon[entry.cid] = nil
 		Tamer.active[playerId] = nil
+		Tamer.removeClones(playerId)
 		local player = Player(playerId)
 		if player then
 			notifySummonChange(player)
@@ -1163,29 +1164,50 @@ function Tamer.megaEvolve(player, entry, megaKey)
 	if not allowed or not Tamer.getSpecies(megaKey) then
 		return false, string.format("%s não tem essa Mega Evolução.", Tamer.displayName(data))
 	end
+	if entry.megaPending then
+		return false, string.format("%s já está mega evoluindo.", Tamer.displayName(data))
+	end
 	local fromName = Tamer.displayName(data)
-	data.megaBase = data.species
-	data.species = megaKey
-	respawn(player, entry)
 	local summon = Creature(entry.cid)
 	if not summon then
-		data.species = data.megaBase
-		data.megaBase = nil
 		return false, "Não foi possível mega evoluir aqui."
 	end
-	summon:getPosition():sendMagicEffect(CONST_ME_HOLYAREA)
+	-- FX da Mega Evolução (client: spellfx.cpp, drawMega): a troca de forma acontece no pico do casulo de luz
+	Tamer.sendRawFx(player, summon, "mega", "#ffffff", "#ffffff", "normal", 1)
 	player:say(string.format("%s, Mega Evolua!", Tamer.ascii(fromName)), TALKTYPE_MONSTER_SAY)
-	Tamer.sendParty(player)
-	if (TAMER.megaDuration or 0) > 0 then
-		local uid, playerId = data.uid, player:getId()
-		addEvent(function()
-			local owner = Player(playerId)
-			local current = owner and Tamer.getEntry(owner)
-			if current and current.data.uid == uid and current.data.megaBase then
-				Tamer.megaRevert(owner, current)
-			end
-		end, TAMER.megaDuration)
-	end
+	entry.megaPending = true
+	local uid, playerId = data.uid, player:getId()
+	addEvent(function()
+		local owner = Player(playerId)
+		local current = owner and Tamer.getEntry(owner)
+		if not current or current.data.uid ~= uid then
+			return
+		end
+		current.megaPending = nil
+		local currentData = current.data
+		if currentData.megaBase or not Creature(current.cid) then
+			return
+		end
+		currentData.megaBase = currentData.species
+		currentData.species = megaKey
+		respawn(owner, current)
+		if not Creature(current.cid) then
+			currentData.species = currentData.megaBase
+			currentData.megaBase = nil
+			Tamer.message(owner, "Não foi possível mega evoluir aqui.", "warning")
+			return
+		end
+		Tamer.sendParty(owner)
+		if (TAMER.megaDuration or 0) > 0 then
+			addEvent(function()
+				local holder = Player(playerId)
+				local active = holder and Tamer.getEntry(holder)
+				if active and active.data.uid == uid and active.data.megaBase then
+					Tamer.megaRevert(holder, active)
+				end
+			end, TAMER.megaDuration)
+		end
+	end, TAMER.megaDelay or 1100)
 	return true
 end
 
@@ -1200,7 +1222,7 @@ function Tamer.megaRevert(player, entry)
 	respawn(player, entry)
 	local summon = Creature(entry.cid)
 	if summon then
-		summon:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
+		Tamer.sendRawFx(summon, summon, "aura", "#ffffff", "#ffffff", "normal", 1)
 	end
 	Tamer.message(player, string.format("%s voltou à forma normal.", Tamer.displayName(data)))
 	Tamer.sendParty(player)
@@ -1634,21 +1656,23 @@ local DIRECTION_STEP = {
 	[DIRECTION_NORTHWEST] = { -1, -1 },
 }
 
--- direção (8 lados) para o alvo; sem alvo, para onde a criatura está virada
+-- golpe frontal (raio/onda): sai para o lado em que a criatura está virada. Com alvo, ela vira para ele antes (lado com
+-- mais distância). O client desenha o FX pelo lado em que a criatura está virada a cada quadro, então o dano tem que ir
+-- para o mesmo lado
 local function aimStep(summon, target)
-	local pos = summon:getPosition()
 	if target then
-		local tp = target:getPosition()
+		local pos, tp = summon:getPosition(), target:getPosition()
 		local dx, dy = tp.x - pos.x, tp.y - pos.y
-		local sx = dx > 0 and 1 or (dx < 0 and -1 or 0)
-		local sy = dy > 0 and 1 or (dy < 0 and -1 or 0)
-		if math.abs(dx) > math.abs(dy) * 2 then
-			sy = 0
-		elseif math.abs(dy) > math.abs(dx) * 2 then
-			sx = 0
-		end
-		if sx ~= 0 or sy ~= 0 then
-			return sx, sy
+		if dx ~= 0 or dy ~= 0 then
+			local dir
+			if math.abs(dx) >= math.abs(dy) then
+				dir = dx > 0 and DIRECTION_EAST or DIRECTION_WEST
+			else
+				dir = dy > 0 and DIRECTION_SOUTH or DIRECTION_NORTH
+			end
+			if summon:getDirection() ~= dir then
+				summon:setDirection(dir)
+			end
 		end
 	end
 	local step = DIRECTION_STEP[summon:getDirection()] or { 0, 1 }
@@ -1701,6 +1725,182 @@ local function shapeTiles(move, summon, target)
 	return tiles
 end
 
+-- FX desenhado em C++ no client (lib/tamer_move_fx.lua): golpe -> { kind, color, color2, size, material }. Os da
+-- tabela TAMER_MOVE_FX são ajustados à mão; o resto sai de TamerMoveFx.auto. Os golpes não guardam o id, então o
+-- índice por tabela é montado na primeira vez (depois de todas as libs carregadas); false = golpe sem FX
+local moveFxIndex
+local function moveFx(move)
+	if not moveFxIndex then
+		moveFxIndex = {}
+		for id, entry in pairs(TAMER_MOVE_FX or {}) do
+			if TAMER_MOVES[id] then
+				entry.material = entry.material or TAMER_MOVES[id].type
+				moveFxIndex[TAMER_MOVES[id]] = entry
+			end
+		end
+	end
+	local fx = moveFxIndex[move]
+	if fx == nil then
+		fx = TamerMoveFx and TamerMoveFx.auto(move) or false
+		moveFxIndex[move] = fx
+	end
+	return fx or nil
+end
+
+-- manda o FX para quem está vendo: sai da criatura e vai até o alvo, o fim do raio/onda ou fica nela (terremoto).
+-- keepFacing: não vira a criatura para o alvo (selvagem: o motor já soltou o raio para o lado em que ele está virado)
+local function sendMoveFx(summon, move, fx, target, keepFacing)
+	local pos = summon:getPosition()
+	local shape = moveShape(move)
+	local to, targetId = pos, 0
+	if shape == "beam" or shape == "wave" then
+		local sx, sy = aimStep(summon, not keepFacing and target or nil)
+		local length = move.length or 4
+		to = Position(pos.x + sx * length, pos.y + sy * length, pos.z)
+	elseif target and shape ~= "circle" then
+		to = target:getPosition()
+		targetId = target:getId()
+	end
+	local message = {
+		action = "fx", kind = fx.kind, color = fx.color or (TAMER_TYPES[move.type] or TAMER_TYPES.normal).color,
+		color2 = fx.color2 or "#ffffff", material = fx.material or move.type,
+		size = fx.size or move.radius or move.area or move.spread or 1,
+		from = { x = pos.x, y = pos.y, z = pos.z }, to = { x = to.x, y = to.y, z = to.z },
+		-- o client prende o FX nessas criaturas (anda junto); sem alvo o fim acompanha quem soltou
+		cid = summon:getId(), tid = targetId,
+	}
+	if (fx.kind == "stream" or fx.kind == "flame" or fx.kind == "water" or fx.kind == "gust") and not fx.size then
+		message.size = shape == "wave" and 2 or 1
+	end
+	for _, spectator in ipairs(Game.getSpectators(pos, false, true, 9, 9, 7, 7)) do
+		Tamer.send(spectator, message)
+	end
+end
+
+-- ataques do XML sem golpe próprio (move="wild_single|wild_circle|wild_wave": ataque genérico da espécie sem golpes e
+-- poderes do boss): golpe de mentira no tipo principal da espécie, só para o FX. Um por tipo e forma
+local WILD_GENERIC = {
+	wild_single = { shape = "single", range = 6 },
+	wild_circle = { shape = "circle", area = 5 },
+	wild_wave = { shape = "wave", length = 8, spread = 3 },
+}
+local wildGenericMoves = {}
+local function wildGenericMove(moveId, pokeType)
+	local base = WILD_GENERIC[moveId]
+	if not base then
+		return nil
+	end
+	local key = moveId .. ":" .. pokeType
+	if not wildGenericMoves[key] then
+		local move = { name = "", type = pokeType, power = 1 }
+		for k, v in pairs(base) do
+			move[k] = v
+		end
+		wildGenericMoves[key] = move
+	end
+	return wildGenericMoves[key]
+end
+
+-- boss solta os golpes maiores (generate_pokemon.py, BOSS.grow = 3): raio/onda 6 sqms mais longos, círculo e explosão
+-- com raio 3 maior; o FX acompanha
+local BOSS_GROW = 3
+local bossMoves = setmetatable({}, { __mode = "k" })
+local function bossMove(move)
+	if not bossMoves[move] then
+		local copy = {}
+		for k, v in pairs(move) do
+			copy[k] = v
+		end
+		local shape = move.shape or (move.area and "circle") or "single"
+		if shape == "beam" or shape == "wave" then
+			copy.length = (move.length or 4) + BOSS_GROW * 2
+			copy.spread = shape == "wave" and (move.spread or 2) + math.floor(BOSS_GROW / 2) or move.spread
+		elseif shape == "circle" then
+			copy.area = (move.area or 1) + BOSS_GROW
+		elseif shape == "burst" or shape == "rain" then
+			copy.radius = (move.radius or 1) + BOSS_GROW
+		end
+		bossMoves[move] = copy
+	end
+	return bossMoves[move]
+end
+
+-- FX avulso para quem está vendo, de uma criatura até outra (ex.: Mega Evolução, do treinador até o Pokémon); o client
+-- prende o FX nas duas
+function Tamer.sendRawFx(fromCreature, toCreature, kind, color, color2, material, size)
+	local from, to = fromCreature:getPosition(), toCreature:getPosition()
+	local message = {
+		action = "fx", kind = kind, color = color or "#ffffff", color2 = color2 or "#ffffff", material = material or "normal",
+		size = size or 1, from = { x = from.x, y = from.y, z = from.z }, to = { x = to.x, y = to.y, z = to.z },
+		cid = fromCreature:getId(), tid = toCreature:getId(),
+	}
+	for _, spectator in ipairs(Game.getSpectators(to, false, true, 9, 9, 7, 7)) do
+		Tamer.send(spectator, message)
+	end
+end
+
+-- dano levado (data/events/scripts/creature.lua, Creature:onHitFx): troca o efeito de sprite do acerto por FX. Tique de
+-- condição (queimadura, veneno...) = "status" no corpo da criatura; golpe (ORIGIN_SPELL) não manda nada, o FX do golpe
+-- já tem o impacto; corpo a corpo e o resto = "hit", impacto pequeno do material. Devolve true (sem sprite)
+local HIT_MATERIAL = {
+	[COMBAT_PHYSICALDAMAGE] = "normal", [COMBAT_FIREDAMAGE] = "fire", [COMBAT_EARTHDAMAGE] = "ground",
+	[COMBAT_ENERGYDAMAGE] = "electric", [COMBAT_ICEDAMAGE] = "ice", [COMBAT_HOLYDAMAGE] = "psychic",
+	[COMBAT_DEATHDAMAGE] = "ghost", [COMBAT_DROWNDAMAGE] = "water", [COMBAT_LIFEDRAIN] = "grass",
+}
+function Tamer.hitFx(target, attacker, combatType, origin)
+	if origin == ORIGIN_SPELL then
+		return true
+	end
+	local material = HIT_MATERIAL[combatType] or "normal"
+	-- veneno é dano de terra no servidor
+	if origin == ORIGIN_CONDITION and combatType == COMBAT_EARTHDAMAGE then
+		material = "poison"
+	end
+	local info = TAMER_TYPES[material] or TAMER_TYPES.normal
+	local pos = target:getPosition()
+	local message = {
+		action = "fx", kind = origin == ORIGIN_CONDITION and "status" or "hit", material = material,
+		color = info.color, color2 = "#ffffff", size = 1,
+		from = { x = pos.x, y = pos.y, z = pos.z }, to = { x = pos.x, y = pos.y, z = pos.z },
+		cid = target:getId(), tid = 0,
+	}
+	for _, spectator in ipairs(Game.getSpectators(pos, false, true, 9, 9, 7, 7)) do
+		Tamer.send(spectator, message)
+	end
+	return true
+end
+
+-- selvagem soltou um ataque do XML ligado a um golpe (move="pk_..." ou "wild_*"; data/events/scripts/monster.lua). O
+-- dano é do motor do servidor (valores do XML); aqui só vai o FX, o mesmo das criaturas domadas. Boss transforma golpe
+-- de corpo a corpo em explosão à distância: aí o FX vira projétil
+function Tamer.wildMoveFx(monster, target, moveId)
+	local species = TAMER_SPECIES[monster:getName():lower()]
+	local move = TAMER_MOVES[moveId]
+	if not move then
+		local types = species and species.types
+		move = wildGenericMove(moveId, types and types[1] or "normal")
+		if not move then
+			return
+		end
+	elseif species and species.boss then
+		move = bossMove(move)
+	end
+	local fx = moveFx(move)
+	if not fx then
+		return
+	end
+	if target and (fx.kind == "impact" or fx.kind == "slash" or fx.kind == "bite")
+			and monster:getPosition():getDistance(target:getPosition()) > 1 then
+		local copy = {}
+		for k, v in pairs(fx) do
+			copy[k] = v
+		end
+		copy.kind = "projectile"
+		fx = copy
+	end
+	sendMoveFx(monster, move, fx, target, true)
+end
+
 -- executa o dano do golpe pela forma dele (golpe da barra e passiva). Devolve ok e o motivo quando não deu.
 local function executeMove(summon, player, entry, move, target, maxDamage, minDamage, damageBase, auto)
 	local pos = summon:getPosition()
@@ -1721,9 +1921,12 @@ local function executeMove(summon, player, entry, move, target, maxDamage, minDa
 	end
 
 	local victims = {}
+	local fx = moveFx(move)
 	if shape == "single" then
 		victims[1] = target
-		if move.shoot then
+		if fx then
+			sendMoveFx(summon, move, fx, target)
+		elseif move.shoot then
 			pos:sendDistanceEffect(target:getPosition(), move.shoot)
 		end
 	else
@@ -1745,10 +1948,12 @@ local function executeMove(summon, player, entry, move, target, maxDamage, minDa
 		if auto and #victims == 0 and (shape == "burst" or shape == "rain") then
 			return false
 		end
-		if shape == "burst" and move.shoot then
+		if fx then
+			sendMoveFx(summon, move, fx, target)
+		elseif shape == "burst" and move.shoot then
 			pos:sendDistanceEffect(target:getPosition(), move.shoot)
 		end
-		for _, tilePos in ipairs(tiles) do
+		for _, tilePos in ipairs(fx and {} or tiles) do
 			local tile = Tile(tilePos)
 			if tile and tile:getGround() and not tile:hasProperty(CONST_PROP_BLOCKPROJECTILE) then
 				if shape == "rain" and move.shoot then
@@ -1779,11 +1984,178 @@ local function executeMove(summon, player, entry, move, target, maxDamage, minDa
 	entry.pendingDrain = move.drain
 	for _, creature in ipairs(victims) do
 		doTargetCombat(summon, creature, typeInfo.combat, -maxDamage, -minDamage,
-			shape == "single" and (move.effect or CONST_ME_NONE) or CONST_ME_NONE, ORIGIN_SPELL)
+			shape == "single" and not fx and (move.effect or CONST_ME_NONE) or CONST_ME_NONE, ORIGIN_SPELL)
 		applyCondition(summon, creature, condition, damageBase)
 	end
 	entry.pendingDrain = nil
 	return true
+end
+
+-- ---------------------------------------------------------------- clones (Double Team e Team)
+-- move.clones (lib/tamer_pokemon_clones.lua): cópias da criatura que está fora aparecem do lado dela por
+-- move.cloneDuration ms. Têm a mesma aparência, seguem o treinador como summons dele e, enquanto estão em campo, soltam
+-- junto cada golpe de dano que ela usa (da posição delas, no mesmo alvo), com TAMER.cloneDamage do dano. Têm
+-- TAMER.cloneHealth da vida máxima dela, não deixam corpo nem dão experiência e somem ao acabar o tempo, ao morrer ou
+-- quando ela volta para a esfera ou desmaia. Usar o golpe de novo troca as cópias que estiverem em campo.
+
+Tamer.clones = Tamer.clones or {} -- [playerId] = { ids = { cloneId, ... }, uid = esfera, untilTime = ms }
+Tamer.cloneOwner = Tamer.cloneOwner or {} -- [cloneId] = playerId
+
+-- entrada da criatura original de um clone (nil se não for clone)
+function Tamer.cloneEntry(creatureId)
+	local playerId = Tamer.cloneOwner[creatureId]
+	return playerId and Tamer.active[playerId]
+end
+
+function Tamer.isClone(creatureId)
+	return Tamer.cloneOwner[creatureId] ~= nil
+end
+
+function Tamer.removeClones(playerId)
+	local group = Tamer.clones[playerId]
+	if not group then
+		return
+	end
+	Tamer.clones[playerId] = nil
+	for _, id in ipairs(group.ids) do
+		Tamer.cloneOwner[id] = nil
+		local clone = Creature(id)
+		if clone then
+			clone:getPosition():sendMagicEffect(CONST_ME_POFF)
+			clone:remove()
+		end
+	end
+end
+
+-- o clone morreu: sai da lista (o corpo é removido em Tamer.onDeath)
+local function forgetClone(cloneId)
+	local playerId = Tamer.cloneOwner[cloneId]
+	Tamer.cloneOwner[cloneId] = nil
+	local group = playerId and Tamer.clones[playerId]
+	if group then
+		for i = #group.ids, 1, -1 do
+			if group.ids[i] == cloneId then
+				table.remove(group.ids, i)
+			end
+		end
+		if #group.ids == 0 then
+			Tamer.clones[playerId] = nil
+		end
+	end
+end
+
+-- golpe de mentira por tipo para o FX dos clones aparecendo (projétil de quem usou até cada clone)
+local CLONE_SHOTS = {}
+
+local function spawnClones(player, summon, entry, move)
+	local playerId = player:getId()
+	Tamer.removeClones(playerId)
+	local data = entry.data
+	local name = Tamer.ascii(Tamer.displayName(data))
+	local outfit = summon:getOutfit()
+	local center = summon:getPosition()
+	local maxHealth = math.max(1, math.floor(summon:getMaxHealth() * TAMER.cloneHealth))
+	local speed = entry.speed or summon:getSpeed()
+	local group = { ids = {}, uid = data.uid, untilTime = os.mtime() + (move.cloneDuration or 15000) }
+	for _ = 1, move.clones do
+		local pos = freeTileNear(center)
+		local clone = Game.createMonster(data.species, pos or center, pos == nil, false)
+		if clone then
+			clone:setMaster(player)
+			clone:setDropLoot(false)
+			clone:rename(name, string.format("%s de %s", name, player:getName()))
+			clone:setOutfit(outfit)
+			clone:setMaxHealth(maxHealth)
+			clone:addHealth(maxHealth - clone:getHealth())
+			clone:changeSpeed(speed - clone:getSpeed())
+			clone:registerEvent("TamerHealth")
+			clone:registerEvent("TamerDeath")
+			if CreatureForms and (data.form or 0) > 0 then
+				CreatureForms.set(clone, CreatureForms.decode(data.form))
+			end
+			if OutfitShaders and data.shader ~= "" then
+				OutfitShaders.restore(clone, data.shader)
+			end
+			local target = summon:getTarget()
+			if target then
+				clone:selectTarget(target)
+			end
+			local shotType = move.type or "normal"
+			CLONE_SHOTS[shotType] = CLONE_SHOTS[shotType] or { name = "", type = shotType, shape = "single", range = 5, power = 1 }
+			local cloneShot = CLONE_SHOTS[shotType]
+			local cloneFx = moveFx(cloneShot)
+			if cloneFx then
+				sendMoveFx(summon, cloneShot, cloneFx, clone, true)
+			else
+				center:sendDistanceEffect(clone:getPosition(), CONST_ANI_SMALLHOLY)
+				clone:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
+			end
+			group.ids[#group.ids + 1] = clone:getId()
+			Tamer.cloneOwner[clone:getId()] = playerId
+		end
+	end
+	if #group.ids == 0 then
+		return false, "Não há espaço para os clones aqui."
+	end
+	Tamer.clones[playerId] = group
+	return true
+end
+
+-- os clones soltam o golpe de dano que a criatura acabou de usar (auto: sem alvo ou longe, falham em silêncio)
+local function castClones(player, entry, move, target, maxDamage, minDamage, damageBase)
+	local group = Tamer.clones[player:getId()]
+	if not group then
+		return
+	end
+	for _, id in ipairs(group.ids) do
+		local clone = Creature(id)
+		if clone then
+			executeMove(clone, player, entry, move, target, maxDamage, minDamage, damageBase, true)
+		end
+	end
+end
+
+-- ciclo de combate: tempo dos clones, alvo igual ao da criatura e, longe demais, voltam para o lado dela
+local function clonesThink()
+	local now = os.mtime()
+	for playerId, group in pairs(Tamer.clones) do
+		local entry = Tamer.active[playerId]
+		local summon = entry and Creature(entry.cid)
+		if not summon or entry.data.uid ~= group.uid or now >= group.untilTime then
+			Tamer.removeClones(playerId)
+		else
+			local target = summon:getTarget()
+			local summonPos = summon:getPosition()
+			for i = #group.ids, 1, -1 do
+				local clone = Creature(group.ids[i])
+				if not clone then
+					Tamer.cloneOwner[group.ids[i]] = nil
+					table.remove(group.ids, i)
+				else
+					local pos = clone:getPosition()
+					if pos.z ~= summonPos.z or pos:getDistance(summonPos) > 7 then
+						clone:teleportTo(summonPos, true)
+						clone:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
+					end
+					if target then
+						local current = clone:getTarget()
+						if not current or current:getId() ~= target:getId() then
+							if not clone:selectTarget(target) then
+								clone:setTarget(target)
+							end
+						end
+						local following = clone:getFollowCreature()
+						if not following or following:getId() ~= target:getId() then
+							clone:setFollowCreature(target)
+						end
+					end
+				end
+			end
+			if #group.ids == 0 then
+				Tamer.clones[playerId] = nil
+			end
+		end
+	end
 end
 
 function Tamer.useMove(player, slot, auto)
@@ -1848,7 +2220,12 @@ function Tamer.useMove(player, slot, auto)
 			return false
 		end
 		summon:addHealth(math.floor(summon:getMaxHealth() * move.heal / 100))
-		pos:sendMagicEffect(move.effect or CONST_ME_MAGIC_GREEN)
+		local fx = moveFx(move)
+		if fx then
+			sendMoveFx(summon, move, fx, nil)
+		else
+			pos:sendMagicEffect(move.effect or CONST_ME_MAGIC_GREEN)
+		end
 	elseif move.buff then
 		local active = entry.buffs[move.buff.stat]
 		if auto and active and active.untilTime > now then
@@ -1856,7 +2233,22 @@ function Tamer.useMove(player, slot, auto)
 		end
 		local buffMult = specProduct(Tamer.abilitySpecs(data), "buffMult")
 		entry.buffs[move.buff.stat] = { value = 1 + (move.buff.value - 1) * buffMult, untilTime = now + move.buff.duration }
-		pos:sendMagicEffect(move.effect or CONST_ME_MAGIC_BLUE)
+		local fx = moveFx(move)
+		if fx then
+			sendMoveFx(summon, move, fx, nil)
+		else
+			pos:sendMagicEffect(move.effect or CONST_ME_MAGIC_BLUE)
+		end
+	elseif move.clones then
+		-- no automático só em combate e com os clones anteriores já fora de campo
+		if auto and (not target or Tamer.clones[player:getId()]) then
+			return false
+		end
+		local ok, reason = spawnClones(player, summon, entry, move)
+		if not ok then
+			return fail(reason, true)
+		end
+		pos:sendMagicEffect(move.effect or CONST_ME_TELEPORT)
 	else
 		local stab = Tamer.isStab(data.species, move.type) and 1.5 or 1
 		entry.pendingMoveType = move.type
@@ -1872,6 +2264,7 @@ function Tamer.useMove(player, slot, auto)
 			entry.pendingMove = nil
 			return fail(reason, true)
 		end
+		castClones(player, entry, move, target, maxDamage, minDamage, damageBase)
 	end
 
 	entry.pendingMoveType = nil
@@ -1967,7 +2360,12 @@ local function castPassiveSelf(summon, entry, move)
 	else
 		return
 	end
-	pos:sendMagicEffect(move.effect or (move.heal and CONST_ME_MAGIC_GREEN or CONST_ME_MAGIC_BLUE))
+	local fx = moveFx(move)
+	if fx then
+		sendMoveFx(summon, move, fx, nil)
+	else
+		pos:sendMagicEffect(move.effect or (move.heal and CONST_ME_MAGIC_GREEN or CONST_ME_MAGIC_BLUE))
+	end
 	Tamer.moveText(summon, move)
 end
 
@@ -2111,6 +2509,7 @@ end
 
 -- a criatura vai ate o alvo do jogador e ataca; no modo automatico, solta os golpes sozinha
 function Tamer.combatThink()
+	clonesThink()
 	for playerId, entry in pairs(Tamer.active) do
 		local player = Player(playerId)
 		local summon = player and Creature(entry.cid)
@@ -2234,6 +2633,15 @@ function Tamer.onHealthChange(creature, attacker, primaryDamage, primaryType, se
 	local now = os.mtime()
 
 	local attackerEntry = attacker and Tamer.entryBySummon(attacker:getId())
+	-- clone (Double Team/Team) bate como a criatura original, com TAMER.cloneDamage do dano e sem disparar passivas
+	local attackerClone = false
+	if attacker and not attackerEntry then
+		attackerEntry = Tamer.cloneEntry(attacker:getId())
+		attackerClone = attackerEntry ~= nil
+		if attackerClone then
+			mult = mult * TAMER.cloneDamage
+		end
+	end
 	local targetEntry = Tamer.entryBySummon(creature:getId())
 	-- criatura domada em batalha (batendo ou apanhando): o treinador fica em combate (ícone de espadas e não desloga)
 	if attacker and attacker:getId() ~= creature:getId() then
@@ -2533,7 +2941,7 @@ function Tamer.onHealthChange(creature, attacker, primaryDamage, primaryType, se
 		if targetEntry and attacker and attacker ~= creature then
 			Tamer.triggerPassives(targetEntry, creature, "hit", attacker)
 		end
-		if attackerEntry then
+		if attackerEntry and not attackerClone then
 			Tamer.triggerPassives(attackerEntry, attacker, "attack", creature)
 		end
 	end
@@ -2563,6 +2971,14 @@ end
 
 function Tamer.onDeath(creature, corpse)
 	local creatureId = creature:getId()
+	-- clone (Double Team/Team): some sem deixar corpo
+	if Tamer.isClone(creatureId) then
+		forgetClone(creatureId)
+		if corpse and corpse:isItem() then
+			corpse:remove()
+		end
+		return
+	end
 	local playerId = Tamer.bySummon[creatureId]
 	if playerId then
 		-- criatura domada desmaiou
@@ -2602,11 +3018,14 @@ function Tamer.onDeath(creature, corpse)
 		end
 	end
 	local experience = (mtype and mtype:experience() or 0) * TAMER.expRate
+	-- o dano dos clones conta para a criatura original (uma vez por dono)
+	local credited = {}
 	for attackerId in pairs(creature:getDamageMap() or {}) do
-		local ownerId = Tamer.bySummon[attackerId]
-		local entry = ownerId and Tamer.active[ownerId]
+		local ownerId = Tamer.bySummon[attackerId] or Tamer.cloneOwner[attackerId]
+		local entry = ownerId and not credited[ownerId] and Tamer.active[ownerId]
 		local player = ownerId and Player(ownerId)
 		if entry and player then
+			credited[ownerId] = true
 			if yieldSpecies then
 				Tamer.addEvs(entry.data, yieldSpecies.evYield)
 				local summon = Creature(entry.cid)
@@ -2891,7 +3310,7 @@ local function moveInfo(id, slot)
 		power = move.power or 0, range = move.range or 0, area = move.area or 0,
 		cooldown = math.floor((move.cooldown or 0) * TAMER.moveCooldownMult),
 		shape = move.shape or "", length = move.length or 0, radius = move.radius or 0,
-		heal = move.heal or 0, drain = move.drain or 0,
+		heal = move.heal or 0, drain = move.drain or 0, clones = move.clones or 0, cloneDuration = move.cloneDuration or 0,
 		buff = move.buff and (move.buff.stat == "def" and "Defesa" or "Dano") or "",
 	}
 end

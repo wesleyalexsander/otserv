@@ -20,23 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-82" />
 		<!-- Night Slash (dark, single) -->
-		<attack name="death" interval="2000" chance="23" min="-36" max="-55" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_night_slash" interval="2000" chance="23" min="-36" max="-55" range="1" target="1" />
 		<!-- Slash (normal, single) -->
-		<attack name="physical" interval="2000" chance="23" min="-36" max="-55" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_slash" interval="2000" chance="23" min="-36" max="-55" range="1" target="1" />
 		<!-- Brine (water, single) -->
-		<attack name="drown" interval="2000" chance="25" min="-34" max="-52" range="4" target="1">
-			<attribute key="shootEffect" value="smallice" />
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_brine" interval="2000" chance="25" min="-34" max="-52" range="4" target="1" />
 		<!-- Ancient Power (rock, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-32" max="-48" range="4" target="1">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="physical" move="pk_ancient_power" interval="2000" chance="27" min="-32" max="-48" range="4" target="1" />
 	</attacks>
 	<defenses armor="18" defense="18" />
 </monster>

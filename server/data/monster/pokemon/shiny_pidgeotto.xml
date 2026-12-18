@@ -20,17 +20,11 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-47" />
 		<!-- Gust (flying, wave) -->
-		<attack name="physical" interval="2000" chance="30" min="-15" max="-23" length="4" spread="2">
-			<attribute key="areaEffect" value="bigclouds" />
-		</attack>
+		<attack name="physical" move="pk_gust" interval="2000" chance="30" min="-15" max="-23" length="4" spread="2" />
 		<!-- Tackle (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-15" max="-23" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_tackle" interval="2000" chance="30" min="-15" max="-23" range="1" target="1" />
 		<!-- Quick Attack (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-15" max="-23" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_quick_attack" interval="2000" chance="30" min="-15" max="-23" range="1" target="1" />
 	</attacks>
 	<defenses armor="9" defense="9" />
 </monster>

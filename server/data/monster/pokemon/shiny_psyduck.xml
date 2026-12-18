@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-42" />
 		<!-- Zen Headbutt (psychic, single) -->
-		<attack name="holy" interval="2000" chance="21" min="-35" max="-53" range="1" target="1">
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_zen_headbutt" interval="2000" chance="21" min="-35" max="-53" range="1" target="1" />
 		<!-- Water Pulse (water, beam) -->
-		<attack name="drown" interval="2000" chance="21" min="-26" max="-40" length="5" spread="0">
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_water_pulse" interval="2000" chance="21" min="-26" max="-40" length="5" spread="0" />
 		<!-- Confusion (psychic, single) -->
-		<attack name="holy" interval="2000" chance="30" min="-22" max="-33" range="4" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_confusion" interval="2000" chance="30" min="-22" max="-33" range="4" target="1" />
 		<!-- Scratch (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-18" max="-27" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_scratch" interval="2000" chance="30" min="-18" max="-27" range="1" target="1" />
 	</attacks>
 	<defenses armor="8" defense="8" />
 </monster>

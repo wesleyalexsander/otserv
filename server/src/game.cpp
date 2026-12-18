@@ -3969,6 +3969,9 @@ void Game::combatGetTypeInfo(CombatType_t combatType, Creature* target, TextColo
 
 bool Game::combatChangeHealth(Creature* attacker, Creature* target, CombatDamage& damage)
 {
+	if (damage.hitOrigin == ORIGIN_NONE) {
+		damage.hitOrigin = damage.origin;
+	}
 	const Position& targetPos = target->getPosition();
 	if (damage.primary.value > 0) {
 		if (target->getHealth() <= 0) {
@@ -4184,16 +4187,19 @@ bool Game::combatChangeHealth(Creature* attacker, Creature* target, CombatDamage
 		message.secondary.value = damage.secondary.value;
 
 		uint8_t hitEffect;
+		// o Lua pode trocar o efeito de sprite do acerto por FX desenhado no client (Creature:onHitFx)
+		const bool hitFx = g_events->eventCreatureOnHitFx(target, attacker,
+			message.primary.value ? damage.primary.type : damage.secondary.type, damage.hitOrigin);
 		if (message.primary.value) {
 			combatGetTypeInfo(damage.primary.type, target, message.primary.color, hitEffect);
-			if (hitEffect != CONST_ME_NONE) {
+			if (hitEffect != CONST_ME_NONE && !hitFx) {
 				addMagicEffect(spectators, targetPos, hitEffect);
 			}
 		}
 
 		if (message.secondary.value) {
 			combatGetTypeInfo(damage.secondary.type, target, message.secondary.color, hitEffect);
-			if (hitEffect != CONST_ME_NONE) {
+			if (hitEffect != CONST_ME_NONE && !hitFx) {
 				addMagicEffect(spectators, targetPos, hitEffect);
 			}
 		}

@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-85" />
 		<!-- Self-Destruct (normal, circle) -->
-		<attack name="physical" interval="2000" chance="8" min="-84" max="-126" radius="3" target="0">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="physical" move="pk_self_destruct" interval="2000" chance="8" min="-84" max="-126" radius="3" target="0" />
 		<!-- Explosion (normal, circle) -->
-		<attack name="physical" interval="2000" chance="8" min="-84" max="-126" radius="3" target="0">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="physical" move="pk_explosion" interval="2000" chance="8" min="-84" max="-126" radius="3" target="0" />
 		<!-- Discharge (electric, circle) -->
-		<attack name="energy" interval="2000" chance="16" min="-38" max="-58" radius="2" target="0">
-			<attribute key="areaEffect" value="energyarea" />
-		</attack>
+		<attack name="energy" move="pk_discharge" interval="2000" chance="16" min="-38" max="-58" radius="2" target="0" />
 		<!-- Thunder Punch (electric, single) -->
-		<attack name="energy" interval="2000" chance="21" min="-36" max="-54" range="1" target="1">
-			<attribute key="areaEffect" value="energy" />
-		</attack>
+		<attack name="energy" move="pk_thunder_punch" interval="2000" chance="21" min="-36" max="-54" range="1" target="1" />
 	</attacks>
 	<defenses armor="22" defense="22" />
 </monster>

@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-56" />
 		<!-- Lava Plume (fire, circle) -->
-		<attack name="fire" interval="2000" chance="16" min="-65" max="-98" radius="2" target="0">
-			<attribute key="areaEffect" value="firearea" />
-		</attack>
+		<attack name="fire" move="pk_lava_plume" interval="2000" chance="16" min="-65" max="-98" radius="2" target="0" />
 		<!-- Night Shade (ghost, single) -->
-		<attack name="death" interval="2000" chance="27" min="-48" max="-73" range="4" target="1">
-			<attribute key="shootEffect" value="death" />
-			<attribute key="areaEffect" value="mortarea" />
-		</attack>
+		<attack name="death" move="pk_night_shade" interval="2000" chance="27" min="-48" max="-73" range="4" target="1" />
 		<!-- Incinerate (fire, wave) -->
-		<attack name="fire" interval="2000" chance="21" min="-48" max="-73" length="4" spread="2">
-			<attribute key="areaEffect" value="firearea" />
-		</attack>
+		<attack name="fire" move="pk_incinerate" interval="2000" chance="21" min="-48" max="-73" length="4" spread="2" />
 		<!-- Clear Smog (poison, wave) -->
-		<attack name="earth" interval="2000" chance="25" min="-40" max="-60" length="4" spread="2">
-			<attribute key="areaEffect" value="greenbubble" />
-		</attack>
+		<attack name="earth" move="pk_clear_smog" interval="2000" chance="25" min="-40" max="-60" length="4" spread="2" />
 	</attacks>
 	<defenses armor="17" defense="17" />
 </monster>

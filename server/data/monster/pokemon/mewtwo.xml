@@ -20,30 +20,16 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-312" />
 		<!-- Psychic (psychic, burst) -->
-		<attack name="holy" interval="2000" chance="19" min="-366" max="-549" range="5" radius="4" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_psychic" interval="2000" chance="19" min="-366" max="-549" range="5" radius="4" target="1" />
 		<!-- Aura Sphere (fighting, burst) -->
-		<attack name="physical" interval="2000" chance="16" min="-326" max="-490" range="5" radius="4" target="1">
-			<attribute key="shootEffect" value="whirlwindsword" />
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="physical" move="pk_aura_sphere" interval="2000" chance="16" min="-326" max="-490" range="5" radius="4" target="1" />
 		<!-- Psycho Cut (psychic, burst) -->
-		<attack name="holy" interval="2000" chance="23" min="-284" max="-426" range="4" radius="4" target="1">
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_psycho_cut" interval="2000" chance="23" min="-284" max="-426" range="4" radius="4" target="1" />
 		<!-- Swift (normal, wave) -->
-		<attack name="physical" interval="2000" chance="21" min="-245" max="-368" length="10" spread="3">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="physical" move="pk_swift" interval="2000" chance="21" min="-245" max="-368" length="10" spread="3" />
 		<!-- poder do boss: círculo e onda (psychic) -->
-		<attack name="holy" interval="2000" chance="25" radius="5" target="0" min="-533" max="-853">
-			<attribute key="areaEffect" value="holydamage" />
-		</attack>
-		<attack name="holy" interval="2000" chance="20" length="8" spread="3" min="-533" max="-746">
-			<attribute key="areaEffect" value="holydamage" />
-		</attack>
+		<attack name="holy" move="wild_circle" interval="2000" chance="25" radius="5" target="0" min="-533" max="-853" />
+		<attack name="holy" move="wild_wave" interval="2000" chance="20" length="8" spread="3" min="-533" max="-746" />
 	</attacks>
 	<defenses armor="45" defense="45">
 		<defense name="healing" interval="2000" chance="8" min="1134" max="2268">

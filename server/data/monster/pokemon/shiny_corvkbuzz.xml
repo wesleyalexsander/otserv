@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-68" />
 		<!-- Drill Peck (flying, single) -->
-		<attack name="physical" interval="2000" chance="21" min="-38" max="-57" range="1" target="1">
-			<attribute key="areaEffect" value="smallclouds" />
-		</attack>
+		<attack name="physical" move="pk_drill_peck" interval="2000" chance="21" min="-38" max="-57" range="1" target="1" />
 		<!-- Steel Wing (steel, single) -->
-		<attack name="physical" interval="2000" chance="23" min="-33" max="-50" range="1" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_steel_wing" interval="2000" chance="23" min="-33" max="-50" range="1" target="1" />
 		<!-- Pluck (flying, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-28" max="-43" range="1" target="1">
-			<attribute key="areaEffect" value="smallclouds" />
-		</attack>
+		<attack name="physical" move="pk_pluck" interval="2000" chance="27" min="-28" max="-43" range="1" target="1" />
 		<!-- Peck (flying, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-16" max="-25" range="1" target="1">
-			<attribute key="areaEffect" value="smallclouds" />
-		</attack>
+		<attack name="physical" move="pk_peck" interval="2000" chance="30" min="-16" max="-25" range="1" target="1" />
 	</attacks>
 	<defenses armor="18" defense="18" />
 </monster>

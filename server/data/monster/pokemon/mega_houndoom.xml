@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-75" />
 		<!-- Inferno (fire, single) -->
-		<attack name="fire" interval="2000" chance="17" min="-92" max="-138" range="5" target="1">
-			<attribute key="shootEffect" value="fire" />
-			<attribute key="areaEffect" value="fireattack" />
-		</attack>
+		<attack name="fire" move="pk_inferno" interval="2000" chance="17" min="-92" max="-138" range="5" target="1" />
 		<!-- Foul Play (dark, single) -->
-		<attack name="death" interval="2000" chance="18" min="-87" max="-131" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_foul_play" interval="2000" chance="18" min="-87" max="-131" range="1" target="1" />
 		<!-- Flamethrower (fire, beam) -->
-		<attack name="fire" interval="2000" chance="14" min="-82" max="-124" length="5" spread="0">
-			<attribute key="areaEffect" value="fireattack" />
-		</attack>
+		<attack name="fire" move="pk_flamethrower" interval="2000" chance="14" min="-82" max="-124" length="5" spread="0" />
 		<!-- Crunch (dark, single) -->
-		<attack name="death" interval="2000" chance="21" min="-73" max="-110" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_crunch" interval="2000" chance="21" min="-73" max="-110" range="1" target="1" />
 	</attacks>
 	<defenses armor="15" defense="15" />
 </monster>

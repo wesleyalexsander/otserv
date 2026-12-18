@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-52" />
 		<!-- Bulldoze (ground, circle) -->
-		<attack name="earth" interval="2000" chance="21" min="-14" max="-21" radius="2" target="0">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="earth" move="pk_bulldoze" interval="2000" chance="21" min="-14" max="-21" radius="2" target="0" />
 		<!-- Rapid Spin (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-11" max="-17" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_rapid_spin" interval="2000" chance="30" min="-11" max="-17" range="1" target="1" />
 		<!-- Scratch (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-9" max="-14" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_scratch" interval="2000" chance="30" min="-9" max="-14" range="1" target="1" />
 		<!-- Fury Cutter (bug, single) -->
-		<attack name="earth" interval="2000" chance="30" min="-9" max="-14" range="1" target="1">
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_fury_cutter" interval="2000" chance="30" min="-9" max="-14" range="1" target="1" />
 	</attacks>
 	<defenses armor="14" defense="14" />
 </monster>

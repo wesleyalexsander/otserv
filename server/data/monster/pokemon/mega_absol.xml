@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-103" />
 		<!-- Future Sight (psychic, single) -->
-		<attack name="holy" interval="2000" chance="14" min="-94" max="-142" range="5" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_future_sight" interval="2000" chance="14" min="-94" max="-142" range="5" target="1" />
 		<!-- Razor Wind (normal, wave) -->
-		<attack name="physical" interval="2000" chance="16" min="-63" max="-95" length="4" spread="2">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="physical" move="pk_razor_wind" interval="2000" chance="16" min="-63" max="-95" length="4" spread="2" />
 		<!-- Slash (normal, single) -->
-		<attack name="physical" interval="2000" chance="23" min="-54" max="-82" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_slash" interval="2000" chance="23" min="-54" max="-82" range="1" target="1" />
 		<!-- Night Slash (dark, single) -->
-		<attack name="death" interval="2000" chance="23" min="-54" max="-82" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_night_slash" interval="2000" chance="23" min="-54" max="-82" range="1" target="1" />
 	</attacks>
 	<defenses armor="10" defense="10" />
 </monster>

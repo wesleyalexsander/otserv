@@ -20,23 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-62" />
 		<!-- Surf (water, circle) -->
-		<attack name="drown" interval="2000" chance="14" min="-61" max="-92" radius="2" target="0">
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_surf" interval="2000" chance="14" min="-61" max="-92" radius="2" target="0" />
 		<!-- Psychic (psychic, single) -->
-		<attack name="holy" interval="2000" chance="19" min="-61" max="-92" range="5" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_psychic" interval="2000" chance="19" min="-61" max="-92" range="5" target="1" />
 		<!-- Power Gem (rock, single) -->
-		<attack name="physical" interval="2000" chance="21" min="-54" max="-82" range="5" target="1">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="physical" move="pk_power_gem" interval="2000" chance="21" min="-54" max="-82" range="5" target="1" />
 		<!-- Headbutt (normal, single) -->
-		<attack name="physical" interval="2000" chance="23" min="-47" max="-71" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_headbutt" interval="2000" chance="23" min="-47" max="-71" range="1" target="1" />
 	</attacks>
 	<defenses armor="13" defense="13" />
 </monster>

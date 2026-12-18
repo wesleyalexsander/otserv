@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-61" />
 		<!-- Psychic (psychic, single) -->
-		<attack name="holy" interval="2000" chance="19" min="-50" max="-75" range="5" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_psychic" interval="2000" chance="19" min="-50" max="-75" range="5" target="1" />
 		<!-- Zen Headbutt (psychic, single) -->
-		<attack name="holy" interval="2000" chance="21" min="-44" max="-67" range="1" target="1">
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_zen_headbutt" interval="2000" chance="21" min="-44" max="-67" range="1" target="1" />
 		<!-- Headbutt (normal, single) -->
-		<attack name="physical" interval="2000" chance="23" min="-38" max="-58" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_headbutt" interval="2000" chance="23" min="-38" max="-58" range="1" target="1" />
 		<!-- Psybeam (psychic, beam) -->
-		<attack name="holy" interval="2000" chance="19" min="-36" max="-55" length="5" spread="0">
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_psybeam" interval="2000" chance="19" min="-36" max="-55" length="5" spread="0" />
 	</attacks>
 	<defenses armor="12" defense="12" />
 </monster>

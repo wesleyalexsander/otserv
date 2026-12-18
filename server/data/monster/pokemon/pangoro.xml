@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-87" />
 		<!-- Body Slam (normal, single) -->
-		<attack name="physical" interval="2000" chance="20" min="-46" max="-70" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_body_slam" interval="2000" chance="20" min="-46" max="-70" range="1" target="1" />
 		<!-- Crunch (dark, single) -->
-		<attack name="death" interval="2000" chance="21" min="-43" max="-65" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_crunch" interval="2000" chance="21" min="-43" max="-65" range="1" target="1" />
 		<!-- Night Slash (dark, single) -->
-		<attack name="death" interval="2000" chance="23" min="-38" max="-57" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_night_slash" interval="2000" chance="23" min="-38" max="-57" range="1" target="1" />
 		<!-- Slash (normal, single) -->
-		<attack name="physical" interval="2000" chance="23" min="-38" max="-57" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_slash" interval="2000" chance="23" min="-38" max="-57" range="1" target="1" />
 	</attacks>
 	<defenses armor="13" defense="13" />
 </monster>

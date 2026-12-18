@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-52" />
 		<!-- Last Resort (normal, single) -->
-		<attack name="physical" interval="2000" chance="12" min="-112" max="-169" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_last_resort" interval="2000" chance="12" min="-112" max="-169" range="1" target="1" />
 		<!-- Sky Attack (flying, single) -->
-		<attack name="physical" interval="2000" chance="12" min="-112" max="-169" range="1" target="1">
-			<attribute key="areaEffect" value="smallclouds" />
-		</attack>
+		<attack name="physical" move="pk_sky_attack" interval="2000" chance="12" min="-112" max="-169" range="1" target="1" />
 		<!-- Double-Edge (normal, single) -->
-		<attack name="physical" interval="2000" chance="14" min="-96" max="-145" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_double_edge" interval="2000" chance="14" min="-96" max="-145" range="1" target="1" />
 		<!-- Aura Sphere (fighting, burst) -->
-		<attack name="physical" interval="2000" chance="16" min="-64" max="-97" range="5" radius="1" target="1">
-			<attribute key="shootEffect" value="whirlwindsword" />
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="physical" move="pk_aura_sphere" interval="2000" chance="16" min="-64" max="-97" range="5" radius="1" target="1" />
 	</attacks>
 	<defenses armor="16" defense="16" />
 </monster>

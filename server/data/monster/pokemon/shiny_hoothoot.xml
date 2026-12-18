@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-28" />
 		<!-- Confusion (psychic, single) -->
-		<attack name="holy" interval="2000" chance="30" min="-14" max="-21" range="4" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_confusion" interval="2000" chance="30" min="-14" max="-21" range="4" target="1" />
 		<!-- Tackle (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-11" max="-17" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_tackle" interval="2000" chance="30" min="-11" max="-17" range="1" target="1" />
 		<!-- Echoed Voice (normal, wave) -->
-		<attack name="physical" interval="2000" chance="30" min="-11" max="-17" length="4" spread="2">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="physical" move="pk_echoed_voice" interval="2000" chance="30" min="-11" max="-17" length="4" spread="2" />
 		<!-- Peck (flying, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-10" max="-15" range="1" target="1">
-			<attribute key="areaEffect" value="smallclouds" />
-		</attack>
+		<attack name="physical" move="pk_peck" interval="2000" chance="30" min="-10" max="-15" range="1" target="1" />
 	</attacks>
 	<defenses armor="5" defense="5" />
 </monster>

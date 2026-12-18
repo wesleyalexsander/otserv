@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-65" />
 		<!-- Sucker Punch (dark, single) -->
-		<attack name="death" interval="2000" chance="23" min="-32" max="-48" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_sucker_punch" interval="2000" chance="23" min="-32" max="-48" range="1" target="1" />
 		<!-- Bug Bite (bug, single) -->
-		<attack name="earth" interval="2000" chance="27" min="-27" max="-41" range="1" target="1">
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_bug_bite" interval="2000" chance="27" min="-27" max="-41" range="1" target="1" />
 		<!-- Night Shade (ghost, single) -->
-		<attack name="death" interval="2000" chance="27" min="-27" max="-41" range="4" target="1">
-			<attribute key="shootEffect" value="death" />
-			<attribute key="areaEffect" value="mortarea" />
-		</attack>
+		<attack name="death" move="pk_night_shade" interval="2000" chance="27" min="-27" max="-41" range="4" target="1" />
 		<!-- Shadow Sneak (ghost, single) -->
-		<attack name="death" interval="2000" chance="30" min="-18" max="-28" range="1" target="1">
-			<attribute key="areaEffect" value="mortarea" />
-		</attack>
+		<attack name="death" move="pk_shadow_sneak" interval="2000" chance="30" min="-18" max="-28" range="1" target="1" />
 	</attacks>
 	<defenses armor="12" defense="12" />
 </monster>

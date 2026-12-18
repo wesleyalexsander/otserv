@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-69" />
 		<!-- Tri Attack (normal, single) -->
-		<attack name="physical" interval="2000" chance="21" min="-65" max="-98" range="5" target="1">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_tri_attack" interval="2000" chance="21" min="-65" max="-98" range="5" target="1" />
 		<!-- Discharge (electric, circle) -->
-		<attack name="energy" interval="2000" chance="16" min="-65" max="-98" radius="2" target="0">
-			<attribute key="areaEffect" value="energyarea" />
-		</attack>
+		<attack name="energy" move="pk_discharge" interval="2000" chance="16" min="-65" max="-98" radius="2" target="0" />
 		<!-- Spark (electric, single) -->
-		<attack name="energy" interval="2000" chance="25" min="-53" max="-80" range="1" target="1">
-			<attribute key="areaEffect" value="energy" />
-		</attack>
+		<attack name="energy" move="pk_spark" interval="2000" chance="25" min="-53" max="-80" range="1" target="1" />
 		<!-- Bulldoze (ground, circle) -->
-		<attack name="earth" interval="2000" chance="21" min="-49" max="-74" radius="2" target="0">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="earth" move="pk_bulldoze" interval="2000" chance="21" min="-49" max="-74" radius="2" target="0" />
 	</attacks>
 	<defenses armor="16" defense="16" />
 </monster>

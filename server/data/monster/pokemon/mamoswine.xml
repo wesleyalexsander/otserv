@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-92" />
 		<!-- Take Down (normal, single) -->
-		<attack name="physical" interval="2000" chance="19" min="-50" max="-76" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_take_down" interval="2000" chance="19" min="-50" max="-76" range="1" target="1" />
 		<!-- Ice Fang (ice, single) -->
-		<attack name="ice" interval="2000" chance="25" min="-37" max="-56" range="1" target="1">
-			<attribute key="areaEffect" value="iceattack" />
-		</attack>
+		<attack name="ice" move="pk_ice_fang" interval="2000" chance="25" min="-37" max="-56" range="1" target="1" />
 		<!-- Ancient Power (rock, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-34" max="-51" range="4" target="1">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="physical" move="pk_ancient_power" interval="2000" chance="27" min="-34" max="-51" range="4" target="1" />
 		<!-- Icy Wind (ice, wave) -->
-		<attack name="ice" interval="2000" chance="23" min="-31" max="-47" length="4" spread="2">
-			<attribute key="areaEffect" value="icetornado" />
-		</attack>
+		<attack name="ice" move="pk_icy_wind" interval="2000" chance="23" min="-31" max="-47" length="4" spread="2" />
 	</attacks>
 	<defenses armor="13" defense="13" />
 </monster>

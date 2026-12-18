@@ -20,9 +20,7 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-18" />
 		<!-- Tackle (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-5" max="-8" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_tackle" interval="2000" chance="30" min="-5" max="-8" range="1" target="1" />
 	</attacks>
 	<defenses armor="3" defense="3" />
 </monster>

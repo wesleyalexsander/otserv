@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-52" />
 		<!-- Headbutt (normal, single) -->
-		<attack name="physical" interval="2000" chance="23" min="-22" max="-34" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_headbutt" interval="2000" chance="23" min="-22" max="-34" range="1" target="1" />
 		<!-- Bite (dark, single) -->
-		<attack name="death" interval="2000" chance="27" min="-19" max="-29" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_bite" interval="2000" chance="27" min="-19" max="-29" range="1" target="1" />
 		<!-- Dragon Breath (dragon, wave) -->
-		<attack name="energy" interval="2000" chance="21" min="-19" max="-29" length="4" spread="2">
-			<attribute key="areaEffect" value="explosionarea" />
-		</attack>
+		<attack name="energy" move="pk_dragon_breath" interval="2000" chance="21" min="-19" max="-29" length="4" spread="2" />
 		<!-- Ember (fire, single) -->
-		<attack name="fire" interval="2000" chance="30" min="-12" max="-19" range="4" target="1">
-			<attribute key="shootEffect" value="fire" />
-			<attribute key="areaEffect" value="fireattack" />
-		</attack>
+		<attack name="fire" move="pk_ember" interval="2000" chance="30" min="-12" max="-19" range="4" target="1" />
 	</attacks>
 	<defenses armor="10" defense="10" />
 </monster>

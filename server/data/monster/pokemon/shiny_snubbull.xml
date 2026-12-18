@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-55" />
 		<!-- Headbutt (normal, single) -->
-		<attack name="physical" interval="2000" chance="23" min="-22" max="-34" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_headbutt" interval="2000" chance="23" min="-22" max="-34" range="1" target="1" />
 		<!-- Fire Fang (fire, single) -->
-		<attack name="fire" interval="2000" chance="25" min="-21" max="-32" range="1" target="1">
-			<attribute key="areaEffect" value="fireattack" />
-		</attack>
+		<attack name="fire" move="pk_fire_fang" interval="2000" chance="25" min="-21" max="-32" range="1" target="1" />
 		<!-- Ice Fang (ice, single) -->
-		<attack name="ice" interval="2000" chance="25" min="-21" max="-32" range="1" target="1">
-			<attribute key="areaEffect" value="iceattack" />
-		</attack>
+		<attack name="ice" move="pk_ice_fang" interval="2000" chance="25" min="-21" max="-32" range="1" target="1" />
 		<!-- Thunder Fang (electric, single) -->
-		<attack name="energy" interval="2000" chance="25" min="-21" max="-32" range="1" target="1">
-			<attribute key="areaEffect" value="energy" />
-		</attack>
+		<attack name="energy" move="pk_thunder_fang" interval="2000" chance="25" min="-21" max="-32" range="1" target="1" />
 	</attacks>
 	<defenses armor="8" defense="8" />
 </monster>

@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-40" />
 		<!-- Bite (dark, single) -->
-		<attack name="death" interval="2000" chance="27" min="-22" max="-34" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_bite" interval="2000" chance="27" min="-22" max="-34" range="1" target="1" />
 		<!-- Water Pulse (water, beam) -->
-		<attack name="drown" interval="2000" chance="21" min="-22" max="-34" length="5" spread="0">
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_water_pulse" interval="2000" chance="21" min="-22" max="-34" length="5" spread="0" />
 		<!-- Rapid Spin (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-18" max="-28" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_rapid_spin" interval="2000" chance="30" min="-18" max="-28" range="1" target="1" />
 		<!-- Tackle (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-15" max="-23" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_tackle" interval="2000" chance="30" min="-15" max="-23" range="1" target="1" />
 	</attacks>
 	<defenses armor="11" defense="11" />
 </monster>

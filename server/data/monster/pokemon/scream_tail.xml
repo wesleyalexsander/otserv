@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-61" />
 		<!-- Play Rough (fairy, single) -->
-		<attack name="holy" interval="2000" chance="19" min="-50" max="-75" range="1" target="1">
-			<attribute key="areaEffect" value="holydamage" />
-		</attack>
+		<attack name="holy" move="pk_play_rough" interval="2000" chance="19" min="-50" max="-75" range="1" target="1" />
 		<!-- Hyper Voice (normal, wave) -->
-		<attack name="physical" interval="2000" chance="14" min="-50" max="-75" length="4" spread="2">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="physical" move="pk_hyper_voice" interval="2000" chance="14" min="-50" max="-75" length="4" spread="2" />
 		<!-- Body Slam (normal, single) -->
-		<attack name="physical" interval="2000" chance="20" min="-48" max="-72" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_body_slam" interval="2000" chance="20" min="-48" max="-72" range="1" target="1" />
 		<!-- Psychic Fangs (psychic, single) -->
-		<attack name="holy" interval="2000" chance="20" min="-48" max="-72" range="1" target="1">
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_psychic_fangs" interval="2000" chance="20" min="-48" max="-72" range="1" target="1" />
 	</attacks>
 	<defenses armor="16" defense="16" />
 </monster>

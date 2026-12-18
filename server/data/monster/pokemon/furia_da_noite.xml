@@ -20,28 +20,16 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-382" />
 		<!-- Fusion Bolt (electric, burst) -->
-		<attack name="energy" interval="2000" chance="17" min="-346" max="-519" range="4" radius="4" target="1">
-			<attribute key="areaEffect" value="energy" />
-		</attack>
+		<attack name="energy" move="pk_fusion_bolt" interval="2000" chance="17" min="-346" max="-519" range="4" radius="4" target="1" />
 		<!-- Thunderbolt (electric, beam) -->
-		<attack name="energy" interval="2000" chance="14" min="-310" max="-465" length="11" spread="0">
-			<attribute key="areaEffect" value="energy" />
-		</attack>
+		<attack name="energy" move="pk_thunderbolt" interval="2000" chance="14" min="-310" max="-465" length="11" spread="0" />
 		<!-- Hyper Voice (normal, wave) -->
-		<attack name="physical" interval="2000" chance="14" min="-310" max="-465" length="10" spread="3">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="physical" move="pk_hyper_voice" interval="2000" chance="14" min="-310" max="-465" length="10" spread="3" />
 		<!-- Crunch (dark, burst) -->
-		<attack name="death" interval="2000" chance="21" min="-276" max="-415" range="4" radius="4" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_crunch" interval="2000" chance="21" min="-276" max="-415" range="4" radius="4" target="1" />
 		<!-- poder do boss: círculo e onda (dragon) -->
-		<attack name="energy" interval="2000" chance="25" radius="5" target="0" min="-451" max="-722">
-			<attribute key="areaEffect" value="firearea" />
-		</attack>
-		<attack name="energy" interval="2000" chance="20" length="8" spread="3" min="-451" max="-631">
-			<attribute key="areaEffect" value="firearea" />
-		</attack>
+		<attack name="energy" move="wild_circle" interval="2000" chance="25" radius="5" target="0" min="-451" max="-722" />
+		<attack name="energy" move="wild_wave" interval="2000" chance="20" length="8" spread="3" min="-451" max="-631" />
 	</attacks>
 	<defenses armor="60" defense="60">
 		<defense name="healing" interval="2000" chance="8" min="1116" max="2232">

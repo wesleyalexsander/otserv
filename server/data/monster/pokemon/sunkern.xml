@@ -20,19 +20,11 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-24" />
 		<!-- Tackle (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-8" max="-13" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_tackle" interval="2000" chance="30" min="-8" max="-13" range="1" target="1" />
 		<!-- Mega Drain (grass, single) -->
-		<attack name="earth" interval="2000" chance="30" min="-8" max="-13" range="4" target="1">
-			<attribute key="shootEffect" value="smallearth" />
-			<attribute key="areaEffect" value="smallplants" />
-		</attack>
+		<attack name="earth" move="pk_mega_drain" interval="2000" chance="30" min="-8" max="-13" range="4" target="1" />
 		<!-- Absorb (grass, burst) -->
-		<attack name="earth" interval="2000" chance="30" min="-6" max="-10" range="5" radius="1" target="1">
-			<attribute key="shootEffect" value="smallearth" />
-			<attribute key="areaEffect" value="plantattack" />
-		</attack>
+		<attack name="earth" move="pk_absorb" interval="2000" chance="30" min="-6" max="-10" range="5" radius="1" target="1" />
 	</attacks>
 	<defenses armor="5" defense="5" />
 </monster>

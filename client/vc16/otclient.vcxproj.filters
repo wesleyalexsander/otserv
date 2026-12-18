@@ -438,6 +438,9 @@
     <ClCompile Include="..\src\client\protocolgamesend.cpp">
       <Filter>Source Files\client</Filter>
     </ClCompile>
+    <ClCompile Include="..\src\client\spellfx.cpp">
+      <Filter>Source Files\client</Filter>
+    </ClCompile>
     <ClCompile Include="..\src\client\spritemanager.cpp">
       <Filter>Source Files\client</Filter>
     </ClCompile>
@@ -984,6 +987,9 @@
       <Filter>Header Files\client</Filter>
     </ClInclude>
     <ClInclude Include="..\src\client\protocolgame.h">
+      <Filter>Header Files\client</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\client\spellfx.h">
       <Filter>Header Files\client</Filter>
     </ClInclude>
     <ClInclude Include="..\src\client\spritemanager.h">

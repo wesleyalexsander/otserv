@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-62" />
 		<!-- Aqua Tail (water, single) -->
-		<attack name="drown" interval="2000" chance="19" min="-60" max="-91" range="1" target="1">
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_aqua_tail" interval="2000" chance="19" min="-60" max="-91" range="1" target="1" />
 		<!-- Dragon Pulse (dragon, beam) -->
-		<attack name="energy" interval="2000" chance="15" min="-57" max="-86" length="5" spread="0">
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="energy" move="pk_dragon_pulse" interval="2000" chance="15" min="-57" max="-86" length="5" spread="0" />
 		<!-- Water Pulse (water, beam) -->
-		<attack name="drown" interval="2000" chance="21" min="-40" max="-61" length="5" spread="0">
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_water_pulse" interval="2000" chance="21" min="-40" max="-61" length="5" spread="0" />
 		<!-- Poison Tail (poison, single) -->
-		<attack name="earth" interval="2000" chance="30" min="-33" max="-50" range="1" target="1">
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_poison_tail" interval="2000" chance="30" min="-33" max="-50" range="1" target="1" />
 	</attacks>
 	<defenses armor="15" defense="15" />
 </monster>

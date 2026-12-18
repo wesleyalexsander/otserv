@@ -20,10 +20,7 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-53" />
 		<!-- Hidden Power (normal, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-28" max="-43" range="4" target="1">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_hidden_power" interval="2000" chance="27" min="-28" max="-43" range="4" target="1" />
 	</attacks>
 	<defenses armor="8" defense="8" />
 </monster>

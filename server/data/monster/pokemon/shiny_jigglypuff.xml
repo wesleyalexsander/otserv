@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-36" />
 		<!-- Covet (normal, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-20" max="-30" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_covet" interval="2000" chance="27" min="-20" max="-30" range="1" target="1" />
 		<!-- Disarming Voice (fairy, wave) -->
-		<attack name="holy" interval="2000" chance="30" min="-13" max="-20" length="4" spread="2">
-			<attribute key="areaEffect" value="holyarea" />
-		</attack>
+		<attack name="holy" move="pk_disarming_voice" interval="2000" chance="30" min="-13" max="-20" length="4" spread="2" />
 		<!-- Echoed Voice (normal, wave) -->
-		<attack name="physical" interval="2000" chance="30" min="-13" max="-20" length="4" spread="2">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="physical" move="pk_echoed_voice" interval="2000" chance="30" min="-13" max="-20" length="4" spread="2" />
 		<!-- Sing (normal, single) -->
-		<attack name="physical" interval="2000" chance="10" min="-7" max="-11" range="4" target="1">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_sing" interval="2000" chance="10" min="-7" max="-11" range="4" target="1" />
 	</attacks>
 	<defenses armor="3" defense="3" />
 </monster>

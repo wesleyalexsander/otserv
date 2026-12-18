@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-68" />
 		<!-- Cross Poison (poison, single) -->
-		<attack name="earth" interval="2000" chance="23" min="-32" max="-48" range="1" target="1">
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_cross_poison" interval="2000" chance="23" min="-32" max="-48" range="1" target="1" />
 		<!-- Slash (normal, single) -->
-		<attack name="physical" interval="2000" chance="23" min="-32" max="-48" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_slash" interval="2000" chance="23" min="-32" max="-48" range="1" target="1" />
 		<!-- Scratch (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-18" max="-28" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_scratch" interval="2000" chance="30" min="-18" max="-28" range="1" target="1" />
 		<!-- Fury Cutter (bug, single) -->
-		<attack name="earth" interval="2000" chance="30" min="-18" max="-28" range="1" target="1">
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_fury_cutter" interval="2000" chance="30" min="-18" max="-28" range="1" target="1" />
 	</attacks>
 	<defenses armor="13" defense="13" />
 </monster>

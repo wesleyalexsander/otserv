@@ -20,23 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-58" />
 		<!-- Psychic (psychic, single) -->
-		<attack name="holy" interval="2000" chance="19" min="-72" max="-109" range="5" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_psychic" interval="2000" chance="19" min="-72" max="-109" range="5" target="1" />
 		<!-- Dazzling Gleam (fairy, wave) -->
-		<attack name="holy" interval="2000" chance="16" min="-65" max="-98" length="4" spread="2">
-			<attribute key="areaEffect" value="holyarea" />
-		</attack>
+		<attack name="holy" move="pk_dazzling_gleam" interval="2000" chance="16" min="-65" max="-98" length="4" spread="2" />
 		<!-- Mystical Fire (fire, single) -->
-		<attack name="fire" interval="2000" chance="21" min="-60" max="-91" range="4" target="1">
-			<attribute key="shootEffect" value="fire" />
-			<attribute key="areaEffect" value="fireattack" />
-		</attack>
+		<attack name="fire" move="pk_mystical_fire" interval="2000" chance="21" min="-60" max="-91" range="4" target="1" />
 		<!-- Psybeam (psychic, beam) -->
-		<attack name="holy" interval="2000" chance="19" min="-53" max="-80" length="5" spread="0">
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_psybeam" interval="2000" chance="19" min="-53" max="-80" length="5" spread="0" />
 	</attacks>
 	<defenses armor="11" defense="11" />
 </monster>

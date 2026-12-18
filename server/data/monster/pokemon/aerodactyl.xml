@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-78" />
 		<!-- Stone Edge (rock, rain) -->
-		<attack name="physical" interval="2000" chance="12" min="-51" max="-77" range="6" radius="3" target="1">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="physical" move="pk_stone_edge" interval="2000" chance="12" min="-51" max="-77" range="6" radius="3" target="1" />
 		<!-- Take Down (normal, single) -->
-		<attack name="physical" interval="2000" chance="19" min="-46" max="-69" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_take_down" interval="2000" chance="19" min="-46" max="-69" range="1" target="1" />
 		<!-- Crunch (dark, single) -->
-		<attack name="death" interval="2000" chance="21" min="-41" max="-62" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_crunch" interval="2000" chance="21" min="-41" max="-62" range="1" target="1" />
 		<!-- Iron Head (steel, single) -->
-		<attack name="physical" interval="2000" chance="21" min="-41" max="-62" range="1" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_iron_head" interval="2000" chance="21" min="-41" max="-62" range="1" target="1" />
 	</attacks>
 	<defenses armor="11" defense="11" />
 </monster>

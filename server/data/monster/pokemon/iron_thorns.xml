@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-96" />
 		<!-- Wild Charge (electric, single) -->
-		<attack name="energy" interval="2000" chance="19" min="-52" max="-78" range="1" target="1">
-			<attribute key="areaEffect" value="energy" />
-		</attack>
+		<attack name="energy" move="pk_wild_charge" interval="2000" chance="19" min="-52" max="-78" range="1" target="1" />
 		<!-- Rock Slide (rock, rain) -->
-		<attack name="physical" interval="2000" chance="17" min="-43" max="-65" range="6" radius="2" target="1">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="physical" move="pk_rock_slide" interval="2000" chance="17" min="-43" max="-65" range="6" radius="2" target="1" />
 		<!-- Fire Fang (fire, single) -->
-		<attack name="fire" interval="2000" chance="25" min="-38" max="-57" range="1" target="1">
-			<attribute key="areaEffect" value="fireattack" />
-		</attack>
+		<attack name="fire" move="pk_fire_fang" interval="2000" chance="25" min="-38" max="-57" range="1" target="1" />
 		<!-- Ice Fang (ice, single) -->
-		<attack name="ice" interval="2000" chance="25" min="-38" max="-57" range="1" target="1">
-			<attribute key="areaEffect" value="iceattack" />
-		</attack>
+		<attack name="ice" move="pk_ice_fang" interval="2000" chance="25" min="-38" max="-57" range="1" target="1" />
 	</attacks>
 	<defenses armor="18" defense="18" />
 </monster>

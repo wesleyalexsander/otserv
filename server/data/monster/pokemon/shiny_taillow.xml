@@ -20,13 +20,9 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-41" />
 		<!-- Quick Attack (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-10" max="-16" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_quick_attack" interval="2000" chance="30" min="-10" max="-16" range="1" target="1" />
 		<!-- Peck (flying, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-9" max="-14" range="1" target="1">
-			<attribute key="areaEffect" value="smallclouds" />
-		</attack>
+		<attack name="physical" move="pk_peck" interval="2000" chance="30" min="-9" max="-14" range="1" target="1" />
 	</attacks>
 	<defenses armor="5" defense="5" />
 </monster>

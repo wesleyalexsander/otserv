@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-52" />
 		<!-- Power Gem (rock, single) -->
-		<attack name="physical" interval="2000" chance="21" min="-43" max="-65" range="5" target="1">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="physical" move="pk_power_gem" interval="2000" chance="21" min="-43" max="-65" range="5" target="1" />
 		<!-- Bite (dark, single) -->
-		<attack name="death" interval="2000" chance="27" min="-32" max="-49" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_bite" interval="2000" chance="27" min="-32" max="-49" range="1" target="1" />
 		<!-- Assurance (dark, single) -->
-		<attack name="death" interval="2000" chance="27" min="-32" max="-49" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_assurance" interval="2000" chance="27" min="-32" max="-49" range="1" target="1" />
 		<!-- Fake Out (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-22" max="-33" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_fake_out" interval="2000" chance="30" min="-22" max="-33" range="1" target="1" />
 	</attacks>
 	<defenses armor="10" defense="10" />
 </monster>

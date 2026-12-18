@@ -20,23 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-48" />
 		<!-- Sky Attack (flying, single) -->
-		<attack name="physical" interval="2000" chance="12" min="-84" max="-127" range="1" target="1">
-			<attribute key="areaEffect" value="smallclouds" />
-		</attack>
+		<attack name="physical" move="pk_sky_attack" interval="2000" chance="12" min="-84" max="-127" range="1" target="1" />
 		<!-- Take Down (normal, single) -->
-		<attack name="physical" interval="2000" chance="19" min="-54" max="-81" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_take_down" interval="2000" chance="19" min="-54" max="-81" range="1" target="1" />
 		<!-- Extrasensory (psychic, single) -->
-		<attack name="holy" interval="2000" chance="21" min="-48" max="-73" range="5" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_extrasensory" interval="2000" chance="21" min="-48" max="-73" range="5" target="1" />
 		<!-- Air Slash (flying, single) -->
-		<attack name="physical" interval="2000" chance="21" min="-45" max="-68" range="4" target="1">
-			<attribute key="shootEffect" value="whirlwindsword" />
-			<attribute key="areaEffect" value="smallclouds" />
-		</attack>
+		<attack name="physical" move="pk_air_slash" interval="2000" chance="21" min="-45" max="-68" range="4" target="1" />
 	</attacks>
 	<defenses armor="8" defense="8" />
 </monster>

@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-65" />
 		<!-- Pursuit (dark, single) -->
-		<attack name="death" interval="2000" chance="30" min="-15" max="-23" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_pursuit" interval="2000" chance="30" min="-15" max="-23" range="1" target="1" />
 		<!-- Fury Attack (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-12" max="-18" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_fury_attack" interval="2000" chance="30" min="-12" max="-18" range="1" target="1" />
 		<!-- Twineedle (bug, single) -->
-		<attack name="earth" interval="2000" chance="30" min="-12" max="-18" range="1" target="1">
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_twineedle" interval="2000" chance="30" min="-12" max="-18" range="1" target="1" />
 		<!-- Rage (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-12" max="-18" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_rage" interval="2000" chance="30" min="-12" max="-18" range="1" target="1" />
 	</attacks>
 	<defenses armor="7" defense="7" />
 </monster>

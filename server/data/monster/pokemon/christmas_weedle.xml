@@ -20,13 +20,9 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-27" />
 		<!-- Bug Bite (bug, single) -->
-		<attack name="earth" interval="2000" chance="27" min="-11" max="-17" range="1" target="1">
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_bug_bite" interval="2000" chance="27" min="-11" max="-17" range="1" target="1" />
 		<!-- Poison Sting (poison, single) -->
-		<attack name="earth" interval="2000" chance="30" min="-5" max="-8" range="1" target="1">
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_poison_sting" interval="2000" chance="30" min="-5" max="-8" range="1" target="1" />
 	</attacks>
 	<defenses armor="5" defense="5" />
 </monster>

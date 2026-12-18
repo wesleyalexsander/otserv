@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-51" />
 		<!-- Flame Charge (fire, single) -->
-		<attack name="fire" interval="2000" chance="30" min="-16" max="-25" range="1" target="1">
-			<attribute key="areaEffect" value="fireattack" />
-		</attack>
+		<attack name="fire" move="pk_flame_charge" interval="2000" chance="30" min="-16" max="-25" range="1" target="1" />
 		<!-- Tackle (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-13" max="-20" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_tackle" interval="2000" chance="30" min="-13" max="-20" range="1" target="1" />
 		<!-- Ember (fire, single) -->
-		<attack name="fire" interval="2000" chance="30" min="-13" max="-20" range="4" target="1">
-			<attribute key="shootEffect" value="fire" />
-			<attribute key="areaEffect" value="fireattack" />
-		</attack>
+		<attack name="fire" move="pk_ember" interval="2000" chance="30" min="-13" max="-20" range="4" target="1" />
 		<!-- Quick Attack (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-13" max="-20" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_quick_attack" interval="2000" chance="30" min="-13" max="-20" range="1" target="1" />
 	</attacks>
 	<defenses armor="7" defense="7" />
 </monster>

@@ -20,29 +20,16 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-368" />
 		<!-- Psychic (psychic, burst) -->
-		<attack name="holy" interval="2000" chance="19" min="-346" max="-519" range="5" radius="4" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_psychic" interval="2000" chance="19" min="-346" max="-519" range="5" radius="4" target="1" />
 		<!-- Psyshock (psychic, beam) -->
-		<attack name="holy" interval="2000" chance="16" min="-309" max="-464" length="11" spread="0">
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_psyshock" interval="2000" chance="16" min="-309" max="-464" length="11" spread="0" />
 		<!-- Zen Headbutt (psychic, burst) -->
-		<attack name="holy" interval="2000" chance="21" min="-309" max="-464" range="4" radius="4" target="1">
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_zen_headbutt" interval="2000" chance="21" min="-309" max="-464" range="4" radius="4" target="1" />
 		<!-- Knock Off (dark, burst) -->
-		<attack name="death" interval="2000" chance="25" min="-252" max="-378" range="4" radius="4" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_knock_off" interval="2000" chance="25" min="-252" max="-378" range="4" radius="4" target="1" />
 		<!-- poder do boss: círculo e onda (psychic) -->
-		<attack name="holy" interval="2000" chance="25" radius="5" target="0" min="-504" max="-806">
-			<attribute key="areaEffect" value="holydamage" />
-		</attack>
-		<attack name="holy" interval="2000" chance="20" length="8" spread="3" min="-504" max="-706">
-			<attribute key="areaEffect" value="holydamage" />
-		</attack>
+		<attack name="holy" move="wild_circle" interval="2000" chance="25" radius="5" target="0" min="-504" max="-806" />
+		<attack name="holy" move="wild_wave" interval="2000" chance="20" length="8" spread="3" min="-504" max="-706" />
 	</attacks>
 	<defenses armor="24" defense="24">
 		<defense name="healing" interval="2000" chance="8" min="870" max="1740">

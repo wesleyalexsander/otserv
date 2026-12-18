@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-67" />
 		<!-- Discharge (electric, circle) -->
-		<attack name="energy" interval="2000" chance="16" min="-69" max="-104" radius="2" target="0">
-			<attribute key="areaEffect" value="energyarea" />
-		</attack>
+		<attack name="energy" move="pk_discharge" interval="2000" chance="16" min="-69" max="-104" radius="2" target="0" />
 		<!-- Tri Attack (normal, single) -->
-		<attack name="physical" interval="2000" chance="21" min="-69" max="-104" range="5" target="1">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_tri_attack" interval="2000" chance="21" min="-69" max="-104" range="5" target="1" />
 		<!-- Psybeam (psychic, beam) -->
-		<attack name="holy" interval="2000" chance="19" min="-56" max="-85" length="5" spread="0">
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_psybeam" interval="2000" chance="19" min="-56" max="-85" length="5" spread="0" />
 		<!-- Tackle (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-34" max="-52" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_tackle" interval="2000" chance="30" min="-34" max="-52" range="1" target="1" />
 	</attacks>
 	<defenses armor="12" defense="12" />
 </monster>

@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-40" />
 		<!-- Headbutt (normal, single) -->
-		<attack name="physical" interval="2000" chance="23" min="-25" max="-38" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_headbutt" interval="2000" chance="23" min="-25" max="-38" range="1" target="1" />
 		<!-- Powder Snow (ice, wave) -->
-		<attack name="ice" interval="2000" chance="30" min="-14" max="-22" length="4" spread="2">
-			<attribute key="areaEffect" value="icetornado" />
-		</attack>
+		<attack name="ice" move="pk_powder_snow" interval="2000" chance="30" min="-14" max="-22" length="4" spread="2" />
 		<!-- Ice Shard (ice, single) -->
-		<attack name="ice" interval="2000" chance="30" min="-14" max="-22" range="1" target="1">
-			<attribute key="areaEffect" value="iceattack" />
-		</attack>
+		<attack name="ice" move="pk_ice_shard" interval="2000" chance="30" min="-14" max="-22" range="1" target="1" />
 		<!-- Astonish (ghost, single) -->
-		<attack name="death" interval="2000" chance="30" min="-11" max="-17" range="1" target="1">
-			<attribute key="areaEffect" value="mortarea" />
-		</attack>
+		<attack name="death" move="pk_astonish" interval="2000" chance="30" min="-11" max="-17" range="1" target="1" />
 	</attacks>
 	<defenses armor="8" defense="8" />
 </monster>

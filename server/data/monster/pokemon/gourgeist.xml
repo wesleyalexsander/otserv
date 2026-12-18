@@ -21,23 +21,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-70" />
 		<!-- Explosion (normal, circle) -->
-		<attack name="physical" interval="2000" chance="8" min="-85" max="-128" radius="3" target="0">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="physical" move="pk_explosion" interval="2000" chance="8" min="-85" max="-128" radius="3" target="0" />
 		<!-- Moonblast (fairy, burst) -->
-		<attack name="holy" interval="2000" chance="13" min="-46" max="-70" range="5" radius="1" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="holyarea" />
-		</attack>
+		<attack name="holy" move="pk_moonblast" interval="2000" chance="13" min="-46" max="-70" range="5" radius="1" target="1" />
 		<!-- Seed Bomb (grass, single) -->
-		<attack name="earth" interval="2000" chance="21" min="-39" max="-59" range="1" target="1">
-			<attribute key="areaEffect" value="smallplants" />
-		</attack>
+		<attack name="earth" move="pk_seed_bomb" interval="2000" chance="21" min="-39" max="-59" range="1" target="1" />
 		<!-- Shadow Ball (ghost, burst) -->
-		<attack name="death" interval="2000" chance="16" min="-39" max="-59" range="5" radius="1" target="1">
-			<attribute key="shootEffect" value="death" />
-			<attribute key="areaEffect" value="mortarea" />
-		</attack>
+		<attack name="death" move="pk_shadow_ball" interval="2000" chance="16" min="-39" max="-59" range="5" radius="1" target="1" />
 	</attacks>
 	<defenses armor="20" defense="20" />
 </monster>

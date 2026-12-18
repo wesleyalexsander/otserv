@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-76" />
 		<!-- Discharge (electric, circle) -->
-		<attack name="energy" interval="2000" chance="16" min="-44" max="-67" radius="2" target="0">
-			<attribute key="areaEffect" value="energyarea" />
-		</attack>
+		<attack name="energy" move="pk_discharge" interval="2000" chance="16" min="-44" max="-67" radius="2" target="0" />
 		<!-- Vise Grip (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-30" max="-46" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_vice_grip" interval="2000" chance="30" min="-30" max="-46" range="1" target="1" />
 		<!-- Charge Beam (electric, beam) -->
-		<attack name="energy" interval="2000" chance="25" min="-28" max="-42" length="5" spread="0">
-			<attribute key="areaEffect" value="energy" />
-		</attack>
+		<attack name="energy" move="pk_charge_beam" interval="2000" chance="25" min="-28" max="-42" length="5" spread="0" />
 		<!-- Gear Grind (steel, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-28" max="-42" range="1" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_gear_grind" interval="2000" chance="30" min="-28" max="-42" range="1" target="1" />
 	</attacks>
 	<defenses armor="19" defense="19" />
 </monster>

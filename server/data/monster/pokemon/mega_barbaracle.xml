@@ -19,10 +19,7 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-100" />
-		<attack name="earth" interval="2000" chance="15" range="6" target="1" min="-37" max="-74">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="earth" move="wild_single" interval="2000" chance="15" range="6" target="1" min="-37" max="-74" />
 	</attacks>
 	<defenses armor="22" defense="22" />
 </monster>

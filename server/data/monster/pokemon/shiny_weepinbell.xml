@@ -20,23 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-64" />
 		<!-- Vine Whip (grass, single) -->
-		<attack name="earth" interval="2000" chance="30" min="-25" max="-38" range="1" target="1">
-			<attribute key="areaEffect" value="smallplants" />
-		</attack>
+		<attack name="earth" move="pk_vine_whip" interval="2000" chance="30" min="-25" max="-38" range="1" target="1" />
 		<!-- Wrap (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-17" max="-26" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_wrap" interval="2000" chance="30" min="-17" max="-26" range="1" target="1" />
 		<!-- Sleep Powder (grass, single) -->
-		<attack name="earth" interval="2000" chance="10" min="-12" max="-18" range="4" target="1">
-			<attribute key="shootEffect" value="smallearth" />
-			<attribute key="areaEffect" value="smallplants" />
-		</attack>
+		<attack name="earth" move="pk_sleep_powder" interval="2000" chance="10" min="-12" max="-18" range="4" target="1" />
 		<!-- Poison Powder (poison, single) -->
-		<attack name="earth" interval="2000" chance="10" min="-12" max="-18" range="4" target="1">
-			<attribute key="shootEffect" value="poison" />
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_poison_powder" interval="2000" chance="10" min="-12" max="-18" range="4" target="1" />
 	</attacks>
 	<defenses armor="8" defense="8" />
 </monster>

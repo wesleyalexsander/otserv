@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-58" />
 		<!-- Double-Edge (normal, single) -->
-		<attack name="physical" interval="2000" chance="14" min="-104" max="-157" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_double_edge" interval="2000" chance="14" min="-104" max="-157" range="1" target="1" />
 		<!-- Take Down (normal, single) -->
-		<attack name="physical" interval="2000" chance="19" min="-78" max="-117" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_take_down" interval="2000" chance="19" min="-78" max="-117" range="1" target="1" />
 		<!-- Bug Buzz (bug, single) -->
-		<attack name="earth" interval="2000" chance="19" min="-78" max="-117" range="5" target="1">
-			<attribute key="shootEffect" value="poison" />
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_bug_buzz" interval="2000" chance="19" min="-78" max="-117" range="5" target="1" />
 		<!-- Leech Life (bug, single) -->
-		<attack name="earth" interval="2000" chance="21" min="-70" max="-105" range="1" target="1">
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_leech_life" interval="2000" chance="21" min="-70" max="-105" range="1" target="1" />
 	</attacks>
 	<defenses armor="11" defense="11" />
 </monster>

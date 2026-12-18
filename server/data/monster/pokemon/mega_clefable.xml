@@ -19,10 +19,7 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-69" />
-		<attack name="holy" interval="2000" chance="15" range="6" target="1" min="-58" max="-116">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="holydamage" />
-		</attack>
+		<attack name="holy" move="wild_single" interval="2000" chance="15" range="6" target="1" min="-58" max="-116" />
 	</attacks>
 	<defenses armor="16" defense="16" />
 </monster>

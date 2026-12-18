@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-62" />
 		<!-- Uproar (normal, wave) -->
-		<attack name="physical" interval="2000" chance="14" min="-40" max="-61" length="4" spread="2">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="physical" move="pk_uproar" interval="2000" chance="14" min="-40" max="-61" length="4" spread="2" />
 		<!-- Throat Chop (dark, single) -->
-		<attack name="death" interval="2000" chance="21" min="-36" max="-54" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_throat_chop" interval="2000" chance="21" min="-36" max="-54" range="1" target="1" />
 		<!-- Slash (normal, single) -->
-		<attack name="physical" interval="2000" chance="23" min="-31" max="-47" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_slash" interval="2000" chance="23" min="-31" max="-47" range="1" target="1" />
 		<!-- Scratch (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-18" max="-27" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_scratch" interval="2000" chance="30" min="-18" max="-27" range="1" target="1" />
 	</attacks>
 	<defenses armor="13" defense="13" />
 </monster>

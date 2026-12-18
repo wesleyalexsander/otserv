@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-63" />
 		<!-- Stomp (normal, single) -->
-		<attack name="physical" interval="2000" chance="25" min="-40" max="-61" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_stomp" interval="2000" chance="25" min="-40" max="-61" range="1" target="1" />
 		<!-- Psybeam (psychic, beam) -->
-		<attack name="holy" interval="2000" chance="19" min="-40" max="-61" length="5" spread="0">
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_psybeam" interval="2000" chance="19" min="-40" max="-61" length="5" spread="0" />
 		<!-- Assurance (dark, single) -->
-		<attack name="death" interval="2000" chance="27" min="-37" max="-56" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_assurance" interval="2000" chance="27" min="-37" max="-56" range="1" target="1" />
 		<!-- Confusion (psychic, single) -->
-		<attack name="holy" interval="2000" chance="30" min="-30" max="-46" range="4" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_confusion" interval="2000" chance="30" min="-30" max="-46" range="4" target="1" />
 	</attacks>
 	<defenses armor="11" defense="11" />
 </monster>

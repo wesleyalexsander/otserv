@@ -20,13 +20,9 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-32" />
 		<!-- Tackle (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-7" max="-11" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_tackle" interval="2000" chance="30" min="-7" max="-11" range="1" target="1" />
 		<!-- Poison Sting (poison, single) -->
-		<attack name="earth" interval="2000" chance="30" min="-5" max="-8" range="1" target="1">
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_poison_sting" interval="2000" chance="30" min="-5" max="-8" range="1" target="1" />
 	</attacks>
 	<defenses armor="6" defense="6" />
 </monster>

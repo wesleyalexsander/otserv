@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-63" />
 		<!-- Zap Cannon (electric, beam) -->
-		<attack name="energy" interval="2000" chance="10" min="-92" max="-138" length="6" spread="0">
-			<attribute key="areaEffect" value="energy" />
-		</attack>
+		<attack name="energy" move="pk_zap_cannon" interval="2000" chance="10" min="-92" max="-138" length="6" spread="0" />
 		<!-- Take Down (normal, single) -->
-		<attack name="physical" interval="2000" chance="19" min="-68" max="-103" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_take_down" interval="2000" chance="19" min="-68" max="-103" range="1" target="1" />
 		<!-- Dragon Pulse (dragon, beam) -->
-		<attack name="energy" interval="2000" chance="15" min="-65" max="-98" length="5" spread="0">
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="energy" move="pk_dragon_pulse" interval="2000" chance="15" min="-65" max="-98" length="5" spread="0" />
 		<!-- Power Gem (rock, single) -->
-		<attack name="physical" interval="2000" chance="21" min="-61" max="-92" range="5" target="1">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="physical" move="pk_power_gem" interval="2000" chance="21" min="-61" max="-92" range="5" target="1" />
 	</attacks>
 	<defenses armor="14" defense="14" />
 </monster>

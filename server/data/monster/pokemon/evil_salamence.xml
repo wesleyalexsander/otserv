@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-98" />
 		<!-- Fly (flying, single) -->
-		<attack name="physical" interval="2000" chance="19" min="-70" max="-105" range="1" target="1">
-			<attribute key="areaEffect" value="smallclouds" />
-		</attack>
+		<attack name="physical" move="pk_fly" interval="2000" chance="19" min="-70" max="-105" range="1" target="1" />
 		<!-- Flamethrower (fire, beam) -->
-		<attack name="fire" interval="2000" chance="14" min="-70" max="-105" length="5" spread="0">
-			<attribute key="areaEffect" value="fireattack" />
-		</attack>
+		<attack name="fire" move="pk_flamethrower" interval="2000" chance="14" min="-70" max="-105" length="5" spread="0" />
 		<!-- Crunch (dark, single) -->
-		<attack name="death" interval="2000" chance="21" min="-62" max="-94" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_crunch" interval="2000" chance="21" min="-62" max="-94" range="1" target="1" />
 		<!-- Dragon Claw (dragon, single) -->
-		<attack name="energy" interval="2000" chance="21" min="-62" max="-94" range="1" target="1">
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="energy" move="pk_dragon_claw" interval="2000" chance="21" min="-62" max="-94" range="1" target="1" />
 	</attacks>
 	<defenses armor="13" defense="13" />
 </monster>

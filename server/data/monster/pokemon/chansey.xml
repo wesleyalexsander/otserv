@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-25" />
 		<!-- Take Down (normal, single) -->
-		<attack name="physical" interval="2000" chance="19" min="-32" max="-49" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_take_down" interval="2000" chance="19" min="-32" max="-49" range="1" target="1" />
 		<!-- Covet (normal, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-22" max="-33" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_covet" interval="2000" chance="27" min="-22" max="-33" range="1" target="1" />
 		<!-- Fling (dark, single) -->
-		<attack name="death" interval="2000" chance="27" min="-22" max="-33" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_fling" interval="2000" chance="27" min="-22" max="-33" range="1" target="1" />
 		<!-- Pound (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-14" max="-22" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_pound" interval="2000" chance="30" min="-14" max="-22" range="1" target="1" />
 	</attacks>
 	<defenses armor="1" defense="1" />
 </monster>

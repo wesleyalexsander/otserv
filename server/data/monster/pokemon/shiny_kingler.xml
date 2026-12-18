@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-89" />
 		<!-- Hammer Arm (fighting, single) -->
-		<attack name="physical" interval="2000" chance="17" min="-44" max="-67" range="1" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_hammer_arm" interval="2000" chance="17" min="-44" max="-67" range="1" target="1" />
 		<!-- Bubble Beam (water, beam) -->
-		<attack name="drown" interval="2000" chance="19" min="-29" max="-44" length="5" spread="0">
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_bubble_beam" interval="2000" chance="19" min="-29" max="-44" length="5" spread="0" />
 		<!-- Stomp (normal, single) -->
-		<attack name="physical" interval="2000" chance="25" min="-29" max="-44" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_stomp" interval="2000" chance="25" min="-29" max="-44" range="1" target="1" />
 		<!-- Flail (normal, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-26" max="-40" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_flail" interval="2000" chance="27" min="-26" max="-40" range="1" target="1" />
 	</attacks>
 	<defenses armor="19" defense="19" />
 </monster>

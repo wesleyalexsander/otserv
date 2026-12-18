@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-30" />
 		<!-- Covet (normal, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-32" max="-48" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_covet" interval="2000" chance="27" min="-32" max="-48" range="1" target="1" />
 		<!-- Confusion (psychic, single) -->
-		<attack name="holy" interval="2000" chance="30" min="-26" max="-39" range="4" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_confusion" interval="2000" chance="30" min="-26" max="-39" range="4" target="1" />
 		<!-- Pound (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-21" max="-32" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_pound" interval="2000" chance="30" min="-21" max="-32" range="1" target="1" />
 		<!-- Powder Snow (ice, wave) -->
-		<attack name="ice" interval="2000" chance="30" min="-21" max="-32" length="4" spread="2">
-			<attribute key="areaEffect" value="icetornado" />
-		</attack>
+		<attack name="ice" move="pk_powder_snow" interval="2000" chance="30" min="-21" max="-32" length="4" spread="2" />
 	</attacks>
 	<defenses armor="2" defense="2" />
 </monster>

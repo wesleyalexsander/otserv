@@ -20,29 +20,16 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-292" />
 		<!-- Sheer Cold (ice, burst) -->
-		<attack name="ice" interval="2000" chance="11" min="-597" max="-896" range="5" radius="4" target="1">
-			<attribute key="shootEffect" value="smallice" />
-			<attribute key="areaEffect" value="iceattack" />
-		</attack>
+		<attack name="ice" move="pk_sheer_cold" interval="2000" chance="11" min="-597" max="-896" range="5" radius="4" target="1" />
 		<!-- Origin Pulse (water, circle) -->
-		<attack name="drown" interval="2000" chance="12" min="-437" max="-656" radius="6" target="0">
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_origin_pulse" interval="2000" chance="12" min="-437" max="-656" radius="6" target="0" />
 		<!-- Aqua Tail (water, burst) -->
-		<attack name="drown" interval="2000" chance="19" min="-358" max="-537" range="4" radius="4" target="1">
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_aqua_tail" interval="2000" chance="19" min="-358" max="-537" range="4" radius="4" target="1" />
 		<!-- Muddy Water (water, wave) -->
-		<attack name="drown" interval="2000" chance="14" min="-358" max="-537" length="10" spread="3">
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_muddy_water" interval="2000" chance="14" min="-358" max="-537" length="10" spread="3" />
 		<!-- poder do boss: círculo e onda (water) -->
-		<attack name="drown" interval="2000" chance="25" radius="5" target="0" min="-521" max="-834">
-			<attribute key="areaEffect" value="iceattack" />
-		</attack>
-		<attack name="drown" interval="2000" chance="20" length="8" spread="3" min="-521" max="-729">
-			<attribute key="areaEffect" value="iceattack" />
-		</attack>
+		<attack name="drown" move="wild_circle" interval="2000" chance="25" radius="5" target="0" min="-521" max="-834" />
+		<attack name="drown" move="wild_wave" interval="2000" chance="20" length="8" spread="3" min="-521" max="-729" />
 	</attacks>
 	<defenses armor="45" defense="45">
 		<defense name="healing" interval="2000" chance="8" min="1104" max="2208">

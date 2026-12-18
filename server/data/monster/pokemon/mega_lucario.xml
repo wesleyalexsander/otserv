@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-104" />
 		<!-- Close Combat (fighting, single) -->
-		<attack name="physical" interval="2000" chance="14" min="-112" max="-168" range="1" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_close_combat" interval="2000" chance="14" min="-112" max="-168" range="1" target="1" />
 		<!-- Dragon Pulse (dragon, beam) -->
-		<attack name="energy" interval="2000" chance="15" min="-80" max="-120" length="5" spread="0">
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="energy" move="pk_dragon_pulse" interval="2000" chance="15" min="-80" max="-120" length="5" spread="0" />
 		<!-- Aura Sphere (fighting, burst) -->
-		<attack name="physical" interval="2000" chance="16" min="-74" max="-112" range="5" radius="1" target="1">
-			<attribute key="shootEffect" value="whirlwindsword" />
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="physical" move="pk_aura_sphere" interval="2000" chance="16" min="-74" max="-112" range="5" radius="1" target="1" />
 		<!-- Counter (fighting, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-56" max="-84" range="1" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_counter" interval="2000" chance="27" min="-56" max="-84" range="1" target="1" />
 	</attacks>
 	<defenses armor="15" defense="15" />
 </monster>

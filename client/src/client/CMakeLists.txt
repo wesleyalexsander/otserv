@@ -41,6 +41,8 @@ set(client_SOURCES ${client_SOURCES}
     ${CMAKE_CURRENT_LIST_DIR}/outfit.h
     ${CMAKE_CURRENT_LIST_DIR}/player.cpp
     ${CMAKE_CURRENT_LIST_DIR}/player.h
+    ${CMAKE_CURRENT_LIST_DIR}/spellfx.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/spellfx.h
     ${CMAKE_CURRENT_LIST_DIR}/spritemanager.cpp
     ${CMAKE_CURRENT_LIST_DIR}/spritemanager.h
     ${CMAKE_CURRENT_LIST_DIR}/statictext.cpp

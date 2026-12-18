@@ -20,23 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-39" />
 		<!-- Disarming Voice (fairy, wave) -->
-		<attack name="holy" interval="2000" chance="30" min="-16" max="-25" length="4" spread="2">
-			<attribute key="areaEffect" value="holyarea" />
-		</attack>
+		<attack name="holy" move="pk_disarming_voice" interval="2000" chance="30" min="-16" max="-25" length="4" spread="2" />
 		<!-- Pound (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-16" max="-25" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_pound" interval="2000" chance="30" min="-16" max="-25" range="1" target="1" />
 		<!-- Stored Power (psychic, single) -->
-		<attack name="holy" interval="2000" chance="30" min="-12" max="-19" range="4" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_stored_power" interval="2000" chance="30" min="-12" max="-19" range="4" target="1" />
 		<!-- Sing (normal, single) -->
-		<attack name="physical" interval="2000" chance="10" min="-9" max="-14" range="4" target="1">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_sing" interval="2000" chance="10" min="-9" max="-14" range="4" target="1" />
 	</attacks>
 	<defenses armor="8" defense="8" />
 </monster>

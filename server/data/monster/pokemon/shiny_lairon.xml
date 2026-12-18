@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-66" />
 		<!-- Iron Head (steel, single) -->
-		<attack name="physical" interval="2000" chance="21" min="-34" max="-52" range="1" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_iron_head" interval="2000" chance="21" min="-34" max="-52" range="1" target="1" />
 		<!-- Rock Slide (rock, rain) -->
-		<attack name="physical" interval="2000" chance="17" min="-32" max="-48" range="6" radius="2" target="1">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="physical" move="pk_rock_slide" interval="2000" chance="17" min="-32" max="-48" range="6" radius="2" target="1" />
 		<!-- Headbutt (normal, single) -->
-		<attack name="physical" interval="2000" chance="23" min="-30" max="-45" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_headbutt" interval="2000" chance="23" min="-30" max="-45" range="1" target="1" />
 		<!-- Metal Claw (steel, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-21" max="-32" range="1" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_metal_claw" interval="2000" chance="30" min="-21" max="-32" range="1" target="1" />
 	</attacks>
 	<defenses armor="23" defense="23" />
 </monster>

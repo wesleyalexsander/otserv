@@ -635,14 +635,15 @@ def wild_attacks(sp, spell):
     """Ataques do XML do selvagem a partir dos golpes reais da espécie (forma, alcance, efeitos)."""
     out = []
     grow = BOSS['grow'] if sp['legendary'] else 0
-    chosen = [MOVES_OUT[m] for lvl, m in sp['moves'] if m in MOVES_OUT and MOVES_OUT[m].get('power')
+    chosen = [(m, MOVES_OUT[m]) for lvl, m in sp['moves'] if m in MOVES_OUT and MOVES_OUT[m].get('power')
               and lvl <= sp['wild'][1]]
-    chosen.sort(key=lambda mv: -mv['power'])
-    for mv in chosen[:WILD_MOVES]:
+    chosen.sort(key=lambda c: -c[1]['power'])
+    for move_id, mv in chosen[:WILD_MOVES]:
         damage = max(1, round(spell * mv['power'] / 100))
         chance = int(clamp(round(1500 / mv['cooldown'] * 100), 8, 30))
-        attrs = [f'name="{XML_COMBAT.get(mv["type"], "physical")}"', 'interval="2000"', f'chance="{chance}"',
-                 f'min="-{max(1, damage * 2 // 3)}"', f'max="-{damage}"']
+        # move: o servidor chama Monster:onCastMove e o client desenha o FX do golpe (sem efeito de sprite)
+        attrs = [f'name="{XML_COMBAT.get(mv["type"], "physical")}"', f'move="{move_id}"', 'interval="2000"',
+                 f'chance="{chance}"', f'min="-{max(1, damage * 2 // 3)}"', f'max="-{damage}"']
         shape = mv.get('shape', 'single')
         if grow and shape == 'single':
             # boss: o golpe de alvo único vira uma explosão em volta do alvo
@@ -658,15 +659,8 @@ def wild_attacks(sp, spell):
             attrs += [f'range="{mv["range"]}"', f'radius="{mv["radius"] + grow}"', 'target="1"']
         else:
             attrs += [f'range="{mv.get("range", 1)}"', 'target="1"']
-        inner = []
-        if mv.get('shoot') and mv['shoot'][10:] in XML_ANI:
-            inner.append(f'\t\t\t<attribute key="shootEffect" value="{XML_ANI[mv["shoot"][10:]]}" />')
-        if mv.get('effect') and mv['effect'][9:] in XML_ME:
-            inner.append(f'\t\t\t<attribute key="areaEffect" value="{XML_ME[mv["effect"][9:]]}" />')
         out.append(f'\t\t<!-- {mv["name"]} ({mv["type"]}, {shape}) -->')
-        out.append('\t\t<attack ' + ' '.join(attrs) + '>')
-        out += inner
-        out.append('\t\t</attack>')
+        out.append('\t\t<attack ' + ' '.join(attrs) + ' />')
     return out
 
 
@@ -708,30 +702,22 @@ def monster_xml(sp, look):
     element = None if real else (ELEMENT[sp['pokeTypes'][0]] or (ELEMENT[sp['pokeTypes'][1]] if len(sp['pokeTypes']) > 1 else None))
     if element:
         combat, shoot, area = element
+        # move="wild_single": o FX sai pelo tipo da espécie (Tamer.wildMoveFx), sem efeito de sprite
         lines += [
-            f'\t\t<attack name="{combat}" interval="2000" chance="15" range="6" target="1" '
-            f'min="-{spell // 2}" max="-{spell}">',
-            f'\t\t\t<attribute key="shootEffect" value="{shoot}" />',
-            f'\t\t\t<attribute key="areaEffect" value="{area}" />',
-            '\t\t</attack>',
+            f'\t\t<attack name="{combat}" move="wild_single" interval="2000" chance="15" range="6" target="1" '
+            f'min="-{spell // 2}" max="-{spell}" />',
         ]
     defenses = [f'\t<defenses armor="{armor}" defense="{armor}" />']
     if boss:
         # o poder do boss: um círculo grande em volta dele e uma onda longa, no tipo principal
         main_type = sp['pokeTypes'][0]
         combat = XML_COMBAT.get(main_type, 'physical')
-        element = ELEMENT.get(main_type)
-        area = element[2] if element else XML_ME.get('GROUNDSHAKER', 'groundshaker')
         lines += [
             f'\t\t<!-- poder do boss: círculo e onda ({main_type}) -->',
-            f'\t\t<attack name="{combat}" interval="2000" chance="{BOSS['circle_chance']}" radius="5" target="0" '
-            f'min="-{spell}" max="-{round(spell * 1.6)}">',
-            f'\t\t\t<attribute key="areaEffect" value="{area}" />',
-            '\t\t</attack>',
-            f'\t\t<attack name="{combat}" interval="2000" chance="{BOSS['wave_chance']}" length="8" spread="3" '
-            f'min="-{spell}" max="-{round(spell * 1.4)}">',
-            f'\t\t\t<attribute key="areaEffect" value="{area}" />',
-            '\t\t</attack>',
+            f'\t\t<attack name="{combat}" move="wild_circle" interval="2000" chance="{BOSS['circle_chance']}" '
+            f'radius="5" target="0" min="-{spell}" max="-{round(spell * 1.6)}" />',
+            f'\t\t<attack name="{combat}" move="wild_wave" interval="2000" chance="{BOSS['wave_chance']}" '
+            f'length="8" spread="3" min="-{spell}" max="-{round(spell * 1.4)}" />',
         ]
         low, high = BOSS['heal']
         defenses = [

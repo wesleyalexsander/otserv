@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-64" />
 		<!-- Aqua Tail (water, single) -->
-		<attack name="drown" interval="2000" chance="19" min="-44" max="-67" range="1" target="1">
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_aqua_tail" interval="2000" chance="19" min="-44" max="-67" range="1" target="1" />
 		<!-- Slam (normal, single) -->
-		<attack name="physical" interval="2000" chance="21" min="-40" max="-60" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_slam" interval="2000" chance="21" min="-40" max="-60" range="1" target="1" />
 		<!-- Mud Shot (ground, single) -->
-		<attack name="earth" interval="2000" chance="30" min="-27" max="-41" range="4" target="1">
-			<attribute key="shootEffect" value="smallstone" />
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="earth" move="pk_mud_shot" interval="2000" chance="30" min="-27" max="-41" range="4" target="1" />
 		<!-- Water Gun (water, beam) -->
-		<attack name="drown" interval="2000" chance="30" min="-20" max="-30" length="5" spread="0">
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_water_gun" interval="2000" chance="30" min="-20" max="-30" length="5" spread="0" />
 	</attacks>
 	<defenses armor="14" defense="14" />
 </monster>

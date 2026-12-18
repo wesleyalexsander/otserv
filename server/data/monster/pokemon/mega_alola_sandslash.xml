@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-72" />
 		<!-- Crush Claw (normal, single) -->
-		<attack name="physical" interval="2000" chance="21" min="-30" max="-46" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_crush_claw" interval="2000" chance="21" min="-30" max="-46" range="1" target="1" />
 		<!-- Bulldoze (ground, circle) -->
-		<attack name="earth" interval="2000" chance="21" min="-24" max="-37" radius="2" target="0">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="earth" move="pk_bulldoze" interval="2000" chance="21" min="-24" max="-37" radius="2" target="0" />
 		<!-- Swift (normal, wave) -->
-		<attack name="physical" interval="2000" chance="21" min="-24" max="-37" length="4" spread="2">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="physical" move="pk_swift" interval="2000" chance="21" min="-24" max="-37" length="4" spread="2" />
 		<!-- Rapid Spin (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-20" max="-31" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_rapid_spin" interval="2000" chance="30" min="-20" max="-31" range="1" target="1" />
 	</attacks>
 	<defenses armor="18" defense="18" />
 </monster>

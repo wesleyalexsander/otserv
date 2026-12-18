@@ -21,22 +21,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-64" />
 		<!-- Hex (ghost, single) -->
-		<attack name="death" interval="2000" chance="25" min="-38" max="-58" range="4" target="1">
-			<attribute key="shootEffect" value="death" />
-			<attribute key="areaEffect" value="mortarea" />
-		</attack>
+		<attack name="death" move="pk_hex" interval="2000" chance="25" min="-38" max="-58" range="4" target="1" />
 		<!-- Ice Fang (ice, single) -->
-		<attack name="ice" interval="2000" chance="25" min="-38" max="-58" range="1" target="1">
-			<attribute key="areaEffect" value="iceattack" />
-		</attack>
+		<attack name="ice" move="pk_ice_fang" interval="2000" chance="25" min="-38" max="-58" range="1" target="1" />
 		<!-- Bite (dark, single) -->
-		<attack name="death" interval="2000" chance="27" min="-35" max="-53" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_bite" interval="2000" chance="27" min="-35" max="-53" range="1" target="1" />
 		<!-- Frost Breath (ice, wave) -->
-		<attack name="ice" interval="2000" chance="21" min="-35" max="-53" length="4" spread="2">
-			<attribute key="areaEffect" value="icetornado" />
-		</attack>
+		<attack name="ice" move="pk_frost_breath" interval="2000" chance="21" min="-35" max="-53" length="4" spread="2" />
 	</attacks>
 	<defenses armor="12" defense="12" />
 </monster>

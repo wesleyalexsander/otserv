@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-66" />
 		<!-- Body Slam (normal, single) -->
-		<attack name="physical" interval="2000" chance="20" min="-51" max="-77" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_body_slam" interval="2000" chance="20" min="-51" max="-77" range="1" target="1" />
 		<!-- Lava Plume (fire, circle) -->
-		<attack name="fire" interval="2000" chance="16" min="-48" max="-73" radius="2" target="0">
-			<attribute key="areaEffect" value="firearea" />
-		</attack>
+		<attack name="fire" move="pk_lava_plume" interval="2000" chance="16" min="-48" max="-73" radius="2" target="0" />
 		<!-- Flame Wheel (fire, single) -->
-		<attack name="fire" interval="2000" chance="27" min="-36" max="-55" range="1" target="1">
-			<attribute key="areaEffect" value="fireattack" />
-		</attack>
+		<attack name="fire" move="pk_flame_wheel" interval="2000" chance="27" min="-36" max="-55" range="1" target="1" />
 		<!-- Rapid Spin (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-30" max="-45" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_rapid_spin" interval="2000" chance="30" min="-30" max="-45" range="1" target="1" />
 	</attacks>
 	<defenses armor="23" defense="23" />
 </monster>

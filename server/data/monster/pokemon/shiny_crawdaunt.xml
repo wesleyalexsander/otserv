@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-83" />
 		<!-- Night Slash (dark, single) -->
-		<attack name="death" interval="2000" chance="23" min="-44" max="-66" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_night_slash" interval="2000" chance="23" min="-44" max="-66" range="1" target="1" />
 		<!-- Bubble Beam (water, beam) -->
-		<attack name="drown" interval="2000" chance="19" min="-41" max="-62" length="5" spread="0">
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_bubble_beam" interval="2000" chance="19" min="-41" max="-62" length="5" spread="0" />
 		<!-- Knock Off (dark, single) -->
-		<attack name="death" interval="2000" chance="25" min="-41" max="-62" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_knock_off" interval="2000" chance="25" min="-41" max="-62" range="1" target="1" />
 		<!-- Swift (normal, wave) -->
-		<attack name="physical" interval="2000" chance="21" min="-38" max="-57" length="4" spread="2">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="physical" move="pk_swift" interval="2000" chance="21" min="-38" max="-57" length="4" spread="2" />
 	</attacks>
 	<defenses armor="14" defense="14" />
 </monster>

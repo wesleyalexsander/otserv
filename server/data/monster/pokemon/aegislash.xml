@@ -21,21 +21,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-50" />
 		<!-- Head Smash (rock, single) -->
-		<attack name="physical" interval="2000" chance="11" min="-68" max="-103" range="1" target="1">
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="physical" move="pk_head_smash" interval="2000" chance="11" min="-68" max="-103" range="1" target="1" />
 		<!-- Sacred Sword (fighting, single) -->
-		<attack name="physical" interval="2000" chance="19" min="-41" max="-62" range="1" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_sacred_sword" interval="2000" chance="19" min="-41" max="-62" range="1" target="1" />
 		<!-- Iron Head (steel, single) -->
-		<attack name="physical" interval="2000" chance="21" min="-36" max="-55" range="1" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_iron_head" interval="2000" chance="21" min="-36" max="-55" range="1" target="1" />
 		<!-- Night Slash (dark, single) -->
-		<attack name="death" interval="2000" chance="23" min="-32" max="-48" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_night_slash" interval="2000" chance="23" min="-32" max="-48" range="1" target="1" />
 	</attacks>
 	<defenses armor="23" defense="23" />
 </monster>

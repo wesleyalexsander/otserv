@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-52" />
 		<!-- Take Down (normal, single) -->
-		<attack name="physical" interval="2000" chance="19" min="-43" max="-65" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_take_down" interval="2000" chance="19" min="-43" max="-65" range="1" target="1" />
 		<!-- Zen Headbutt (psychic, single) -->
-		<attack name="holy" interval="2000" chance="21" min="-38" max="-58" range="1" target="1">
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_zen_headbutt" interval="2000" chance="21" min="-38" max="-58" range="1" target="1" />
 		<!-- Pound (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-19" max="-29" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_pound" interval="2000" chance="30" min="-19" max="-29" range="1" target="1" />
 		<!-- Disarming Voice (fairy, wave) -->
-		<attack name="holy" interval="2000" chance="30" min="-19" max="-29" length="4" spread="2">
-			<attribute key="areaEffect" value="holyarea" />
-		</attack>
+		<attack name="holy" move="pk_disarming_voice" interval="2000" chance="30" min="-19" max="-29" length="4" spread="2" />
 	</attacks>
 	<defenses armor="14" defense="14" />
 </monster>

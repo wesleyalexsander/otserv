@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-69" />
 		<!-- Crunch (dark, single) -->
-		<attack name="death" interval="2000" chance="21" min="-34" max="-52" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_crunch" interval="2000" chance="21" min="-34" max="-52" range="1" target="1" />
 		<!-- Brick Break (fighting, single) -->
-		<attack name="physical" interval="2000" chance="21" min="-32" max="-48" range="1" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_brick_break" interval="2000" chance="21" min="-32" max="-48" range="1" target="1" />
 		<!-- Headbutt (normal, single) -->
-		<attack name="physical" interval="2000" chance="23" min="-30" max="-45" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_headbutt" interval="2000" chance="23" min="-30" max="-45" range="1" target="1" />
 		<!-- Facade (normal, single) -->
-		<attack name="physical" interval="2000" chance="23" min="-30" max="-45" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_facade" interval="2000" chance="23" min="-30" max="-45" range="1" target="1" />
 	</attacks>
 	<defenses armor="19" defense="19" />
 </monster>

@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-72" />
 		<!-- Cross Poison (poison, single) -->
-		<attack name="earth" interval="2000" chance="23" min="-39" max="-59" range="1" target="1">
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_cross_poison" interval="2000" chance="23" min="-39" max="-59" range="1" target="1" />
 		<!-- Air Cutter (flying, wave) -->
-		<attack name="physical" interval="2000" chance="21" min="-34" max="-51" length="4" spread="2">
-			<attribute key="areaEffect" value="bigclouds" />
-		</attack>
+		<attack name="physical" move="pk_air_cutter" interval="2000" chance="21" min="-34" max="-51" length="4" spread="2" />
 		<!-- Bite (dark, single) -->
-		<attack name="death" interval="2000" chance="27" min="-34" max="-51" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_bite" interval="2000" chance="27" min="-34" max="-51" range="1" target="1" />
 		<!-- Poison Fang (poison, single) -->
-		<attack name="earth" interval="2000" chance="30" min="-28" max="-42" range="1" target="1">
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_poison_fang" interval="2000" chance="30" min="-28" max="-42" range="1" target="1" />
 	</attacks>
 	<defenses armor="13" defense="13" />
 </monster>

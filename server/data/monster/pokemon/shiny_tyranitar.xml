@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-97" />
 		<!-- Hyper Beam (normal, beam) -->
-		<attack name="physical" interval="2000" chance="8" min="-106" max="-160" length="6" spread="0">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_hyper_beam" interval="2000" chance="8" min="-106" max="-160" length="6" spread="0" />
 		<!-- Giga Impact (normal, single) -->
-		<attack name="physical" interval="2000" chance="11" min="-106" max="-160" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_giga_impact" interval="2000" chance="11" min="-106" max="-160" range="1" target="1" />
 		<!-- Thrash (normal, single) -->
-		<attack name="physical" interval="2000" chance="14" min="-85" max="-128" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_thrash" interval="2000" chance="14" min="-85" max="-128" range="1" target="1" />
 		<!-- Earthquake (ground, circle) -->
-		<attack name="earth" interval="2000" chance="12" min="-71" max="-107" radius="3" target="0">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="earth" move="pk_earthquake" interval="2000" chance="12" min="-71" max="-107" radius="3" target="0" />
 	</attacks>
 	<defenses armor="18" defense="18" />
 </monster>

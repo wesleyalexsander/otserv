@@ -20,24 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-89" />
 		<!-- Sheer Cold (ice, single) -->
-		<attack name="ice" interval="2000" chance="11" min="-122" max="-184" range="5" target="1">
-			<attribute key="shootEffect" value="smallice" />
-			<attribute key="areaEffect" value="iceattack" />
-		</attack>
+		<attack name="ice" move="pk_sheer_cold" interval="2000" chance="11" min="-122" max="-184" range="5" target="1" />
 		<!-- Blizzard (ice, rain) -->
-		<attack name="ice" interval="2000" chance="12" min="-90" max="-135" range="6" radius="3" target="1">
-			<attribute key="shootEffect" value="smallice" />
-			<attribute key="areaEffect" value="icetornado" />
-		</attack>
+		<attack name="ice" move="pk_blizzard" interval="2000" chance="12" min="-90" max="-135" range="6" radius="3" target="1" />
 		<!-- Crunch (dark, single) -->
-		<attack name="death" interval="2000" chance="21" min="-65" max="-98" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_crunch" interval="2000" chance="21" min="-65" max="-98" range="1" target="1" />
 		<!-- Freeze-Dry (ice, single) -->
-		<attack name="ice" interval="2000" chance="23" min="-57" max="-86" range="4" target="1">
-			<attribute key="shootEffect" value="smallice" />
-			<attribute key="areaEffect" value="iceattack" />
-		</attack>
+		<attack name="ice" move="pk_freeze_dry" interval="2000" chance="23" min="-57" max="-86" range="4" target="1" />
 	</attacks>
 	<defenses armor="13" defense="13" />
 </monster>

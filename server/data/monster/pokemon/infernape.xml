@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-79" />
 		<!-- Close Combat (fighting, single) -->
-		<attack name="physical" interval="2000" chance="14" min="-86" max="-130" range="1" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_close_combat" interval="2000" chance="14" min="-86" max="-130" range="1" target="1" />
 		<!-- Flame Wheel (fire, single) -->
-		<attack name="fire" interval="2000" chance="27" min="-43" max="-65" range="1" target="1">
-			<attribute key="areaEffect" value="fireattack" />
-		</attack>
+		<attack name="fire" move="pk_flame_wheel" interval="2000" chance="27" min="-43" max="-65" range="1" target="1" />
 		<!-- Ember (fire, single) -->
-		<attack name="fire" interval="2000" chance="30" min="-28" max="-43" range="4" target="1">
-			<attribute key="shootEffect" value="fire" />
-			<attribute key="areaEffect" value="fireattack" />
-		</attack>
+		<attack name="fire" move="pk_ember" interval="2000" chance="30" min="-28" max="-43" range="4" target="1" />
 		<!-- Mach Punch (fighting, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-28" max="-43" range="1" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_mach_punch" interval="2000" chance="30" min="-28" max="-43" range="1" target="1" />
 	</attacks>
 	<defenses armor="12" defense="12" />
 </monster>

@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-68" />
 		<!-- Horn Attack (normal, single) -->
-		<attack name="physical" interval="2000" chance="25" min="-33" max="-50" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_horn_attack" interval="2000" chance="25" min="-33" max="-50" range="1" target="1" />
 		<!-- Water Pulse (water, beam) -->
-		<attack name="drown" interval="2000" chance="21" min="-30" max="-46" length="5" spread="0">
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_water_pulse" interval="2000" chance="21" min="-30" max="-46" length="5" spread="0" />
 		<!-- Flail (normal, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-30" max="-46" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_flail" interval="2000" chance="27" min="-30" max="-46" range="1" target="1" />
 		<!-- Peck (flying, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-17" max="-26" range="1" target="1">
-			<attribute key="areaEffect" value="smallclouds" />
-		</attack>
+		<attack name="physical" move="pk_peck" interval="2000" chance="30" min="-17" max="-26" range="1" target="1" />
 	</attacks>
 	<defenses armor="11" defense="11" />
 </monster>

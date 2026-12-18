@@ -20,32 +20,16 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-276" />
 		<!-- Aeroblast (flying, burst) -->
-		<attack name="physical" interval="2000" chance="12" min="-290" max="-436" range="5" radius="5" target="1">
-			<attribute key="shootEffect" value="whirlwindsword" />
-			<attribute key="areaEffect" value="bigclouds" />
-		</attack>
+		<attack name="physical" move="pk_aeroblast" interval="2000" chance="12" min="-290" max="-436" range="5" radius="5" target="1" />
 		<!-- Extrasensory (psychic, burst) -->
-		<attack name="holy" interval="2000" chance="21" min="-232" max="-349" range="5" radius="4" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_extrasensory" interval="2000" chance="21" min="-232" max="-349" range="5" radius="4" target="1" />
 		<!-- Ancient Power (rock, burst) -->
-		<attack name="physical" interval="2000" chance="27" min="-174" max="-262" range="4" radius="4" target="1">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="physical" move="pk_ancient_power" interval="2000" chance="27" min="-174" max="-262" range="4" radius="4" target="1" />
 		<!-- Weather Ball (normal, burst) -->
-		<attack name="physical" interval="2000" chance="25" min="-144" max="-216" range="5" radius="4" target="1">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="physical" move="pk_weather_ball" interval="2000" chance="25" min="-144" max="-216" range="5" radius="4" target="1" />
 		<!-- poder do boss: círculo e onda (psychic) -->
-		<attack name="holy" interval="2000" chance="25" radius="5" target="0" min="-379" max="-606">
-			<attribute key="areaEffect" value="holydamage" />
-		</attack>
-		<attack name="holy" interval="2000" chance="20" length="8" spread="3" min="-379" max="-531">
-			<attribute key="areaEffect" value="holydamage" />
-		</attack>
+		<attack name="holy" move="wild_circle" interval="2000" chance="25" radius="5" target="0" min="-379" max="-606" />
+		<attack name="holy" move="wild_wave" interval="2000" chance="20" length="8" spread="3" min="-379" max="-531" />
 	</attacks>
 	<defenses armor="66" defense="66">
 		<defense name="healing" interval="2000" chance="8" min="1134" max="2268">

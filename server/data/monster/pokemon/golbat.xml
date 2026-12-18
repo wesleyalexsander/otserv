@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-63" />
 		<!-- Air Cutter (flying, wave) -->
-		<attack name="physical" interval="2000" chance="21" min="-30" max="-46" length="4" spread="2">
-			<attribute key="areaEffect" value="bigclouds" />
-		</attack>
+		<attack name="physical" move="pk_air_cutter" interval="2000" chance="21" min="-30" max="-46" length="4" spread="2" />
 		<!-- Poison Fang (poison, single) -->
-		<attack name="earth" interval="2000" chance="30" min="-25" max="-38" range="1" target="1">
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_poison_fang" interval="2000" chance="30" min="-25" max="-38" range="1" target="1" />
 		<!-- Absorb (grass, burst) -->
-		<attack name="earth" interval="2000" chance="30" min="-15" max="-23" range="5" radius="1" target="1">
-			<attribute key="shootEffect" value="smallearth" />
-			<attribute key="areaEffect" value="plantattack" />
-		</attack>
+		<attack name="earth" move="pk_absorb" interval="2000" chance="30" min="-15" max="-23" range="5" radius="1" target="1" />
 		<!-- Astonish (ghost, single) -->
-		<attack name="death" interval="2000" chance="30" min="-15" max="-23" range="1" target="1">
-			<attribute key="areaEffect" value="mortarea" />
-		</attack>
+		<attack name="death" move="pk_astonish" interval="2000" chance="30" min="-15" max="-23" range="1" target="1" />
 	</attacks>
 	<defenses armor="12" defense="12" />
 </monster>

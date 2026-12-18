@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-55" />
 		<!-- Dive (water, single) -->
-		<attack name="drown" interval="2000" chance="21" min="-40" max="-61" range="1" target="1">
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_dive" interval="2000" chance="21" min="-40" max="-61" range="1" target="1" />
 		<!-- Brine (water, single) -->
-		<attack name="drown" interval="2000" chance="25" min="-33" max="-50" range="4" target="1">
-			<attribute key="shootEffect" value="smallice" />
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_brine" interval="2000" chance="25" min="-33" max="-50" range="4" target="1" />
 		<!-- Water Pulse (water, beam) -->
-		<attack name="drown" interval="2000" chance="21" min="-30" max="-46" length="5" spread="0">
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_water_pulse" interval="2000" chance="21" min="-30" max="-46" length="5" spread="0" />
 		<!-- Heavy Slam (steel, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-30" max="-46" range="1" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_heavy_slam" interval="2000" chance="27" min="-30" max="-46" range="1" target="1" />
 	</attacks>
 	<defenses armor="6" defense="6" />
 </monster>

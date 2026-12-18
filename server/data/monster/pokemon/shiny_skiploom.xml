@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-40" />
 		<!-- Tackle (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-14" max="-22" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_tackle" interval="2000" chance="30" min="-14" max="-22" range="1" target="1" />
 		<!-- Fairy Wind (fairy, wave) -->
-		<attack name="holy" interval="2000" chance="30" min="-14" max="-22" length="4" spread="2">
-			<attribute key="areaEffect" value="holyarea" />
-		</attack>
+		<attack name="holy" move="pk_fairy_wind" interval="2000" chance="30" min="-14" max="-22" length="4" spread="2" />
 		<!-- Absorb (grass, burst) -->
-		<attack name="earth" interval="2000" chance="30" min="-10" max="-16" range="5" radius="1" target="1">
-			<attribute key="shootEffect" value="smallearth" />
-			<attribute key="areaEffect" value="plantattack" />
-		</attack>
+		<attack name="earth" move="pk_absorb" interval="2000" chance="30" min="-10" max="-16" range="5" radius="1" target="1" />
 		<!-- Bullet Seed (grass, single) -->
-		<attack name="earth" interval="2000" chance="30" min="-10" max="-16" range="1" target="1">
-			<attribute key="areaEffect" value="smallplants" />
-		</attack>
+		<attack name="earth" move="pk_bullet_seed" interval="2000" chance="30" min="-10" max="-16" range="1" target="1" />
 	</attacks>
 	<defenses armor="8" defense="8" />
 </monster>

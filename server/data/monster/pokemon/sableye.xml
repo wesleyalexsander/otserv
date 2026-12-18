@@ -21,21 +21,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-56" />
 		<!-- Scratch (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-19" max="-29" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_scratch" interval="2000" chance="30" min="-19" max="-29" range="1" target="1" />
 		<!-- Shadow Sneak (ghost, single) -->
-		<attack name="death" interval="2000" chance="30" min="-19" max="-29" range="1" target="1">
-			<attribute key="areaEffect" value="mortarea" />
-		</attack>
+		<attack name="death" move="pk_shadow_sneak" interval="2000" chance="30" min="-19" max="-29" range="1" target="1" />
 		<!-- Fake Out (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-19" max="-29" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_fake_out" interval="2000" chance="30" min="-19" max="-29" range="1" target="1" />
 		<!-- Astonish (ghost, single) -->
-		<attack name="death" interval="2000" chance="30" min="-14" max="-22" range="1" target="1">
-			<attribute key="areaEffect" value="mortarea" />
-		</attack>
+		<attack name="death" move="pk_astonish" interval="2000" chance="30" min="-14" max="-22" range="1" target="1" />
 	</attacks>
 	<defenses armor="12" defense="12" />
 </monster>

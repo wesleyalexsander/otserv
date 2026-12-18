@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-42" />
 		<!-- Psybeam (psychic, beam) -->
-		<attack name="holy" interval="2000" chance="19" min="-38" max="-58" length="5" spread="0">
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_psybeam" interval="2000" chance="19" min="-38" max="-58" length="5" spread="0" />
 		<!-- Bug Bite (bug, single) -->
-		<attack name="earth" interval="2000" chance="27" min="-36" max="-54" range="1" target="1">
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_bug_bite" interval="2000" chance="27" min="-36" max="-54" range="1" target="1" />
 		<!-- Confusion (psychic, single) -->
-		<attack name="holy" interval="2000" chance="30" min="-29" max="-44" range="4" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_confusion" interval="2000" chance="30" min="-29" max="-44" range="4" target="1" />
 		<!-- Gust (flying, wave) -->
-		<attack name="physical" interval="2000" chance="30" min="-24" max="-36" length="4" spread="2">
-			<attribute key="areaEffect" value="bigclouds" />
-		</attack>
+		<attack name="physical" move="pk_gust" interval="2000" chance="30" min="-24" max="-36" length="4" spread="2" />
 	</attacks>
 	<defenses armor="8" defense="8" />
 </monster>

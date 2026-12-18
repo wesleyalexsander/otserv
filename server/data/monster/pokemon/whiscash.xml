@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-62" />
 		<!-- Belch (poison, single) -->
-		<attack name="earth" interval="2000" chance="14" min="-68" max="-102" range="5" target="1">
-			<attribute key="shootEffect" value="poison" />
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_belch" interval="2000" chance="14" min="-68" max="-102" range="5" target="1" />
 		<!-- Thrash (normal, single) -->
-		<attack name="physical" interval="2000" chance="14" min="-68" max="-102" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_thrash" interval="2000" chance="14" min="-68" max="-102" range="1" target="1" />
 		<!-- Aqua Tail (water, single) -->
-		<attack name="drown" interval="2000" chance="19" min="-50" max="-76" range="1" target="1">
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_aqua_tail" interval="2000" chance="19" min="-50" max="-76" range="1" target="1" />
 		<!-- Zen Headbutt (psychic, single) -->
-		<attack name="holy" interval="2000" chance="21" min="-45" max="-68" range="1" target="1">
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_zen_headbutt" interval="2000" chance="21" min="-45" max="-68" range="1" target="1" />
 	</attacks>
 	<defenses armor="12" defense="12" />
 </monster>

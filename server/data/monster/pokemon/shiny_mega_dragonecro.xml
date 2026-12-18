@@ -21,21 +21,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-97" />
 		<!-- Outrage (dragon, single) -->
-		<attack name="energy" interval="2000" chance="14" min="-88" max="-132" range="1" target="1">
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="energy" move="pk_outrage" interval="2000" chance="14" min="-88" max="-132" range="1" target="1" />
 		<!-- Dragon Rush (dragon, single) -->
-		<attack name="energy" interval="2000" chance="17" min="-73" max="-110" range="1" target="1">
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="energy" move="pk_dragon_rush" interval="2000" chance="17" min="-73" max="-110" range="1" target="1" />
 		<!-- Aqua Tail (water, single) -->
-		<attack name="drown" interval="2000" chance="19" min="-66" max="-99" range="1" target="1">
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_aqua_tail" interval="2000" chance="19" min="-66" max="-99" range="1" target="1" />
 		<!-- Extreme Speed (normal, single) -->
-		<attack name="physical" interval="2000" chance="21" min="-58" max="-88" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_extreme_speed" interval="2000" chance="21" min="-58" max="-88" range="1" target="1" />
 	</attacks>
 	<defenses armor="16" defense="16" />
 </monster>

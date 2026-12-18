@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-88" />
 		<!-- Psychic (psychic, single) -->
-		<attack name="holy" interval="2000" chance="19" min="-48" max="-72" range="5" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_psychic" interval="2000" chance="19" min="-48" max="-72" range="5" target="1" />
 		<!-- Sacred Sword (fighting, single) -->
-		<attack name="physical" interval="2000" chance="19" min="-48" max="-72" range="1" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_sacred_sword" interval="2000" chance="19" min="-48" max="-72" range="1" target="1" />
 		<!-- Aqua Cutter (water, single) -->
-		<attack name="drown" interval="2000" chance="23" min="-37" max="-56" range="1" target="1">
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_aqua_cutter" interval="2000" chance="23" min="-37" max="-56" range="1" target="1" />
 		<!-- Slash (normal, single) -->
-		<attack name="physical" interval="2000" chance="23" min="-37" max="-56" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_slash" interval="2000" chance="23" min="-37" max="-56" range="1" target="1" />
 	</attacks>
 	<defenses armor="11" defense="11" />
 </monster>

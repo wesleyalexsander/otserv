@@ -20,23 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-61" />
 		<!-- Future Sight (psychic, single) -->
-		<attack name="holy" interval="2000" chance="14" min="-92" max="-138" range="5" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_future_sight" interval="2000" chance="14" min="-92" max="-138" range="5" target="1" />
 		<!-- Flamethrower (fire, beam) -->
-		<attack name="fire" interval="2000" chance="14" min="-68" max="-103" length="5" spread="0">
-			<attribute key="areaEffect" value="fireattack" />
-		</attack>
+		<attack name="fire" move="pk_flamethrower" interval="2000" chance="14" min="-68" max="-103" length="5" spread="0" />
 		<!-- Shadow Ball (ghost, burst) -->
-		<attack name="death" interval="2000" chance="16" min="-61" max="-92" range="5" radius="1" target="1">
-			<attribute key="shootEffect" value="death" />
-			<attribute key="areaEffect" value="mortarea" />
-		</attack>
+		<attack name="death" move="pk_shadow_ball" interval="2000" chance="16" min="-61" max="-92" range="5" radius="1" target="1" />
 		<!-- Psyshock (psychic, beam) -->
-		<attack name="holy" interval="2000" chance="16" min="-61" max="-92" length="5" spread="0">
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_psyshock" interval="2000" chance="16" min="-61" max="-92" length="5" spread="0" />
 	</attacks>
 	<defenses armor="12" defense="12" />
 </monster>

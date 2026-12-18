@@ -20,23 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-60" />
 		<!-- Self-Destruct (normal, circle) -->
-		<attack name="physical" interval="2000" chance="8" min="-96" max="-144" radius="3" target="0">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="physical" move="pk_self_destruct" interval="2000" chance="8" min="-96" max="-144" radius="3" target="0" />
 		<!-- Hyper Beam (normal, beam) -->
-		<attack name="physical" interval="2000" chance="8" min="-82" max="-124" length="6" spread="0">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_hyper_beam" interval="2000" chance="8" min="-82" max="-124" length="6" spread="0" />
 		<!-- Earth Power (ground, single) -->
-		<attack name="earth" interval="2000" chance="19" min="-49" max="-74" range="5" target="1">
-			<attribute key="shootEffect" value="smallstone" />
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="earth" move="pk_earth_power" interval="2000" chance="19" min="-49" max="-74" range="5" target="1" />
 		<!-- Extrasensory (psychic, single) -->
-		<attack name="holy" interval="2000" chance="21" min="-44" max="-66" range="5" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_extrasensory" interval="2000" chance="21" min="-44" max="-66" range="5" target="1" />
 	</attacks>
 	<defenses armor="18" defense="18" />
 </monster>

@@ -20,30 +20,16 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-280" />
 		<!-- Psychic (psychic, burst) -->
-		<attack name="holy" interval="2000" chance="19" min="-264" max="-396" range="5" radius="4" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_psychic" interval="2000" chance="19" min="-264" max="-396" range="5" radius="4" target="1" />
 		<!-- Meteor Mash (steel, rain) -->
-		<attack name="physical" interval="2000" chance="14" min="-264" max="-396" range="6" radius="5" target="1">
-			<attribute key="shootEffect" value="spear" />
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="physical" move="pk_meteor_mash" interval="2000" chance="14" min="-264" max="-396" range="6" radius="5" target="1" />
 		<!-- Zen Headbutt (psychic, burst) -->
-		<attack name="holy" interval="2000" chance="21" min="-235" max="-353" range="4" radius="4" target="1">
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_zen_headbutt" interval="2000" chance="21" min="-235" max="-353" range="4" radius="4" target="1" />
 		<!-- Swift (normal, wave) -->
-		<attack name="physical" interval="2000" chance="21" min="-176" max="-265" length="10" spread="3">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="physical" move="pk_swift" interval="2000" chance="21" min="-176" max="-265" length="10" spread="3" />
 		<!-- poder do boss: círculo e onda (steel) -->
-		<attack name="physical" interval="2000" chance="25" radius="5" target="0" min="-384" max="-614">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
-		<attack name="physical" interval="2000" chance="20" length="8" spread="3" min="-384" max="-538">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="physical" move="wild_circle" interval="2000" chance="25" radius="5" target="0" min="-384" max="-614" />
+		<attack name="physical" move="wild_wave" interval="2000" chance="20" length="8" spread="3" min="-384" max="-538" />
 	</attacks>
 	<defenses armor="51" defense="51">
 		<defense name="healing" interval="2000" chance="8" min="1020" max="2040">

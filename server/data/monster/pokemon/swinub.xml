@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-38" />
 		<!-- Flail (normal, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-15" max="-23" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_flail" interval="2000" chance="27" min="-15" max="-23" range="1" target="1" />
 		<!-- Tackle (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-10" max="-15" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_tackle" interval="2000" chance="30" min="-10" max="-15" range="1" target="1" />
 		<!-- Powder Snow (ice, wave) -->
-		<attack name="ice" interval="2000" chance="30" min="-10" max="-15" length="4" spread="2">
-			<attribute key="areaEffect" value="icetornado" />
-		</attack>
+		<attack name="ice" move="pk_powder_snow" interval="2000" chance="30" min="-10" max="-15" length="4" spread="2" />
 		<!-- Mud-Slap (ground, single) -->
-		<attack name="earth" interval="2000" chance="30" min="-8" max="-12" range="4" target="1">
-			<attribute key="shootEffect" value="smallstone" />
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="earth" move="pk_mud_slap" interval="2000" chance="30" min="-8" max="-12" range="4" target="1" />
 	</attacks>
 	<defenses armor="7" defense="7" />
 </monster>

@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-61" />
 		<!-- Hyper Fang (normal, single) -->
-		<attack name="physical" interval="2000" chance="21" min="-34" max="-51" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_hyper_fang" interval="2000" chance="21" min="-34" max="-51" range="1" target="1" />
 		<!-- Crunch (dark, single) -->
-		<attack name="death" interval="2000" chance="21" min="-34" max="-51" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_crunch" interval="2000" chance="21" min="-34" max="-51" range="1" target="1" />
 		<!-- Sucker Punch (dark, single) -->
-		<attack name="death" interval="2000" chance="23" min="-29" max="-44" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_sucker_punch" interval="2000" chance="23" min="-29" max="-44" range="1" target="1" />
 		<!-- Bite (dark, single) -->
-		<attack name="death" interval="2000" chance="27" min="-25" max="-38" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_bite" interval="2000" chance="27" min="-25" max="-38" range="1" target="1" />
 	</attacks>
 	<defenses armor="10" defense="10" />
 </monster>

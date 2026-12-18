@@ -60,11 +60,12 @@ Painter::Painter()
                                                                glslMainFragmentShader + glslSolidColorOnTextureFragmentShader);
     m_drawOutfitLayersProgram = PainterShaderProgram::create("drawOutfitLayersProgram", glslOutfitVertexShader, glslOutfitFragmentShader, true);
     m_drawNewProgram = PainterShaderProgram::create("drawNewProgram", newVertexShader, newFragmentShader);
+    m_drawColoredTextureProgram = PainterShaderProgram::create("drawColoredTextureProgram", newVertexShader, coloredTextureFragmentShader);
     m_drawTextProgram = PainterShaderProgram::create("drawTextProgram", textVertexShader, textFragmentShader);
     m_drawLineProgram = PainterShaderProgram::create("drawLineProgram", lineVertexShader, lineFragmentShader);
 
     if (!m_drawTexturedProgram || !m_drawSolidColorProgram || !m_drawSolidColorOnTextureProgram || !m_drawOutfitLayersProgram ||
-        !m_drawNewProgram || !m_drawTextProgram || !m_drawLineProgram) {
+        !m_drawNewProgram || !m_drawColoredTextureProgram || !m_drawTextProgram || !m_drawLineProgram) {
         g_logger.fatal("Can't setup default shaders, check log file for details");
     }
 
@@ -745,6 +746,33 @@ void Painter::setOffset(const Point& offset)
 {
     if (!m_shaderProgram) return;
     m_shaderProgram->setOffset(offset);
+}
+
+void Painter::drawColoredTexture(const TexturePtr& texture, const std::vector<float>& vertex, const std::vector<float>& texCoords, const std::vector<float>& color, int size)
+{
+    if (!texture || size <= 0)
+        return;
+    setTexture(texture);
+    // Texture::update de outras texturas faz glBindTexture direto: garante a nossa na unidade 0
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, texture->getId());
+    m_glTextureId = texture->getId();
+    m_drawColoredTextureProgram->bind();
+    m_drawColoredTextureProgram->setTransformMatrix(m_transformMatrix);
+    m_drawColoredTextureProgram->setProjectionMatrix(m_projectionMatrix);
+    m_drawColoredTextureProgram->setTextureMatrix(m_textureMatrix);
+
+    PainterShaderProgram::enableAttributeArray(PainterShaderProgram::COLOR_ATTR);
+
+    m_drawColoredTextureProgram->setAttributeArray(PainterShaderProgram::VERTEX_ATTR, vertex.data(), 2);
+    m_drawColoredTextureProgram->setAttributeArray(PainterShaderProgram::TEXCOORD_ATTR, texCoords.data(), 2);
+    m_drawColoredTextureProgram->setAttributeArray(PainterShaderProgram::COLOR_ATTR, color.data(), 4);
+
+    glDrawArrays(GL_TRIANGLES, 0, size);
+    m_draws += size;
+    m_calls += 1;
+
+    PainterShaderProgram::disableAttributeArray(PainterShaderProgram::COLOR_ATTR);
 }
 
 void Painter::drawCache(const std::vector<float>& vertex, const std::vector<float>& texture, const std::vector<float>& color, int size)

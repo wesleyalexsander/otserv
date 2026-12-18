@@ -50,6 +50,7 @@
 #include "uisprite.h"
 #include "outfit.h"
 #include "healthbars.h"
+#include "spellfx.h"
 
 #include <framework/luaengine/luainterface.h>
 
@@ -350,6 +351,10 @@ void Client::registerLuaFunctions()
     g_lua.bindSingletonFunction("g_game", "isTileThingLuaCallbackEnabled", &Game::isTileThingLuaCallbackEnabled, &g_game);
     g_lua.bindSingletonFunction("g_game", "getRecivedPacketsCount", &Game::getRecivedPacketsCount, &g_game);
     g_lua.bindSingletonFunction("g_game", "getRecivedPacketsSize", &Game::getRecivedPacketsSize, &g_game);
+
+    g_lua.registerSingletonClass("g_spellFx");
+    g_lua.bindSingletonFunction("g_spellFx", "add", &SpellFxManager::add, &g_spellFx);
+    g_lua.bindSingletonFunction("g_spellFx", "clear", &SpellFxManager::clear, &g_spellFx);
 
     g_lua.registerSingletonClass("g_healthBars");
     g_lua.bindSingletonFunction("g_healthBars", "addHealthBackground", &HealthBars::addHealthBackground, &g_healthBars);

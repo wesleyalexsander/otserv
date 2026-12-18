@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-64" />
 		<!-- Sheer Cold (ice, single) -->
-		<attack name="ice" interval="2000" chance="11" min="-88" max="-132" range="5" target="1">
-			<attribute key="shootEffect" value="smallice" />
-			<attribute key="areaEffect" value="iceattack" />
-		</attack>
+		<attack name="ice" move="pk_sheer_cold" interval="2000" chance="11" min="-88" max="-132" range="5" target="1" />
 		<!-- Headbutt (normal, single) -->
-		<attack name="physical" interval="2000" chance="23" min="-41" max="-62" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_headbutt" interval="2000" chance="23" min="-41" max="-62" range="1" target="1" />
 		<!-- Ice Fang (ice, single) -->
-		<attack name="ice" interval="2000" chance="25" min="-38" max="-58" range="1" target="1">
-			<attribute key="areaEffect" value="iceattack" />
-		</attack>
+		<attack name="ice" move="pk_ice_fang" interval="2000" chance="25" min="-38" max="-58" range="1" target="1" />
 		<!-- Frost Breath (ice, wave) -->
-		<attack name="ice" interval="2000" chance="21" min="-35" max="-53" length="4" spread="2">
-			<attribute key="areaEffect" value="icetornado" />
-		</attack>
+		<attack name="ice" move="pk_frost_breath" interval="2000" chance="21" min="-35" max="-53" length="4" spread="2" />
 	</attacks>
 	<defenses armor="13" defense="13" />
 </monster>

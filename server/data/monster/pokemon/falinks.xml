@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-74" />
 		<!-- Headbutt (normal, single) -->
-		<attack name="physical" interval="2000" chance="23" min="-37" max="-56" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_headbutt" interval="2000" chance="23" min="-37" max="-56" range="1" target="1" />
 		<!-- Reversal (fighting, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-32" max="-48" range="1" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_reversal" interval="2000" chance="27" min="-32" max="-48" range="1" target="1" />
 		<!-- Tackle (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-21" max="-32" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_tackle" interval="2000" chance="30" min="-21" max="-32" range="1" target="1" />
 		<!-- Rock Smash (fighting, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-21" max="-32" range="1" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_rock_smash" interval="2000" chance="30" min="-21" max="-32" range="1" target="1" />
 	</attacks>
 	<defenses armor="17" defense="17" />
 </monster>

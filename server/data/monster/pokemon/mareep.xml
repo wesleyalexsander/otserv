@@ -20,18 +20,11 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-34" />
 		<!-- Tackle (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-17" max="-26" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_tackle" interval="2000" chance="30" min="-17" max="-26" range="1" target="1" />
 		<!-- Thunder Shock (electric, beam) -->
-		<attack name="energy" interval="2000" chance="30" min="-17" max="-26" length="5" spread="0">
-			<attribute key="areaEffect" value="energy" />
-		</attack>
+		<attack name="energy" move="pk_thunder_shock" interval="2000" chance="30" min="-17" max="-26" length="5" spread="0" />
 		<!-- Thunder Wave (electric, single) -->
-		<attack name="energy" interval="2000" chance="10" min="-9" max="-14" range="4" target="1">
-			<attribute key="shootEffect" value="energy" />
-			<attribute key="areaEffect" value="energy" />
-		</attack>
+		<attack name="energy" move="pk_thunder_wave" interval="2000" chance="10" min="-9" max="-14" range="4" target="1" />
 	</attacks>
 	<defenses armor="7" defense="7" />
 </monster>

@@ -20,14 +20,9 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-30" />
 		<!-- Thunder Shock (electric, beam) -->
-		<attack name="energy" interval="2000" chance="30" min="-10" max="-15" length="5" spread="0">
-			<attribute key="areaEffect" value="energy" />
-		</attack>
+		<attack name="energy" move="pk_thunder_shock" interval="2000" chance="30" min="-10" max="-15" length="5" spread="0" />
 		<!-- Sweet Kiss (fairy, single) -->
-		<attack name="holy" interval="2000" chance="10" min="-5" max="-8" range="4" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="holydamage" />
-		</attack>
+		<attack name="holy" move="pk_sweet_kiss" interval="2000" chance="10" min="-5" max="-8" range="4" target="1" />
 	</attacks>
 	<defenses armor="2" defense="2" />
 </monster>

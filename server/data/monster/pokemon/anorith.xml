@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-65" />
 		<!-- Ancient Power (rock, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-20" max="-31" range="4" target="1">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="physical" move="pk_ancient_power" interval="2000" chance="27" min="-20" max="-31" range="4" target="1" />
 		<!-- Bug Bite (bug, single) -->
-		<attack name="earth" interval="2000" chance="27" min="-20" max="-31" range="1" target="1">
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_bug_bite" interval="2000" chance="27" min="-20" max="-31" range="1" target="1" />
 		<!-- Smack Down (rock, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-17" max="-26" range="1" target="1">
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="physical" move="pk_smack_down" interval="2000" chance="30" min="-17" max="-26" range="1" target="1" />
 		<!-- Metal Claw (steel, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-17" max="-26" range="1" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_metal_claw" interval="2000" chance="30" min="-17" max="-26" range="1" target="1" />
 	</attacks>
 	<defenses armor="8" defense="8" />
 </monster>

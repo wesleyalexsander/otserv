@@ -20,19 +20,11 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-26" />
 		<!-- Pound (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-11" max="-17" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_pound" interval="2000" chance="30" min="-11" max="-17" range="1" target="1" />
 		<!-- Sing (normal, single) -->
-		<attack name="physical" interval="2000" chance="10" min="-6" max="-9" range="4" target="1">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_sing" interval="2000" chance="10" min="-6" max="-9" range="4" target="1" />
 		<!-- Sweet Kiss (fairy, single) -->
-		<attack name="holy" interval="2000" chance="10" min="-6" max="-9" range="4" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="holydamage" />
-		</attack>
+		<attack name="holy" move="pk_sweet_kiss" interval="2000" chance="10" min="-6" max="-9" range="4" target="1" />
 	</attacks>
 	<defenses armor="2" defense="2" />
 </monster>

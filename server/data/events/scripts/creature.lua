@@ -27,6 +27,15 @@ function Creature:onTargetCombat(target)
 	end
 end
 
+-- levou dano: queimadura, veneno e acertos viram FX desenhado no client (lib/tamer.lua, Tamer.hitFx); true = sem o
+-- efeito de sprite do acerto
+function Creature:onHitFx(attacker, combatType, origin)
+	if Tamer and Tamer.hitFx then
+		return Tamer.hitFx(self, attacker, combatType, origin)
+	end
+	return false
+end
+
 function Creature:onHear(speaker, words, type)
 	if hasEventCallback(EVENT_CALLBACK_ONHEAR) then
 		EventCallback(EVENT_CALLBACK_ONHEAR, self, speaker, words, type)

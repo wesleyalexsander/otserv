@@ -20,24 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-61" />
 		<!-- Petal Dance (grass, single) -->
-		<attack name="earth" interval="2000" chance="14" min="-97" max="-146" range="5" target="1">
-			<attribute key="shootEffect" value="smallearth" />
-			<attribute key="areaEffect" value="smallplants" />
-		</attack>
+		<attack name="earth" move="pk_petal_dance" interval="2000" chance="14" min="-97" max="-146" range="5" target="1" />
 		<!-- Petal Blizzard (grass, circle) -->
-		<attack name="earth" interval="2000" chance="14" min="-72" max="-109" radius="2" target="0">
-			<attribute key="areaEffect" value="plantattack" />
-		</attack>
+		<attack name="earth" move="pk_petal_blizzard" interval="2000" chance="14" min="-72" max="-109" radius="2" target="0" />
 		<!-- Giga Drain (grass, single) -->
-		<attack name="earth" interval="2000" chance="21" min="-60" max="-91" range="4" target="1">
-			<attribute key="shootEffect" value="smallearth" />
-			<attribute key="areaEffect" value="smallplants" />
-		</attack>
+		<attack name="earth" move="pk_giga_drain" interval="2000" chance="21" min="-60" max="-91" range="4" target="1" />
 		<!-- Magical Leaf (grass, single) -->
-		<attack name="earth" interval="2000" chance="27" min="-48" max="-73" range="4" target="1">
-			<attribute key="shootEffect" value="smallearth" />
-			<attribute key="areaEffect" value="smallplants" />
-		</attack>
+		<attack name="earth" move="pk_magical_leaf" interval="2000" chance="27" min="-48" max="-73" range="4" target="1" />
 	</attacks>
 	<defenses armor="11" defense="11" />
 </monster>

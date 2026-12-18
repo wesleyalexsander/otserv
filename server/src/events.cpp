@@ -54,6 +54,8 @@ bool Events::load()
 				info.creatureOnTargetCombat = event;
 			} else if (methodName == "onHear") {
 				info.creatureOnHear = event;
+			} else if (methodName == "onHitFx") {
+				info.creatureOnHitFx = event;
 			} else {
 				std::cout << "[Warning - Events::load] Unknown creature method: " << methodName << std::endl;
 			}
@@ -114,6 +116,8 @@ bool Events::load()
 				info.monsterOnDropLoot = event;
 			} else if (methodName == "onSpawn") {
 				info.monsterOnSpawn = event;
+			} else if (methodName == "onCastMove") {
+				info.monsterOnCastMove = event;
 			} else {
 				std::cout << "[Warning - Events::load] Unknown monster method: " << methodName << std::endl;
 			}
@@ -122,6 +126,39 @@ bool Events::load()
 		}
 	}
 	return true;
+}
+
+bool Events::eventCreatureOnHitFx(Creature* target, Creature* attacker, CombatType_t combatType, CombatOrigin origin)
+{
+	// Creature:onHitFx(attacker, combatType, origin): o alvo levou dano; true = o Lua mandou o FX e o efeito de sprite do
+	// acerto não sai (queimadura, veneno e acertos viram FX desenhados no client)
+	if (info.creatureOnHitFx == -1) {
+		return false;
+	}
+
+	if (!scriptInterface.reserveScriptEnv()) {
+		std::cout << "[Error - Events::eventCreatureOnHitFx] Call stack overflow" << std::endl;
+		return false;
+	}
+
+	ScriptEnvironment* env = scriptInterface.getScriptEnv();
+	env->setScriptId(info.creatureOnHitFx, &scriptInterface);
+
+	lua_State* L = scriptInterface.getLuaState();
+	scriptInterface.pushFunction(info.creatureOnHitFx);
+
+	LuaScriptInterface::pushUserdata<Creature>(L, target);
+	LuaScriptInterface::setCreatureMetatable(L, -1, target);
+	if (attacker) {
+		LuaScriptInterface::pushUserdata<Creature>(L, attacker);
+		LuaScriptInterface::setCreatureMetatable(L, -1, attacker);
+	} else {
+		lua_pushnil(L);
+	}
+	lua_pushnumber(L, combatType);
+	lua_pushnumber(L, origin);
+
+	return scriptInterface.callFunction(4);
 }
 
 // Monster
@@ -150,6 +187,37 @@ bool Events::eventMonsterOnSpawn(Monster* monster, const Position& position, boo
 	LuaScriptInterface::pushBoolean(L, artificial);
 
 	return scriptInterface.callFunction(4);
+}
+
+void Events::eventMonsterOnCastMove(Monster* monster, Creature* target, const std::string& move)
+{
+	// Monster:onCastMove(target, move): o selvagem soltou o ataque do XML com move="pk_..." (FX do golpe no client)
+	if (info.monsterOnCastMove == -1) {
+		return;
+	}
+
+	if (!scriptInterface.reserveScriptEnv()) {
+		std::cout << "[Error - Events::monsterOnCastMove] Call stack overflow" << std::endl;
+		return;
+	}
+
+	ScriptEnvironment* env = scriptInterface.getScriptEnv();
+	env->setScriptId(info.monsterOnCastMove, &scriptInterface);
+
+	lua_State* L = scriptInterface.getLuaState();
+	scriptInterface.pushFunction(info.monsterOnCastMove);
+
+	LuaScriptInterface::pushUserdata<Monster>(L, monster);
+	LuaScriptInterface::setMetatable(L, -1, "Monster");
+	if (target) {
+		LuaScriptInterface::pushUserdata<Creature>(L, target);
+		LuaScriptInterface::setCreatureMetatable(L, -1, target);
+	} else {
+		lua_pushnil(L);
+	}
+	LuaScriptInterface::pushString(L, move);
+
+	scriptInterface.callVoidFunction(3);
 }
 
 // Creature

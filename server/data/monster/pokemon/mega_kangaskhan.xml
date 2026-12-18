@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-92" />
 		<!-- Outrage (dragon, single) -->
-		<attack name="energy" interval="2000" chance="14" min="-65" max="-98" range="1" target="1">
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="energy" move="pk_outrage" interval="2000" chance="14" min="-65" max="-98" range="1" target="1" />
 		<!-- Mega Punch (normal, single) -->
-		<attack name="physical" interval="2000" chance="21" min="-43" max="-65" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_mega_punch" interval="2000" chance="21" min="-43" max="-65" range="1" target="1" />
 		<!-- Crunch (dark, single) -->
-		<attack name="death" interval="2000" chance="21" min="-43" max="-65" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_crunch" interval="2000" chance="21" min="-43" max="-65" range="1" target="1" />
 		<!-- Chip Away (normal, single) -->
-		<attack name="physical" interval="2000" chance="23" min="-38" max="-57" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_chip_away" interval="2000" chance="23" min="-38" max="-57" range="1" target="1" />
 	</attacks>
 	<defenses armor="17" defense="17" />
 </monster>

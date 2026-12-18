@@ -20,23 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-48" />
 		<!-- Take Down (normal, single) -->
-		<attack name="physical" interval="2000" chance="19" min="-58" max="-87" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_take_down" interval="2000" chance="19" min="-58" max="-87" range="1" target="1" />
 		<!-- Uproar (normal, wave) -->
-		<attack name="physical" interval="2000" chance="14" min="-58" max="-87" length="4" spread="2">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="physical" move="pk_uproar" interval="2000" chance="14" min="-58" max="-87" length="4" spread="2" />
 		<!-- Extrasensory (psychic, single) -->
-		<attack name="holy" interval="2000" chance="21" min="-51" max="-77" range="5" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_extrasensory" interval="2000" chance="21" min="-51" max="-77" range="5" target="1" />
 		<!-- Confusion (psychic, single) -->
-		<attack name="holy" interval="2000" chance="30" min="-32" max="-48" range="4" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_confusion" interval="2000" chance="30" min="-32" max="-48" range="4" target="1" />
 	</attacks>
 	<defenses armor="13" defense="13" />
 </monster>

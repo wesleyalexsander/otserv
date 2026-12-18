@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-46" />
 		<!-- Bite (dark, single) -->
-		<attack name="death" interval="2000" chance="27" min="-31" max="-47" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_bite" interval="2000" chance="27" min="-31" max="-47" range="1" target="1" />
 		<!-- Incinerate (fire, wave) -->
-		<attack name="fire" interval="2000" chance="21" min="-31" max="-47" length="4" spread="2">
-			<attribute key="areaEffect" value="firearea" />
-		</attack>
+		<attack name="fire" move="pk_incinerate" interval="2000" chance="21" min="-31" max="-47" length="4" spread="2" />
 		<!-- Ember (fire, single) -->
-		<attack name="fire" interval="2000" chance="30" min="-20" max="-31" range="4" target="1">
-			<attribute key="shootEffect" value="fire" />
-			<attribute key="areaEffect" value="fireattack" />
-		</attack>
+		<attack name="fire" move="pk_ember" interval="2000" chance="30" min="-20" max="-31" range="4" target="1" />
 		<!-- Smog (poison, wave) -->
-		<attack name="earth" interval="2000" chance="30" min="-16" max="-24" length="4" spread="2">
-			<attribute key="areaEffect" value="greenbubble" />
-		</attack>
+		<attack name="earth" move="pk_smog" interval="2000" chance="30" min="-16" max="-24" length="4" spread="2" />
 	</attacks>
 	<defenses armor="5" defense="5" />
 </monster>

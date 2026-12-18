@@ -20,23 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-56" />
 		<!-- Headbutt (normal, single) -->
-		<attack name="physical" interval="2000" chance="23" min="-36" max="-54" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_headbutt" interval="2000" chance="23" min="-36" max="-54" range="1" target="1" />
 		<!-- Weather Ball (normal, burst) -->
-		<attack name="physical" interval="2000" chance="25" min="-25" max="-38" range="5" radius="1" target="1">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="physical" move="pk_weather_ball" interval="2000" chance="25" min="-25" max="-38" range="5" radius="1" target="1" />
 		<!-- Tackle (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-20" max="-31" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_tackle" interval="2000" chance="30" min="-20" max="-31" range="1" target="1" />
 		<!-- Ember (fire, single) -->
-		<attack name="fire" interval="2000" chance="30" min="-20" max="-31" range="4" target="1">
-			<attribute key="shootEffect" value="fire" />
-			<attribute key="areaEffect" value="fireattack" />
-		</attack>
+		<attack name="fire" move="pk_ember" interval="2000" chance="30" min="-20" max="-31" range="4" target="1" />
 	</attacks>
 	<defenses armor="12" defense="12" />
 </monster>

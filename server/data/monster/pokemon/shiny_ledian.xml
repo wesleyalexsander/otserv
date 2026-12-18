@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-37" />
 		<!-- Swift (normal, wave) -->
-		<attack name="physical" interval="2000" chance="21" min="-26" max="-39" length="4" spread="2">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="physical" move="pk_swift" interval="2000" chance="21" min="-26" max="-39" length="4" spread="2" />
 		<!-- Silver Wind (bug, wave) -->
-		<attack name="earth" interval="2000" chance="21" min="-26" max="-39" length="4" spread="2">
-			<attribute key="areaEffect" value="carniphila" />
-		</attack>
+		<attack name="earth" move="pk_silver_wind" interval="2000" chance="21" min="-26" max="-39" length="4" spread="2" />
 		<!-- Tackle (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-17" max="-26" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_tackle" interval="2000" chance="30" min="-17" max="-26" range="1" target="1" />
 		<!-- Mach Punch (fighting, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-17" max="-26" range="1" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_mach_punch" interval="2000" chance="30" min="-17" max="-26" range="1" target="1" />
 	</attacks>
 	<defenses armor="8" defense="8" />
 </monster>

@@ -20,17 +20,11 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-44" />
 		<!-- Bite (dark, single) -->
-		<attack name="death" interval="2000" chance="27" min="-18" max="-28" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_bite" interval="2000" chance="27" min="-18" max="-28" range="1" target="1" />
 		<!-- Wrap (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-9" max="-14" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_wrap" interval="2000" chance="30" min="-9" max="-14" range="1" target="1" />
 		<!-- Poison Sting (poison, single) -->
-		<attack name="earth" interval="2000" chance="30" min="-9" max="-14" range="1" target="1">
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_poison_sting" interval="2000" chance="30" min="-9" max="-14" range="1" target="1" />
 	</attacks>
 	<defenses armor="7" defense="7" />
 </monster>

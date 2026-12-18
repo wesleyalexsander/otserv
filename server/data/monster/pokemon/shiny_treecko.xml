@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-38" />
 		<!-- Assurance (dark, single) -->
-		<attack name="death" interval="2000" chance="27" min="-26" max="-40" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_assurance" interval="2000" chance="27" min="-26" max="-40" range="1" target="1" />
 		<!-- Pound (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-18" max="-27" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_pound" interval="2000" chance="30" min="-18" max="-27" range="1" target="1" />
 		<!-- Leafage (grass, single) -->
-		<attack name="earth" interval="2000" chance="30" min="-18" max="-27" range="1" target="1">
-			<attribute key="areaEffect" value="smallplants" />
-		</attack>
+		<attack name="earth" move="pk_leafage" interval="2000" chance="30" min="-18" max="-27" range="1" target="1" />
 		<!-- Quick Attack (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-18" max="-27" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_quick_attack" interval="2000" chance="30" min="-18" max="-27" range="1" target="1" />
 	</attacks>
 	<defenses armor="6" defense="6" />
 </monster>

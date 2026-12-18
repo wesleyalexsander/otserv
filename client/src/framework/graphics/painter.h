@@ -158,6 +158,8 @@ public:
 
     void setAtlasTextures(const TexturePtr& atlas);
     void drawCache(const std::vector<float>& vertex, const std::vector<float>& texture, const std::vector<float>& color, int size);
+    // igual ao drawCache, numa textura qualquer (coordenadas em pixels dela): FX dos golpes (client/spellfx.cpp)
+    void drawColoredTexture(const TexturePtr& texture, const std::vector<float>& vertex, const std::vector<float>& texCoords, const std::vector<float>& color, int size);
 
     void setColor(const Color& color) { m_color = color; }
     void setShaderProgram(const PainterShaderProgramPtr& shaderProgram) { setShaderProgram(shaderProgram.get()); }
@@ -252,6 +254,7 @@ private:
     PainterShaderProgramPtr m_drawOutfitLayersProgram;
 
     PainterShaderProgramPtr m_drawNewProgram;
+    PainterShaderProgramPtr m_drawColoredTextureProgram;
 
     PainterShaderProgramPtr m_drawTextProgram;
     PainterShaderProgramPtr m_drawLineProgram;

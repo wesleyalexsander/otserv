@@ -20,29 +20,16 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-259" />
 		<!-- Thunder (electric, burst) -->
-		<attack name="energy" interval="2000" chance="15" min="-368" max="-553" range="5" radius="4" target="1">
-			<attribute key="shootEffect" value="energy" />
-			<attribute key="areaEffect" value="energy" />
-		</attack>
+		<attack name="energy" move="pk_thunder" interval="2000" chance="15" min="-368" max="-553" range="5" radius="4" target="1" />
 		<!-- Drill Peck (flying, burst) -->
-		<attack name="physical" interval="2000" chance="21" min="-269" max="-404" range="4" radius="4" target="1">
-			<attribute key="areaEffect" value="smallclouds" />
-		</attack>
+		<attack name="physical" move="pk_drill_peck" interval="2000" chance="21" min="-269" max="-404" range="4" radius="4" target="1" />
 		<!-- Discharge (electric, circle) -->
-		<attack name="energy" interval="2000" chance="16" min="-269" max="-404" radius="5" target="0">
-			<attribute key="areaEffect" value="energyarea" />
-		</attack>
+		<attack name="energy" move="pk_discharge" interval="2000" chance="16" min="-269" max="-404" radius="5" target="0" />
 		<!-- Pluck (flying, burst) -->
-		<attack name="physical" interval="2000" chance="27" min="-202" max="-303" range="4" radius="4" target="1">
-			<attribute key="areaEffect" value="smallclouds" />
-		</attack>
+		<attack name="physical" move="pk_pluck" interval="2000" chance="27" min="-202" max="-303" range="4" radius="4" target="1" />
 		<!-- poder do boss: círculo e onda (electric) -->
-		<attack name="energy" interval="2000" chance="25" radius="5" target="0" min="-439" max="-702">
-			<attribute key="areaEffect" value="energyarea" />
-		</attack>
-		<attack name="energy" interval="2000" chance="20" length="8" spread="3" min="-439" max="-615">
-			<attribute key="areaEffect" value="energyarea" />
-		</attack>
+		<attack name="energy" move="wild_circle" interval="2000" chance="25" radius="5" target="0" min="-439" max="-702" />
+		<attack name="energy" move="wild_wave" interval="2000" chance="20" length="8" spread="3" min="-439" max="-615" />
 	</attacks>
 	<defenses armor="42" defense="42">
 		<defense name="healing" interval="2000" chance="8" min="966" max="1932">

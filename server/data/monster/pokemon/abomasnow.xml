@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-71" />
 		<!-- Wood Hammer (grass, single) -->
-		<attack name="earth" interval="2000" chance="14" min="-78" max="-117" range="1" target="1">
-			<attribute key="areaEffect" value="smallplants" />
-		</attack>
+		<attack name="earth" move="pk_wood_hammer" interval="2000" chance="14" min="-78" max="-117" range="1" target="1" />
 		<!-- Ice Punch (ice, single) -->
-		<attack name="ice" interval="2000" chance="21" min="-48" max="-73" range="1" target="1">
-			<attribute key="areaEffect" value="iceattack" />
-		</attack>
+		<attack name="ice" move="pk_ice_punch" interval="2000" chance="21" min="-48" max="-73" range="1" target="1" />
 		<!-- Razor Leaf (grass, wave) -->
-		<attack name="earth" interval="2000" chance="23" min="-36" max="-54" length="4" spread="2">
-			<attribute key="areaEffect" value="plantattack" />
-		</attack>
+		<attack name="earth" move="pk_razor_leaf" interval="2000" chance="23" min="-36" max="-54" length="4" spread="2" />
 		<!-- Icy Wind (ice, wave) -->
-		<attack name="ice" interval="2000" chance="23" min="-36" max="-54" length="4" spread="2">
-			<attribute key="areaEffect" value="icetornado" />
-		</attack>
+		<attack name="ice" move="pk_icy_wind" interval="2000" chance="23" min="-36" max="-54" length="4" spread="2" />
 	</attacks>
 	<defenses armor="12" defense="12" />
 </monster>

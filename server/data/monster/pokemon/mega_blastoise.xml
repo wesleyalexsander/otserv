@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-83" />
 		<!-- Skull Bash (normal, single) -->
-		<attack name="physical" interval="2000" chance="13" min="-118" max="-178" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_skull_bash" interval="2000" chance="13" min="-118" max="-178" range="1" target="1" />
 		<!-- Hydro Pump (water, beam) -->
-		<attack name="drown" interval="2000" chance="12" min="-100" max="-150" length="6" spread="0">
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_hydro_pump" interval="2000" chance="12" min="-100" max="-150" length="6" spread="0" />
 		<!-- Aqua Tail (water, single) -->
-		<attack name="drown" interval="2000" chance="19" min="-82" max="-123" range="1" target="1">
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_aqua_tail" interval="2000" chance="19" min="-82" max="-123" range="1" target="1" />
 		<!-- Flash Cannon (steel, beam) -->
-		<attack name="physical" interval="2000" chance="16" min="-72" max="-109" length="5" spread="0">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_flash_cannon" interval="2000" chance="16" min="-72" max="-109" length="5" spread="0" />
 	</attacks>
 	<defenses armor="20" defense="20" />
 </monster>

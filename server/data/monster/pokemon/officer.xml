@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-70" />
 		<!-- Strength (normal, single) -->
-		<attack name="physical" interval="2000" chance="21" min="-33" max="-50" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_strength" interval="2000" chance="21" min="-33" max="-50" range="1" target="1" />
 		<!-- Vital Throw (fighting, single) -->
-		<attack name="physical" interval="2000" chance="23" min="-28" max="-43" range="1" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_vital_throw" interval="2000" chance="23" min="-28" max="-43" range="1" target="1" />
 		<!-- Low Sweep (fighting, single) -->
-		<attack name="physical" interval="2000" chance="25" min="-26" max="-40" range="1" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_low_sweep" interval="2000" chance="25" min="-26" max="-40" range="1" target="1" />
 		<!-- Knock Off (dark, single) -->
-		<attack name="death" interval="2000" chance="25" min="-26" max="-40" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_knock_off" interval="2000" chance="25" min="-26" max="-40" range="1" target="1" />
 	</attacks>
 	<defenses armor="12" defense="12" />
 </monster>

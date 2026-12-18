@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-57" />
 		<!-- Last Resort (normal, single) -->
-		<attack name="physical" interval="2000" chance="12" min="-86" max="-130" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_last_resort" interval="2000" chance="12" min="-86" max="-130" range="1" target="1" />
 		<!-- Hyper Voice (normal, wave) -->
-		<attack name="physical" interval="2000" chance="14" min="-55" max="-83" length="4" spread="2">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="physical" move="pk_hyper_voice" interval="2000" chance="14" min="-55" max="-83" length="4" spread="2" />
 		<!-- Take Down (normal, single) -->
-		<attack name="physical" interval="2000" chance="19" min="-55" max="-83" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_take_down" interval="2000" chance="19" min="-55" max="-83" range="1" target="1" />
 		<!-- Secret Power (normal, single) -->
-		<attack name="physical" interval="2000" chance="23" min="-43" max="-65" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_secret_power" interval="2000" chance="23" min="-43" max="-65" range="1" target="1" />
 	</attacks>
 	<defenses armor="21" defense="21" />
 </monster>

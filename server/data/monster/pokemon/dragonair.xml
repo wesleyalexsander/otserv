@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-63" />
 		<!-- Slam (normal, single) -->
-		<attack name="physical" interval="2000" chance="21" min="-41" max="-62" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_slam" interval="2000" chance="21" min="-41" max="-62" range="1" target="1" />
 		<!-- Dragon Tail (dragon, single) -->
-		<attack name="energy" interval="2000" chance="27" min="-30" max="-46" range="1" target="1">
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="energy" move="pk_dragon_tail" interval="2000" chance="27" min="-30" max="-46" range="1" target="1" />
 		<!-- Twister (dragon, wave) -->
-		<attack name="energy" interval="2000" chance="30" min="-20" max="-31" length="4" spread="2">
-			<attribute key="areaEffect" value="explosionarea" />
-		</attack>
+		<attack name="energy" move="pk_twister" interval="2000" chance="30" min="-20" max="-31" length="4" spread="2" />
 		<!-- Wrap (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-15" max="-23" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_wrap" interval="2000" chance="30" min="-15" max="-23" range="1" target="1" />
 	</attacks>
 	<defenses armor="11" defense="11" />
 </monster>

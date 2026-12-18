@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-59" />
 		<!-- Poison Sting (poison, single) -->
-		<attack name="earth" interval="2000" chance="30" min="-16" max="-25" range="1" target="1">
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_poison_sting" interval="2000" chance="30" min="-16" max="-25" range="1" target="1" />
 		<!-- Absorb (grass, burst) -->
-		<attack name="earth" interval="2000" chance="30" min="-16" max="-25" range="5" radius="1" target="1">
-			<attribute key="shootEffect" value="smallearth" />
-			<attribute key="areaEffect" value="plantattack" />
-		</attack>
+		<attack name="earth" move="pk_absorb" interval="2000" chance="30" min="-16" max="-25" range="5" radius="1" target="1" />
 		<!-- Bullet Seed (grass, single) -->
-		<attack name="earth" interval="2000" chance="30" min="-16" max="-25" range="1" target="1">
-			<attribute key="areaEffect" value="smallplants" />
-		</attack>
+		<attack name="earth" move="pk_bullet_seed" interval="2000" chance="30" min="-16" max="-25" range="1" target="1" />
 		<!-- Power Trip (dark, single) -->
-		<attack name="death" interval="2000" chance="30" min="-16" max="-25" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_power_trip" interval="2000" chance="30" min="-16" max="-25" range="1" target="1" />
 	</attacks>
 	<defenses armor="7" defense="7" />
 </monster>

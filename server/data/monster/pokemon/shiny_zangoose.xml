@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-80" />
 		<!-- Crush Claw (normal, single) -->
-		<attack name="physical" interval="2000" chance="21" min="-36" max="-54" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_crush_claw" interval="2000" chance="21" min="-36" max="-54" range="1" target="1" />
 		<!-- Slash (normal, single) -->
-		<attack name="physical" interval="2000" chance="23" min="-33" max="-50" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_slash" interval="2000" chance="23" min="-33" max="-50" range="1" target="1" />
 		<!-- Metal Claw (steel, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-24" max="-36" range="1" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_metal_claw" interval="2000" chance="30" min="-24" max="-36" range="1" target="1" />
 		<!-- Scratch (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-19" max="-29" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_scratch" interval="2000" chance="30" min="-19" max="-29" range="1" target="1" />
 	</attacks>
 	<defenses armor="10" defense="10" />
 </monster>

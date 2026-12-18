@@ -21,18 +21,11 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-29" />
 		<!-- Ember (fire, single) -->
-		<attack name="fire" interval="2000" chance="30" min="-17" max="-26" range="4" target="1">
-			<attribute key="shootEffect" value="fire" />
-			<attribute key="areaEffect" value="fireattack" />
-		</attack>
+		<attack name="fire" move="pk_ember" interval="2000" chance="30" min="-17" max="-26" range="4" target="1" />
 		<!-- Astonish (ghost, single) -->
-		<attack name="death" interval="2000" chance="30" min="-13" max="-20" range="1" target="1">
-			<attribute key="areaEffect" value="mortarea" />
-		</attack>
+		<attack name="death" move="pk_astonish" interval="2000" chance="30" min="-13" max="-20" range="1" target="1" />
 		<!-- Smog (poison, wave) -->
-		<attack name="earth" interval="2000" chance="30" min="-13" max="-20" length="4" spread="2">
-			<attribute key="areaEffect" value="greenbubble" />
-		</attack>
+		<attack name="earth" move="pk_smog" interval="2000" chance="30" min="-13" max="-20" length="4" spread="2" />
 	</attacks>
 	<defenses armor="9" defense="9" />
 </monster>

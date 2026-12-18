@@ -20,23 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-35" />
 		<!-- Psybeam (psychic, beam) -->
-		<attack name="holy" interval="2000" chance="19" min="-21" max="-32" length="5" spread="0">
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_psybeam" interval="2000" chance="19" min="-21" max="-32" length="5" spread="0" />
 		<!-- Rock Tomb (rock, rain) -->
-		<attack name="physical" interval="2000" chance="21" min="-19" max="-29" range="6" radius="2" target="1">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="physical" move="pk_rock_tomb" interval="2000" chance="21" min="-19" max="-29" range="6" radius="2" target="1" />
 		<!-- Ancient Power (rock, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-19" max="-29" range="4" target="1">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="physical" move="pk_ancient_power" interval="2000" chance="27" min="-19" max="-29" range="4" target="1" />
 		<!-- Rapid Spin (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-16" max="-24" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_rapid_spin" interval="2000" chance="30" min="-16" max="-24" range="1" target="1" />
 	</attacks>
 	<defenses armor="9" defense="9" />
 </monster>

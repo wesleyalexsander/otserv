@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-73" />
 		<!-- Poison Jab (poison, single) -->
-		<attack name="earth" interval="2000" chance="21" min="-53" max="-80" range="1" target="1">
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_poison_jab" interval="2000" chance="21" min="-53" max="-80" range="1" target="1" />
 		<!-- Venoshock (poison, beam) -->
-		<attack name="earth" interval="2000" chance="19" min="-43" max="-65" length="5" spread="0">
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_venoshock" interval="2000" chance="19" min="-43" max="-65" length="5" spread="0" />
 		<!-- Bite (dark, single) -->
-		<attack name="death" interval="2000" chance="27" min="-40" max="-60" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_bite" interval="2000" chance="27" min="-40" max="-60" range="1" target="1" />
 		<!-- Poison Tail (poison, single) -->
-		<attack name="earth" interval="2000" chance="30" min="-33" max="-50" range="1" target="1">
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_poison_tail" interval="2000" chance="30" min="-33" max="-50" range="1" target="1" />
 	</attacks>
 	<defenses armor="10" defense="10" />
 </monster>

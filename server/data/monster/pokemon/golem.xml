@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-85" />
 		<!-- Self-Destruct (normal, circle) -->
-		<attack name="physical" interval="2000" chance="8" min="-84" max="-126" radius="3" target="0">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="physical" move="pk_self_destruct" interval="2000" chance="8" min="-84" max="-126" radius="3" target="0" />
 		<!-- Explosion (normal, circle) -->
-		<attack name="physical" interval="2000" chance="8" min="-84" max="-126" radius="3" target="0">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="physical" move="pk_explosion" interval="2000" chance="8" min="-84" max="-126" radius="3" target="0" />
 		<!-- Earthquake (ground, circle) -->
-		<attack name="earth" interval="2000" chance="12" min="-48" max="-72" radius="3" target="0">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="earth" move="pk_earthquake" interval="2000" chance="12" min="-48" max="-72" radius="3" target="0" />
 		<!-- Heavy Slam (steel, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-28" max="-43" range="1" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_heavy_slam" interval="2000" chance="27" min="-28" max="-43" range="1" target="1" />
 	</attacks>
 	<defenses armor="22" defense="22" />
 </monster>

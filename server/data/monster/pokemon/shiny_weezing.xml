@@ -20,23 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-70" />
 		<!-- Self-Destruct (normal, circle) -->
-		<attack name="physical" interval="2000" chance="8" min="-106" max="-160" radius="3" target="0">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="physical" move="pk_self_destruct" interval="2000" chance="8" min="-106" max="-160" radius="3" target="0" />
 		<!-- Belch (poison, single) -->
-		<attack name="earth" interval="2000" chance="14" min="-73" max="-110" range="5" target="1">
-			<attribute key="shootEffect" value="poison" />
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_belch" interval="2000" chance="14" min="-73" max="-110" range="5" target="1" />
 		<!-- Heat Wave (fire, wave) -->
-		<attack name="fire" interval="2000" chance="13" min="-58" max="-87" length="4" spread="2">
-			<attribute key="areaEffect" value="firearea" />
-		</attack>
+		<attack name="fire" move="pk_heat_wave" interval="2000" chance="13" min="-58" max="-87" length="4" spread="2" />
 		<!-- Sludge Bomb (poison, burst) -->
-		<attack name="earth" interval="2000" chance="14" min="-54" max="-82" range="5" radius="1" target="1">
-			<attribute key="shootEffect" value="poison" />
-			<attribute key="areaEffect" value="greenbubble" />
-		</attack>
+		<attack name="earth" move="pk_sludge_bomb" interval="2000" chance="14" min="-54" max="-82" range="5" radius="1" target="1" />
 	</attacks>
 	<defenses armor="20" defense="20" />
 </monster>

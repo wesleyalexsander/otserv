@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-71" />
 		<!-- Superpower (fighting, single) -->
-		<attack name="physical" interval="2000" chance="14" min="-69" max="-104" range="1" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_superpower" interval="2000" chance="14" min="-69" max="-104" range="1" target="1" />
 		<!-- Earth Power (ground, single) -->
-		<attack name="earth" interval="2000" chance="19" min="-51" max="-77" range="5" target="1">
-			<attribute key="shootEffect" value="smallstone" />
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="earth" move="pk_earth_power" interval="2000" chance="19" min="-51" max="-77" range="5" target="1" />
 		<!-- Crunch (dark, single) -->
-		<attack name="death" interval="2000" chance="21" min="-46" max="-69" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_crunch" interval="2000" chance="21" min="-46" max="-69" range="1" target="1" />
 		<!-- Bite (dark, single) -->
-		<attack name="death" interval="2000" chance="27" min="-34" max="-52" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_bite" interval="2000" chance="27" min="-34" max="-52" range="1" target="1" />
 	</attacks>
 	<defenses armor="14" defense="14" />
 </monster>

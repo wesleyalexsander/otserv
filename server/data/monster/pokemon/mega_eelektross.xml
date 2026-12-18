@@ -19,10 +19,7 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-103" />
-		<attack name="energy" interval="2000" chance="15" range="6" target="1" min="-59" max="-118">
-			<attribute key="shootEffect" value="energy" />
-			<attribute key="areaEffect" value="energyarea" />
-		</attack>
+		<attack name="energy" move="wild_single" interval="2000" chance="15" range="6" target="1" min="-59" max="-118" />
 	</attacks>
 	<defenses armor="13" defense="13" />
 </monster>

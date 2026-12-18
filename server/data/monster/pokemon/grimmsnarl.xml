@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-86" />
 		<!-- False Surrender (dark, single) -->
-		<attack name="death" interval="2000" chance="21" min="-54" max="-81" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_false_surrender" interval="2000" chance="21" min="-54" max="-81" range="1" target="1" />
 		<!-- Dark Pulse (dark, beam) -->
-		<attack name="death" interval="2000" chance="16" min="-54" max="-81" length="5" spread="0">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_dark_pulse" interval="2000" chance="16" min="-54" max="-81" length="5" spread="0" />
 		<!-- Spirit Break (fairy, single) -->
-		<attack name="holy" interval="2000" chance="21" min="-50" max="-76" range="1" target="1">
-			<attribute key="areaEffect" value="holydamage" />
-		</attack>
+		<attack name="holy" move="pk_spirit_break" interval="2000" chance="21" min="-50" max="-76" range="1" target="1" />
 		<!-- Sucker Punch (dark, single) -->
-		<attack name="death" interval="2000" chance="23" min="-46" max="-70" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_sucker_punch" interval="2000" chance="23" min="-46" max="-70" range="1" target="1" />
 	</attacks>
 	<defenses armor="11" defense="11" />
 </monster>

@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-114" />
 		<!-- Mega Kick (normal, single) -->
-		<attack name="physical" interval="2000" chance="14" min="-89" max="-134" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_mega_kick" interval="2000" chance="14" min="-89" max="-134" range="1" target="1" />
 		<!-- Throat Chop (dark, single) -->
-		<attack name="death" interval="2000" chance="21" min="-59" max="-89" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_throat_chop" interval="2000" chance="21" min="-59" max="-89" range="1" target="1" />
 		<!-- Sucker Punch (dark, single) -->
-		<attack name="death" interval="2000" chance="23" min="-52" max="-78" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_sucker_punch" interval="2000" chance="23" min="-52" max="-78" range="1" target="1" />
 		<!-- Covet (normal, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-44" max="-67" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_covet" interval="2000" chance="27" min="-44" max="-67" range="1" target="1" />
 	</attacks>
 	<defenses armor="17" defense="17" />
 </monster>

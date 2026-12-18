@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-98" />
 		<!-- Wild Charge (electric, single) -->
-		<attack name="energy" interval="2000" chance="19" min="-44" max="-66" range="1" target="1">
-			<attribute key="areaEffect" value="energy" />
-		</attack>
+		<attack name="energy" move="pk_wild_charge" interval="2000" chance="19" min="-44" max="-66" range="1" target="1" />
 		<!-- Slam (normal, single) -->
-		<attack name="physical" interval="2000" chance="21" min="-39" max="-59" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_slam" interval="2000" chance="21" min="-39" max="-59" range="1" target="1" />
 		<!-- Thunder Punch (electric, single) -->
-		<attack name="energy" interval="2000" chance="21" min="-36" max="-55" range="1" target="1">
-			<attribute key="areaEffect" value="energy" />
-		</attack>
+		<attack name="energy" move="pk_thunder_punch" interval="2000" chance="21" min="-36" max="-55" range="1" target="1" />
 		<!-- Force Palm (fighting, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-29" max="-44" range="1" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_force_palm" interval="2000" chance="27" min="-29" max="-44" range="1" target="1" />
 	</attacks>
 	<defenses armor="18" defense="18" />
 </monster>

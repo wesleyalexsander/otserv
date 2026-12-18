@@ -21,24 +21,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-80" />
 		<!-- Shadow Ball (ghost, burst) -->
-		<attack name="death" interval="2000" chance="16" min="-47" max="-71" range="5" radius="1" target="1">
-			<attribute key="shootEffect" value="death" />
-			<attribute key="areaEffect" value="mortarea" />
-		</attack>
+		<attack name="death" move="pk_shadow_ball" interval="2000" chance="16" min="-47" max="-71" range="5" radius="1" target="1" />
 		<!-- Knock Off (dark, single) -->
-		<attack name="death" interval="2000" chance="25" min="-38" max="-58" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_knock_off" interval="2000" chance="25" min="-38" max="-58" range="1" target="1" />
 		<!-- Hex (ghost, single) -->
-		<attack name="death" interval="2000" chance="25" min="-38" max="-58" range="4" target="1">
-			<attribute key="shootEffect" value="death" />
-			<attribute key="areaEffect" value="mortarea" />
-		</attack>
+		<attack name="death" move="pk_hex" interval="2000" chance="25" min="-38" max="-58" range="4" target="1" />
 		<!-- Night Shade (ghost, single) -->
-		<attack name="death" interval="2000" chance="27" min="-35" max="-53" range="4" target="1">
-			<attribute key="shootEffect" value="death" />
-			<attribute key="areaEffect" value="mortarea" />
-		</attack>
+		<attack name="death" move="pk_night_shade" interval="2000" chance="27" min="-35" max="-53" range="4" target="1" />
 	</attacks>
 	<defenses armor="11" defense="11" />
 </monster>

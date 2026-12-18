@@ -20,17 +20,11 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-37" />
 		<!-- Fake Out (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-12" max="-19" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_fake_out" interval="2000" chance="30" min="-12" max="-19" range="1" target="1" />
 		<!-- Scratch (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-12" max="-19" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_scratch" interval="2000" chance="30" min="-12" max="-19" range="1" target="1" />
 		<!-- Feint (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-9" max="-14" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_feint" interval="2000" chance="30" min="-9" max="-14" range="1" target="1" />
 	</attacks>
 	<defenses armor="6" defense="6" />
 </monster>

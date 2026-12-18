@@ -20,25 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-52" />
 		<!-- Future Sight (psychic, single) -->
-		<attack name="holy" interval="2000" chance="14" min="-85" max="-128" range="5" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_future_sight" interval="2000" chance="14" min="-85" max="-128" range="5" target="1" />
 		<!-- Dream Eater (psychic, single) -->
-		<attack name="holy" interval="2000" chance="17" min="-71" max="-107" range="5" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_dream_eater" interval="2000" chance="17" min="-71" max="-107" range="5" target="1" />
 		<!-- Moonblast (fairy, burst) -->
-		<attack name="holy" interval="2000" chance="13" min="-67" max="-101" range="5" radius="1" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="holyarea" />
-		</attack>
+		<attack name="holy" move="pk_moonblast" interval="2000" chance="13" min="-67" max="-101" range="5" radius="1" target="1" />
 		<!-- Psychic (psychic, single) -->
-		<attack name="holy" interval="2000" chance="19" min="-64" max="-96" range="5" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_psychic" interval="2000" chance="19" min="-64" max="-96" range="5" target="1" />
 	</attacks>
 	<defenses armor="14" defense="14" />
 </monster>

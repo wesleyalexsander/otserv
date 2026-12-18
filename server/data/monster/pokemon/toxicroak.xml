@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-78" />
 		<!-- Poison Jab (poison, single) -->
-		<attack name="earth" interval="2000" chance="21" min="-50" max="-75" range="1" target="1">
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_poison_jab" interval="2000" chance="21" min="-50" max="-75" range="1" target="1" />
 		<!-- Sucker Punch (dark, single) -->
-		<attack name="death" interval="2000" chance="23" min="-43" max="-65" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_sucker_punch" interval="2000" chance="23" min="-43" max="-65" range="1" target="1" />
 		<!-- Venoshock (poison, beam) -->
-		<attack name="earth" interval="2000" chance="19" min="-40" max="-61" length="5" spread="0">
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_venoshock" interval="2000" chance="19" min="-40" max="-61" length="5" spread="0" />
 		<!-- Low Kick (fighting, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-37" max="-56" range="1" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_low_kick" interval="2000" chance="27" min="-37" max="-56" range="1" target="1" />
 	</attacks>
 	<defenses armor="11" defense="11" />
 </monster>

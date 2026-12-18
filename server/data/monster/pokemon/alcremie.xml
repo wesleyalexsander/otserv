@@ -20,23 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-55" />
 		<!-- Dazzling Gleam (fairy, wave) -->
-		<attack name="holy" interval="2000" chance="16" min="-58" max="-88" length="4" spread="2">
-			<attribute key="areaEffect" value="holyarea" />
-		</attack>
+		<attack name="holy" move="pk_dazzling_gleam" interval="2000" chance="16" min="-58" max="-88" length="4" spread="2" />
 		<!-- Draining Kiss (fairy, single) -->
-		<attack name="holy" interval="2000" chance="30" min="-36" max="-55" range="4" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="holydamage" />
-		</attack>
+		<attack name="holy" move="pk_draining_kiss" interval="2000" chance="30" min="-36" max="-55" range="4" target="1" />
 		<!-- Tackle (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-29" max="-44" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_tackle" interval="2000" chance="30" min="-29" max="-44" range="1" target="1" />
 		<!-- Sweet Kiss (fairy, single) -->
-		<attack name="holy" interval="2000" chance="10" min="-16" max="-24" range="4" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="holydamage" />
-		</attack>
+		<attack name="holy" move="pk_sweet_kiss" interval="2000" chance="10" min="-16" max="-24" range="4" target="1" />
 	</attacks>
 	<defenses armor="12" defense="12" />
 </monster>

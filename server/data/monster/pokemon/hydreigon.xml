@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-82" />
 		<!-- Dragon Rush (dragon, single) -->
-		<attack name="energy" interval="2000" chance="17" min="-85" max="-128" range="1" target="1">
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="energy" move="pk_dragon_rush" interval="2000" chance="17" min="-85" max="-128" range="1" target="1" />
 		<!-- Hyper Voice (normal, wave) -->
-		<attack name="physical" interval="2000" chance="14" min="-76" max="-114" length="4" spread="2">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="physical" move="pk_hyper_voice" interval="2000" chance="14" min="-76" max="-114" length="4" spread="2" />
 		<!-- Dragon Pulse (dragon, beam) -->
-		<attack name="energy" interval="2000" chance="15" min="-72" max="-109" length="5" spread="0">
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="energy" move="pk_dragon_pulse" interval="2000" chance="15" min="-72" max="-109" length="5" spread="0" />
 		<!-- Body Slam (normal, single) -->
-		<attack name="physical" interval="2000" chance="20" min="-72" max="-109" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_body_slam" interval="2000" chance="20" min="-72" max="-109" range="1" target="1" />
 	</attacks>
 	<defenses armor="15" defense="15" />
 </monster>

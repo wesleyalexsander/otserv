@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-73" />
 		<!-- Crabhammer (water, single) -->
-		<attack name="drown" interval="2000" chance="17" min="-44" max="-67" range="1" target="1">
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_crabhammer" interval="2000" chance="17" min="-44" max="-67" range="1" target="1" />
 		<!-- Poison Jab (poison, single) -->
-		<attack name="earth" interval="2000" chance="21" min="-35" max="-53" range="1" target="1">
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_poison_jab" interval="2000" chance="21" min="-35" max="-53" range="1" target="1" />
 		<!-- X-Scissor (bug, single) -->
-		<attack name="earth" interval="2000" chance="21" min="-35" max="-53" range="1" target="1">
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_x_scissor" interval="2000" chance="21" min="-35" max="-53" range="1" target="1" />
 		<!-- Night Slash (dark, single) -->
-		<attack name="death" interval="2000" chance="23" min="-30" max="-46" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_night_slash" interval="2000" chance="23" min="-30" max="-46" range="1" target="1" />
 	</attacks>
 	<defenses armor="21" defense="21" />
 </monster>

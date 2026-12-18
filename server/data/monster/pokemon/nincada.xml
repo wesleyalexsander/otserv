@@ -20,13 +20,9 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-36" />
 		<!-- Scratch (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-10" max="-16" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_scratch" interval="2000" chance="30" min="-10" max="-16" range="1" target="1" />
 		<!-- False Swipe (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-10" max="-16" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_false_swipe" interval="2000" chance="30" min="-10" max="-16" range="1" target="1" />
 	</attacks>
 	<defenses armor="15" defense="15" />
 </monster>

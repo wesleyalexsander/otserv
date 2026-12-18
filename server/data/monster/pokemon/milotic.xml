@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-57" />
 		<!-- Aqua Tail (water, single) -->
-		<attack name="drown" interval="2000" chance="19" min="-63" max="-95" range="1" target="1">
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_aqua_tail" interval="2000" chance="19" min="-63" max="-95" range="1" target="1" />
 		<!-- Surf (water, circle) -->
-		<attack name="drown" interval="2000" chance="14" min="-63" max="-95" radius="2" target="0">
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_surf" interval="2000" chance="14" min="-63" max="-95" radius="2" target="0" />
 		<!-- Flail (normal, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-42" max="-63" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_flail" interval="2000" chance="27" min="-42" max="-63" range="1" target="1" />
 		<!-- Dragon Tail (dragon, single) -->
-		<attack name="energy" interval="2000" chance="27" min="-42" max="-63" range="1" target="1">
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="energy" move="pk_dragon_tail" interval="2000" chance="27" min="-42" max="-63" range="1" target="1" />
 	</attacks>
 	<defenses armor="13" defense="13" />
 </monster>

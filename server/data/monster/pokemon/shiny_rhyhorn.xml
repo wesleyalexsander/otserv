@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-60" />
 		<!-- Horn Attack (normal, single) -->
-		<attack name="physical" interval="2000" chance="25" min="-19" max="-29" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_horn_attack" interval="2000" chance="25" min="-19" max="-29" range="1" target="1" />
 		<!-- Bulldoze (ground, circle) -->
-		<attack name="earth" interval="2000" chance="21" min="-18" max="-27" radius="2" target="0">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="earth" move="pk_bulldoze" interval="2000" chance="21" min="-18" max="-27" radius="2" target="0" />
 		<!-- Smack Down (rock, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-14" max="-22" range="1" target="1">
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="physical" move="pk_smack_down" interval="2000" chance="30" min="-14" max="-22" range="1" target="1" />
 		<!-- Tackle (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-12" max="-18" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_tackle" interval="2000" chance="30" min="-12" max="-18" range="1" target="1" />
 	</attacks>
 	<defenses armor="16" defense="16" />
 </monster>

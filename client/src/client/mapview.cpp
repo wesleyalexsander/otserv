@@ -32,6 +32,7 @@
 #include "localplayer.h"
 #include "game.h"
 #include "spritemanager.h"
+#include "spellfx.h"
 
 #include <framework/graphics/graphics.h>
 #include <framework/graphics/image.h>
@@ -237,6 +238,10 @@ void MapView::drawFloor(short floor, const Position& cameraPosition, const TileP
     for (const MissilePtr& missile : g_map.getFloorMissiles(floor)) {
         missile->draw(transformPositionTo2D(missile->getPosition(), cameraPosition), true, m_lightView.get());
     }
+
+    // FX dos golpes desenhados em C++ (raio, jato, feixe...), por cima das criaturas e dos mísseis
+    g_spellFx.drawFloor(floor, [&](const Position& pos) { return transformPositionTo2D(pos, cameraPosition); },
+                       m_lightView.get());
 }
 
 
@@ -564,6 +569,8 @@ Rect MapView::calcFramebufferSource(const Size& destSize, bool inNextFrame)
     Point drawOffset = ((m_drawDimension - m_visibleDimension - Size(1,1)).toPoint()/2) * g_sprites.spriteSize();
     if(isFollowingCreature())
         drawOffset += m_followingCreature->getWalkOffset(inNextFrame) * scaleFactor;
+    // terremoto perto da câmera faz a tela tremer (client/spellfx.cpp)
+    drawOffset += g_spellFx.getShake(getCameraPosition());
 
     Size srcSize = destSize;
     Size srcVisible = m_visibleDimension * g_sprites.spriteSize();

@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-63" />
 		<!-- Stomp (normal, single) -->
-		<attack name="physical" interval="2000" chance="25" min="-32" max="-48" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_stomp" interval="2000" chance="25" min="-32" max="-48" range="1" target="1" />
 		<!-- Flame Wheel (fire, single) -->
-		<attack name="fire" interval="2000" chance="27" min="-29" max="-44" range="1" target="1">
-			<attribute key="areaEffect" value="fireattack" />
-		</attack>
+		<attack name="fire" move="pk_flame_wheel" interval="2000" chance="27" min="-29" max="-44" range="1" target="1" />
 		<!-- Flame Charge (fire, single) -->
-		<attack name="fire" interval="2000" chance="30" min="-24" max="-36" range="1" target="1">
-			<attribute key="areaEffect" value="fireattack" />
-		</attack>
+		<attack name="fire" move="pk_flame_charge" interval="2000" chance="30" min="-24" max="-36" range="1" target="1" />
 		<!-- Tackle (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-19" max="-29" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_tackle" interval="2000" chance="30" min="-19" max="-29" range="1" target="1" />
 	</attacks>
 	<defenses armor="9" defense="9" />
 </monster>

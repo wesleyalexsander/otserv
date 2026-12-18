@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-88" />
 		<!-- Foul Play (dark, single) -->
-		<attack name="death" interval="2000" chance="18" min="-67" max="-101" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_foul_play" interval="2000" chance="18" min="-67" max="-101" range="1" target="1" />
 		<!-- Night Slash (dark, single) -->
-		<attack name="death" interval="2000" chance="23" min="-49" max="-74" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_night_slash" interval="2000" chance="23" min="-49" max="-74" range="1" target="1" />
 		<!-- Sucker Punch (dark, single) -->
-		<attack name="death" interval="2000" chance="23" min="-49" max="-74" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_sucker_punch" interval="2000" chance="23" min="-49" max="-74" range="1" target="1" />
 		<!-- Wing Attack (flying, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-42" max="-64" range="1" target="1">
-			<attribute key="areaEffect" value="smallclouds" />
-		</attack>
+		<attack name="physical" move="pk_wing_attack" interval="2000" chance="27" min="-42" max="-64" range="1" target="1" />
 	</attacks>
 	<defenses armor="9" defense="9" />
 </monster>

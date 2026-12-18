@@ -62,7 +62,8 @@ struct spellBlock_t {
 		minCombatValue(other.minCombatValue),
 		maxCombatValue(other.maxCombatValue),
 		combatSpell(other.combatSpell),
-		isMelee(other.isMelee) {
+		isMelee(other.isMelee),
+		move(std::move(other.move)) {
 		other.spell = nullptr;
 	}
 
@@ -74,6 +75,9 @@ struct spellBlock_t {
 	int32_t maxCombatValue = 0;
 	bool combatSpell = false;
 	bool isMelee = false;
+	// golpe do Domador que este ataque representa (atributo move="pk_..." no XML): ao soltar, chama
+	// Monster:onCastMove(target, move) para o Lua mandar o FX do golpe (data/events/scripts/monster.lua)
+	std::string move;
 };
 
 struct voiceBlock_t {

@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-93" />
 		<!-- Horn Drill (normal, single) -->
-		<attack name="physical" interval="2000" chance="11" min="-68" max="-103" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_horn_drill" interval="2000" chance="11" min="-68" max="-103" range="1" target="1" />
 		<!-- Dig (ground, single) -->
-		<attack name="earth" interval="2000" chance="21" min="-36" max="-55" range="1" target="1">
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="earth" move="pk_dig" interval="2000" chance="21" min="-36" max="-55" range="1" target="1" />
 		<!-- Crush Claw (normal, single) -->
-		<attack name="physical" interval="2000" chance="21" min="-34" max="-52" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_crush_claw" interval="2000" chance="21" min="-34" max="-52" range="1" target="1" />
 		<!-- Rock Slide (rock, rain) -->
-		<attack name="physical" interval="2000" chance="17" min="-34" max="-52" range="6" radius="2" target="1">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="physical" move="pk_rock_slide" interval="2000" chance="17" min="-34" max="-52" range="6" radius="2" target="1" />
 	</attacks>
 	<defenses armor="10" defense="10" />
 </monster>

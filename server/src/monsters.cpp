@@ -134,6 +134,10 @@ bool Monsters::deserializeSpell(const pugi::xml_node& node, spellBlock_t& sb, co
 		sb.minCombatValue = pugi::cast<int32_t>(attr.value());
 	}
 
+	if ((attr = node.attribute("move"))) {
+		sb.move = attr.as_string();
+	}
+
 	if ((attr = node.attribute("max"))) {
 		sb.maxCombatValue = pugi::cast<int32_t>(attr.value());
 

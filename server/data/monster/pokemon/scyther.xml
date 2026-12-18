@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-80" />
 		<!-- X-Scissor (bug, single) -->
-		<attack name="earth" interval="2000" chance="21" min="-38" max="-58" range="1" target="1">
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_x_scissor" interval="2000" chance="21" min="-38" max="-58" range="1" target="1" />
 		<!-- Air Slash (flying, single) -->
-		<attack name="physical" interval="2000" chance="21" min="-36" max="-54" range="4" target="1">
-			<attribute key="shootEffect" value="whirlwindsword" />
-			<attribute key="areaEffect" value="smallclouds" />
-		</attack>
+		<attack name="physical" move="pk_air_slash" interval="2000" chance="21" min="-36" max="-54" range="4" target="1" />
 		<!-- Slash (normal, single) -->
-		<attack name="physical" interval="2000" chance="23" min="-33" max="-50" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_slash" interval="2000" chance="23" min="-33" max="-50" range="1" target="1" />
 		<!-- Wing Attack (flying, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-28" max="-43" range="1" target="1">
-			<attribute key="areaEffect" value="smallclouds" />
-		</attack>
+		<attack name="physical" move="pk_wing_attack" interval="2000" chance="27" min="-28" max="-43" range="1" target="1" />
 	</attacks>
 	<defenses armor="13" defense="13" />
 </monster>

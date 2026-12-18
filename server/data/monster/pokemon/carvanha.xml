@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-60" />
 		<!-- Ice Fang (ice, single) -->
-		<attack name="ice" interval="2000" chance="25" min="-28" max="-43" range="1" target="1">
-			<attribute key="areaEffect" value="iceattack" />
-		</attack>
+		<attack name="ice" move="pk_ice_fang" interval="2000" chance="25" min="-28" max="-43" range="1" target="1" />
 		<!-- Bite (dark, single) -->
-		<attack name="death" interval="2000" chance="27" min="-26" max="-39" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_bite" interval="2000" chance="27" min="-26" max="-39" range="1" target="1" />
 		<!-- Poison Fang (poison, single) -->
-		<attack name="earth" interval="2000" chance="30" min="-21" max="-32" range="1" target="1">
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_poison_fang" interval="2000" chance="30" min="-21" max="-32" range="1" target="1" />
 		<!-- Aqua Jet (water, single) -->
-		<attack name="drown" interval="2000" chance="30" min="-17" max="-26" range="1" target="1">
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_aqua_jet" interval="2000" chance="30" min="-17" max="-26" range="1" target="1" />
 	</attacks>
 	<defenses armor="3" defense="3" />
 </monster>

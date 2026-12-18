@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-84" />
 		<!-- Brine (water, single) -->
-		<attack name="drown" interval="2000" chance="25" min="-26" max="-39" range="4" target="1">
-			<attribute key="shootEffect" value="smallice" />
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_brine" interval="2000" chance="25" min="-26" max="-39" range="4" target="1" />
 		<!-- Knock Off (dark, single) -->
-		<attack name="death" interval="2000" chance="25" min="-26" max="-39" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_knock_off" interval="2000" chance="25" min="-26" max="-39" range="1" target="1" />
 		<!-- Force Palm (fighting, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-24" max="-36" range="1" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_force_palm" interval="2000" chance="27" min="-24" max="-36" range="1" target="1" />
 		<!-- Tackle (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-16" max="-24" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_tackle" interval="2000" chance="30" min="-16" max="-24" range="1" target="1" />
 	</attacks>
 	<defenses armor="10" defense="10" />
 </monster>

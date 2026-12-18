@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-70" />
 		<!-- Crunch (dark, single) -->
-		<attack name="death" interval="2000" chance="21" min="-40" max="-61" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_crunch" interval="2000" chance="21" min="-40" max="-61" range="1" target="1" />
 		<!-- Thunder Fang (electric, single) -->
-		<attack name="energy" interval="2000" chance="25" min="-33" max="-50" range="1" target="1">
-			<attribute key="areaEffect" value="energy" />
-		</attack>
+		<attack name="energy" move="pk_thunder_fang" interval="2000" chance="25" min="-33" max="-50" range="1" target="1" />
 		<!-- Bite (dark, single) -->
-		<attack name="death" interval="2000" chance="27" min="-30" max="-46" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_bite" interval="2000" chance="27" min="-30" max="-46" range="1" target="1" />
 		<!-- Spit Up (normal, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-30" max="-46" range="4" target="1">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_spit_up" interval="2000" chance="27" min="-30" max="-46" range="4" target="1" />
 	</attacks>
 	<defenses armor="12" defense="12" />
 </monster>

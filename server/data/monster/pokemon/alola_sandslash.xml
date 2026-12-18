@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-72" />
 		<!-- Icicle Crash (ice, single) -->
-		<attack name="ice" interval="2000" chance="20" min="-27" max="-41" range="1" target="1">
-			<attribute key="areaEffect" value="iceattack" />
-		</attack>
+		<attack name="ice" move="pk_icicle_crash" interval="2000" chance="20" min="-27" max="-41" range="1" target="1" />
 		<!-- Slash (normal, single) -->
-		<attack name="physical" interval="2000" chance="23" min="-22" max="-34" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_slash" interval="2000" chance="23" min="-22" max="-34" range="1" target="1" />
 		<!-- Metal Claw (steel, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-16" max="-24" range="1" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_metal_claw" interval="2000" chance="30" min="-16" max="-24" range="1" target="1" />
 		<!-- Icicle Spear (ice, single) -->
-		<attack name="ice" interval="2000" chance="30" min="-10" max="-15" range="1" target="1">
-			<attribute key="areaEffect" value="iceattack" />
-		</attack>
+		<attack name="ice" move="pk_icicle_spear" interval="2000" chance="30" min="-10" max="-15" range="1" target="1" />
 	</attacks>
 	<defenses armor="20" defense="20" />
 </monster>

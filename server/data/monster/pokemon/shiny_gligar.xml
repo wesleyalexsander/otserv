@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-59" />
 		<!-- Slash (normal, single) -->
-		<attack name="physical" interval="2000" chance="23" min="-25" max="-38" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_slash" interval="2000" chance="23" min="-25" max="-38" range="1" target="1" />
 		<!-- U-turn (bug, single) -->
-		<attack name="earth" interval="2000" chance="23" min="-25" max="-38" range="1" target="1">
-			<attribute key="areaEffect" value="greenspark" />
-		</attack>
+		<attack name="earth" move="pk_u_turn" interval="2000" chance="23" min="-25" max="-38" range="1" target="1" />
 		<!-- Knock Off (dark, single) -->
-		<attack name="death" interval="2000" chance="25" min="-23" max="-35" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_knock_off" interval="2000" chance="25" min="-23" max="-35" range="1" target="1" />
 		<!-- Acrobatics (flying, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-20" max="-30" range="1" target="1">
-			<attribute key="areaEffect" value="smallclouds" />
-		</attack>
+		<attack name="physical" move="pk_acrobatics" interval="2000" chance="30" min="-20" max="-30" range="1" target="1" />
 	</attacks>
 	<defenses armor="18" defense="18" />
 </monster>

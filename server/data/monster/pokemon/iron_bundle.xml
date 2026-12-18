@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-68" />
 		<!-- Take Down (normal, single) -->
-		<attack name="physical" interval="2000" chance="19" min="-74" max="-112" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_take_down" interval="2000" chance="19" min="-74" max="-112" range="1" target="1" />
 		<!-- Ice Beam (ice, beam) -->
-		<attack name="ice" interval="2000" chance="14" min="-74" max="-112" length="5" spread="0">
-			<attribute key="areaEffect" value="iceattack" />
-		</attack>
+		<attack name="ice" move="pk_ice_beam" interval="2000" chance="14" min="-74" max="-112" length="5" spread="0" />
 		<!-- Drill Peck (flying, single) -->
-		<attack name="physical" interval="2000" chance="21" min="-66" max="-100" range="1" target="1">
-			<attribute key="areaEffect" value="smallclouds" />
-		</attack>
+		<attack name="physical" move="pk_drill_peck" interval="2000" chance="21" min="-66" max="-100" range="1" target="1" />
 		<!-- Freeze-Dry (ice, single) -->
-		<attack name="ice" interval="2000" chance="23" min="-58" max="-87" range="4" target="1">
-			<attribute key="shootEffect" value="smallice" />
-			<attribute key="areaEffect" value="iceattack" />
-		</attack>
+		<attack name="ice" move="pk_freeze_dry" interval="2000" chance="23" min="-58" max="-87" range="4" target="1" />
 	</attacks>
 	<defenses armor="19" defense="19" />
 </monster>

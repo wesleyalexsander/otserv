@@ -20,19 +20,11 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-35" />
 		<!-- Absorb (grass, burst) -->
-		<attack name="earth" interval="2000" chance="30" min="-8" max="-12" range="5" radius="1" target="1">
-			<attribute key="shootEffect" value="smallearth" />
-			<attribute key="areaEffect" value="plantattack" />
-		</attack>
+		<attack name="earth" move="pk_absorb" interval="2000" chance="30" min="-8" max="-12" range="5" radius="1" target="1" />
 		<!-- Astonish (ghost, single) -->
-		<attack name="death" interval="2000" chance="30" min="-8" max="-12" range="1" target="1">
-			<attribute key="areaEffect" value="mortarea" />
-		</attack>
+		<attack name="death" move="pk_astonish" interval="2000" chance="30" min="-8" max="-12" range="1" target="1" />
 		<!-- Supersonic (normal, single) -->
-		<attack name="physical" interval="2000" chance="10" min="-5" max="-8" range="4" target="1">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_supersonic" interval="2000" chance="10" min="-5" max="-8" range="4" target="1" />
 	</attacks>
 	<defenses armor="6" defense="6" />
 </monster>

@@ -20,30 +20,16 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-245" />
 		<!-- Mist Ball (psychic, burst) -->
-		<attack name="holy" interval="2000" chance="13" min="-296" max="-445" range="5" radius="4" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="holyarea" />
-		</attack>
+		<attack name="holy" move="pk_mist_ball" interval="2000" chance="13" min="-296" max="-445" range="5" radius="4" target="1" />
 		<!-- Psychic (psychic, burst) -->
-		<attack name="holy" interval="2000" chance="19" min="-280" max="-420" range="5" radius="4" target="1">
-			<attribute key="shootEffect" value="smallholy" />
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_psychic" interval="2000" chance="19" min="-280" max="-420" range="5" radius="4" target="1" />
 		<!-- Dragon Pulse (dragon, beam) -->
-		<attack name="energy" interval="2000" chance="15" min="-266" max="-400" length="11" spread="0">
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="energy" move="pk_dragon_pulse" interval="2000" chance="15" min="-266" max="-400" length="11" spread="0" />
 		<!-- Zen Headbutt (psychic, burst) -->
-		<attack name="holy" interval="2000" chance="21" min="-250" max="-375" range="4" radius="4" target="1">
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_zen_headbutt" interval="2000" chance="21" min="-250" max="-375" range="4" radius="4" target="1" />
 		<!-- poder do boss: círculo e onda (dragon) -->
-		<attack name="energy" interval="2000" chance="25" radius="5" target="0" min="-408" max="-653">
-			<attribute key="areaEffect" value="firearea" />
-		</attack>
-		<attack name="energy" interval="2000" chance="20" length="8" spread="3" min="-408" max="-571">
-			<attribute key="areaEffect" value="firearea" />
-		</attack>
+		<attack name="energy" move="wild_circle" interval="2000" chance="25" radius="5" target="0" min="-408" max="-653" />
+		<attack name="energy" move="wild_wave" interval="2000" chance="20" length="8" spread="3" min="-408" max="-571" />
 	</attacks>
 	<defenses armor="45" defense="45">
 		<defense name="healing" interval="2000" chance="8" min="960" max="1920">

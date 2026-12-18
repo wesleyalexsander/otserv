@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-110" />
 		<!-- Hyper Beam (normal, beam) -->
-		<attack name="physical" interval="2000" chance="8" min="-92" max="-138" length="6" spread="0">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_hyper_beam" interval="2000" chance="8" min="-92" max="-138" length="6" spread="0" />
 		<!-- Thrash (normal, single) -->
-		<attack name="physical" interval="2000" chance="14" min="-73" max="-110" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_thrash" interval="2000" chance="14" min="-73" max="-110" range="1" target="1" />
 		<!-- Hydro Pump (water, beam) -->
-		<attack name="drown" interval="2000" chance="12" min="-67" max="-101" length="6" spread="0">
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_hydro_pump" interval="2000" chance="12" min="-67" max="-101" length="6" spread="0" />
 		<!-- Hurricane (flying, wave) -->
-		<attack name="physical" interval="2000" chance="12" min="-67" max="-101" length="5" spread="3">
-			<attribute key="areaEffect" value="bigclouds" />
-		</attack>
+		<attack name="physical" move="pk_hurricane" interval="2000" chance="12" min="-67" max="-101" length="5" spread="3" />
 	</attacks>
 	<defenses armor="18" defense="18" />
 </monster>

@@ -30,6 +30,7 @@
 #include "spritemanager.h"
 #include "minimap.h"
 #include "healthbars.h"
+#include "spellfx.h"
 #include <framework/core/configmanager.h>
 
 Client g_client;
@@ -57,4 +58,5 @@ void Client::terminate()
     g_sprites.terminate();
     g_shaders.terminate();
     g_healthBars.terminate();
+    g_spellFx.terminate();
 }

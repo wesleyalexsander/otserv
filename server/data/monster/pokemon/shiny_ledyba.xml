@@ -20,18 +20,11 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-23" />
 		<!-- Swift (normal, wave) -->
-		<attack name="physical" interval="2000" chance="21" min="-18" max="-28" length="4" spread="2">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="physical" move="pk_swift" interval="2000" chance="21" min="-18" max="-28" length="4" spread="2" />
 		<!-- Tackle (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-12" max="-18" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_tackle" interval="2000" chance="30" min="-12" max="-18" range="1" target="1" />
 		<!-- Supersonic (normal, single) -->
-		<attack name="physical" interval="2000" chance="10" min="-6" max="-10" range="4" target="1">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_supersonic" interval="2000" chance="10" min="-6" max="-10" range="4" target="1" />
 	</attacks>
 	<defenses armor="5" defense="5" />
 </monster>

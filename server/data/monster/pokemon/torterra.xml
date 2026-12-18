@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-81" />
 		<!-- Wood Hammer (grass, single) -->
-		<attack name="earth" interval="2000" chance="14" min="-70" max="-105" range="1" target="1">
-			<attribute key="areaEffect" value="smallplants" />
-		</attack>
+		<attack name="earth" move="pk_wood_hammer" interval="2000" chance="14" min="-70" max="-105" range="1" target="1" />
 		<!-- Earthquake (ground, circle) -->
-		<attack name="earth" interval="2000" chance="12" min="-58" max="-87" radius="3" target="0">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="earth" move="pk_earthquake" interval="2000" chance="12" min="-58" max="-87" radius="3" target="0" />
 		<!-- Crunch (dark, single) -->
-		<attack name="death" interval="2000" chance="21" min="-46" max="-70" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_crunch" interval="2000" chance="21" min="-46" max="-70" range="1" target="1" />
 		<!-- Bite (dark, single) -->
-		<attack name="death" interval="2000" chance="27" min="-34" max="-52" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_bite" interval="2000" chance="27" min="-34" max="-52" range="1" target="1" />
 	</attacks>
 	<defenses armor="18" defense="18" />
 </monster>

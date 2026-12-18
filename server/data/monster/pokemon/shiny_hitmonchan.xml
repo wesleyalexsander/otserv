@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-75" />
 		<!-- Mega Punch (normal, single) -->
-		<attack name="physical" interval="2000" chance="21" min="-29" max="-44" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_mega_punch" interval="2000" chance="21" min="-29" max="-44" range="1" target="1" />
 		<!-- Drain Punch (fighting, single) -->
-		<attack name="physical" interval="2000" chance="21" min="-27" max="-41" range="1" target="1">
-			<attribute key="areaEffect" value="yellowspark" />
-		</attack>
+		<attack name="physical" move="pk_drain_punch" interval="2000" chance="21" min="-27" max="-41" range="1" target="1" />
 		<!-- Fire Punch (fire, single) -->
-		<attack name="fire" interval="2000" chance="21" min="-27" max="-41" range="1" target="1">
-			<attribute key="areaEffect" value="fireattack" />
-		</attack>
+		<attack name="fire" move="pk_fire_punch" interval="2000" chance="21" min="-27" max="-41" range="1" target="1" />
 		<!-- Ice Punch (ice, single) -->
-		<attack name="ice" interval="2000" chance="21" min="-27" max="-41" range="1" target="1">
-			<attribute key="areaEffect" value="iceattack" />
-		</attack>
+		<attack name="ice" move="pk_ice_punch" interval="2000" chance="21" min="-27" max="-41" range="1" target="1" />
 	</attacks>
 	<defenses armor="13" defense="13" />
 </monster>

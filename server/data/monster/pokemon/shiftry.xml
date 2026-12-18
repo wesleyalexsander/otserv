@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-74" />
 		<!-- Hurricane (flying, wave) -->
-		<attack name="physical" interval="2000" chance="12" min="-70" max="-105" length="5" spread="3">
-			<attribute key="areaEffect" value="bigclouds" />
-		</attack>
+		<attack name="physical" move="pk_hurricane" interval="2000" chance="12" min="-70" max="-105" length="5" spread="3" />
 		<!-- Leaf Blade (grass, single) -->
-		<attack name="earth" interval="2000" chance="19" min="-56" max="-85" range="1" target="1">
-			<attribute key="areaEffect" value="smallplants" />
-		</attack>
+		<attack name="earth" move="pk_leaf_blade" interval="2000" chance="19" min="-56" max="-85" range="1" target="1" />
 		<!-- Air Cutter (flying, wave) -->
-		<attack name="physical" interval="2000" chance="21" min="-38" max="-57" length="4" spread="2">
-			<attribute key="areaEffect" value="bigclouds" />
-		</attack>
+		<attack name="physical" move="pk_air_cutter" interval="2000" chance="21" min="-38" max="-57" length="4" spread="2" />
 		<!-- Payback (dark, single) -->
-		<attack name="death" interval="2000" chance="30" min="-31" max="-47" range="1" target="1">
-			<attribute key="areaEffect" value="redshimmer" />
-		</attack>
+		<attack name="death" move="pk_payback" interval="2000" chance="30" min="-31" max="-47" range="1" target="1" />
 	</attacks>
 	<defenses armor="10" defense="10" />
 </monster>

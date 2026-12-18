@@ -20,17 +20,11 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-49" />
 		<!-- Water Gun (water, beam) -->
-		<attack name="drown" interval="2000" chance="30" min="-20" max="-30" length="5" spread="0">
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_water_gun" interval="2000" chance="30" min="-20" max="-30" length="5" spread="0" />
 		<!-- Clamp (water, single) -->
-		<attack name="drown" interval="2000" chance="30" min="-17" max="-26" range="1" target="1">
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_clamp" interval="2000" chance="30" min="-17" max="-26" range="1" target="1" />
 		<!-- Whirlpool (water, wave) -->
-		<attack name="drown" interval="2000" chance="30" min="-17" max="-26" length="4" spread="2">
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_whirlpool" interval="2000" chance="30" min="-17" max="-26" length="4" spread="2" />
 	</attacks>
 	<defenses armor="14" defense="14" />
 </monster>

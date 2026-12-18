@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-88" />
 		<!-- Eruption (fire, circle) -->
-		<attack name="fire" interval="2000" chance="8" min="-138" max="-208" radius="3" target="0">
-			<attribute key="areaEffect" value="firearea" />
-		</attack>
+		<attack name="fire" move="pk_eruption" interval="2000" chance="8" min="-138" max="-208" radius="3" target="0" />
 		<!-- Fissure (ground, single) -->
-		<attack name="earth" interval="2000" chance="11" min="-138" max="-208" range="1" target="1">
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="earth" move="pk_fissure" interval="2000" chance="11" min="-138" max="-208" range="1" target="1" />
 		<!-- Earthquake (ground, circle) -->
-		<attack name="earth" interval="2000" chance="12" min="-92" max="-139" radius="3" target="0">
-			<attribute key="areaEffect" value="groundshaker" />
-		</attack>
+		<attack name="earth" move="pk_earthquake" interval="2000" chance="12" min="-92" max="-139" radius="3" target="0" />
 		<!-- Earth Power (ground, single) -->
-		<attack name="earth" interval="2000" chance="19" min="-83" max="-125" range="5" target="1">
-			<attribute key="shootEffect" value="smallstone" />
-			<attribute key="areaEffect" value="stones" />
-		</attack>
+		<attack name="earth" move="pk_earth_power" interval="2000" chance="19" min="-83" max="-125" range="5" target="1" />
 	</attacks>
 	<defenses armor="17" defense="17" />
 </monster>

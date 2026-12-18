@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-50" />
 		<!-- Horn Attack (normal, single) -->
-		<attack name="physical" interval="2000" chance="25" min="-20" max="-30" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_horn_attack" interval="2000" chance="25" min="-20" max="-30" range="1" target="1" />
 		<!-- Water Pulse (water, beam) -->
-		<attack name="drown" interval="2000" chance="21" min="-18" max="-28" length="5" spread="0">
-			<attribute key="areaEffect" value="watersplash" />
-		</attack>
+		<attack name="drown" move="pk_water_pulse" interval="2000" chance="21" min="-18" max="-28" length="5" spread="0" />
 		<!-- Peck (flying, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-10" max="-16" range="1" target="1">
-			<attribute key="areaEffect" value="smallclouds" />
-		</attack>
+		<attack name="physical" move="pk_peck" interval="2000" chance="30" min="-10" max="-16" range="1" target="1" />
 		<!-- Supersonic (normal, single) -->
-		<attack name="physical" interval="2000" chance="10" min="-6" max="-10" range="4" target="1">
-			<attribute key="shootEffect" value="largerock" />
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_supersonic" interval="2000" chance="10" min="-6" max="-10" range="4" target="1" />
 	</attacks>
 	<defenses armor="10" defense="10" />
 </monster>

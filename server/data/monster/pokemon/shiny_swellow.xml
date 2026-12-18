@@ -20,22 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-65" />
 		<!-- Brave Bird (flying, single) -->
-		<attack name="physical" interval="2000" chance="14" min="-66" max="-99" range="1" target="1">
-			<attribute key="areaEffect" value="smallclouds" />
-		</attack>
+		<attack name="physical" move="pk_brave_bird" interval="2000" chance="14" min="-66" max="-99" range="1" target="1" />
 		<!-- Air Slash (flying, single) -->
-		<attack name="physical" interval="2000" chance="21" min="-41" max="-62" range="4" target="1">
-			<attribute key="shootEffect" value="whirlwindsword" />
-			<attribute key="areaEffect" value="smallclouds" />
-		</attack>
+		<attack name="physical" move="pk_air_slash" interval="2000" chance="21" min="-41" max="-62" range="4" target="1" />
 		<!-- Pluck (flying, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-33" max="-50" range="1" target="1">
-			<attribute key="areaEffect" value="smallclouds" />
-		</attack>
+		<attack name="physical" move="pk_pluck" interval="2000" chance="27" min="-33" max="-50" range="1" target="1" />
 		<!-- Wing Attack (flying, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-33" max="-50" range="1" target="1">
-			<attribute key="areaEffect" value="smallclouds" />
-		</attack>
+		<attack name="physical" move="pk_wing_attack" interval="2000" chance="27" min="-33" max="-50" range="1" target="1" />
 	</attacks>
 	<defenses armor="10" defense="10" />
 </monster>

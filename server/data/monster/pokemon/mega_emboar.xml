@@ -19,10 +19,7 @@
 	</flags>
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-105" />
-		<attack name="fire" interval="2000" chance="15" range="6" target="1" min="-52" max="-104">
-			<attribute key="shootEffect" value="fire" />
-			<attribute key="areaEffect" value="firearea" />
-		</attack>
+		<attack name="fire" move="wild_single" interval="2000" chance="15" range="6" target="1" min="-52" max="-104" />
 	</attacks>
 	<defenses armor="12" defense="12" />
 </monster>

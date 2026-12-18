@@ -20,21 +20,13 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-58" />
 		<!-- Zen Headbutt (psychic, single) -->
-		<attack name="holy" interval="2000" chance="21" min="-33" max="-50" range="1" target="1">
-			<attribute key="areaEffect" value="purpleenergy" />
-		</attack>
+		<attack name="holy" move="pk_zen_headbutt" interval="2000" chance="21" min="-33" max="-50" range="1" target="1" />
 		<!-- Struggle Bug (bug, wave) -->
-		<attack name="earth" interval="2000" chance="25" min="-20" max="-31" length="4" spread="2">
-			<attribute key="areaEffect" value="carniphila" />
-		</attack>
+		<attack name="earth" move="pk_struggle_bug" interval="2000" chance="25" min="-20" max="-31" length="4" spread="2" />
 		<!-- Tackle (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-16" max="-25" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_tackle" interval="2000" chance="30" min="-16" max="-25" range="1" target="1" />
 		<!-- Quick Attack (normal, single) -->
-		<attack name="physical" interval="2000" chance="30" min="-16" max="-25" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_quick_attack" interval="2000" chance="30" min="-16" max="-25" range="1" target="1" />
 	</attacks>
 	<defenses armor="12" defense="12" />
 </monster>

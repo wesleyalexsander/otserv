@@ -20,9 +20,7 @@
 	<attacks>
 		<attack name="melee" interval="2000" min="0" max="-44" />
 		<!-- Present (normal, single) -->
-		<attack name="physical" interval="2000" chance="27" min="-27" max="-41" range="1" target="1">
-			<attribute key="areaEffect" value="blackspark" />
-		</attack>
+		<attack name="physical" move="pk_present" interval="2000" chance="27" min="-27" max="-41" range="1" target="1" />
 	</attacks>
 	<defenses armor="8" defense="8" />
 </monster>
