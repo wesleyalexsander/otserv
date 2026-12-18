@@ -244,7 +244,7 @@ end
 local function killerOf(creature)
 	local best, bestDamage
 	for attackerId, info in pairs(creature:getDamageMap() or {}) do
-		local ownerId = Pokemon.bySummon[attackerId]
+		local ownerId = Pokemon.bySummon[attackerId] or Pokemon.cloneOwner[attackerId]
 		local player = Player(ownerId or attackerId)
 		local total = type(info) == "table" and (info.total or 0) or 0
 		if player and (not bestDamage or total > bestDamage) then

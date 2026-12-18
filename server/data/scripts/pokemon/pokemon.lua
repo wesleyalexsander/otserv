@@ -38,6 +38,15 @@ targetCallback.onTargetCombat = function(creature, target)
 			return RETURNVALUE_YOUMAYNOTATTACKTHISCREATURE
 		end
 	end
+	-- criatura com dono (Pokémon e clones do Double Team/Team) não acerta o dono nem outra criatura do mesmo dono:
+	-- os ataques em área do XML do monstro pegariam os clones e a criatura original
+	local master = creature and target and creature:getMaster()
+	if master then
+		local targetMaster = target:getMaster()
+		if target:getId() == master:getId() or (targetMaster and targetMaster:getId() == master:getId()) then
+			return RETURNVALUE_YOUMAYNOTATTACKTHISCREATURE
+		end
+	end
 	-- Pokémon selvagem só ataca o jogador sem criatura fora (com ela fora, ataca a criatura: Pokemon.combatThink) e
 	-- fora do modo paz (/paz)
 	if creature and target and target:isPlayer() and Pokemon.isWildPokemon(creature)

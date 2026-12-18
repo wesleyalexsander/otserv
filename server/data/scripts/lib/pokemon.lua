@@ -725,6 +725,7 @@ local function clearEntry(playerId)
 	if entry then
 		Pokemon.bySummon[entry.cid] = nil
 		Pokemon.active[playerId] = nil
+		Pokemon.removeClones(playerId)
 		local player = Player(playerId)
 		if player then
 			notifySummonChange(player)
@@ -1786,6 +1787,162 @@ local function executeMove(summon, player, entry, move, target, maxDamage, minDa
 	return true
 end
 
+-- ---------------------------------------------------------------- clones (Double Team e Team)
+-- move.clones (lib/pokemon_species_clones.lua): cópias da criatura que está fora aparecem do lado dela por
+-- move.cloneDuration ms. Têm a mesma aparência, seguem o treinador como summons dele e, enquanto estão em campo, soltam
+-- junto cada golpe de dano que ela usa (da posição delas, no mesmo alvo), com POKEMON.cloneDamage do dano. Têm
+-- POKEMON.cloneHealth da vida máxima dela, não deixam corpo nem dão experiência e somem ao acabar o tempo, ao morrer ou
+-- quando ela volta para a esfera ou desmaia. Usar o golpe de novo troca as cópias que estiverem em campo.
+
+Pokemon.clones = Pokemon.clones or {} -- [playerId] = { ids = { cloneId, ... }, uid = esfera, untilTime = ms }
+Pokemon.cloneOwner = Pokemon.cloneOwner or {} -- [cloneId] = playerId
+
+-- entrada da criatura original de um clone (nil se não for clone)
+function Pokemon.cloneEntry(creatureId)
+	local playerId = Pokemon.cloneOwner[creatureId]
+	return playerId and Pokemon.active[playerId]
+end
+
+function Pokemon.isClone(creatureId)
+	return Pokemon.cloneOwner[creatureId] ~= nil
+end
+
+function Pokemon.removeClones(playerId)
+	local group = Pokemon.clones[playerId]
+	if not group then
+		return
+	end
+	Pokemon.clones[playerId] = nil
+	for _, id in ipairs(group.ids) do
+		Pokemon.cloneOwner[id] = nil
+		local clone = Creature(id)
+		if clone then
+			clone:getPosition():sendMagicEffect(CONST_ME_POFF)
+			clone:remove()
+		end
+	end
+end
+
+-- o clone morreu: sai da lista (o corpo é removido em Pokemon.onDeath)
+local function forgetClone(cloneId)
+	local playerId = Pokemon.cloneOwner[cloneId]
+	Pokemon.cloneOwner[cloneId] = nil
+	local group = playerId and Pokemon.clones[playerId]
+	if group then
+		for i = #group.ids, 1, -1 do
+			if group.ids[i] == cloneId then
+				table.remove(group.ids, i)
+			end
+		end
+		if #group.ids == 0 then
+			Pokemon.clones[playerId] = nil
+		end
+	end
+end
+
+local function spawnClones(player, summon, entry, move)
+	local playerId = player:getId()
+	Pokemon.removeClones(playerId)
+	local data = entry.data
+	local name = Pokemon.ascii(Pokemon.displayName(data))
+	local outfit = summon:getOutfit()
+	local center = summon:getPosition()
+	local maxHealth = math.max(1, math.floor(summon:getMaxHealth() * POKEMON.cloneHealth))
+	local speed = entry.speed or summon:getSpeed()
+	local group = { ids = {}, uid = data.uid, untilTime = os.mtime() + (move.cloneDuration or 15000) }
+	for _ = 1, move.clones do
+		local pos = freeTileNear(center)
+		local clone = Game.createMonster(data.species, pos or center, pos == nil, false)
+		if clone then
+			clone:setMaster(player)
+			clone:setDropLoot(false)
+			clone:rename(name, string.format("%s de %s", name, player:getName()))
+			clone:setOutfit(outfit)
+			clone:setMaxHealth(maxHealth)
+			clone:addHealth(maxHealth - clone:getHealth())
+			clone:changeSpeed(speed - clone:getSpeed())
+			clone:registerEvent("PokemonHealth")
+			clone:registerEvent("PokemonDeath")
+			if CreatureForms and (data.form or 0) > 0 then
+				CreatureForms.set(clone, CreatureForms.decode(data.form))
+			end
+			if OutfitShaders and data.shader ~= "" then
+				OutfitShaders.restore(clone, data.shader)
+			end
+			local target = summon:getTarget()
+			if target then
+				clone:selectTarget(target)
+			end
+			center:sendDistanceEffect(clone:getPosition(), CONST_ANI_SMALLHOLY)
+			clone:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
+			group.ids[#group.ids + 1] = clone:getId()
+			Pokemon.cloneOwner[clone:getId()] = playerId
+		end
+	end
+	if #group.ids == 0 then
+		return false, "Não há espaço para os clones aqui."
+	end
+	Pokemon.clones[playerId] = group
+	return true
+end
+
+-- os clones soltam o golpe de dano que a criatura acabou de usar (auto: sem alvo ou longe, falham em silêncio)
+local function castClones(player, entry, move, target, maxDamage, minDamage, damageBase)
+	local group = Pokemon.clones[player:getId()]
+	if not group then
+		return
+	end
+	for _, id in ipairs(group.ids) do
+		local clone = Creature(id)
+		if clone then
+			executeMove(clone, player, entry, move, target, maxDamage, minDamage, damageBase, true)
+		end
+	end
+end
+
+-- ciclo de combate: tempo dos clones, alvo igual ao da criatura e, longe demais, voltam para o lado dela
+local function clonesThink()
+	local now = os.mtime()
+	for playerId, group in pairs(Pokemon.clones) do
+		local entry = Pokemon.active[playerId]
+		local summon = entry and Creature(entry.cid)
+		if not summon or entry.data.uid ~= group.uid or now >= group.untilTime then
+			Pokemon.removeClones(playerId)
+		else
+			local target = summon:getTarget()
+			local summonPos = summon:getPosition()
+			for i = #group.ids, 1, -1 do
+				local clone = Creature(group.ids[i])
+				if not clone then
+					Pokemon.cloneOwner[group.ids[i]] = nil
+					table.remove(group.ids, i)
+				else
+					local pos = clone:getPosition()
+					if pos.z ~= summonPos.z or pos:getDistance(summonPos) > 7 then
+						clone:teleportTo(summonPos, true)
+						clone:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
+					end
+					if target then
+						local current = clone:getTarget()
+						if not current or current:getId() ~= target:getId() then
+							if not clone:selectTarget(target) then
+								clone:setTarget(target)
+							end
+						end
+						local following = clone:getFollowCreature()
+						if not following or following:getId() ~= target:getId() then
+							clone:setFollowCreature(target)
+						end
+					end
+				end
+			end
+			if #group.ids == 0 then
+				Pokemon.clones[playerId] = nil
+			end
+		end
+	end
+end
+
 function Pokemon.useMove(player, slot, auto)
 	local entry = Pokemon.getEntry(player)
 	local summon = entry and Creature(entry.cid)
@@ -1857,6 +2014,16 @@ function Pokemon.useMove(player, slot, auto)
 		local buffMult = specProduct(Pokemon.abilitySpecs(data), "buffMult")
 		entry.buffs[move.buff.stat] = { value = 1 + (move.buff.value - 1) * buffMult, untilTime = now + move.buff.duration }
 		pos:sendMagicEffect(move.effect or CONST_ME_MAGIC_BLUE)
+	elseif move.clones then
+		-- no automático só em combate e com os clones anteriores já fora de campo
+		if auto and (not target or Pokemon.clones[player:getId()]) then
+			return false
+		end
+		local ok, reason = spawnClones(player, summon, entry, move)
+		if not ok then
+			return fail(reason, true)
+		end
+		pos:sendMagicEffect(move.effect or CONST_ME_TELEPORT)
 	else
 		local stab = Pokemon.isStab(data.species, move.type) and 1.5 or 1
 		entry.pendingMoveType = move.type
@@ -1872,6 +2039,7 @@ function Pokemon.useMove(player, slot, auto)
 			entry.pendingMove = nil
 			return fail(reason, true)
 		end
+		castClones(player, entry, move, target, maxDamage, minDamage, damageBase)
 	end
 
 	entry.pendingMoveType = nil
@@ -2111,6 +2279,7 @@ end
 
 -- a criatura vai ate o alvo do jogador e ataca; no modo automatico, solta os golpes sozinha
 function Pokemon.combatThink()
+	clonesThink()
 	for playerId, entry in pairs(Pokemon.active) do
 		local player = Player(playerId)
 		local summon = player and Creature(entry.cid)
@@ -2234,6 +2403,15 @@ function Pokemon.onHealthChange(creature, attacker, primaryDamage, primaryType, 
 	local now = os.mtime()
 
 	local attackerEntry = attacker and Pokemon.entryBySummon(attacker:getId())
+	-- clone (Double Team/Team) bate como a criatura original, com POKEMON.cloneDamage do dano e sem disparar passivas
+	local attackerClone = false
+	if attacker and not attackerEntry then
+		attackerEntry = Pokemon.cloneEntry(attacker:getId())
+		attackerClone = attackerEntry ~= nil
+		if attackerClone then
+			mult = mult * POKEMON.cloneDamage
+		end
+	end
 	local targetEntry = Pokemon.entryBySummon(creature:getId())
 	-- criatura domada em batalha (batendo ou apanhando): o treinador fica em combate (ícone de espadas e não desloga)
 	if attacker and attacker:getId() ~= creature:getId() then
@@ -2533,7 +2711,7 @@ function Pokemon.onHealthChange(creature, attacker, primaryDamage, primaryType, 
 		if targetEntry and attacker and attacker ~= creature then
 			Pokemon.triggerPassives(targetEntry, creature, "hit", attacker)
 		end
-		if attackerEntry then
+		if attackerEntry and not attackerClone then
 			Pokemon.triggerPassives(attackerEntry, attacker, "attack", creature)
 		end
 	end
@@ -2563,6 +2741,14 @@ end
 
 function Pokemon.onDeath(creature, corpse)
 	local creatureId = creature:getId()
+	-- clone (Double Team/Team): some sem deixar corpo
+	if Pokemon.isClone(creatureId) then
+		forgetClone(creatureId)
+		if corpse and corpse:isItem() then
+			corpse:remove()
+		end
+		return
+	end
 	local playerId = Pokemon.bySummon[creatureId]
 	if playerId then
 		-- criatura domada desmaiou
@@ -2602,11 +2788,14 @@ function Pokemon.onDeath(creature, corpse)
 		end
 	end
 	local experience = (mtype and mtype:experience() or 0) * POKEMON.expRate
+	-- o dano dos clones conta para a criatura original (uma vez por dono)
+	local credited = {}
 	for attackerId in pairs(creature:getDamageMap() or {}) do
-		local ownerId = Pokemon.bySummon[attackerId]
-		local entry = ownerId and Pokemon.active[ownerId]
+		local ownerId = Pokemon.bySummon[attackerId] or Pokemon.cloneOwner[attackerId]
+		local entry = ownerId and not credited[ownerId] and Pokemon.active[ownerId]
 		local player = ownerId and Player(ownerId)
 		if entry and player then
+			credited[ownerId] = true
 			if yieldSpecies then
 				Pokemon.addEvs(entry.data, yieldSpecies.evYield)
 				local summon = Creature(entry.cid)
@@ -2891,7 +3080,7 @@ local function moveInfo(id, slot)
 		power = move.power or 0, range = move.range or 0, area = move.area or 0,
 		cooldown = math.floor((move.cooldown or 0) * POKEMON.moveCooldownMult),
 		shape = move.shape or "", length = move.length or 0, radius = move.radius or 0,
-		heal = move.heal or 0, drain = move.drain or 0,
+		heal = move.heal or 0, drain = move.drain or 0, clones = move.clones or 0, cloneDuration = move.cloneDuration or 0,
 		buff = move.buff and (move.buff.stat == "def" and "Defesa" or "Dano") or "",
 	}
 end

@@ -66,6 +66,9 @@ local function moveDetails(move)
   if move.heal and move.heal > 0 then table.insert(lines, 'Cura: ' .. move.heal .. '%') end
   if move.drain and move.drain > 0 then table.insert(lines, 'Dreno: ' .. move.drain .. '%') end
   if move.buff and move.buff ~= '' then table.insert(lines, 'Aumenta: ' .. move.buff) end
+  if move.clones and move.clones > 0 then
+    table.insert(lines, string.format('Clones: %d · %d s', move.clones, math.floor((move.cloneDuration or 0) / 1000)))
+  end
   -- forma do golpe (como ele acerta)
   local shape = move.shape or ''
   if shape == 'beam' then
@@ -591,6 +594,9 @@ end
 
 local filledIds = {}
 local ballEvents = {}
+-- último Pokémon visto em cada slot ([cid][slot] = {id, lookType, fainted}): ao reabrir a mochila ele aparece na hora,
+-- sem esperar o servidor (que confirma logo depois e corrige se a esfera mudou de lugar)
+local ballCache = {}
 
 local function clearBallLook(widget)
   if widget.pokeLook then
@@ -601,19 +607,44 @@ local function clearBallLook(widget)
   widget:setOpacity(1)
 end
 
+local function setBallLook(widget, lookType, fainted)
+  if not widget.pokeLook then
+    widget.pokeLook = g_ui.createWidget('PokemonBallLook', widget)
+  end
+  widget.pokeLook:setOutfit({type = lookType})
+  widget:setItemVisible(false)
+  widget.pokeLook:setOpacity(fainted and 0.45 or 1)
+end
+
+-- desenha o que está no cache para as esferas do container (antes da resposta do servidor)
+local function applyCachedLooks(container)
+  local cache = ballCache[container:getId()]
+  if not cache or not container.itemsPanel then return end
+  local first = container.getFirstIndex and container:getFirstIndex() or 0
+  for _, widget in ipairs(container.itemsPanel:getChildren()) do
+    local slot = tonumber((widget:getId() or ''):match('^item(%d+)$'))
+    local item = widget:getItem()
+    local cached = slot and cache[first + slot]
+    if cached and item and item:getId() == cached.id and not widget.pokeLook then
+      setBallLook(widget, cached.lookType, cached.fainted)
+    end
+  end
+end
+
 -- pergunta ao servidor o Pokémon das esferas do container (e limpa os slots que não têm mais esfera)
 local function requestBallLooks(container)
-  ballEvents[container:getId()] = nil
   if not container.itemsPanel then return end
   local first = container.getFirstIndex and container:getFirstIndex() or 0
+  local cache = ballCache[container:getId()]
   local items = {}
   for _, widget in ipairs(container.itemsPanel:getChildren()) do
     local slot = tonumber((widget:getId() or ''):match('^item(%d+)$'))
     local item = widget:getItem()
     if slot and item and filledIds[item:getId()] then
       table.insert(items, {cid = container:getId(), slot = first + slot, id = item:getId()})
-    elseif widget.pokeLook then
-      clearBallLook(widget)
+    else
+      if slot and cache then cache[first + slot] = nil end
+      if widget.pokeLook then clearBallLook(widget) end
     end
   end
   if #items > 0 then
@@ -621,11 +652,30 @@ local function requestBallLooks(container)
   end
 end
 
+-- cada mudança no container reagenda o pedido (fechar e reabrir rápido não perde a abertura nova) e o pedido usa o
+-- container aberto na hora, não o objeto antigo
 local function scheduleBallLooks(container)
   if not container or next(filledIds) == nil then return end
   local id = container:getId()
-  if ballEvents[id] then return end
-  ballEvents[id] = scheduleEvent(function() requestBallLooks(container) end, 100)
+  removeEvent(ballEvents[id])
+  ballEvents[id] = scheduleEvent(function()
+    ballEvents[id] = nil
+    local current = g_game.getContainer(id)
+    if current then
+      applyCachedLooks(current)
+      requestBallLooks(current)
+    end
+  end, 30)
+end
+
+local function onBallContainerOpen(container)
+  if not container then return end
+  -- o game_containers monta os slots no mesmo onOpen: o cache entra no próximo ciclo, antes do próximo quadro
+  scheduleEvent(function()
+    local current = g_game.getContainer(container:getId())
+    if current then applyCachedLooks(current) end
+  end, 0)
+  scheduleBallLooks(container)
 end
 
 local function onBallLooks(list)
@@ -636,12 +686,10 @@ local function onBallLooks(list)
       local widget = container.itemsPanel:getChildById('item' .. (tonumber(entry.slot) - first))
       local item = widget and widget:getItem()
       if item and item:getId() == tonumber(entry.id) and tonumber(entry.lookType) and tonumber(entry.lookType) > 0 then
-        if not widget.pokeLook then
-          widget.pokeLook = g_ui.createWidget('PokemonBallLook', widget)
-        end
-        widget.pokeLook:setOutfit({type = tonumber(entry.lookType)})
-        widget:setItemVisible(false)
-        widget.pokeLook:setOpacity(entry.fainted and 0.45 or 1)
+        setBallLook(widget, tonumber(entry.lookType), entry.fainted)
+        ballCache[container:getId()] = ballCache[container:getId()] or {}
+        ballCache[container:getId()][tonumber(entry.slot)] = {id = item:getId(), lookType = tonumber(entry.lookType),
+          fainted = entry.fainted and true or false}
       end
     end
   end
@@ -781,6 +829,7 @@ end
 
 local function onGameStart()
   send('open')
+  ballCache = {}
   sentView = nil
   removeEvent(viewEvent)
   viewEvent = cycleEvent(checkView, VIEW_CHECK)
@@ -832,7 +881,7 @@ function init()
   end
   ProtocolGame.registerExtendedJSONOpcode(OPCODE, onExtendedJSONOpcode)
   connect(g_game, {onGameStart = onGameStart, onGameEnd = hide})
-  connect(Container, {onOpen = scheduleBallLooks, onUpdateItem = scheduleBallLooks, onAddItem = scheduleBallLooks,
+  connect(Container, {onOpen = onBallContainerOpen, onUpdateItem = scheduleBallLooks, onAddItem = scheduleBallLooks,
     onRemoveItem = scheduleBallLooks, onSizeChange = scheduleBallLooks})
   if g_game.isOnline() then onGameStart() end
 end
@@ -849,7 +898,7 @@ function terminate()
   end
   ProtocolGame.unregisterExtendedJSONOpcode(OPCODE)
   disconnect(g_game, {onGameStart = onGameStart, onGameEnd = hide})
-  disconnect(Container, {onOpen = scheduleBallLooks, onUpdateItem = scheduleBallLooks, onAddItem = scheduleBallLooks,
+  disconnect(Container, {onOpen = onBallContainerOpen, onUpdateItem = scheduleBallLooks, onAddItem = scheduleBallLooks,
     onRemoveItem = scheduleBallLooks, onSizeChange = scheduleBallLooks})
   for _, event in pairs(ballEvents) do removeEvent(event) end
   ballEvents = {}

@@ -29,6 +29,9 @@ POKEMON = {
 	moveGlobalCooldown = 0, -- ms entre dois golpes quaisquer (0 = sem recarga global: cada golpe só tem a sua)
 	passivePower = 0.6, -- passiva (golpe que dispara sozinho, species.passives) causa esta fração do golpe normal
 	passiveCooldown = 6000, -- ms entre dois disparos da mesma passiva
+	-- clones do Double Team e do Team (golpes em lib/pokemon_species_clones.lua)
+	cloneDamage = 0.5, -- fração do dano da criatura que cada clone causa
+	cloneHealth = 0.3, -- fração da vida máxima da criatura que cada clone tem
 	combatInterval = 50, -- ms do ciclo que manda a criatura atacar e solta os golpes automaticos
 	followSpeedBonus = 20, -- fora de combate a criatura anda na velocidade do jogador + isto
 	-- seguindo o jogador, a criatura só aparece do lado dele quando sai da tela (ou vai para outro andar)

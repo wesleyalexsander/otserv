@@ -313,7 +313,7 @@ function formaTalk.onSay(player, words, param)
 		player:sendCancelMessage("Use: /forma [baby] [ultra | ssj | kaioken | black | #rrggbb] | ambos | normal [eu | pokemon]")
 		return false
 	end
-	local summon = player:getSummons()[1]
+	local summon = Pokemon and Pokemon.activeSummon(player) or player:getSummons()[1]
 	local target
 	if who == "eu" then
 		target = player
