@@ -642,40 +642,6 @@ Rect ThingType::getDrawSize(const Point& dest, int layer, int xPattern, int yPat
     return Rect(dest + textureOffset - m_displacement - (m_size.toPoint() - Point(1, 1)) * g_sprites.spriteSize(), textureRect.size());
 }
 
-bool ThingType::getDrawHeadCenterX(const Point& dest, int layer, int xPattern, int yPattern, int zPattern, int animationPhase, float& x)
-{
-    if (m_null || animationPhase < 0 || animationPhase >= m_animationPhases)
-        return false;
-
-    const TexturePtr& texture = getTexture(animationPhase);
-    if (!texture)
-        return false;
-
-    uint frameIndex = getTextureIndex(layer, xPattern, yPattern, zPattern);
-    if (frameIndex >= m_texturesFramesHeadX[animationPhase].size() || m_texturesFramesHeadX[animationPhase][frameIndex] < 0)
-        return false;
-
-    x = dest.x + m_texturesFramesHeadX[animationPhase][frameIndex] - m_displacement.x - (m_size.width() - 1) * g_sprites.spriteSize();
-    return true;
-}
-
-bool ThingType::getDrawBodyCenterX(const Point& dest, int layer, int xPattern, int yPattern, int zPattern, int animationPhase, float& x)
-{
-    if (m_null || animationPhase < 0 || animationPhase >= m_animationPhases)
-        return false;
-
-    const TexturePtr& texture = getTexture(animationPhase);
-    if (!texture)
-        return false;
-
-    uint frameIndex = getTextureIndex(layer, xPattern, yPattern, zPattern);
-    if (frameIndex >= m_texturesFramesBodyX[animationPhase].size() || m_texturesFramesBodyX[animationPhase][frameIndex] < 0)
-        return false;
-
-    x = dest.x + m_texturesFramesBodyX[animationPhase][frameIndex] - m_displacement.x - (m_size.width() - 1) * g_sprites.spriteSize();
-    return true;
-}
-
 void ThingType::drawWithShader(const Point& dest, int layer, int xPattern, int yPattern, int zPattern, int animationPhase, const std::string& shader, Color color, LightView* lightView)
 {
     if (m_null)

@@ -6,6 +6,7 @@
 #include <boost/range/adaptor/reversed.hpp>
 
 #include "tile.h"
+#include "pokemon/pokemon.h"
 
 #include "creature.h"
 #include "combat.h"
@@ -498,12 +499,8 @@ ReturnValue Tile::queryAdd(int32_t, const Thing& thing, uint32_t, uint32_t flags
 				return RETURNVALUE_NOTPOSSIBLE;
 			}
 
-			// zona de protecao: so summon de jogador (criatura do Domador) entra; monstro selvagem nao
-			if (hasFlag(TILESTATE_PROTECTIONZONE)) {
-				const Creature* master = monster->getMaster();
-				if (!master || !master->getPlayer()) {
-					return RETURNVALUE_NOTPOSSIBLE;
-				}
+			if (hasFlag(TILESTATE_PROTECTIONZONE) && !pokemon::canEnterProtectionZone(*monster)) {
+				return RETURNVALUE_NOTPOSSIBLE;
 			}
 
 			const CreatureVector* creatures = getCreatures();

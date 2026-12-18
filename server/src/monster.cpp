@@ -8,6 +8,7 @@
 #include "spells.h"
 #include "events.h"
 #include "configmanager.h"
+#include "pokemon/pokemon.h"
 
 extern Game g_game;
 extern Monsters g_monsters;
@@ -652,12 +653,7 @@ bool Monster::isTarget(const Creature* creature) const
 		return false;
 	}
 
-	// monstro selvagem não mira o jogador que tem criatura fora (a criatura do Domador vira o alvo dele)
-	const Player* player = creature->getPlayer();
-	if (!isSummon() && player && player->getSummonCount() > 0) {
-		return false;
-	}
-	return true;
+	return !pokemon::wildIgnoresTrainer(*this, *creature);
 }
 
 bool Monster::selectTarget(Creature* creature)
@@ -785,16 +781,7 @@ void Monster::onThink(uint32_t interval)
 			addEventWalk();
 
 			if (isSummon() && holdPosition) {
-				// parado no lugar: ataca o alvo do dono (ou o que ja tinha) sem sair do lugar
-				if (followCreature) {
-					setFollowCreature(nullptr);
-				}
-				if (!attackedCreature && getMaster() && getMaster()->getAttackedCreature()) {
-					Creature* target = getMaster()->getAttackedCreature();
-					if (isTarget(target)) {
-						setAttackedCreature(target);
-					}
-				}
+				pokemon::holdPositionThink(*this);
 			} else if (isSummon()) {
 				if (!attackedCreature) {
 					if (getMaster() && getMaster()->getAttackedCreature()) {
@@ -1088,29 +1075,6 @@ bool Monster::walkToSpawn()
 	}
 
 	walkingToSpawn = true;
-	startAutoWalk();
-	return true;
-}
-
-void Monster::setHoldPosition(bool hold)
-{
-	holdPosition = hold;
-	if (hold) {
-		setFollowCreature(nullptr);
-	} else {
-		listWalkDir.clear();
-	}
-}
-
-bool Monster::walkTo(const Position& pos)
-{
-	listWalkDir.clear();
-	if (pos == position) {
-		return true;
-	}
-	if (!getPathTo(pos, listWalkDir, 0, 0, true, false, 15)) {
-		return false;
-	}
 	startAutoWalk();
 	return true;
 }

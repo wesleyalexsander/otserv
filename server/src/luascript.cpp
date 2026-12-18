@@ -10747,43 +10747,6 @@ int LuaScriptInterface::luaMonsterWalkToSpawn(lua_State* L)
 	return 1;
 }
 
-int LuaScriptInterface::luaMonsterIsHoldingPosition(lua_State* L)
-{
-	// monster:isHoldingPosition()
-	Monster* monster = getUserdata<Monster>(L, 1);
-	if (monster) {
-		pushBoolean(L, monster->isHoldingPosition());
-	} else {
-		lua_pushnil(L);
-	}
-	return 1;
-}
-
-int LuaScriptInterface::luaMonsterSetHoldPosition(lua_State* L)
-{
-	// monster:setHoldPosition(hold)
-	Monster* monster = getUserdata<Monster>(L, 1);
-	if (monster) {
-		monster->setHoldPosition(getBoolean(L, 2));
-		pushBoolean(L, true);
-	} else {
-		lua_pushnil(L);
-	}
-	return 1;
-}
-
-int LuaScriptInterface::luaMonsterWalkTo(lua_State* L)
-{
-	// monster:walkTo(position)
-	Monster* monster = getUserdata<Monster>(L, 1);
-	if (monster) {
-		pushBoolean(L, monster->walkTo(getPosition(L, 2)));
-	} else {
-		lua_pushnil(L);
-	}
-	return 1;
-}
-
 // Npc
 int LuaScriptInterface::luaNpcCreate(lua_State* L)
 {
