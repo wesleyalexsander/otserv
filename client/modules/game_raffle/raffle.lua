@@ -1,11 +1,15 @@
--- Sorteio: só interface, numa janela pequena. Um sorteio por vez no servidor:
---   * com sorteio aberto: o item, os tickets vendidos, os seus tickets e o botão de comprar (com a quantidade)
---   * sem sorteio aberto: o quadrado recebe o item arrastado da mochila e o botão cria o sorteio (paga a taxa)
+-- Sorteio: só interface. Um sorteio por vez no servidor, mostrado num ticket dourado (com o light sweep do Battle Pass):
+--   * com sorteio aberto: o item na janela do ticket, nome, tier/nível, quem criou, início e fim; no canhoto os seus
+--     tickets, os vendidos e a sua chance; embaixo os detalhes do item (o card da mochila), os participantes e a compra
+--   * sem sorteio aberto: a janela do ticket recebe o item arrastado da mochila e o botão cria o sorteio (paga a taxa)
 -- Preço do ticket, duração, taxa e o sorteio em si ficam no servidor (server/data/scripts/creaturescripts/raffle.lua),
 -- que responde sempre com o estado inteiro.
 
 local OPCODE = 226
 local REFRESH_AFTER_END = 12 -- s depois do fim do sorteio para pedir o estado de novo (o servidor confere a cada 10s)
+-- linhas do card que vão para a coluna da esquerda dos detalhes (status do Pokémon); Tier e Level ficam no ticket
+local LEFT_ROWS = { Hp = true, Atk = true, Def = true, ['Sp.Atk'] = true, ['Sp.Def'] = true, Speed = true }
+local TICKET_ROWS = { Tier = true, Level = true }
 
 local window = nil
 local topButton = nil
@@ -14,7 +18,6 @@ local receivedAt = 0 -- g_clock.seconds() do último estado
 local tickEvent = nil
 local refreshPending = false
 local selected = nil -- item escolhido para criar o sorteio: {pos, itemId, stackpos, count}
-local fillRanking -- definida mais abaixo (o refresh atualiza o ranking aberto)
 
 local function send(action, extra)
   local protocol = g_game.getProtocolGame()
@@ -42,11 +45,11 @@ end
 
 local function formatTime(seconds)
   seconds = math.max(0, math.floor(seconds))
-  if seconds <= 0 then return 'Sorteando...' end
+  if seconds <= 0 then return 'sorteando...' end
   local h, m = math.floor(seconds / 3600), math.floor(seconds % 3600 / 60)
-  if h > 0 then return string.format('Termina em %dh %02dmin', h, m) end
-  if m > 0 then return string.format('Termina em %dmin %02ds', m, seconds % 60) end
-  return string.format('Termina em %ds', seconds)
+  if h > 0 then return string.format('em %dh %02dmin', h, m) end
+  if m > 0 then return string.format('em %dmin %02ds', m, seconds % 60) end
+  return string.format('em %ds', seconds)
 end
 
 local function config()
@@ -62,127 +65,220 @@ local function remaining(raffle)
 end
 
 local function amount()
-  return tonumber(window.amountRow.amount:getText()) or 0
+  return tonumber(window.footer.stepper.amount:getText()) or 0
 end
 
--- quadrado do item: Pokémon (esfera cheia) mostra a criatura, o resto o item
-local function setSlot(raffle)
-  local slot = window.slot
-  local isPokemon = raffle and (raffle.lookType or 0) > 0
-  slot.creature:setVisible(isPokemon and true or false)
+local function setPair(widget, label, value)
+  widget.label:setText(label)
+  widget.value:setText(value)
+end
+
+-- janela do item no ticket: Pokémon (esfera cheia) mostra a criatura, o resto o item
+local function setSlot(clientId, count, lookType)
+  local slot = window.ticket.slot
+  local isPokemon = (lookType or 0) > 0
+  slot.creature:setVisible(isPokemon)
   slot.item:setVisible(not isPokemon)
   if isPokemon then
-    slot.creature:setOutfit({ type = raffle.lookType })
-    if OutfitCenter and OutfitCenter.apply then OutfitCenter.apply(slot.creature, raffle.lookType) end
-  elseif raffle then
-    slot.item:setItem(Item.create(raffle.clientId, math.max(1, raffle.count or 1)))
+    slot.creature:setOutfit({ type = lookType })
+    if OutfitCenter and OutfitCenter.apply then OutfitCenter.apply(slot.creature, lookType) end
+  elseif clientId then
+    slot.item:setItem(Item.create(clientId, math.max(1, count or 1)))
   else
     slot.item:setItem(nil)
   end
 end
 
-local FULL_HEIGHT = 458 -- altura com a linha da quantidade; o info e o ranking abrem sempre nela
-
--- a linha da quantidade só existe para quem compra: escondida, ela também deixa de ocupar espaço
-local function setAmountRow(visible)
-  local row = window.amountRow
-  row:setVisible(visible)
-  row:setHeight(visible and 36 or 0)
-  row:setMarginTop(visible and 10 or 0)
-end
-
--- a janela acaba logo abaixo do rodapé (saldo/resgatar); com o info ou o ranking aberto fica na altura cheia
-local function fitHeight()
-  if window.infoPanel:isVisible() or window.rankingPanel:isVisible() then
-    window:setHeight(FULL_HEIGHT)
-    return
+-- etiquetas abaixo do nome: Tier (na cor do tier) e Level do card, ou o texto do sorteio
+local function setBadges(raffle)
+  local badges = window.ticket.badges
+  badges:destroyChildren()
+  local rows = data and data.tooltip and data.tooltip.rows or {}
+  local added = false
+  for _, row in ipairs(rows) do
+    if TICKET_ROWS[row[1]] then
+      local label = g_ui.createWidget('RfTicketText', badges)
+      label:setText(row[1] == 'Level' and ('Level ' .. row[2]) or row[2])
+      if row[3] and row[1] == 'Tier' then
+        label:setColor(row[3])
+        label:setFont('gacha-bold')
+      end
+      added = true
+    end
   end
-  addEvent(function()
-    if not window or window:isDestroyed() then return end
-    local footer = window.footer
-    window:setHeight(footer:getY() + footer:getHeight() + 12 - window:getY())
-  end)
+  if not added and raffle and raffle.info ~= '' then
+    local label = g_ui.createWidget('RfTicketText', badges)
+    label:setText(raffle.info)
+  end
 end
 
-local function setStat(stat, value, caption)
-  stat.value:setText(value)
-  stat.caption:setText(caption)
+-- painel Detalhes: as linhas do card do item em duas colunas, a descrição e as notas embaixo
+local function setDetails(rows, text)
+  local panel = window.details
+  panel.left:destroyChildren()
+  panel.right:destroyChildren()
+  local hasRows = false
+  local list = {}
+  for _, row in ipairs(rows or {}) do
+    if not TICKET_ROWS[row[1]] then table.insert(list, row) end
+  end
+  local stats = 0
+  for _, row in ipairs(list) do
+    if LEFT_ROWS[row[1]] then stats = stats + 1 end
+  end
+  for i, row in ipairs(list) do
+    local left = stats > 0 and LEFT_ROWS[row[1]] or (stats == 0 and i <= math.ceil(#list / 2))
+    local widget = g_ui.createWidget('RfDetail', left and panel.left or panel.right)
+    widget.label:setText(row[1] .. ':')
+    widget.value:setText(row[2])
+    if row[3] then widget.value:setColor(row[3]) end
+    hasRows = true
+  end
+  panel.text:setVisible(not hasRows and text ~= nil)
+  panel.text:setText(text or '')
 end
 
-local function updateBuyButton(raffle)
-  local cfg = config()
+-- painel Participantes: quem comprou tickets (o servidor manda os primeiros), você em destaque
+local function setParticipants(raffle)
+  local panel = window.participants
+  panel.list:destroyChildren()
+  local rank = data and data.ranking or { top = {}, participants = 0 }
+  local me = g_game.getCharacterName()
+  for _, entry in ipairs(rank.top or {}) do
+    local row = g_ui.createWidget('RfRankRow', panel.list)
+    row.name:setText(entry.name)
+    row.tickets:setText(formatNumber(entry.tickets))
+    row.name:setOn(entry.name == me)
+    row:setTooltip(string.format('%s  ·  %s de chance', plural(entry.tickets, 'ticket', 'tickets'),
+      percent(entry.tickets, raffle and raffle.tickets or 0)))
+  end
+  local count = rank.participants or #(rank.top or {})
+  panel.count:setText(raffle and formatNumber(count) or '')
+  panel.empty:setText(raffle and 'Ninguém comprou tickets ainda.' or 'Nenhum sorteio em andamento.')
+  panel.empty:setVisible(#(rank.top or {}) == 0)
+end
+
+local function updateBuy(raffle)
+  local footer = window.footer
   local n = amount()
   local cost = n * raffle.price
   local coins = data.coins or 0
-  local button = window.mainButton
-  button:setEnabled(n > 0 and cost <= coins)
-  if n <= 0 then
-    button:setText('Comprar tickets')
-  else
-    button:setText(string.format('Comprar %s  ·  %s', plural(n, 'ticket', 'tickets'), plural(cost, 'coin', 'coins')))
-  end
+  footer.costLabel:setText('Custo:')
+  footer.costValue:setText(formatNumber(cost))
+  footer.costValue:setColor(cost > coins and '#ff6b6b' or '#ffffff')
+  footer.mainButton:setText('Comprar')
+  footer.mainButton:setEnabled(n > 0 and cost <= coins)
   if cost > coins then
-    button:setTooltip(string.format('Você tem %s.', plural(coins, 'coin', 'coins')))
+    footer.mainButton:setTooltip(string.format('Você tem %s.', plural(coins, 'coin', 'coins')))
+  elseif n > 0 then
+    footer.mainButton:setTooltip(string.format('Comprando mais %s você fica com %s de chance.',
+      plural(n, 'ticket', 'tickets'), percent(raffle.myTickets + n, raffle.tickets + n)))
   else
-    button:removeTooltip()
+    footer.mainButton:removeTooltip()
   end
-  local mine = raffle.myTickets + n
-  local total = raffle.tickets + n
-  setStat(window.mineStat, formatNumber(raffle.myTickets),
-    raffle.myTickets > 0 and string.format('seus tickets · %s', percent(raffle.myTickets, raffle.tickets)) or 'seus tickets')
-  if n > 0 then
-    window.mineStat:setTooltip(string.format('Comprando mais %s você fica com %s de chance.', formatNumber(n), percent(mine, total)))
-  else
-    window.mineStat:removeTooltip()
+  setPair(window.ticket.stub.chance, 'Sua chance:', percent(raffle.myTickets, raffle.tickets))
+end
+
+-- custo no rodapé (texto, moeda e valor): some no próprio sorteio
+local function setCost(visible)
+  local footer = window.footer
+  for _, id in ipairs({ 'costLabel', 'costIcon', 'costValue' }) do
+    footer[id]:setVisible(visible)
+  end
+end
+
+local function setBuyControls(enabled)
+  local footer = window.footer
+  for _, id in ipairs({ 'stepper', 'plus5', 'plus10' }) do
+    footer[id]:setVisible(enabled)
   end
 end
 
 local function showRaffle(raffle)
-  setSlot(raffle)
-  window.slot:setImageSource('/images/game/pokebuild/slot')
-  window.name:setText(raffle.name)
-  window.info:setText((raffle.info ~= '' and raffle.info .. '  ·  ' or '') .. 'por ' .. raffle.owner)
-  window.subtitle:setText(formatTime(remaining(raffle)))
-  setStat(window.totalStat, formatNumber(raffle.tickets), 'tickets no sorteio')
+  local t = window.ticket
+  setSlot(raffle.clientId, raffle.count, raffle.lookType)
+  t.slot:setImageSource('/images/game/raffle/window')
+  t.name:setText(raffle.name)
+  setBadges(raffle)
+  t.ownerLabel:setText('Criado por:')
+  t.owner:setText(raffle.owner)
+  t.startLabel:setText('Início:')
+  t.startLabel:setVisible(raffle.created ~= nil)
+  t.start:setVisible(raffle.created ~= nil)
+  if raffle.created then t.start:setText(os.date('%d/%m/%Y %H:%M', raffle.created)) end
+  t.endLabel:setText('Fim:')
+  t.ends:setText(formatTime(remaining(raffle)))
+  window.subtitle:setText('')
+
+  setPair(t.stub.mine, 'Seus tickets:', formatNumber(raffle.myTickets))
+  setPair(t.stub.sold, 'Tickets vendidos:', formatNumber(raffle.tickets))
+
+  local tooltip = data.tooltip
+  local text = tooltip and (tooltip.desc ~= '' and tooltip.desc or nil)
+  setDetails(tooltip and tooltip.rows, text or 'Sem detalhes para este item.')
+  setParticipants(raffle)
 
   local own = raffle.mine or raffle.sameAccount
-  setAmountRow(not own)
+  setBuyControls(not own)
   if own then
-    window.mainButton:setEnabled(false)
-    window.mainButton:setText('Seu sorteio')
-    window.mainButton:removeTooltip()
-    setStat(window.mineStat, plural(raffle.tickets * raffle.price, 'coin', 'coins'), 'arrecadado')
+    local footer = window.footer
+    footer.mainButton:setEnabled(false)
+    footer.mainButton:setText('Seu sorteio')
+    footer.mainButton:removeTooltip()
+    setCost(false)
+    t.stub.chance:hide()
   else
-    updateBuyButton(raffle)
+    setCost(true)
+    t.stub.chance:show()
+    updateBuy(raffle)
   end
 end
 
 local function showCreate()
   local cfg = config()
+  local t = window.ticket
   window.subtitle:setText('Nenhum sorteio em andamento')
-  setAmountRow(false)
-  window.slot:setImageSource('/images/game/pokebuild/slot_hover')
+  t.slot:setImageSource('/images/game/raffle/window_hover')
   if selected then
-    window.slot.creature:setVisible(false)
-    window.slot.item:setVisible(true)
-    window.slot.item:setItem(Item.create(selected.itemId, selected.count))
-    window.name:setText(selected.count > 1 and string.format('%s unidades', formatNumber(selected.count)) or 'Item escolhido')
-    window.info:setText('Arraste outro item para trocar.')
+    setSlot(selected.itemId, selected.count, 0)
+    t.name:setText(selected.count > 1 and string.format('%s unidades', formatNumber(selected.count)) or 'Item escolhido')
   else
     setSlot(nil)
-    window.name:setText('Arraste um item para cá')
-    window.info:setText('Crie o próximo sorteio com um item da mochila.')
+    t.name:setText('Arraste um item')
   end
-  setStat(window.totalStat, plural(cfg.price, 'coin', 'coins'), 'por ticket')
-  setStat(window.mineStat, cfg.hours .. ' horas', 'de duração')
-  window.mineStat:removeTooltip()
+  t.badges:destroyChildren()
+  local hint = g_ui.createWidget('RfTicketSmall', t.badges)
+  hint:setText(selected and 'Arraste outro item para trocar.' or 'Crie o próximo sorteio com um item da mochila.')
+  t.ownerLabel:setText('Taxa para criar:')
+  t.owner:setText(plural(cfg.fee, 'coin', 'coins'))
+  t.startLabel:setVisible(true)
+  t.start:setVisible(true)
+  t.startLabel:setText('Duração:')
+  t.start:setText(cfg.hours .. ' horas')
+  t.endLabel:setText('Ticket:')
+  t.ends:setText(plural(cfg.price, 'coin', 'coins'))
+  setPair(t.stub.mine, 'Seus tickets:', '-')
+  setPair(t.stub.sold, 'Tickets vendidos:', '-')
+  setPair(t.stub.chance, 'Prêmio do criador:', (100 - cfg.cut) .. '%')
+
+  setDetails(nil, 'Arraste um item da mochila para a janela do ticket e clique em Criar sorteio. ' ..
+    'Depois de criado, o sorteio não pode ser cancelado.')
+  setParticipants(nil)
+
+  setBuyControls(false)
+  setCost(true)
+  t.stub.chance:show()
   local coins = data and data.coins or 0
-  window.mainButton:setText(string.format('Criar sorteio  ·  %d coins', cfg.fee))
-  window.mainButton:setEnabled(selected ~= nil and coins >= cfg.fee)
+  local footer = window.footer
+  footer.costLabel:setText('Taxa:')
+  footer.costValue:setText(formatNumber(cfg.fee))
+  footer.costValue:setColor(coins < cfg.fee and '#ff6b6b' or '#ffffff')
+  footer.mainButton:setText('Criar sorteio')
+  footer.mainButton:setEnabled(selected ~= nil and coins >= cfg.fee)
   if coins < cfg.fee then
-    window.mainButton:setTooltip(string.format('Você precisa de %d coins.', cfg.fee))
+    footer.mainButton:setTooltip(string.format('Você precisa de %d coins.', cfg.fee))
   else
-    window.mainButton:removeTooltip()
+    footer.mainButton:removeTooltip()
   end
 end
 
@@ -190,14 +286,11 @@ local function refresh()
   if not window or not data then return end
   local raffle = current()
   if raffle then showRaffle(raffle) else showCreate() end
-  window.footer.balance:setText('Saldo: ' .. plural(data.coins or 0, 'coin', 'coins'))
-  window.rankingButton:setEnabled(raffle ~= nil)
-  window.rankingButton:setOpacity(raffle and 1 or 0.4)
-  if window.rankingPanel:isVisible() then fillRanking() end
+  window.coinChip.count:setText(formatNumber(data.coins or 0))
+  window.coinChip:setWidth(window.coinChip.count:getTextSize().width + 22)
   local pending = #(data.pending or {})
   window.footer.claimButton:setVisible(pending > 0)
   window.footer.claimButton:setText(pending > 1 and string.format('Resgatar (%d)', pending) or 'Resgatar prêmio')
-  fitHeight()
 end
 
 local function updateInfo()
@@ -206,7 +299,7 @@ local function updateInfo()
   local payout = example - math.ceil(example * cfg.cut / 100)
   window.infoPanel.infoText:setText(string.format(
     '• Só existe um sorteio por vez.\n\n' ..
-    '• Para criar, arraste um item da mochila para o quadrado e pague %d coins (a taxa não volta). ' ..
+    '• Para criar, arraste um item da mochila para a janela do ticket e pague %d coins (a taxa não volta). ' ..
     'Depois de criado, o sorteio não pode ser cancelado. ' ..
     'Esferas com Pokémon valem, com ele recolhido.\n\n' ..
     '• Cada ticket custa %s e qualquer jogador compra quantos quiser durante as %d horas. ' ..
@@ -223,7 +316,7 @@ local function tick()
   local raffle = current()
   if not raffle then return end
   local left = remaining(raffle)
-  window.subtitle:setText(formatTime(left))
+  window.ticket.ends:setText(formatTime(left))
   if left <= -REFRESH_AFTER_END and not refreshPending then
     refreshPending = true
     send('open')
@@ -238,22 +331,15 @@ function mainAction()
     local n = amount()
     if n <= 0 or raffle.mine or raffle.sameAccount then return end
     send('buy', { id = raffle.id, amount = n })
-    window.amountRow.amount:setText('1')
+    window.footer.stepper.amount:setText('1')
   elseif selected then
     send('create', { pos = selected.pos, itemId = selected.itemId, stackpos = selected.stackpos })
   end
 end
 
 function stepAmount(delta)
-  window.amountRow.amount:setText(tostring(math.max(1, amount() + delta)))
-end
-
-function maxAmount()
-  local raffle = current()
-  if not raffle then return end
-  local max = math.floor((data.coins or 0) / raffle.price)
-  max = math.min(max, config().maxBuy or max)
-  window.amountRow.amount:setText(tostring(math.max(1, max)))
+  local max = config().maxBuy or 10000
+  window.footer.stepper.amount:setText(tostring(math.max(1, math.min(max, amount() + delta))))
 end
 
 function claim()
@@ -265,56 +351,10 @@ function toggleInfo()
   if panel:isVisible() then
     panel:hide()
   else
-    window.rankingPanel:hide()
     updateInfo()
     panel:show()
     panel:raise()
   end
-  fitHeight()
-end
-
-local function fillRankRow(row, position, name, tickets, total)
-  row.position:setText(position > 0 and position .. 'º' or '-')
-  row.position:setColor(position == 1 and '#ffcb05' or position == 2 and '#d5d9e3' or position == 3 and '#e8a948' or '#8a91a3')
-  row.name:setText(name)
-  row.tickets:setText(string.format('%s  ·  %s', plural(tickets, 'ticket', 'tickets'), percent(tickets, total)))
-end
-
-fillRanking = function()
-  local panel = window.rankingPanel
-  panel.list:destroyChildren()
-  local raffle = current()
-  local rank = data and data.ranking or { top = {}, position = 0, tickets = 0 }
-  local total = raffle and raffle.tickets or 0
-  panel.rankingSubtitle:setText(raffle and string.format('%s  ·  %s no sorteio', raffle.name,
-    plural(total, 'ticket', 'tickets')) or 'Nenhum sorteio em andamento')
-  local me = g_game.getCharacterName()
-  for i, entry in ipairs(rank.top or {}) do
-    local row = g_ui.createWidget('RfRankRow', panel.list)
-    fillRankRow(row, i, entry.name, entry.tickets, total)
-    row:setOn(entry.name == me)
-  end
-  panel.rankingEmpty:setVisible(#(rank.top or {}) == 0)
-  -- a sua linha fica embaixo quando você não está no top
-  local outside = (rank.position or 0) > #(rank.top or {})
-  panel.me:setVisible(outside)
-  panel.me:setOn(true)
-  if outside then
-    fillRankRow(panel.me, rank.position, me, rank.tickets, total)
-  end
-end
-
-function toggleRanking()
-  local panel = window.rankingPanel
-  if panel:isVisible() then
-    panel:hide()
-  else
-    window.infoPanel:hide()
-    fillRanking()
-    panel:show()
-    panel:raise()
-  end
-  fitHeight()
 end
 
 -- card do item do sorteio (o mesmo da mochila, modules/game_containers/itemtooltip.lua)
@@ -348,6 +388,37 @@ local function onDropItem(self, widget)
   return true
 end
 
+-- ---------------------------------------------------------------- light sweep do ticket
+-- a faixa atravessa em SWEEP_TIME ms a cada SWEEP_EVERY ms (igual ao card Premium do Battle Pass)
+local SWEEP_TIME = 900
+local SWEEP_EVERY = 3500
+local SWEEP_FRAMES = 18 -- quadros sweep_00..17 do generate_raffle.py
+local sweepEvent = nil
+
+local function sweepTick()
+  if not window or not window:isVisible() then return end
+  local sweep = window.ticket.sweep
+  local now = g_clock.millis() % SWEEP_EVERY
+  if now >= SWEEP_TIME then
+    sweep:hide()
+    return
+  end
+  local frame = math.min(SWEEP_FRAMES - 1, math.floor(now / SWEEP_TIME * SWEEP_FRAMES))
+  sweep:setImageSource(string.format('/images/game/raffle/sweep_%02d', frame))
+  sweep:show()
+end
+
+local function startSweep()
+  if not sweepEvent then
+    sweepEvent = cycleEvent(sweepTick, 30)
+  end
+end
+
+local function stopSweep()
+  removeEvent(sweepEvent)
+  sweepEvent = nil
+end
+
 -- ---------------------------------------------------------------- janela
 
 local function onData(protocol, opcode, payload)
@@ -368,14 +439,15 @@ function show()
   window:raise()
   window:focus()
   if topButton then topButton:setOn(true) end
+  startSweep()
   refresh()
   send('open')
 end
 
 function hide()
+  stopSweep()
   if window then
     window.infoPanel:hide()
-    window.rankingPanel:hide()
     window:hide()
   end
   if topButton then topButton:setOn(false) end
@@ -397,16 +469,13 @@ function init()
   window.onEscape = function()
     if window.infoPanel:isVisible() then
       window.infoPanel:hide()
-    elseif window.rankingPanel:isVisible() then
-      window.rankingPanel:hide()
     else
       hide()
     end
-    fitHeight()
   end
-  window.slot.onDrop = onDropItem
-  window.slot.onHoverChange = onSlotHover
-  local edit = window.amountRow.amount
+  window.ticket.slot.onDrop = onDropItem
+  window.ticket.slot.onHoverChange = onSlotHover
+  local edit = window.footer.stepper.amount
   edit:setText('1')
   edit.onTextChange = function(self, text)
     local digits = text:gsub('%D', ''):sub(1, 5)
@@ -415,7 +484,7 @@ function init()
       return
     end
     local raffle = current()
-    if raffle and not (raffle.mine or raffle.sameAccount) then updateBuyButton(raffle) end
+    if raffle and not (raffle.mine or raffle.sameAccount) then updateBuy(raffle) end
   end
   edit.onKeyPress = function(self, keyCode)
     if keyCode == KeyEnter then mainAction() return true end
@@ -432,6 +501,7 @@ function init()
 end
 
 function terminate()
+  stopSweep()
   removeEvent(tickEvent)
   tickEvent = nil
   disconnect(g_game, { onGameEnd = onGameEnd })

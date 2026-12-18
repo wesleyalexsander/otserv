@@ -12,7 +12,7 @@
 --   client -> servidor: {action="open"} | {action="create", pos={x,y,z}, itemId, stackpos}
 --                       | {action="buy", id, amount} | {action="claim"}
 --   servidor -> client: {action="data", coins, active={...}, mine={...}, pending={...}, recent={...}, config={...},
---                       ranking={top={{name, tickets}...}, position, tickets}, tooltip={...dados do card do item}}
+--                       ranking={top={{name, tickets}...}, position, tickets, participants}, tooltip={...dados do card do item}}
 --                       | {action="created"}
 
 RAFFLE = {
@@ -25,7 +25,7 @@ RAFFLE = {
 	maxBuy = 10000, -- tickets numa compra só
 	listLimit = 60,
 	recentLimit = 10,
-	rankingSize = 10, -- jogadores no ranking de tickets
+	rankingSize = 30, -- jogadores na lista de participantes da janela
 	checkInterval = 10000, -- ms entre as conferências de sorteios vencidos
 	cooldown = 400, -- ms entre ações do mesmo jogador
 	-- status na tabela
@@ -152,13 +152,13 @@ local function rowInfo(row, myTickets, now)
 		info = row.item_info, lookType = row.look_type, price = row.price, tickets = row.tickets,
 		myTickets = myTickets or 0, endsIn = math.max(0, row.ends_at - now), status = row.status,
 		winner = row.winner_name, payout = row.payout, pot = row.tickets * row.price,
-		delivered = row.delivered == 1,
+		delivered = row.delivered == 1, created = row.created,
 	}
 end
 
 -- quem mais comprou tickets no sorteio e a posição do jogador (0 = sem tickets)
 local function ranking(raffleId, guid)
-	local top, position, mine = {}, 0, 0
+	local top, position, mine, participants = {}, 0, 0, 0
 	local resultId = db.storeQuery(string.format("SELECT `player_id`, `player_name`, `count` FROM `raffle_tickets` " ..
 		"WHERE `raffle_id` = %d AND `count` > 0 ORDER BY `count` DESC, `player_name` ASC", raffleId))
 	if resultId then
@@ -174,8 +174,9 @@ local function ranking(raffleId, guid)
 			end
 		until not result.next(resultId)
 		result.free(resultId)
+		participants = i
 	end
-	return { top = top, position = position, tickets = mine }
+	return { top = top, position = position, tickets = mine, participants = participants }
 end
 
 -- dados do card do item (os mesmos do tooltip da mochila, creaturescripts/itemtooltip.lua)
@@ -560,3 +561,135 @@ function startup.onStartup()
 end
 
 startup:register()
+
+-- ---------------------------------------------------------------- GM: sorteio simulado (para testar a janela)
+-- /sorteio simular[, espécie ou item][, participantes]: sorteio aberto com uma esfera de Pokémon (espécie sorteada se não
+--   vier) ou com um item pelo nome (ex.: moltres sword), dono de mentira (id 0) e participantes de mentira (ids
+--   negativos, ninguém recebe o prêmio nem coins deles)
+-- /sorteio limpar: apaga os sorteios simulados (e os tickets deles)
+-- /sorteio terminar: encerra agora o sorteio aberto (simulado ou não) e sorteia o vencedor como no fim do tempo
+local SIMULATED_OWNER = "Kowalski"
+local SIMULATED_NAMES = { "Kiyotaka", "Cesinha", "Newzz", "MediT", "Ash", "Misty", "Brock", "Gary", "Dawn", "Serena",
+	"Iris", "Cilan", "May", "Max", "Tracey", "Lillie", "Gladion", "Hau", "Mallow", "Lana" }
+
+-- grava o sorteio simulado e os tickets de mentira; devolve o texto para o GM
+local function insertSimulated(clientId, count, name, info, lookType, blob, participants)
+	local now = os.time()
+	db.query(string.format("INSERT INTO `raffles` (`owner_id`, `owner_account`, `owner_name`, `item_client_id`, `item_count`, " ..
+		"`item_name`, `item_info`, `look_type`, `item_data`, `price`, `created`, `ends_at`) VALUES " ..
+		"(0, 0, %s, %d, %d, %s, %s, %d, %s, %d, %d, %d)", db.escapeString(SIMULATED_OWNER), clientId, count,
+		db.escapeString(name), db.escapeString(info), lookType, db.escapeBlob(blob, #blob), RAFFLE.ticketPrice,
+		now - math.random(600, 7200), now + RAFFLE.hours * 3600))
+	local resultId = db.storeQuery("SELECT MAX(`id`) AS `id` FROM `raffles` WHERE `owner_id` = 0")
+	if not resultId then
+		return "Não foi possível criar o sorteio."
+	end
+	local raffleId = result.getNumber(resultId, "id")
+	result.free(resultId)
+
+	local people = math.max(0, math.min(participants, #SIMULATED_NAMES))
+	local total = 0
+	for i = 1, people do
+		local tickets = math.random(1, 250)
+		total = total + tickets
+		db.query(string.format("INSERT INTO `raffle_tickets` (`raffle_id`, `player_id`, `player_name`, `count`) VALUES (%d, %d, %s, %d)",
+			raffleId, -i, db.escapeString(SIMULATED_NAMES[i]), tickets))
+	end
+	db.query(string.format("UPDATE `raffles` SET `tickets` = %d WHERE `id` = %d", total, raffleId))
+	return string.format("Sorteio simulado: %s, %d participantes, %d tickets.", name, people, total)
+end
+
+-- item pelo nome (o do items.xml, ex.: moltres sword); peça de set usa o nome do Build
+local function simulateItem(name, participants)
+	local itemType = ItemType(name)
+	if not itemType or itemType:getId() == 0 then
+		return "Não achei Pokémon nem item com o nome: " .. name
+	end
+	if not itemType:isMovable() or not itemType:isPickupable() then
+		return "Este item não pode ser sorteado: " .. name
+	end
+	local item = Game.createItem(itemType:getId(), 1)
+	if not item then
+		return "Não foi possível criar o item."
+	end
+	local blob = item:serialize()
+	item:remove()
+	local piece = POKEMON_EQUIP_ITEMS and POKEMON_EQUIP_ITEMS[itemType:getId()]
+	local display = piece and piece.name or (itemType:getName():gsub("^%l", string.upper))
+	local setInfo = POKEMON_SET_PIECES and POKEMON_SET_PIECES[itemType:getId()]
+	local info = setInfo and Pokemon.setTier and Pokemon.setTier(setInfo.set).name or ""
+	return insertSimulated(itemType:getClientId(), 1, display, info, 0, blob, participants)
+end
+
+local function simulate(player, speciesName, participants)
+	if activeCount() > 0 then
+		return "Já existe um sorteio em andamento. Use /sorteio limpar (só apaga os simulados) ou espere ele terminar."
+	end
+	if speciesName == "" then
+		local names = {}
+		for name, species in pairs(POKEMON_SPECIES) do
+			if species.pokemon then
+				names[#names + 1] = name
+			end
+		end
+		speciesName = names[math.random(#names)]
+	end
+	local species = Pokemon.getSpecies(speciesName)
+	if not species then
+		return simulateItem(speciesName, participants)
+	end
+	local ball = Pokemon.ballByKey("ultra")
+	local data = Pokemon.newCreature(speciesName, math.random(30, POKEMON.maxLevel), ball.id, SIMULATED_OWNER)
+	local item = Game.createItem(ball.filled, 1)
+	if not item then
+		return "Não foi possível criar a esfera."
+	end
+	Pokemon.write(item, data)
+	local blob = item:serialize()
+	local itemType = item:getType()
+	item:remove()
+
+	local tier = Pokemon.getTier(data)
+	local mtype = MonsterType(data.species)
+	local lookType = Pokemon.addonLook(data) or (mtype and mtype:outfit().lookType) or 0
+	return insertSimulated(itemType:getClientId(), 1, Pokemon.displayName(data),
+		string.format("%sLevel %d · %s", data.shiny and "Shiny · " or "", data.level, tier.name), lookType, blob, participants)
+end
+
+local gm = TalkAction("/sorteio")
+
+function gm.onSay(player, words, param)
+	if player:getGroup():getAccess() == false or player:getAccountType() < ACCOUNT_TYPE_GOD then
+		return true
+	end
+	local args = {}
+	for part in param:gmatch("[^,]+") do
+		args[#args + 1] = (part:gsub("^%s+", ""):gsub("%s+$", ""):gsub('^"(.*)"$', "%1"):gsub("^'(.*)'$", "%1"))
+	end
+	local action = (args[1] or ""):lower()
+	local text
+	if action == "simular" then
+		text = simulate(player, (args[2] or ""):lower(), tonumber(args[3]) or 12)
+	elseif action == "terminar" then
+		if activeCount() == 0 then
+			text = "Nenhum sorteio em andamento."
+		else
+			db.query(string.format("UPDATE `raffles` SET `ends_at` = %d WHERE `status` = %d", os.time(), RAFFLE.active))
+			drawExpired()
+			text = "Sorteio encerrado."
+		end
+	elseif action == "limpar" then
+		db.query("DELETE FROM `raffles` WHERE `owner_id` = 0")
+		text = "Sorteios simulados apagados."
+	else
+		player:sendToast("Sorteio (GM)", "Use: /sorteio simular[, espécie ou item][, participantes], /sorteio terminar ou /sorteio limpar",
+			"warning")
+		return false
+	end
+	player:sendToast("Sorteio (GM)", text, "info")
+	sendData(player)
+	return false
+end
+
+gm:separator(" ")
+gm:register()
