@@ -712,7 +712,8 @@ void Creature::onDeath()
 		setMaster(nullptr);
 	}
 
-	if (droppedCorpse) {
+	// jogador não sai do jogo ao morrer: renasce no templo (Player::death)
+	if (droppedCorpse && !getPlayer()) {
 		g_game.removeCreature(this, false);
 	}
 }

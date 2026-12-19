@@ -2041,7 +2041,8 @@ void Player::death(Creature* lastHitCreature)
 			}
 
 			if (oldLevel != level) {
-				sendTextMessage(MESSAGE_EVENT_ADVANCE, fmt::format("You were downgraded from Level {:d} to Level {:d}.", oldLevel, level));
+				// aviso por toast (data/scripts/creaturescripts/levelup_toast.lua), não no meio da tela
+				g_creatureEvents->playerAdvance(this, SKILL_LEVEL, oldLevel, level);
 			}
 
 			uint64_t currLevelExp = Player::getExpForLevel(level);
@@ -2064,55 +2065,40 @@ void Player::death(Creature* lastHitCreature)
 			blessings.reset();
 		}
 
-		sendStats();
 		sendSkills();
-		sendReLoginWindow(unfairFightReduction);
-
-		if (getSkull() == SKULL_BLACK) {
-			health = 40;
-			mana = 0;
-		} else {
-			health = healthMax;
-			mana = manaMax;
-		}
-
-		auto it = conditions.begin(), end = conditions.end();
-		while (it != end) {
-			Condition* condition = *it;
-			if (condition->isPersistent()) {
-				it = conditions.erase(it);
-
-				condition->endCondition(this);
-				onEndCondition(condition->getType());
-				delete condition;
-			} else {
-				++it;
-			}
-		}
 	} else {
 		setSkillLoss(true);
-
-		auto it = conditions.begin(), end = conditions.end();
-		while (it != end) {
-			Condition* condition = *it;
-			if (condition->isPersistent()) {
-				it = conditions.erase(it);
-
-				condition->endCondition(this);
-				onEndCondition(condition->getType());
-				delete condition;
-			} else {
-				++it;
-			}
-		}
-
-		health = healthMax;
-		g_game.internalTeleport(this, getTemplePosition(), true);
-		g_game.addCreatureHealth(this);
-		onThink(EVENT_CREATURE_THINK_INTERVAL);
-		onIdleStatus();
-		sendStats();
 	}
+
+	// sem tela de morte nem volta para a lista de personagens: o jogador renasce no templo na hora, com vida e mana
+	// cheias e sem as condições persistentes (a perda acima, o corpo e os eventos de morte continuam iguais)
+	if (getSkull() == SKULL_BLACK) {
+		health = 40;
+		mana = 0;
+	} else {
+		health = healthMax;
+		mana = manaMax;
+	}
+
+	auto it = conditions.begin(), end = conditions.end();
+	while (it != end) {
+		Condition* condition = *it;
+		if (condition->isPersistent()) {
+			it = conditions.erase(it);
+
+			condition->endCondition(this);
+			onEndCondition(condition->getType());
+			delete condition;
+		} else {
+			++it;
+		}
+	}
+
+	g_game.internalTeleport(this, getTemplePosition(), true);
+	g_game.addCreatureHealth(this);
+	onThink(EVENT_CREATURE_THINK_INTERVAL);
+	onIdleStatus();
+	sendStats();
 }
 
 bool Player::dropCorpse(Creature* lastHitCreature, Creature* mostDamageCreature, bool lastHitUnjustified, bool mostDamageUnjustified)
