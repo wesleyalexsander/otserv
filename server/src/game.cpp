@@ -4186,6 +4186,9 @@ bool Game::combatChangeHealth(Creature* attacker, Creature* target, CombatDamage
 		uint8_t hitEffect;
 		if (message.primary.value) {
 			combatGetTypeInfo(damage.primary.type, target, message.primary.color, hitEffect);
+			if (damage.black) {
+				message.primary.color = TEXTCOLOR_BLACK;
+			}
 			if (hitEffect != CONST_ME_NONE) {
 				addMagicEffect(spectators, targetPos, hitEffect);
 			}

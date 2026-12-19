@@ -199,6 +199,9 @@ class Tile : public Cylinder
 		void resetFlag(uint32_t flag) {
 			this->flags &= ~flag;
 		}
+		uint32_t getFlags() const {
+			return flags;
+		}
 
 		ZoneType_t getZone() const {
 			if (hasFlag(TILESTATE_PROTECTIONZONE)) {

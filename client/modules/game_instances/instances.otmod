@@ -1,0 +1,9 @@
+Module
+  name: game_instances
+  description: Instâncias: dungeons com boss e caças privadas, uma cópia da área para cada grupo
+  author: Klauszera
+  sandboxed: true
+  scripts: [ instances ]
+  dependencies: [ client_topmenu, game_interface ]
+  @onLoad: init()
+  @onUnload: terminate()

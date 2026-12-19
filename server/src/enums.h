@@ -587,6 +587,7 @@ struct CombatDamage
 	BlockType_t blockType = BLOCK_NONE;
 	bool critical = false;
 	bool leeched = false;
+	bool black = false; // número do dano em preto (traps das instâncias: doTargetCombat com black = true)
 };
 
 using MarketOfferList = std::list<MarketOffer>;

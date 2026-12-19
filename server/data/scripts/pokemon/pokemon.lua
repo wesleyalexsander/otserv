@@ -32,6 +32,10 @@ spawnCallback:register()
 local targetCallback = EventCallback
 
 targetCallback.onTargetCombat = function(creature, target)
+	-- boss de raid invulnerável na mecânica não ataca ninguém (data/scripts/lib/instances_raid.lua)
+	if creature and InstanceRaid and creature:isMonster() and InstanceRaid.isShielded(creature) then
+		return RETURNVALUE_NOTPOSSIBLE
+	end
 	if creature and target and creature:isPlayer() then
 		local master = target:getMaster()
 		if master and master:getId() == creature:getId() then

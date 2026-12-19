@@ -1025,7 +1025,8 @@ void LuaScriptInterface::registerFunctions()
 	//doAreaCombat(cid, type, pos, area, min, max, effect[, origin = ORIGIN_SPELL[, blockArmor = false[, blockShield = false[, ignoreResistances = false]]]])
 	lua_register(luaState, "doAreaCombat", LuaScriptInterface::luaDoAreaCombat);
 
-	//doTargetCombat(cid, target, type, min, max, effect[, origin = ORIGIN_SPELL[, blockArmor = false[, blockShield = false[, ignoreResistances = false]]]])
+	//doTargetCombat(cid, target, type, min, max, effect[, origin = ORIGIN_SPELL[, blockArmor = false[, blockShield = false[, ignoreResistances = false[, black = false]]]]])
+	// black: o número do dano aparece em preto (traps das instâncias)
 	lua_register(luaState, "doTargetCombat", LuaScriptInterface::luaDoTargetCombat);
 
 	//doChallengeCreature(cid, target[, force = false])
@@ -2035,6 +2036,9 @@ void LuaScriptInterface::registerFunctions()
 
 	registerMethod("Game", "createItem", LuaScriptInterface::luaGameCreateItem);
 	registerMethod("Game", "unserializeItem", LuaScriptInterface::luaGameUnserializeItem);
+	registerMethod("Game", "cloneArea", LuaScriptInterface::luaGameCloneArea);
+	registerMethod("Game", "clearArea", LuaScriptInterface::luaGameClearArea);
+	registerMethod("Game", "isAreaEmpty", LuaScriptInterface::luaGameIsAreaEmpty);
 	registerMethod("Game", "createContainer", LuaScriptInterface::luaGameCreateContainer);
 	registerMethod("Game", "createMonster", LuaScriptInterface::luaGameCreateMonster);
 	registerMethod("Game", "createNpc", LuaScriptInterface::luaGameCreateNpc);
@@ -2549,6 +2553,7 @@ void LuaScriptInterface::registerFunctions()
 	registerMethod("Monster", "isHoldingPosition", LuaScriptInterface::luaMonsterIsHoldingPosition);
 	registerMethod("Monster", "setHoldPosition", LuaScriptInterface::luaMonsterSetHoldPosition);
 	registerMethod("Monster", "walkTo", LuaScriptInterface::luaMonsterWalkTo);
+	registerMethod("Monster", "setPassive", LuaScriptInterface::luaMonsterSetPassive);
 
 	// Npc
 	registerClass("Npc", "Creature", LuaScriptInterface::luaNpcCreate);
@@ -3484,6 +3489,7 @@ int LuaScriptInterface::luaDoTargetCombat(lua_State* L)
 	damage.origin = getNumber<CombatOrigin>(L, 7, ORIGIN_SPELL);
 	damage.primary.type = combatType;
 	damage.primary.value = normal_random(getNumber<int32_t>(L, 4), getNumber<int32_t>(L, 5));
+	damage.black = getBoolean(L, 11, false);
 
 	Combat::doTargetCombat(creature, target, damage, params);
 	pushBoolean(L, true);

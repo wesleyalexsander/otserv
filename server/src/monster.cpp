@@ -819,7 +819,7 @@ void Monster::onThink(uint32_t interval)
 
 void Monster::doAttacking(uint32_t interval)
 {
-	if (!attackedCreature || (isSummon() && attackedCreature == this)) {
+	if (passive || !attackedCreature || (isSummon() && attackedCreature == this)) {
 		return;
 	}
 
@@ -963,6 +963,10 @@ void Monster::onThinkTarget(uint32_t interval)
 
 void Monster::onThinkDefense(uint32_t interval)
 {
+	if (passive) {
+		return;
+	}
+
 	bool resetTicks = true;
 	defenseTicks += interval;
 

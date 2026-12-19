@@ -132,6 +132,13 @@ class Monster final : public Creature
 			return holdPosition;
 		}
 		void setHoldPosition(bool hold);
+		// passivo (mecânica do boss das instâncias): não ataca, não usa golpes nem defesas
+		bool isPassive() const {
+			return passive;
+		}
+		void setPassive(bool value) {
+			passive = value;
+		}
 		bool walkTo(const Position& pos);
 		void onWalk() override;
 		void onWalkComplete() override;
@@ -209,6 +216,7 @@ class Monster final : public Creature
 		bool randomStepping = false;
 		bool walkingToSpawn = false;
 		bool holdPosition = false;
+		bool passive = false;
 
 		void onCreatureEnter(Creature* creature);
 		void onCreatureLeave(Creature* creature);

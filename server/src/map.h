@@ -204,6 +204,11 @@ class Map
 			removeTile(pos.x, pos.y, pos.z);
 		}
 
+		// instâncias (src/instance/instance.cpp): copia os sqm de [from, to] para dest e limpa uma área copiada
+		uint32_t cloneArea(const Position& from, const Position& to, const Position& dest);
+		void clearArea(const Position& from, const Position& to);
+		bool isAreaEmpty(const Position& from, const Position& to) const;
+
 		/**
 		  * Place a creature on the map
 		  * \param centerPos The position to place the creature

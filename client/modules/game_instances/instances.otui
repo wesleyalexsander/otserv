@@ -1,0 +1,225 @@
+InSmall < Label
+  font: gacha-small
+  color: #8a91a3
+  text-auto-resize: true
+
+InSection < Label
+  font: gacha-bold
+  color: #f1f3f8
+  text-auto-resize: true
+
+InIconButton < UIButton
+  size: 30 30
+  image-source: /images/game/eggbanner/iconbutton
+  image-border: 8
+  change-cursor-image: true
+  cursor: pointer
+  $hover:
+    image-source: /images/game/eggbanner/iconbutton_hover
+
+InCloseButton < InIconButton
+  UIWidget
+    id: glyph
+    size: 16 16
+    anchors.centerIn: parent
+    phantom: true
+    image-source: /images/game/eggbanner/icon_close
+
+InCard < UIWidget
+  height: 64
+  image-source: /images/game/eggbanner/panel
+  image-border: 8
+  change-cursor-image: true
+  cursor: pointer
+  $hover:
+    image-source: /images/game/eggbanner/panel_hover
+  $on:
+    image-source: /images/game/eggbanner/panel_selected
+
+  UICreature
+    id: creature
+    size: 48 48
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    creature-fit: true
+    phantom: true
+
+  Label
+    id: name
+    anchors.left: creature.right
+    anchors.top: parent.top
+    margin-left: 10
+    margin-top: 13
+    font: gacha-bold
+    color: #f1f3f8
+    text-auto-resize: true
+    phantom: true
+
+  Label
+    id: tag
+    anchors.left: name.right
+    anchors.verticalCenter: name.verticalCenter
+    margin-left: 8
+    font: gacha-small
+    text-auto-resize: true
+    phantom: true
+
+  InSmall
+    id: info
+    anchors.left: name.left
+    anchors.top: name.bottom
+    margin-top: 5
+    phantom: true
+
+InMonster < UICreature
+  size: 40 40
+  creature-fit: true
+  image-source: /images/game/eggbanner/panel
+  image-border: 8
+
+InReward < UIItem
+  size: 40 40
+  virtual: true
+  image-source: /images/game/eggbanner/panel
+  image-border: 8
+  padding: 4
+
+  Label
+    id: count
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-right: 3
+    margin-bottom: 1
+    font: gacha-small
+    color: #ffffff
+    text-auto-resize: true
+    phantom: true
+
+InButton < UIButton
+  height: 36
+  font: eggbanner-16
+  color: #ffffff
+  text-offset: 0 1
+  image-source: /images/game/instances/button_blue
+  change-cursor-image: true
+  cursor: pointer
+  $hover !disabled:
+    image-source: /images/game/instances/button_blue_hover
+  $pressed:
+    image-source: /images/game/instances/button_blue_down
+  $disabled:
+    image-source: /images/game/instances/button_disabled
+    color: #9aa0ae
+  $on !disabled:
+    image-source: /images/game/instances/button_red
+  $on hover !disabled:
+    image-source: /images/game/instances/button_red_hover
+  $on pressed:
+    image-source: /images/game/instances/button_red_down
+
+InHudButton < UIButton
+  size: 52 22
+  font: gacha-small
+  color: #ffffff
+  text: Sair
+  text-offset: 0 1
+  image-source: /images/game/instances/hud_red
+  change-cursor-image: true
+  cursor: pointer
+  $hover:
+    image-source: /images/game/instances/hud_red_hover
+  $pressed:
+    image-source: /images/game/instances/hud_red_down
+
+UIWindow
+  id: instancesWindow
+  width: 372
+  anchors.centerIn: parent
+  image-source: /images/game/gacha/card
+  image-border: 8
+  padding: 16
+  layout:
+    type: verticalBox
+    fit-children: true
+
+  UIWidget
+    id: header
+    height: 44
+
+    Label
+      id: title
+      anchors.top: parent.top
+      anchors.left: parent.left
+      margin-left: 2
+      font: eggbanner-24
+      color: #ffffff
+      text-auto-resize: true
+
+    InSmall
+      id: subtitle
+      anchors.top: title.bottom
+      anchors.left: title.left
+
+    InCloseButton
+      id: closeButton
+      anchors.top: parent.top
+      anchors.right: parent.right
+      margin-top: -2
+      @onClick: modules.game_instances.hide()
+
+  UIWidget
+    id: list
+    margin-top: 14
+    layout:
+      type: verticalBox
+      spacing: 8
+      fit-children: true
+
+  InSection
+    id: detailsTitle
+    margin-top: 16
+
+  Label
+    id: description
+    margin-top: 6
+    font: gacha-body
+    color: #c9cedb
+    text-wrap: true
+    text-auto-resize: true
+
+  InSection
+    id: monstersTitle
+    margin-top: 14
+
+  UIWidget
+    id: monsters
+    height: 40
+    margin-top: 6
+    layout:
+      type: horizontalBox
+      spacing: 6
+
+  InSection
+    id: rewardsTitle
+    margin-top: 14
+
+  UIWidget
+    id: rewards
+    height: 40
+    margin-top: 6
+    layout:
+      type: horizontalBox
+      spacing: 6
+
+  InSmall
+    id: groupInfo
+    margin-top: 16
+    text-align: center
+    text-auto-resize: false
+    height: 14
+
+  InButton
+    id: actionButton
+    margin-top: 8
+    @onClick: modules.game_instances.onAction()

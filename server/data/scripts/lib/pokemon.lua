@@ -2397,6 +2397,11 @@ function Pokemon.onHealthChange(creature, attacker, primaryDamage, primaryType, 
 	if primaryType == COMBAT_HEALING then
 		return primaryDamage, primaryType, secondaryDamage, secondaryType
 	end
+	-- dano sem elemento e sem atacante (traps das instâncias, data/scripts/lib/instances_raid.lua): fração exata da
+	-- vida, sem tipo, habilidade nem defesa
+	if primaryType == COMBAT_UNDEFINEDDAMAGE and not attacker then
+		return primaryDamage, primaryType, secondaryDamage, secondaryType
+	end
 	local mult = 1
 	local physical = primaryType == COMBAT_PHYSICALDAMAGE
 	local indirect = origin == ORIGIN_CONDITION

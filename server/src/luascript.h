@@ -571,6 +571,10 @@ class LuaScriptInterface
 
 		static int luaGameCreateItem(lua_State* L);
 		static int luaGameUnserializeItem(lua_State* L);
+		static int luaGameCloneArea(lua_State* L);
+		static int luaGameClearArea(lua_State* L);
+		static int luaGameIsAreaEmpty(lua_State* L);
+		static int luaMonsterSetPassive(lua_State* L);
 		static int luaGameCreateContainer(lua_State* L);
 		static int luaGameCreateMonster(lua_State* L);
 		static int luaGameCreateNpc(lua_State* L);
