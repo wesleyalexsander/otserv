@@ -220,6 +220,71 @@ function Pokemon.calcStats(data)
 	return stats, mult
 end
 
+-- ---------------------------------------------------------------- nível do selvagem
+-- O monstro do XML tem a força de uma criatura no refLevel. O selvagem que nasce no mapa sorteia um nível dentro do
+-- wildLevel da espécie e recebe a mesma escala da criatura domada nesse nível (IV médio, sem EV): vida (ao nascer),
+-- dano que causa e defesa (no onHealthChange). Boss e monstros criados por script (instâncias) ficam com a força do XML.
+
+-- multiplicador de cada atributo de uma espécie no nível dado, contra o refLevel
+function Pokemon.wildScale(speciesName, level)
+	local species = Pokemon.getSpecies(speciesName)
+	local mult = {}
+	for _, stat in ipairs(POKEMON_STATS) do
+		local isHp = stat == "hp"
+		mult[stat] = statFormula(species.base[stat], 15, 0, level, 1, isHp)
+			/ statFormula(species.base[stat], 15, 0, POKEMON.refLevel, 1, isHp)
+	end
+	return mult
+end
+
+-- sorteia o nível (ou usa o dado) e ajusta a vida máxima. Chamado no onSpawn, antes de o monstro ter id: o nível fica
+-- só na vida e Pokemon.wildInfo o reconstrói quando precisa
+function Pokemon.applyWildLevel(monster, level)
+	local species = Pokemon.getSpecies(monster:getName())
+	if not species or species.boss or not species.wildLevel then
+		return
+	end
+	level = level or math.random(species.wildLevel[1], species.wildLevel[2])
+	local mult = Pokemon.wildScale(monster:getName(), level)
+	local maxHealth = math.max(1, math.floor(monster:getType():maxHealth() * mult.hp))
+	monster:setMaxHealth(maxHealth)
+	monster:addHealth(maxHealth - monster:getHealth())
+	if monster:getId() ~= 0 then
+		Pokemon.wildCache[monster:getId()] = { level = level, mult = mult }
+	end
+end
+
+Pokemon.wildCache = Pokemon.wildCache or {} -- [cid] = { level, mult } | false (sem escala)
+
+-- nível e multiplicadores do selvagem (ou nil): vêm do cache ou da vida máxima que o applyWildLevel deixou
+function Pokemon.wildInfo(creature)
+	if not creature or not creature:isMonster() or creature:getMaster() then
+		return nil
+	end
+	local cid = creature:getId()
+	local cached = Pokemon.wildCache[cid]
+	if cached ~= nil then
+		return cached or nil
+	end
+	local species = Pokemon.getSpecies(creature:getName())
+	local mtype = creature:getType()
+	local ratio = species and not species.boss and mtype and creature:getMaxHealth() / math.max(1, mtype:maxHealth())
+	if not ratio or ratio >= 0.999 then
+		Pokemon.wildCache[cid] = false
+		return nil
+	end
+	local best, bestDiff
+	for level = 1, POKEMON.maxLevel do
+		local diff = math.abs(Pokemon.wildScale(creature:getName(), level).hp - ratio)
+		if not bestDiff or diff < bestDiff then
+			best, bestDiff = level, diff
+		end
+	end
+	local info = { level = best, mult = Pokemon.wildScale(creature:getName(), best) }
+	Pokemon.wildCache[cid] = info
+	return info
+end
+
 function Pokemon.damageBase(speciesName)
 	local species = Pokemon.getSpecies(speciesName)
 	if species and species.damage then
@@ -1414,7 +1479,7 @@ end
 function Pokemon.throwBall(player, item, target)
 	local ball = POKEMON.balls[item:getId()]
 	local corpse = target and Pokemon.corpseSpecies(target) and target
-	local speciesName, hpRatio
+	local speciesName, hpRatio, wildLevel
 	if corpse then
 		local owner = corpse:isContainer() and corpse:getCorpseOwner() or 0
 		if owner ~= 0 and owner ~= player:getId() and Player(owner) then
@@ -1422,6 +1487,7 @@ function Pokemon.throwBall(player, item, target)
 			return false
 		end
 		speciesName, hpRatio = Pokemon.corpseSpecies(corpse), 0
+		wildLevel = tonumber(corpse:getCustomAttribute(PREFIX .. "level"))
 	else
 		if not target or not target:isCreature() or not target:isMonster() then
 			Pokemon.message(player, "Use a esfera em uma criatura selvagem ou no corpo dela.", "warning")
@@ -1440,6 +1506,8 @@ function Pokemon.throwBall(player, item, target)
 		end
 		speciesName = target:getName():lower()
 		hpRatio = target:getHealth() / math.max(1, target:getMaxHealth())
+		local wild = Pokemon.wildInfo(target)
+		wildLevel = wild and wild.level
 	end
 	local species = Pokemon.getSpecies(speciesName)
 	-- boss (os lendários e míticos, boss = true na espécie): não pode ser capturado; a esfera não é gasta
@@ -1467,6 +1535,7 @@ function Pokemon.throwBall(player, item, target)
 	else
 		monsterId, health = target:getId(), target:getHealth()
 		Pokemon.capturing[monsterId] = true
+		Pokemon.wildCache[monsterId] = nil
 		target:remove()
 	end
 
@@ -1476,7 +1545,8 @@ function Pokemon.throwBall(player, item, target)
 		end
 		local p = Player(playerId)
 		if captured then
-			local level = math.random(species.wildLevel[1], species.wildLevel[2])
+			-- o nível com que o selvagem nasceu (Pokemon.wildInfo); sem ele, sorteado no wildLevel
+			local level = wildLevel or math.random(species.wildLevel[1], species.wildLevel[2])
 			local data = Pokemon.newCreature(speciesName, level, ball.id, p and p:getName() or "")
 			-- equipe cheia (6): a esfera vai direto para o PC (lib/pokemon_pc.lua)
 			local filled = p and Pokemon.giveBall and Pokemon.giveBall(p, ball.filled, data) or nil
@@ -1503,6 +1573,10 @@ function Pokemon.throwBall(player, item, target)
 			if monsterId then
 				local monster = Game.createMonster(speciesName, to, true, true)
 				if monster then
+					-- volta com o mesmo nível (a vida máxima dele) e a vida que tinha
+					if wildLevel then
+						Pokemon.applyWildLevel(monster, wildLevel)
+					end
 					monster:addHealth(health - monster:getHealth())
 				end
 			end
@@ -2578,6 +2652,16 @@ function Pokemon.onHealthChange(creature, attacker, primaryDamage, primaryType, 
 		end
 	end
 
+	-- selvagem com nível (Pokemon.wildInfo): bate e aguenta conforme o nível dele
+	local attackerWild = not attackerEntry and Pokemon.wildInfo(attacker)
+	if attackerWild then
+		mult = mult * (physical and attackerWild.mult.atk or attackerWild.mult.spatk)
+	end
+	local targetWild = not targetEntry and Pokemon.wildInfo(creature)
+	if targetWild then
+		mult = mult / (physical and targetWild.mult.def or targetWild.mult.spdef)
+	end
+
 	-- quem recebe e uma criatura domada
 	if targetEntry then
 		local data = targetEntry.data
@@ -2784,9 +2868,14 @@ function Pokemon.onDeath(creature, corpse)
 	-- monstro selvagem: experiencia e EV para as criaturas domadas que causaram dano
 	local mtype = creature:getType()
 	local yieldSpecies = Pokemon.getSpecies(creature:getName())
+	local wild = Pokemon.wildInfo(creature)
+	Pokemon.wildCache[creatureId] = nil
 	if yieldSpecies and corpse and corpse:isItem() then
 		corpse:setCustomAttribute(PREFIX .. "corpse", creature:getName():lower())
 		corpse:setCustomAttribute(PREFIX .. "died", os.time())
+		if wild then
+			corpse:setCustomAttribute(PREFIX .. "level", wild.level)
+		end
 		-- peças de set que caem pelo tier (lib/pokemon_build.lua)
 		if Pokemon.rollSetDrop then
 			Pokemon.rollSetDrop(creature, corpse, yieldSpecies)

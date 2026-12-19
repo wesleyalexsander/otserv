@@ -21,6 +21,11 @@ local spawnCallback = EventCallback
 spawnCallback.onSpawn = function(monster, position, startup, artificial)
 	monster:registerEvent("PokemonHealth")
 	monster:registerEvent("PokemonDeath")
+	-- selvagem do mapa nasce num nível do wildLevel da espécie (vida, dano e defesa: Pokemon.applyWildLevel). Os criados
+	-- por script (artificial: instâncias, captura que falhou) cuidam do próprio nível
+	if not artificial and not monster:getMaster() then
+		Pokemon.applyWildLevel(monster)
+	end
 	return true
 end
 
