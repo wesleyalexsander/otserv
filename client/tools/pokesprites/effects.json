@@ -1,0 +1,16 @@
+[
+  {
+    "name": "faixa da raid (espiral roxa)",
+    "png": "tools/pokesprites/effects/faixa_espiral.png",
+    "duration": 100,
+    "id": 176,
+    "frames": 8
+  },
+  {
+    "name": "aviso de trap (triângulo vermelho)",
+    "png": "tools/pokesprites/effects/aviso_trap.png",
+    "duration": 100,
+    "id": 177,
+    "frames": 12
+  }
+]
