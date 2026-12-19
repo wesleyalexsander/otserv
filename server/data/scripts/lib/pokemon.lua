@@ -992,9 +992,12 @@ local function spawnSummon(player, data, position, ratio)
 	local center = position or player:getPosition()
 	local summon
 	local tile = Tile(center)
-	if tile and tile:hasFlag(TILESTATE_PROTECTIONZONE) then
+	if tile and tile:hasFlag(TILESTATE_PROTECTIONZONE) and not position then
 		local free = freeTileNear(center)
 		summon = free and Game.createMonster(data.species, free, false, true)
+	elseif position then
+		-- troca da criatura (evolução, apelido): no mesmo sqm; o "estendido" do TFS a jogaria para o lado
+		summon = Game.createMonster(data.species, center, false, true) or Game.createMonster(data.species, center, true, false)
 	else
 		summon = Game.createMonster(data.species, center, true, false)
 	end
@@ -1173,11 +1176,16 @@ local function respawn(player, entry)
 	end
 	local position = summon:getPosition()
 	local ratio = summon:getHealth() / math.max(1, summon:getMaxHealth())
+	local holding = summon:isMonster() and summon:isHoldingPosition()
 	Pokemon.bySummon[entry.cid] = nil
 	summon:remove()
-	if not spawnSummon(player, entry.data, position, ratio) then
+	local newSummon = spawnSummon(player, entry.data, position, ratio)
+	if not newSummon then
 		clearEntry(player:getId())
 		Pokemon.message(player, string.format("%s voltou para a esfera.", Pokemon.displayName(entry.data)))
+	elseif holding then
+		-- continua no Stop (parado no lugar)
+		newSummon:setHoldPosition(true)
 	end
 end
 
@@ -1209,6 +1217,84 @@ function Pokemon.evolve(player, data, entry, toSpecies)
 	end
 	Pokemon.message(player, string.format("%s evoluiu para %s!", wasDefaultName and fromName or data.nick,
 		Pokemon.speciesName(toSpecies)), "success")
+end
+
+-- animação de evoluir (botão Evoluir e pedra): a criatura que está fora para e não ataca, vira uma silhueta branca
+-- (shader "evolve" pelo CreatureForms, client: data/shaders/outfit_evolve.frag) que alterna entre a forma antiga e a
+-- nova cada vez mais rápido, com brilhos em volta; no fim vem o clarão e Pokemon.evolve troca a criatura de verdade.
+-- Sem a criatura fora (esfera), evolui direto. A evolução vale mesmo se ela for recolhida no meio da animação.
+local EVOLVE_STEPS = { 650, 560, 480, 410, 350, 300, 250, 210, 180, 150, 130, 110, 100, 90, 80, 80, 80 }
+
+function Pokemon.evolveAnimated(player, data, entry, toSpecies)
+	local summon = entry and Creature(entry.cid)
+	local newType = MonsterType(toSpecies)
+	if not summon or not newType or entry.evolving then
+		Pokemon.evolve(player, data, entry, toSpecies)
+		return
+	end
+	entry.evolving = true
+	local playerId, summonId, uid = player:getId(), summon:getId(), data.uid
+	local oldOutfit = summon:getOutfit()
+	local newOutfit = newType:outfit()
+	local wasHolding = summon:isMonster() and summon:isHoldingPosition()
+	if summon:isMonster() then
+		summon:setHoldPosition(true)
+		summon:setPassive(true)
+	end
+	if CreatureForms then
+		CreatureForms.setShader(summon, "evolve")
+	end
+	summon:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
+	Pokemon.message(player, string.format("%s está evoluindo!", Pokemon.displayName(data)), "info")
+
+	local at, showNew = 0, false
+	for i, wait in ipairs(EVOLVE_STEPS) do
+		at = at + wait
+		local step = i
+		showNew = not showNew
+		local outfit = showNew and newOutfit or oldOutfit
+		addEvent(function()
+			local current = Creature(summonId)
+			if not current then
+				return
+			end
+			current:setOutfit(outfit)
+			if step % 3 == 0 then
+				current:getPosition():sendMagicEffect(CONST_ME_HOLYDAMAGE)
+			end
+		end, at)
+	end
+	addEvent(function()
+		local owner = Player(playerId)
+		local current = Creature(summonId)
+		local active = owner and Pokemon.getEntry(owner)
+		if current then
+			current:getPosition():sendMagicEffect(CONST_ME_HOLYAREA)
+			current:getPosition():sendMagicEffect(CONST_ME_FIREWORK_BLUE)
+		end
+		if not owner then
+			return
+		end
+		if active and active.data.uid == uid and current then
+			active.evolving = nil
+			-- volta ao estado de antes (Stop ou seguindo) para a troca da criatura manter
+			if current:isMonster() then
+				current:setHoldPosition(wasHolding)
+				current:setPassive(false)
+			end
+			Pokemon.evolve(owner, active.data, active, toSpecies)
+			Pokemon.save(owner, active)
+		else
+			-- recolhida no meio: evolui na esfera
+			local ball = Pokemon.findBall(owner, uid)
+			local ballData = ball and Pokemon.read(ball)
+			if ballData then
+				Pokemon.evolve(owner, ballData, nil, toSpecies)
+				Pokemon.write(ball, ballData)
+			end
+		end
+		Pokemon.sendParty(owner)
+	end, at + 400)
 end
 
 -- Mega Evolução: a criatura que está fora vira a Mega (mesma vida proporcional, nível, IV/EV e habilidade pelo
@@ -1315,9 +1401,12 @@ function Pokemon.addExperience(player, data, amount, entry, ball)
 			summon:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
 			applyStats(summon, entry)
 		end
+		-- nada evolui sozinho: ao chegar no nível da evolução só avisa; quem evolui é o botão Evoluir do Poke Inventário
+		-- (Pokemon.evolveActive)
 		local evolution = levelEvolution(data)
-		if evolution then
-			Pokemon.evolve(player, data, entry, evolution)
+		if evolution and not levelEvolution({ species = data.species, level = oldLevel }) then
+			Pokemon.message(player, string.format("%s já pode evoluir para %s! Use o botão Evoluir do Poke Inventário.",
+				name, Pokemon.speciesName(evolution)), "success")
 		end
 	end
 
@@ -3102,6 +3191,9 @@ function Pokemon.useItem(player, item, target)
 		effectPos:sendMagicEffect(CONST_ME_MAGIC_BLUE)
 		Pokemon.message(player, string.format("%s: %s +%d EV (agora %d).", name, POKEMON_STAT_NAMES[info.stat], info.amount, data.ev[info.stat]))
 	elseif info.kind == "stone" then
+		if entry and entry.evolving then
+			return false
+		end
 		local species = Pokemon.getSpecies(data.species)
 		local to
 		for _, evolution in ipairs(species.evolutions or {}) do
@@ -3115,6 +3207,10 @@ function Pokemon.useItem(player, item, target)
 			return false
 		end
 		item:remove(1)
+		if entry and Creature(entry.cid) then
+			Pokemon.evolveAnimated(player, data, entry, to)
+			return true
+		end
 		Pokemon.evolve(player, data, entry, to)
 		if entry then
 			Pokemon.save(player, entry)
@@ -3132,6 +3228,86 @@ function Pokemon.useItem(player, item, target)
 		Pokemon.write(ball, data)
 	end
 	Pokemon.sendParty(player)
+	return true
+end
+
+-- botão Evoluir do Poke Inventário (nada evolui sozinho): evolui a criatura que está fora se ela tiver o nível da
+-- evolução (ou mais) ou se o jogador tiver a pedra na mochila (a pedra é gasta). Com mais de uma evolução possível, o
+-- client mostra um menu ({"action":"evolvechoice"}) e manda de volta a espécie escolhida (to)
+function Pokemon.evolveActive(player, to)
+	local entry = Pokemon.getEntry(player)
+	if not entry or not Creature(entry.cid) then
+		Pokemon.message(player, "Chame a criatura para fora para evoluir.", "warning")
+		return false
+	end
+	if entry.evolving then
+		return false
+	end
+	local data = entry.data
+	local name = Pokemon.displayName(data)
+	local species = Pokemon.getSpecies(data.species)
+	local options, missing, levelNeeded = {}, {}, nil
+	for _, evolution in ipairs(species and species.evolutions or {}) do
+		if Pokemon.getSpecies(evolution.to) then
+			if evolution.item then
+				local stone = POKEMON.items[evolution.item]
+				local stoneName = stone and stone.name or ItemType(evolution.item):getName()
+				if player:getItemCount(evolution.item) > 0 then
+					options[#options + 1] = { to = evolution.to, item = evolution.item, stone = stoneName }
+				else
+					missing[#missing + 1] = stoneName
+				end
+			elseif evolution.level then
+				if data.level >= evolution.level then
+					options[#options + 1] = { to = evolution.to, level = evolution.level }
+				else
+					levelNeeded = levelNeeded and math.min(levelNeeded, evolution.level) or evolution.level
+				end
+			end
+		end
+	end
+
+	if to then
+		for _, option in ipairs(options) do
+			if option.to == to then
+				options = { option }
+				break
+			end
+		end
+		if #options ~= 1 or options[1].to ~= to then
+			Pokemon.message(player, string.format("%s não pode evoluir para essa forma agora.", name), "warning")
+			return false
+		end
+	end
+
+	if #options == 0 then
+		if #missing > 0 then
+			Pokemon.message(player, string.format("%s precisa de %s para evoluir.", name, table.concat(missing, " ou ")),
+				"warning")
+		elseif levelNeeded then
+			Pokemon.message(player, string.format("%s evolui no nível %d (está no %d).", name, levelNeeded, data.level),
+				"info")
+		else
+			Pokemon.message(player, string.format("%s não evolui.", name), "info")
+		end
+		return false
+	end
+
+	if #options > 1 then
+		local list = {}
+		for i, option in ipairs(options) do
+			list[i] = { to = option.to, name = Pokemon.speciesName(option.to),
+				stone = option.stone or string.format("nível %d", option.level) }
+		end
+		Pokemon.send(player, { action = "evolvechoice", name = name, options = list })
+		return false
+	end
+
+	local option = options[1]
+	if option.item and not player:removeItem(option.item, 1) then
+		return false
+	end
+	Pokemon.evolveAnimated(player, data, entry, option.to)
 	return true
 end
 

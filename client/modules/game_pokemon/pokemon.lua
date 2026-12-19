@@ -766,6 +766,14 @@ local function onExtendedJSONOpcode(protocol, opcode, data)
     end
   elseif data.action == 'balllooks' then
     onBallLooks(data.list)
+  elseif data.action == 'evolvechoice' then
+    -- mais de uma evolução possível com as pedras da mochila: menu para escolher (manda {"to":"especie"})
+    local menu = g_ui.createWidget('PopupMenu')
+    menu:setGameMenu(true)
+    for _, option in ipairs(data.options or {}) do
+      menu:addOption(string.format('%s (%s)', option.name, option.stone), function() send('evolve', {to = option.to}) end)
+    end
+    menu:display(g_window.getMousePosition())
   elseif data.action == 'cooldown' then
     local slot = tonumber(data.slot)
     local ms = tonumber(data.ms) or 0

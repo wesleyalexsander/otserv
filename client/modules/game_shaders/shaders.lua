@@ -35,6 +35,8 @@ function init()
       "halloween", "natal", "anonovo", "pascoa", "namorados", "carnaval", "festajunina" }) do
     g_shaders.createOutfitShader("outfit_" .. id, "/shaders/outfit_outline_ultra", "/shaders/outfit_" .. id)
   end
+  -- silhueta branca da animação de evoluir (servidor: Pokemon.evolveAnimated); não é escolhido pelo jogador
+  g_shaders.createOutfitShader("outfit_evolve", "/shaders/outfit_outline_ultra", "/shaders/outfit_evolve")
   -- variantes por direção (o rastro fica atrás de quem anda): o game_creatureforms usa "outfit_<id>_<direção>"
   for _, id in ipairs({ "flash", "reverseflash", "zoom", "savitar" }) do
     for _, dir in ipairs({ "north", "east", "south", "west" }) do

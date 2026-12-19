@@ -10,9 +10,11 @@
 --   client -> servidor: {"action":"open"} | {"action":"release","data":{"uid":"..."}} | {"action":"recall"}
 --                       {"action":"move","data":{"slot":n}} | {"action":"rename","data":{"uid":"...","name":"..."}}
 --                       {"action":"addon","data":{"index":n}} (Set Addon da criatura que está fora; 0 = forma normal)
+--                       {"action":"evolve","data":{"to":"especie"?}} (botão Evoluir do Poke Inventário: pedra da mochila)
 --                       {"action":"balllooks","data":{"items":[{"cid":n,"slot":n,"id":n},...]}} (Pokémon das esferas
 --                       nas mochilas abertas: o client desenha o Pokémon parado no lugar da esfera)
---   servidor -> client: party, status, cooldown, passivecd (passiva disparou e entrou em recarga), balllooks
+--   servidor -> client: party, status, cooldown, passivecd (passiva disparou e entrou em recarga), balllooks,
+--                       evolvechoice (mais de uma evolução possível: o client mostra o menu para escolher)
 
 -- ---------------------------------------------------------------- eventos de criatura
 
@@ -497,6 +499,8 @@ function opcodeEvent.onExtendedOpcode(player, opcode, buffer)
 		if index then
 			Pokemon.setAddon(player, index)
 		end
+	elseif action == "evolve" then
+		Pokemon.evolveActive(player, buffer:match('"to"%s*:%s*"([^"]+)"'))
 	elseif action == "rename" and uid then
 		Pokemon.rename(player, uid, buffer:match('"name"%s*:%s*"([^"]*)"') or "")
 	end

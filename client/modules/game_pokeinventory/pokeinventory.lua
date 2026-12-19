@@ -302,6 +302,9 @@ function init()
   end
   local avgInfo = window:recursiveGetChildById('avgInfo')
   if avgInfo then avgInfo.onClick = function() if modules.game_pokemon then modules.game_pokemon.send('open') end end end
+  -- evolui a criatura que está fora com uma pedra da mochila (servidor: Pokemon.evolveActive)
+  local evolveButton = window:recursiveGetChildById('evolveButton')
+  if evolveButton then evolveButton.onClick = function() if modules.game_pokemon then modules.game_pokemon.send('evolve') end end end
   local recallButton = window:recursiveGetChildById('recallButton')
   if recallButton then recallButton.onClick = function() if modules.game_pokemon then modules.game_pokemon.recall() end end end
   connect(g_game, {onGameStart = onGameStart})
