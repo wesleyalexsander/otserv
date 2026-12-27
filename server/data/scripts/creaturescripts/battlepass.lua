@@ -24,7 +24,7 @@ local function coins(count)
 end
 
 -- cor dos avisos no canto da tela (player:sendToast, data/scripts/lib/toast.lua): o amarelo do passe
-local TOAST_COLOR = "#ffcb05"
+local TOAST_COLOR = nil
 
 local BATTLE_PASS = {
 	opcode = 214,

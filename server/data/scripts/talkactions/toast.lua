@@ -3,7 +3,7 @@
 -- So conta god. Usa os mesmos textos, ícones e cores dos avisos de verdade.
 
 local EXAMPLES = {
-	battlepass = { "Missão completa!", "Derrotar 50 Pokémon  ·  +100 XP", "battlepass", "#ffcb05" },
+	battlepass = { "Missão completa!", "Derrotar 50 Pokémon  ·  +100 XP", "battlepass", "#4aa3ff" },
 	levelup = { "Nível 25!", "Você subiu do nível 24 para o 25.", "levelup", "#4ec9a0" },
 	pvp = { "PvP", "Ash matou Gary com Pikachu", "pvp", "#ff6b6b" },
 	capture = { "Pokémon capturado!", "Pikachu, nível 12, com a Poké Ball.", "capture", "#ff3c48" },

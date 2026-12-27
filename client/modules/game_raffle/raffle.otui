@@ -98,7 +98,7 @@ RfRankRow < UIWidget
     font: gacha-bold
     color: #f1f3f8
     $on:
-      color: #ffcb05
+      color: #4aa3ff
 
   UIWidget
     id: icon

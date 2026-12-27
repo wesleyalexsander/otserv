@@ -9,7 +9,7 @@ local WHEEL_CENTER = 170 -- centro da roleta (CENTER no generate_pokewheel.py; a
 local SPIN_TIME = 4600 -- ms do giro
 local SPIN_TURNS = 5 -- voltas inteiras antes de parar
 local TIER_STYLE = {
-  hard = {wedge = 'wedge_gold', color = '#ffcb05'},
+  hard = {wedge = 'wedge_gold', color = '#ff9f43'},
   mythic = {wedge = 'wedge_mythic', color = '#d97bff'},
 }
 
@@ -319,7 +319,7 @@ function refreshSelector()
   end
   best = best or (wheel and wheel.prizes[1])
   selector.name:setText(best and best.name or '')
-  selector.name:setColor(best and best.tier == 'mythic' and '#d97bff' or '#ffcb05')
+  selector.name:setColor(best and best.tier == 'mythic' and '#d97bff' or '#f1f3f8')
   local many = #info.wheels > 1
   selector.prev:setVisible(many)
   selector.next:setVisible(many)

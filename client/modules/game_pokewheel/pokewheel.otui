@@ -246,7 +246,7 @@ PwRateRow < UIWidget
     anchors.right: parent.right
     anchors.verticalCenter: parent.verticalCenter
     margin-top: 1
-    color: #ffcb05
+    color: #f1f3f8
 
 UIWindow
   id: pokeWheelWindow
@@ -308,7 +308,7 @@ UIWindow
       margin-left: 6
       margin-top: 1
       font: gacha-bold
-      color: #ffcb05
+      color: #f1f3f8
       text-auto-resize: true
       phantom: true
 
@@ -358,7 +358,7 @@ UIWindow
       anchors.centerIn: parent
       margin-top: 1
       font: eggbanner-16
-      color: #ffcb05
+      color: #f1f3f8
       text-auto-resize: true
 
   UIWidget
@@ -477,7 +477,7 @@ UIWindow
           anchors.verticalCenter: parent.verticalCenter
           margin-left: 6
           margin-top: 1
-          color: #ffcb05
+          color: #f1f3f8
 
       PwStepButton
         id: minus

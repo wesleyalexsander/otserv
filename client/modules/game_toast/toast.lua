@@ -199,7 +199,7 @@ end
 
 -- botão "Testar aviso" das opções: aparece mesmo com os avisos desligados e não vai para o Server Log
 function preview()
-  show({title = 'Missão completa!', text = 'Derrotar 50 Pokémon  ·  +100 XP', icon = 'battlepass', color = '#ffcb05',
+  show({title = 'Missão completa!', text = 'Derrotar 50 Pokémon  ·  +100 XP', icon = 'battlepass', color = '#4aa3ff',
     preview = true})
 end
 

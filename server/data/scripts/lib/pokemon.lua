@@ -1653,7 +1653,7 @@ function Pokemon.throwBall(player, item, target)
 				p:sendToast(data.shiny and "Captura brilhante!" or "Pokémon capturado!",
 					string.format("%s%s, nível %d, com a %s.", Pokemon.speciesName(speciesName),
 						data.shiny and " brilhante" or "", level, ball.name),
-					"capture", data.shiny and "#ffcb05" or "#ff3c48")
+					"capture", data.shiny and "#d97bff" or "#ff3c48")
 				Pokemon.sendParty(p)
 				-- missões "capturar" do Battle Pass (creaturescripts/battlepass.lua)
 				if BattlePass then

@@ -9,7 +9,7 @@ local OPCODE = 215
 local IMAGES = '/images/game/party/'
 -- cor de cada membro (o servidor guarda o índice; acima disso as cores repetem)
 local COLORS = {
-  '#4aa3ff', '#ff6b6b', '#4ec9a0', '#ffcb05', '#c07bff', '#ff9f43',
+  '#4aa3ff', '#ff6b6b', '#4ec9a0', '#7fd1ff', '#c07bff', '#ff9f43',
   '#2ee6d6', '#ff7ac6', '#a3e048', '#8c9eff', '#f4a261', '#e9e9e9',
 }
 local OFFLINE_COLOR = '#8a909c'
@@ -606,7 +606,7 @@ local function refreshSide()
     info.description:setColor('#6c7484')
   end
   local online, total = onlineCount()
-  setStat(info.statMembers, tr('Membros'), string.format('%d/%d', total, maxMembers()), isFull() and '#ffcb05' or nil)
+  setStat(info.statMembers, tr('Membros'), string.format('%d/%d', total, maxMembers()), isFull() and '#ff9f43' or nil)
   setStat(info.statOnline, tr('Online'), tostring(online), '#4ec9a0')
   setStat(info.statLeader, tr('Líder'), leader and tr('Você') or leaderName())
   setStat(info.statStatus, tr('Status'), party.recruiting and tr('Recrutando') or tr('Fechada'),

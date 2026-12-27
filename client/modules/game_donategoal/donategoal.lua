@@ -331,7 +331,7 @@ local function refreshFooter()
     if you.claimed then
       status, color, hint = 'Recompensas resgatadas', '#4ec9a0', 'Obrigado por apoiar o servidor!'
     elseif missing == 0 then
-      status, color, hint = 'Meta batida! Resgate suas recompensas', '#ffcb05', yours
+      status, color, hint = 'Meta batida! Resgate suas recompensas', '#5fd38a', yours
     else
       status, color = 'Meta global batida!', '#4ec9a0'
       hint = goal.open and string.format('Doe mais %s antes do fim para também ganhar', money(missing))

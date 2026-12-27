@@ -390,7 +390,7 @@ EggShopItem < UIWidget
       anchors.verticalCenter: parent.verticalCenter
       margin-left: 4
       font: gacha-bold
-      color: #ffcb05
+      color: #f1f3f8
       text-auto-resize: true
 
   Button
@@ -508,7 +508,7 @@ EggShopBody < UIWidget
       anchors.top: caption.bottom
       anchors.left: caption.left
       font: eggbanner-16
-      color: #ffcb05
+      color: #f1f3f8
       text-auto-resize: true
 
     EggSmall
@@ -616,7 +616,7 @@ EggPityBody < UIWidget
       anchors.top: parent.top
       anchors.right: parent.right
       font: gacha-bold
-      color: #ffcb05
+      color: #f1f3f8
       text-auto-resize: true
 
     EggBar
@@ -772,7 +772,7 @@ UIWindow
         anchors.top: parent.top
         anchors.right: parent.right
         font: gacha-bold
-        color: #ffcb05
+        color: #f1f3f8
         text-auto-resize: true
 
       EggBar

@@ -58,7 +58,7 @@ ChatTabBarButton < UIButton
     image-color: #ffffff
     color: #f1f3f8
   $on !checked:
-    color: #ffcb05
+    color: #4aa3ff
 
 ChatTabBarPanel < MoveableTabBarPanel
   id: consoleTab

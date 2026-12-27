@@ -39,7 +39,7 @@ local toolTipLabel
 local currentHoveredWidget
 local styled = false -- usando o estilo Tooltip (balão do tema moderno, data/styles/20-tooltip.otui)
 local PADDING_X, PADDING_Y = 20, 14 -- respiro total do balão em volta do texto (text-offset 10 7 no estilo)
-local HIGHLIGHT_COLOR = '#ffcb05' -- cor padrão dos trechos destacados
+local HIGHLIGHT_COLOR = '#7cc4ff' -- cor padrão dos trechos destacados
 
 -- O estilo só existe depois que o client_styles carrega; o balão é criado (ou recriado) na primeira vez que aparece
 local function ensureLabel()

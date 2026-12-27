@@ -231,7 +231,7 @@ local function setSlot(slot, day, rewards)
     slot:setImageSource(claimable and IMAGES .. 'slot_today' or '/images/game/eggbanner/panel')
     slot:setImageBorder(8)
   end
-  slot.day:setColor(claimable and '#ffcb05' or (today and '#f1f3f8' or '#8a91a3'))
+  slot.day:setColor(claimable and '#5fd38a' or (today and '#f1f3f8' or '#8a91a3'))
   slot:setOpacity((rewards.claimed or day > info.today) and 0.55 or (missed and 0.8 or 1))
 
   if rewards.claimed then
@@ -311,7 +311,7 @@ local function refreshFooter()
   w.recoverButton:setEnabled(not waiting)
 
   w.status:setText(info.canClaim and 'A recompensa de hoje está esperando!' or 'Recompensa de hoje resgatada')
-  w.status:setColor(info.canClaim and '#ffcb05' or '#4ec9a0')
+  w.status:setColor(info.canClaim and '#f1f3f8' or '#4ec9a0')
   if noticeEvent then
     return
   end

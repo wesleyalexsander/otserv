@@ -233,7 +233,7 @@ local function deliverPending(player)
 		local text = string.format("%s ganhou %s na roleta %s!", player:getName(), prizeText(prize), wheel.name)
 		for _, target in ipairs(Game.getPlayers()) do
 			if target:getGuid() ~= player:getGuid() then
-				target:sendToast("Pokémon Wheel", text, "info", prize.tier == "mythic" and "#d97bff" or "#ffcb05")
+				target:sendToast("Pokémon Wheel", text, "info", prize.tier == "mythic" and "#d97bff" or nil)
 			end
 		end
 	end
@@ -357,7 +357,7 @@ function gm.onSay(player, words, param)
 		sendInfo(target)
 	end
 	player:sendToast("Pokémon Wheel (GM)", string.format("%s agora tem %d tickets.", target:getName(), getTickets(target)),
-		"info", "#ffcb05")
+		"info")
 	sendInfo(player)
 	return false
 end

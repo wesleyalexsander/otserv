@@ -215,7 +215,7 @@ UIWindow
     anchors.left: banner.left
     margin: 22 0 0 22
     font: gacha-bold
-    color: #ffcb05
+    color: #f1f3f8
     text-auto-resize: true
 
   Label
@@ -393,7 +393,7 @@ UIWindow
           margin-right: 14
           margin-top: 1
           font: eggbanner-24
-          color: #ffcb05
+          color: #f1f3f8
           text-auto-resize: true
 
         UIWidget

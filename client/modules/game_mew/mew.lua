@@ -366,7 +366,7 @@ local function setMe(me)
   if not me then
     hint = 'Carregando...'
   elseif position == 1 then
-    hint, hintColor = 'Você é o maior doador do altar!', '#ffcb05'
+    hint, hintColor = 'Você é o maior doador do altar!', '#f1f3f8'
   elseif me.ahead then
     -- empate não passa: precisa de um pouco mais que o da frente
     local missing = me.ahead.value - (me.value or 0) + 1

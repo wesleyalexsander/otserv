@@ -398,7 +398,7 @@ PartyRequestLine < UIWidget
     anchors.left: status.right
     anchors.verticalCenter: info.verticalCenter
     margin-left: 4
-    color: #ffcb05
+    color: #f1f3f8
 
 PartyRecruitLine < UIWidget
   height: 64
@@ -480,7 +480,7 @@ PartyInviteLine < UIWidget
     anchors.top: parent.top
     anchors.right: parent.right
     margin-top: 3
-    color: #ffcb05
+    color: #f1f3f8
 
   PartyBold
     id: title

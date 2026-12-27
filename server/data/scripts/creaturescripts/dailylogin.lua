@@ -22,7 +22,7 @@ end
 local MAX_PER_DAY = 3
 
 -- cor dos avisos no canto da tela (player:sendToast, data/scripts/lib/toast.lua): o dourado das moedas
-local TOAST_COLOR = "#ffcb05"
+local TOAST_COLOR = nil
 
 local MONTHS = { "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro",
 	"Novembro", "Dezembro" }

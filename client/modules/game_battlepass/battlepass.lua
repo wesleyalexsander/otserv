@@ -202,7 +202,7 @@ local function setSlot(slot, level, track, entry)
 
   slot:setOn(available)
   slot:setOpacity(locked and 0.55 or 1)
-  slot.name:setColor(available and '#ffcb05' or '#d5d9e3')
+  slot.name:setColor(available and '#5fd38a' or '#d5d9e3')
   if claimed then
     slot.status:setImageSource(IMAGES .. 'icon_check')
     slot.status:setImageColor('#4ec9a0')
@@ -571,7 +571,7 @@ local function refreshPremium()
         info.level, info.maxLevel) or '')
       card.name:setText(tier.name)
       card.price:setText(locked and 'Você já tem' or (blocked and 'Sem níveis' or (formatNumber(premiumCost(tier)) .. ' coins')))
-      card.price:setColor(locked and '#4ec9a0' or (blocked and '#ff6b6b' or '#ffcb05'))
+      card.price:setColor(locked and '#4ec9a0' or (blocked and '#ff6b6b' or '#f1f3f8'))
       card.coin:setVisible(not locked and not blocked)
       card.price:setMarginLeft((locked or blocked) and -16 or 5)
       local perks = {info.maxLevel .. ' recompensas premium', 'Missões da temporada'}

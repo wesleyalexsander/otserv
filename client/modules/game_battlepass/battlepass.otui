@@ -199,7 +199,7 @@ BpPassCard < UIWidget
       anchors.centerIn: parent
       margin-left: 10
       margin-top: 1
-      color: #ffcb05
+      color: #f1f3f8
       phantom: true
 
     UIWidget
@@ -256,7 +256,7 @@ BpRewardSlot < UIWidget
     anchors.top: item.bottom
     anchors.horizontalCenter: parent.horizontalCenter
     margin-top: 4
-    color: #ffcb05
+    color: #f1f3f8
     phantom: true
 
   Label
@@ -512,7 +512,7 @@ BpTierCard < UIWidget
     anchors.verticalCenter: coin.verticalCenter
     margin-left: 5
     margin-top: 1
-    color: #ffcb05
+    color: #f1f3f8
     phantom: true
 
   UIWidget
@@ -979,7 +979,7 @@ UIWindow
           margin-right: 14
           margin-top: 1
           font: eggbanner-24
-          color: #ffcb05
+          color: #f1f3f8
           text-auto-resize: true
 
         UIWidget
@@ -1083,7 +1083,7 @@ UIWindow
         anchors.bottom: confirm.top
         margin-bottom: 16
         font: eggbanner-16
-        color: #ffcb05
+        color: #f1f3f8
         text-auto-resize: true
 
       UIWidget

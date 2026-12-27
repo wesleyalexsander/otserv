@@ -100,7 +100,7 @@ MewGoal < UIWidget
     anchors.right: parent.right
     anchors.verticalCenter: line.verticalCenter
     font: gacha-bold
-    color: #ffcb05
+    color: #f1f3f8
     text-auto-resize: true
 
   UIWidget
@@ -289,7 +289,7 @@ MewMeRow < UIWidget
     image-border: 8
     image-color: #ffcb0533
     font: gacha-small
-    color: #ffcb05
+    color: #f1f3f8
     text-align: center
     text-offset: 0 2
     phantom: true

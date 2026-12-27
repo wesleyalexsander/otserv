@@ -215,7 +215,7 @@ local function refreshHeader()
   local header = eggWindow.header
   setChip(header.eggsChip, IMAGES .. 'egg_icon', 'Eggs na mochila', formatNumber(state and state.eggs or 0))
   setChip(header.pointsChip, IMAGES .. 'star_icon', 'Seus pontos', formatNumber(state and state.points or 0),
-          '#ffcb05')
+          '#f1f3f8')
 end
 
 local function refreshBanners()
@@ -229,7 +229,7 @@ local function refreshBanners()
     card.ends:setText(formatEnds(banner.endsIn))
     local on = banner.id == selected
     card:setOn(on)
-    card.ends:setColor(on and '#ffcb05' or '#8a91a3')
+    card.ends:setColor(on and '#f1f3f8' or '#8a91a3')
     -- os não selecionados ficam apagados para o selecionado se destacar
     card.art:setOpacity(on and 1 or 0.6)
     card.creature:setOpacity(on and 1 or 0.75)
@@ -302,7 +302,7 @@ local function refreshSelected()
     local opened = state.godEggs[banner.id] or 0
     best.pityRow.value:setText(string.format('%s / %s', formatNumber(math.min(opened, info.pityGoal)),
                                              formatNumber(info.pityGoal)))
-    best.pityRow.value:setColor('#ffcb05')
+    best.pityRow.value:setColor('#f1f3f8')
   end
   left.pityButton:setEnabled(banner.god == true)
   left.pityButton:setTooltip(banner.god and '' or 'A piedade só existe no God Banner')

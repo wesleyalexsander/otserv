@@ -17,7 +17,7 @@
 --     /donate <qtd>, <personagem>  doação feita ao servidor: credita as coins compradas e soma na meta aberta
 
 -- cor dos avisos no canto da tela (player:sendToast, data/scripts/lib/toast.lua)
-local TOAST_COLOR = "#ffcb05"
+local TOAST_COLOR = nil
 
 local DONATE_GOAL = {
 	opcode = 228,

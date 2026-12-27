@@ -154,7 +154,7 @@ UIWindow
     anchors.left: banner.left
     margin: 16 0 0 18
     font: gacha-bold
-    color: #ffcb05
+    color: #f1f3f8
     text-auto-resize: true
 
   Label
@@ -264,7 +264,7 @@ UIWindow
       anchors.left: main.right
       margin-top: 4
       margin-left: 16
-      color: #ffcb05
+      color: #f1f3f8
 
     Label
       id: about

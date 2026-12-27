@@ -123,10 +123,10 @@ local function show(info, item, ownerHovered)
     addRow(tooltip.prices, 'Compra · ' .. info.buy.npc, formatPrice(info.buy.price, 1), '#f1f3f8')
   end
   if info.sell then
-    addRow(tooltip.prices, 'Venda · ' .. info.sell.npc, formatPrice(info.sell.price, count), '#ffcb05')
+    addRow(tooltip.prices, 'Venda · ' .. info.sell.npc, formatPrice(info.sell.price, count), '#f1f3f8')
   end
   if info.worth then
-    addRow(tooltip.prices, 'Valor', formatPrice(info.worth, count), '#ffcb05')
+    addRow(tooltip.prices, 'Valor', formatPrice(info.worth, count), '#f1f3f8')
   elseif not info.buy and not info.sell then
     addRow(tooltip.prices, 'Preço', 'Nenhum NPC compra', '#5b6478')
   end
