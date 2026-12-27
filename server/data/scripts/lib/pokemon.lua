@@ -69,7 +69,9 @@ local function encode(value)
 		end
 		return "{" .. table.concat(parts, ",") .. "}"
 	elseif t == "string" then
-		return '"' .. value:gsub('[%c"\\]', function(c)
+		-- só os controles ASCII (0-31): %c também pega bytes acima de 127 conforme o locale, e escapar o 0xAD do "í"
+		-- quebrava o UTF-8 ("Difícil" chegava errado no client)
+		return '"' .. value:gsub('[%z\1-\31"\\]', function(c)
 			return string.format("\\u%04x", c:byte())
 		end) .. '"'
 	elseif t == "number" then

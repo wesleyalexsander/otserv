@@ -16,7 +16,7 @@ TOAST_COLORS = {
 }
 
 local function escape(value)
-	return '"' .. tostring(value):gsub('[%c"\\]', function(c)
+	return '"' .. tostring(value):gsub('[%z\1-\31"\\]', function(c)
 		return string.format("\\u%04x", c:byte())
 	end) .. '"'
 end
