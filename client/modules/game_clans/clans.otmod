@@ -1,0 +1,9 @@
+Module
+  name: game_clans
+  description: Tipos: trilha de níveis de cada um dos 18 tipos (pontos das tasks diárias) no padrão do Battle Pass
+  author: Klauszera
+  sandboxed: true
+  scripts: [ clans ]
+  dependencies: [ client_topmenu, game_interface ]
+  @onLoad: init()
+  @onUnload: terminate()

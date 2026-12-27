@@ -533,6 +533,10 @@ function Instances.onMonsterDeath(cid)
 				end
 				player:sendToast(def.name, string.format("Boss derrotado! Recompensa: %s.", table.concat(rewards, ", ")),
 					"success")
+				-- task "boss" da Clãs (lib/pokemon_clan_tasks.lua)
+				if ClanTasks then
+					ClanTasks.addBoss(player)
+				end
 			end
 		end
 		-- dungeon concluída: o grupo sai sozinho (a recompensa já foi no aviso acima)

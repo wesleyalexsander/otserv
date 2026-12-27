@@ -259,13 +259,15 @@ function Pokemon.rollSetDrop(creature, corpse, species)
 	if not corpse or not corpse:isContainer() then
 		return
 	end
+	local player = killerOf(creature)
+	-- Achado Raro do tipo Ouro (lib/pokemon_clans.lua): a chance de cada set sobe em %
+	local luck = 1 + ((player and Clans and Clans.setDropBonus) and Clans.setDropBonus(player) or 0) / 100
 	for _, set in ipairs(POKEMON_SETS) do
-		local chance = Pokemon.setChance(set)
+		local chance = Pokemon.setChance(set) * luck
 		if chance > 0 and dropsFrom(set, species, creature:getName():lower()) and math.random() * 100 < chance then
 			local itemId = set.pieces[math.random(#set.pieces)]
 			corpse:addItem(itemId, 1)
 			local tier = Pokemon.setTier(set)
-			local player = killerOf(creature)
 			if player then
 				player:sendToast("Drop: " .. Pokemon.pieceName(itemId),
 					string.format("[%s] caiu de %s.", tier.name, Pokemon.speciesName(creature:getName())), "success", tier.color)

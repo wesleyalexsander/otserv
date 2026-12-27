@@ -149,6 +149,9 @@ POKEMON_TYPES = {
 	dark = { name = "Sombrio", combat = COMBAT_DEATHDAMAGE, color = "#705746" },
 	steel = { name = "Aço", combat = COMBAT_PHYSICALDAMAGE, color = "#b7b7ce" },
 	fairy = { name = "Fada", combat = COMBAT_HOLYDAMAGE, color = "#d685ad" },
+	-- tipos próprios do servidor (quem tem: lib/pokemon_species_types.lua)
+	crystal = { name = "Cristal", combat = COMBAT_ICEDAMAGE, color = "#7fd8e8" },
+	gold = { name = "Ouro", combat = COMBAT_PHYSICALDAMAGE, color = "#d4a24c" },
 }
 
 -- efetividade: POKEMON_TYPE_CHART[tipo do golpe][tipo de quem recebe] (o que não está aqui é 1). Com dois tipos, multiplica.
@@ -170,8 +173,22 @@ POKEMON_TYPE_CHART = {
 	dragon = { dragon = 2, steel = 0.5, fairy = 0 },
 	dark = { fighting = 0.5, psychic = 2, ghost = 2, dark = 0.5, fairy = 0.5 },
 	steel = { fire = 0.5, water = 0.5, electric = 0.5, ice = 2, rock = 2, steel = 0.5, fairy = 2 },
-	fairy = { fire = 0.5, fighting = 2, poison = 0.5, dragon = 2, dark = 2, steel = 0.5 },
+	fairy = { fire = 0.5, fighting = 2, poison = 0.5, dragon = 2, dark = 2, steel = 0.5, gold = 0.5 },
+	-- tipos próprios: Cristal (forte contra Dragão, Sombrio e Gelo) e Ouro (forte contra Psíquico, Fada e Fantasma)
+	crystal = { dragon = 2, dark = 2, ice = 2, fire = 0.5, steel = 0.5, crystal = 0.5 },
+	gold = { psychic = 2, fairy = 2, ghost = 2, fire = 0.5, steel = 0.5, gold = 0.5 },
 }
+-- o que acerta os tipos próprios: Cristal é fraco a Lutador, Terrestre e Aço e resiste a Dragão, Sombrio, Psíquico e
+-- Gelo; Ouro é fraco a Fogo, Terrestre e Água, resiste a Normal e Inseto e é imune a Venenoso (Fada já ficou acima)
+for attack, row in pairs({
+	fighting = { crystal = 2 }, ground = { crystal = 2, gold = 2 }, steel = { crystal = 2 },
+	dragon = { crystal = 0.5 }, dark = { crystal = 0.5 }, psychic = { crystal = 0.5 }, ice = { crystal = 0.5 },
+	fire = { gold = 2 }, water = { gold = 2 }, normal = { gold = 0.5 }, bug = { gold = 0.5 }, poison = { gold = 0 },
+}) do
+	for defend, value in pairs(row) do
+		POKEMON_TYPE_CHART[attack][defend] = value
+	end
+end
 
 -- natureza: +10% em um atributo e -10% em outro (iguais = neutra)
 POKEMON_NATURES = {

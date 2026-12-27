@@ -507,7 +507,7 @@ local function updateStatus()
   local now = g_clock.millis()
   local visible, wanted = {}, {}
   for _, status in ipairs(statusList) do
-    if STATUS_INFO[status.id] and (not status.finish or status.finish > now) then
+    if (STATUS_INFO[status.id] or status.icon) and (not status.finish or status.finish > now) then
       visible[#visible + 1] = status
       wanted[status.id] = true
     end
@@ -522,13 +522,22 @@ local function updateStatus()
   for _, status in ipairs(statusList) do
     local widget = statusWidgets[status.id]
     if not widget then
-      local info = STATUS_INFO[status.id]
       widget = g_ui.createWidget('PokemonStatus', statusRow)
-      widget.icon:setImageSource(info.icon)
-      widget:setTooltip(info.name)
       statusWidgets[status.id] = widget
     end
-    widget.time:setText(status.finish and tostring(math.ceil((status.finish - now) / 1000)) or '')
+    -- condição (STATUS_INFO) ou passiva dos tipos (ícone, nome e texto vindos do servidor)
+    local info = STATUS_INFO[status.id] or status
+    if widget.iconSource ~= info.icon then
+      widget.iconSource = info.icon
+      widget.icon:setImageSource(info.icon)
+    end
+    local tooltip = info.desc and info.desc ~= '' and (info.name .. '\n' .. info.desc) or info.name
+    if widget.tooltipText ~= tooltip then
+      widget.tooltipText = tooltip
+      widget:setTooltip(tooltip)
+    end
+    widget.icon:setOpacity(status.dim and 0.4 or 1)
+    widget.time:setText(status.finish and tostring(math.ceil((status.finish - now) / 1000)) or (status.text or ''))
   end
   statusRow:setVisible(#statusList > 0 and bar:isVisible())
   placeStatus()
@@ -543,10 +552,13 @@ local function onConditions(list)
   for _, entry in ipairs(list or {}) do
     -- ms -1: condição sem fim (só o ícone, sem contagem)
     local ms = tonumber(entry.ms) or 0
+    local status = {id = entry.id, icon = entry.icon, name = entry.name, desc = entry.desc, text = entry.text,
+      dim = entry.dim == true}
     if ms > 0 then
-      statusList[#statusList + 1] = {id = entry.id, finish = now + ms}
+      status.finish = now + ms
+      statusList[#statusList + 1] = status
     elseif ms < 0 then
-      statusList[#statusList + 1] = {id = entry.id}
+      statusList[#statusList + 1] = status
     end
   end
   removeEvent(statusEvent)

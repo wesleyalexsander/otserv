@@ -201,11 +201,13 @@ local function statFormula(base, iv, ev, level, natureMult, isHp)
 	return math.floor((core + 5) * natureMult)
 end
 
--- atributos calculados e o multiplicador de cada um contra o monstro selvagem (ver pokemon_data.lua)
-function Pokemon.calcStats(data)
+-- atributos calculados e o multiplicador de cada um contra o monstro selvagem (ver pokemon_data.lua). Com o player
+-- (o dono), entra também a Clãs (lib/pokemon_clans.lua)
+function Pokemon.calcStats(data, player)
 	local species = Pokemon.getSpecies(data.species)
 	local nature = Pokemon.getNature(data)
 	local stats, mult = {}, {}
+	local clanBonus = player and Pokemon.clanStatBonus and Pokemon.clanStatBonus(player, data) or {}
 	for _, stat in ipairs(POKEMON_STATS) do
 		local base = species.base[stat]
 		local natureMult = (nature.up == stat and 1.1) or (nature.down == stat and 0.9) or 1
@@ -215,6 +217,9 @@ function Pokemon.calcStats(data)
 		local bonus = Pokemon.equipBonus and Pokemon.equipBonus(data)[stat]
 		if bonus then
 			stats[stat] = math.floor(stats[stat] * (1 + bonus / 100) + 0.5)
+		end
+		if clanBonus[stat] and clanBonus[stat] > 0 then
+			stats[stat] = math.floor(stats[stat] * (1 + clanBonus[stat] / 100) + 0.5)
 		end
 		local ref = statFormula(base, 15, 0, POKEMON.refLevel, 1, isHp)
 		mult[stat] = stats[stat] / ref
@@ -818,7 +823,7 @@ end
 -- aplica vida maxima e velocidade calculadas ao summon, mantendo a proporcao de vida
 local function applyStats(summon, entry, ratio)
 	local mtype = summon:getType()
-	entry.stats, entry.mult = Pokemon.calcStats(entry.data)
+	entry.stats, entry.mult = Pokemon.calcStats(entry.data, summon:getMaster())
 	local maxHealth = math.max(1, math.floor(mtype:maxHealth() * entry.mult.hp))
 	ratio = ratio or summon:getHealth() / math.max(1, summon:getMaxHealth())
 	summon:setMaxHealth(maxHealth)
@@ -1019,6 +1024,7 @@ local function spawnSummon(player, data, position, ratio)
 	entry.flashFire = false
 	entry.abilityBuffs = {}
 	entry.sentStatus = nil
+	entry.sentClanStatus = nil
 	-- MP: o mesmo Pokémon (respawn, evolução) mantém o que tinha; outro sai com o da esfera
 	if entry.mpUid ~= data.uid then
 		entry.mp = Pokemon.ballMp(data)
@@ -1659,6 +1665,10 @@ function Pokemon.throwBall(player, item, target)
 				if BattlePass then
 					BattlePass.addProgress(p, "capture", 1)
 				end
+				-- tasks "capturar" da Clãs (lib/pokemon_clan_tasks.lua)
+				if ClanTasks then
+					ClanTasks.addCapture(p, Pokemon.getSpecies(speciesName).types)
+				end
 			end
 		else
 			if monsterId then
@@ -1731,7 +1741,19 @@ function Pokemon.syncConditions(player, entry, summon)
 			changed = true
 		end
 	end
+	-- passivas dos tipos (lib/pokemon_clans.lua): ícone fixo, recarga com contagem e acúmulos
+	local clanList, clanKey = {}, ""
+	if Clans and Clans.statusList then
+		clanList, clanKey = Clans.statusList(player, entry, summon)
+	end
+	if clanKey ~= (entry.sentClanStatus or "") then
+		changed = true
+	end
+	for _, status in ipairs(clanList) do
+		list[#list + 1] = status
+	end
 	if changed then
+		entry.sentClanStatus = clanKey
 		entry.sentStatus = current
 		Pokemon.send(player, { action = "conditions", list = list })
 	end
@@ -1764,6 +1786,8 @@ local function applyCondition(attacker, target, info, damageBase)
 	condition:setParameter(CONDITION_PARAM_OWNER, attacker:getId())
 	target:addCondition(condition)
 end
+-- para as passivas da Clãs (lib/pokemon_clans.lua)
+Pokemon.applyStatus = applyCondition
 
 -- alvo valido para golpe em area: monstro selvagem, ou o proprio alvo escolhido
 local function isAreaTarget(summon, player, creature, mainTarget)
@@ -2697,6 +2721,10 @@ function Pokemon.onHealthChange(creature, attacker, primaryDamage, primaryType, 
 		if moveType and Pokemon.equipDamageMult then
 			mult = mult * Pokemon.equipDamageMult(data, moveType, effect)
 		end
+		-- Clãs do dono: dano no clã do tipo do golpe e as passivas de ataque (lib/pokemon_clans.lua)
+		if Pokemon.clanDamageMult then
+			mult = mult * Pokemon.clanDamageMult(attacker, creature, moveType, effect, indirect, physical)
+		end
 		mult = mult * specProduct(attackerSpecs, "dmg") * specProduct(attackerSpecs, physical and "physical" or "special")
 		if creature:getHealth() < creature:getMaxHealth() then
 			mult = mult * specProduct(attackerSpecs, "analytic")
@@ -2730,6 +2758,7 @@ function Pokemon.onHealthChange(creature, attacker, primaryDamage, primaryType, 
 		if not indirect then
 			-- golpe crítico: chance base para todos, mais a das habilidades; o alvo pode ser imune
 			local chance = BASE_CRIT_CHANCE + specSum(attackerSpecs, "critChance")
+				+ (Pokemon.clanCrit and Pokemon.clanCrit(attacker) or 0)
 			if not specAny(targetSpecs, "critImmune") and math.random(100) <= chance then
 				critical = true
 				mult = mult * (specAny(attackerSpecs, "critMult") or BASE_CRIT_MULT)
@@ -2765,6 +2794,14 @@ function Pokemon.onHealthChange(creature, attacker, primaryDamage, primaryType, 
 		local inType = incomingType(attacker, attackerEntry, primaryType)
 		if attackerEntry and moveType then
 			inType = moveType
+		end
+		-- Clãs do dono: passivas de defesa e o Encanto de quem ataca (nil = atravessou o golpe)
+		if Pokemon.clanDefend then
+			local clanMult = Pokemon.clanDefend(creature, attacker, physical, indirect, inType, critical)
+			if not clanMult then
+				return blocked(creature, CONST_ME_BLOCKHIT, primaryType, secondaryType)
+			end
+			mult = mult * clanMult
 		end
 		if attacker and attacker ~= creature then
 			targetEntry.lastAttackerId = attacker:getId()
@@ -2816,7 +2853,12 @@ function Pokemon.onHealthChange(creature, attacker, primaryDamage, primaryType, 
 				targetEntry.firstHitUsed = true
 				return blocked(creature, CONST_ME_BLOCKHIT, primaryType, secondaryType)
 			end
-			if not specAny(attackerSpecs, "ignoreEvasion") and not attackerForest and math.random(100) <= specSum(targetSpecs, "evasion") then
+			local evasion = specSum(targetSpecs, "evasion") + (Pokemon.clanEvasion and Pokemon.clanEvasion(creature) or 0)
+			if not specAny(attackerSpecs, "ignoreEvasion") and not attackerForest and math.random(100) <= evasion then
+				-- Clãs: Olho do Furacão (o próximo golpe de quem desviou é mais forte)
+				if Pokemon.clanOnDodge then
+					Pokemon.clanOnDodge(creature)
+				end
 				return blocked(creature, CONST_ME_BLOCKHIT, primaryType, secondaryType)
 			end
 			if incomingEffect > 1 then
@@ -2902,6 +2944,10 @@ function Pokemon.onHealthChange(creature, attacker, primaryDamage, primaryType, 
 			attacker:addHealth(-reflected)
 		end
 	end
+	-- Clãs: status, dreno e cura de quem bateu; reflexo e Fortaleza de quem levou (lib/pokemon_clans.lua)
+	if Pokemon.clanAfterHit and (attackerEntry or targetEntry) then
+		Pokemon.clanAfterHit(attacker, creature, moveType, dealt, critical, indirect)
+	end
 	-- habilidades de contato: quem a ataca corpo a corpo leva dano ou status
 	if targetEntry and attacker and attacker ~= creature and contact and not indirect and dealt > 0 then
 		local reflect = math.floor(dealt * specSum(targetSpecs, "contactDamage") / 100)
@@ -2971,6 +3017,10 @@ function Pokemon.onDeath(creature, corpse)
 		if Pokemon.rollSetDrop then
 			Pokemon.rollSetDrop(creature, corpse, yieldSpecies)
 		end
+		-- Faro de Tesouro e Saque Duplo do tipo Ouro (lib/pokemon_clans.lua)
+		if Clans and Clans.onWildCorpse then
+			Clans.onWildCorpse(creature, corpse)
+		end
 	end
 	local experience = (mtype and mtype:experience() or 0) * POKEMON.expRate
 	-- o dano dos clones conta para a criatura original (uma vez por dono)
@@ -3019,6 +3069,10 @@ function Pokemon.abilityThink(player, entry, summon)
 	end
 	if regen > 0 and summon:getHealth() < maxHealth then
 		summon:addHealth(math.max(1, math.floor(maxHealth * regen / 100)))
+	end
+	-- Clãs: Fotossíntese e Mente Blindada (lib/pokemon_clans.lua)
+	if Pokemon.clanThink then
+		Pokemon.clanThink(player, entry, summon)
 	end
 	local drain = specSum(specs, "selfDrain")
 	if drain > 0 and summon:getHealth() > maxHealth * drain / 100 then
@@ -3359,7 +3413,7 @@ end
 
 function Pokemon.describe(data, player)
 	local species = Pokemon.getSpecies(data.species)
-	local stats = Pokemon.calcStats(data)
+	local stats = Pokemon.calcStats(data, player)
 	local nature = Pokemon.getNature(data)
 	local abilityId = Pokemon.getAbilityId(data)
 	local ability = POKEMON_ABILITIES[abilityId] or { name = abilityId or "-", description = "" }
