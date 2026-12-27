@@ -16,7 +16,19 @@ local function filledBallsIn(item)
 	return count
 end
 
+-- itens expostos na vitrine dos sets (tools/mapgen/vitrine.py): ninguém tira do lugar nem guarda nada na mochila exposta
+local VITRINE_ACTION_ID = 47950
+
+local function inVitrine(thing)
+	return thing and thing.isItem and thing:isItem() and thing:getActionId() == VITRINE_ACTION_ID
+end
+
 ec.onMoveItem = function(self, item, count, fromPosition, toPosition, fromCylinder, toCylinder)
+	if not self:getGroup():getAccess() and (inVitrine(item) or inVitrine(toCylinder)) then
+		self:sendToast("Vitrine", "Os itens da vitrine são só para ver.", "warning")
+		return RETURNVALUE_NOTPOSSIBLE
+	end
+
 	-- equipe de no máximo POKEMON_PC.teamMax Pokémon (lib/pokemon_pc.lua): esfera de fora (chão, depot) não entra no
 	-- inventário do treinador se passar do limite; o resto fica no PC
 	if POKEMON_PC and toCylinder and item:getTopParent() ~= self then

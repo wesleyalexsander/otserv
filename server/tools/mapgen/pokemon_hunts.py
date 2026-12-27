@@ -30,6 +30,7 @@ import otbm  # noqa: E402
 import fix_spawns  # noqa: E402
 import instances  # noqa: E402
 import laboratorio  # noqa: E402
+import vitrine  # noqa: E402
 import minimap  # noqa: E402
 import rme  # noqa: E402
 from common import (BIG_ROCKS, BUSHES, COUNTER, DIRT, GRASS, GRASS_DECOR, HOUSES, LAMP, MAP, SAND, SERVER,  # noqa: E402
@@ -394,6 +395,7 @@ def main():
     fix_spawns.fix()  # move os que caíram em borda de água ou árvore colocada depois (rme.py)
     write_houses()
     write_portals()
+    vitrine.main()  # a sala com os sets expostos (depois do write_portals: acrescenta o texto dos teleportes dela)
     minimap.build()  # minimapa do client com o mapa novo
     total = sum(len(m) for _, _, m in spawns)
     print(f'{len(hunts)} hunts em {len(ISLANDS)} gerações, {len(spawns)} spawns, {total} Pokemon; '
