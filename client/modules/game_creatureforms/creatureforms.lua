@@ -187,7 +187,7 @@ local function onExtendedJSONOpcode(protocol, opcode, data)
       local shader = type(entry.shader) == 'string' and entry.shader ~= '' and entry.shader or nil
       local title = type(entry.title) == 'string' and entry.title ~= '' and entry.title or nil
       local titleColor = type(entry.titleColor) == 'string' and entry.titleColor:match('^#%x%x%x%x%x%x$') or nil
-      local titleEffect = type(entry.titleEffect) == 'string' and entry.titleEffect:match('^[a-z]+$') or ''
+      local titleEffect = type(entry.titleEffect) == 'string' and entry.titleEffect:match('^[a-z_]+$') or ''
       if entry.baby or aura or shader or title or entry.ghost or entry.boss then
         forms[cid] = {baby = entry.baby == true, aura = aura, shader = shader, title = title, titleColor = titleColor,
           titleEffect = titleEffect,

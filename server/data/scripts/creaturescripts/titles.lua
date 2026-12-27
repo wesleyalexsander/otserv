@@ -9,7 +9,8 @@
 --   servidor -> client: {"action":"state","titles":[{id,name,color,effect,desc,target,unlocked,need}],"player":"champion",
 --                        "pokemon":{"cid":n,"name":"Pikachu","title":""} ou false}
 --   need = o que falta para liberar ("Nível 100"), "" quando está liberado.
--- Efeito: effect = animação do texto no client (glitch, rainbow, gold, fire, wave, neon, ice, shadow), desenhada no
+-- Efeito: effect = animação do texto no client (glitch, rainbow, gold, fire, wave, neon, ice, shadow e um
+-- type_<tipo> para cada título dos tipos do game_clans), desenhada no
 -- C++ (Creature::setTitleEffect); sem effect o título fica na cor fixa.
 -- Liberar: level = nível de quem vai usar (do treinador ou do Pokémon); locked = só depois de
 -- Titles.unlock(player, id) (bits na storage TITLES.unlockStorage, até 31 títulos travados). Sem nada = livre.
@@ -67,6 +68,47 @@ TITLES = {
 			desc = "Veio das sombras."},
 		{id = "tide", name = "Maré", color = "#5fd1ff", effect = "wave", target = "both", locked = true,
 			desc = "Vai e volta como as ondas."},
+		-- Tipos: liberados no nível máximo do tipo (lib/pokemon_clans.lua, Clans.setLevel)
+		{id = "clan_normal", name = "Mestre Normal", color = "#9ca0a2", effect = "type_normal", target = "player", locked = true,
+			desc = "Levou o tipo Normal ao nível máximo."},
+		{id = "clan_fire", name = "Mestre do Fogo", color = "#fea654", effect = "type_fire", target = "player", locked = true,
+			desc = "Levou o tipo Fogo ao nível máximo."},
+		{id = "clan_water", name = "Mestre da Água", color = "#61a9dd", effect = "type_water", target = "player", locked = true,
+			desc = "Levou o tipo Água ao nível máximo."},
+		{id = "clan_grass", name = "Mestre da Planta", color = "#63bf69", effect = "type_grass", target = "player", locked = true,
+			desc = "Levou o tipo Planta ao nível máximo."},
+		{id = "clan_electric", name = "Mestre Elétrico", color = "#f6d957", effect = "type_electric", target = "player", locked = true,
+			desc = "Levou o tipo Elétrico ao nível máximo."},
+		{id = "clan_ice", name = "Mestre do Gelo", color = "#85d5cb", effect = "type_ice", target = "player", locked = true,
+			desc = "Levou o tipo Gelo ao nível máximo."},
+		{id = "clan_fighting", name = "Mestre Lutador", color = "#d84660", effect = "type_fighting", target = "player", locked = true,
+			desc = "Levou o tipo Lutador ao nível máximo."},
+		{id = "clan_poison", name = "Mestre Venenoso", color = "#b667ce", effect = "type_poison", target = "player", locked = true,
+			desc = "Levou o tipo Venenoso ao nível máximo."},
+		{id = "clan_ground", name = "Mestre da Terra", color = "#d78859", effect = "type_ground", target = "player", locked = true,
+			desc = "Levou o tipo Terrestre ao nível máximo."},
+		{id = "clan_flying", name = "Mestre dos Céus", color = "#9bb4e5", effect = "type_flying", target = "player", locked = true,
+			desc = "Levou o tipo Voador ao nível máximo."},
+		{id = "clan_psychic", name = "Mestre Psíquico", color = "#fa8a89", effect = "type_psychic", target = "player", locked = true,
+			desc = "Levou o tipo Psíquico ao nível máximo."},
+		{id = "clan_bug", name = "Mestre dos Insetos", color = "#9ec536", effect = "type_bug", target = "player", locked = true,
+			desc = "Levou o tipo Inseto ao nível máximo."},
+		{id = "clan_rock", name = "Mestre da Pedra", color = "#cec190", effect = "type_rock", target = "player", locked = true,
+			desc = "Levou o tipo Pedra ao nível máximo."},
+		{id = "clan_ghost", name = "Mestre Fantasma", color = "#6770c1", effect = "type_ghost", target = "player", locked = true,
+			desc = "Levou o tipo Fantasma ao nível máximo."},
+		{id = "clan_dragon", name = "Mestre Dragão", color = "#1079c1", effect = "type_dragon", target = "player", locked = true,
+			desc = "Levou o tipo Dragão ao nível máximo."},
+		{id = "clan_dark", name = "Mestre das Sombras", color = "#676677", effect = "type_dark", target = "player", locked = true,
+			desc = "Levou o tipo Sombrio ao nível máximo."},
+		{id = "clan_steel", name = "Mestre do Aço", color = "#599aa5", effect = "type_steel", target = "player", locked = true,
+			desc = "Levou o tipo Aço ao nível máximo."},
+		{id = "clan_fairy", name = "Mestre das Fadas", color = "#ef9be3", effect = "type_fairy", target = "player", locked = true,
+			desc = "Levou o tipo Fada ao nível máximo."},
+		{id = "clan_crystal", name = "Mestre do Cristal", color = "#7fd8e8", effect = "type_crystal", target = "player", locked = true,
+			desc = "Levou o tipo Cristal ao nível máximo."},
+		{id = "clan_gold", name = "Mestre do Ouro", color = "#d4a24c", effect = "type_gold", target = "player", locked = true,
+			desc = "Levou o tipo Ouro ao nível máximo."},
 	},
 }
 
@@ -233,7 +275,7 @@ function opcodeEvent.onExtendedOpcode(player, opcode, buffer)
 		end
 		lastChange[player:getId()] = now
 		local target = buffer:match('"target"%s*:%s*"(%w+)"') == "pokemon" and "pokemon" or "player"
-		local id = buffer:match('"title"%s*:%s*"(%w*)"') or ""
+		local id = buffer:match('"title"%s*:%s*"([%w_]*)"') or ""
 		local ok, result = Titles.apply(player, target, id)
 		if ok then
 			player:sendToast("Título", id ~= "" and string.format("%s agora é %s.", result, nameOf(id))
@@ -273,7 +315,7 @@ function titleTalk.onSay(player, words, param)
 	if not player:getGroup():getAccess() then
 		return true
 	end
-	local id, who = param:lower():match("^%s*(%w+)%s*(%w*)%s*$")
+	local id, who = param:lower():match("^%s*([%w_]+)%s*(%w*)%s*$")
 	if not id or (id ~= "nenhum" and not indexOf(id)) then
 		local ids = {}
 		for _, title in ipairs(TITLES.list) do

@@ -76,6 +76,104 @@ local EFFECT_COLOR = {
   shadow = function(i, t) return mix({ 95, 35, 145 }, { 200, 130, 255 }, 0.5 + 0.5 * math.sin(t * 2 - i * 0.35)) end,
 }
 
+-- títulos dos tipos (type_<tipo>): só as cores por letra; no mapa (C++) as letras também sobem, descem e tremem
+local function wave01(x) return 0.5 + 0.5 * math.sin(x) end
+local function near(i, pos, width) return 1 - math.abs(i - pos) / width end
+local WHITE = { 255, 255, 255 }
+
+-- Cristal e Ouro: cores do tipo com um feixe de luz passando (no mapa ainda tem o brilho em volta das letras)
+local SHINE = {
+  crystal = { { 80, 185, 215 }, { 165, 232, 248 }, { 240, 253, 255 } },
+  gold = { { 185, 120, 30 }, { 240, 190, 75 }, { 255, 246, 205 } },
+}
+local function shine(colors, i, t, n)
+  local k = math.max(0, 1 - math.abs(i - (math.fmod(t * 9, n + 24) - 6)) / 3)
+  return mix(mix(colors[1], colors[2], wave01(i * 0.7 - t * 1.5)), colors[3], k * k * (3 - 2 * k))
+end
+
+local TYPE_COLOR = {
+  normal = function(i, t, n)
+    return mix(mix({ 150, 155, 160 }, { 225, 228, 232 }, wave01(i * 0.5 - t * 1.5)), WHITE,
+      near(i, math.fmod(t * 6, n + 10) - 5, 1.5))
+  end,
+  fire = function(i, t)
+    local k = wave01(t * 8 + i * 1.9 + math.sin(t * 11 + i) * 1.5)
+    if k < 0.5 then return mix({ 235, 60, 25 }, { 255, 140, 40 }, k * 2) end
+    return mix({ 255, 140, 40 }, { 255, 220, 120 }, (k - 0.5) * 2)
+  end,
+  water = function(i, t)
+    local s = math.sin(t * 4 - i * 0.5)
+    if s > 0.85 then return { 235, 248, 255 } end
+    return mix({ 55, 135, 225 }, { 150, 215, 255 }, 0.5 + 0.5 * s)
+  end,
+  grass = function(i, t) return mix({ 70, 170, 80 }, { 175, 235, 120 }, wave01(t * 1.3 + i * 0.4)) end,
+  electric = function(i, t, n)
+    if math.abs(i - (math.fmod(t * 25, n + 35) - 2)) < 1.2 then return { 235, 250, 255 } end
+    if hash1(i * 3 + math.floor(t * 14)) > 0.9 then return WHITE end
+    return mix({ 250, 215, 80 }, { 255, 240, 170 }, wave01(t * 3 + i))
+  end,
+  ice = function(i, t, n)
+    if hash1(i * 7 + math.floor(t * 4)) > 0.9 then return WHITE end
+    if i < math.fmod(t * 0.45, 1.4) * (n + 4) - 2 then return { 215, 245, 255 } end
+    return mix({ 95, 190, 225 }, { 150, 220, 240 }, wave01(t * 2 + i))
+  end,
+  fighting = function(i, t)
+    if math.fmod(t, 1.3) < 0.14 then return { 255, 205, 205 } end
+    return mix({ 195, 45, 70 }, { 255, 115, 115 }, wave01(t * 4 + i * 0.2))
+  end,
+  poison = function(i, t)
+    local b = math.max(0, math.sin(t * 3 + hash1(i + 1) * 6.283)) ^ 6
+    if b > 0.5 then return { 165, 240, 120 } end
+    return mix({ 145, 80, 200 }, { 205, 145, 235 }, wave01(t * 1.5 + i * 0.5))
+  end,
+  ground = function(i, t)
+    return mix({ 165, 105, 60 }, { 230, 175, 115 }, hash1(i * 2.3 + 4) * 0.7 + 0.3 * wave01(t + i))
+  end,
+  flying = function(i, t, n)
+    return mix({ 140, 175, 235 }, { 240, 247, 255 }, near(i, math.fmod(t * 7, n + 12) - 6, 2.5))
+  end,
+  psychic = function(i, t) return mix({ 250, 120, 150 }, { 215, 140, 255 }, wave01(t * 2 + i * 0.3)) end,
+  bug = function(i, t)
+    return mix({ 120, 165, 40 }, { 230, 255, 125 }, math.max(0, math.sin(t * 2.5 + hash1(i + 3) * 20)) ^ 3)
+  end,
+  rock = function(i, t, n)
+    local c = mix({ 145, 135, 105 }, { 215, 205, 160 }, hash1(i * 2.1 + 1))
+    return mix(c, { 240, 235, 210 }, math.max(0, near(i, math.fmod(t * 3, n + 10) - 5, 2)) * 0.7)
+  end,
+  ghost = function(i, t)
+    -- no C++ a letra fica transparente; aqui escurece no lugar
+    local a = 0.35 + 0.65 * wave01(t * 1.6 - i * 0.45)
+    return mix({ 45, 45, 70 }, mix({ 140, 145, 230 }, { 220, 215, 255 }, wave01(t * 0.8 + i * 0.2)), a)
+  end,
+  dragon = function(i, t, n)
+    local p = math.fmod(t, 2.6) / 2.6
+    local k = p < 0.65 and p / 0.65 or 1 - (p - 0.65) / 0.35
+    local c = mix({ 30, 85, 185 }, { 70, 140, 235 }, 0.35 + 0.65 * k * k * (3 - 2 * k))
+    local s = math.max(0, 1 - math.abs(i - (math.fmod(t * 4, n + 14) - 5)) / 4)
+    return mix(c, { 185, 215, 255 }, s * s * 0.75)
+  end,
+  dark = function(i, t, n) return mix({ 75, 72, 90 }, { 210, 205, 235 }, near(i, wave01(t * 1.2) * (n - 1), 3)) end,
+  steel = function(i, t, n)
+    return mix(mix({ 105, 145, 155 }, { 180, 205, 215 }, wave01(i * 0.8)), WHITE, near(i, math.fmod(t * 14, n + 22) - 4, 1))
+  end,
+  fairy = function(i, t)
+    if hash1(i * 11 + math.floor(t * 5)) > 0.85 then return WHITE end
+    return mix({ 240, 145, 215 }, { 255, 205, 240 }, wave01(t * 2 - i * 0.4))
+  end,
+  crystal = function(i, t, n) return shine(SHINE.crystal, i, t, n) end,
+  gold = function(i, t, n) return shine(SHINE.gold, i, t, n) end,
+}
+local TYPE_EFFECT_NAMES = {
+  normal = 'Prata', fire = 'Brasas', water = 'Maré', grass = 'Folhagem', electric = 'Faísca', ice = 'Congelando',
+  fighting = 'Impacto', poison = 'Bolhas', ground = 'Tremor', flying = 'Vento', psychic = 'Aura Psíquica',
+  bug = 'Vagalumes', rock = 'Rocha', ghost = 'Assombração', dragon = 'Fôlego do Dragão', dark = 'Penumbra',
+  steel = 'Metal', fairy = 'Estrelinhas', crystal = 'Brilho de Cristal', gold = 'Brilho de Ouro',
+}
+for type, colorAt in pairs(TYPE_COLOR) do
+  EFFECT_COLOR['type_' .. type] = colorAt
+  EFFECT_NAMES['type_' .. type] = TYPE_EFFECT_NAMES[type]
+end
+
 -- letras do texto em UTF-8 (acentos contam como uma letra)
 local function letters(text)
   local list = {}
