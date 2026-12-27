@@ -98,6 +98,8 @@ bool Events::load()
 				info.playerOnReportBug = event;
 			} else if (methodName == "onTurn") {
 				info.playerOnTurn = event;
+			} else if (methodName == "onRotateItem") {
+				info.playerOnRotateItem = event;
 			} else if (methodName == "onGainExperience") {
 				info.playerOnGainExperience = event;
 			} else if (methodName == "onLoseExperience") {
@@ -750,6 +752,34 @@ bool Events::eventPlayerOnTurn(Player* player, Direction direction)
 	LuaScriptInterface::setMetatable(L, -1, "Player");
 
 	lua_pushnumber(L, direction);
+
+	return scriptInterface.callFunction(2);
+}
+
+bool Events::eventPlayerOnRotateItem(Player* player, Item* item)
+{
+	// Player:onRotateItem(item) or Player.onRotateItem(self, item)
+	// false cancela o giro padrão (rotateTo); o script pode ter feito o giro do seu jeito (móveis de 2 sqm)
+	if (info.playerOnRotateItem == -1) {
+		return true;
+	}
+
+	if (!scriptInterface.reserveScriptEnv()) {
+		std::cout << "[Error - Events::eventPlayerOnRotateItem] Call stack overflow" << std::endl;
+		return false;
+	}
+
+	ScriptEnvironment* env = scriptInterface.getScriptEnv();
+	env->setScriptId(info.playerOnRotateItem, &scriptInterface);
+
+	lua_State* L = scriptInterface.getLuaState();
+	scriptInterface.pushFunction(info.playerOnRotateItem);
+
+	LuaScriptInterface::pushUserdata<Player>(L, player);
+	LuaScriptInterface::setMetatable(L, -1, "Player");
+
+	LuaScriptInterface::pushUserdata<Item>(L, item);
+	LuaScriptInterface::setItemMetatable(L, -1, item);
 
 	return scriptInterface.callFunction(2);
 }

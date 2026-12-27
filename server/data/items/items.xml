@@ -37932,5 +37932,537 @@
 	<item id="30173" article="a" name="television">
 		<attribute key="description" value="Use para ver os canais ao vivo." />
 	</item>
+	<item id="30174" article="a" name="pokecenter wall">
+	</item>
+	<item id="30175" article="a" name="pokecenter wall">
+	</item>
+	<item id="30176" article="a" name="pokecenter window">
+	</item>
+	<item id="30177" article="a" name="pokecenter window">
+	</item>
+	<item id="30178" article="a" name="pokecenter window">
+	</item>
+	<item id="30179" article="a" name="pokecenter window">
+	</item>
+	<item id="30180" article="a" name="pokecenter window">
+	</item>
+	<item id="30181" article="a" name="pokecenter window">
+	</item>
+	<item id="30182" article="a" name="pokecenter window">
+	</item>
+	<item id="30183" article="a" name="pokecenter window">
+	</item>
+	<item id="30184" article="a" name="glass wall">
+	</item>
+	<item id="30185" article="a" name="pokecenter wall">
+	</item>
+	<item id="30186" article="a" name="pokecenter wall">
+	</item>
+	<item id="30187" article="a" name="pokecenter wall">
+	</item>
+	<item id="30188" article="a" name="pokecenter wall">
+	</item>
+	<item id="30189" article="a" name="pokecenter wall">
+	</item>
+	<item id="30190" article="an" name="automatic door">
+	</item>
+	<item id="30191" article="an" name="automatic door">
+	</item>
+	<item id="30192" article="an" name="automatic door">
+	</item>
+	<item id="30193" article="an" name="automatic door">
+	</item>
+	<item id="30194" article="an" name="automatic door">
+	</item>
+	<item id="30195" article="an" name="automatic door">
+	</item>
+	<item id="30196" article="an" name="automatic door">
+	</item>
+	<item id="30197" article="an" name="automatic door">
+	</item>
+	<item id="30198" article="an" name="automatic door">
+	</item>
+	<item id="30199" article="an" name="automatic door">
+	</item>
+	<item id="30200" article="an" name="automatic door">
+	</item>
+	<item id="30201" article="an" name="automatic door">
+	</item>
+	<item id="30202" article="a" name="stairs">
+		<attribute key="floorchange" value="north" />
+	</item>
+	<item id="30203" article="a" name="stairs">
+		<attribute key="floorchange" value="down" />
+	</item>
+	<item id="30204" article="a" name="stair railing">
+	</item>
+	<item id="30205" article="a" name="stairs">
+		<attribute key="floorchange" value="north" />
+	</item>
+	<item id="30206" article="a" name="stairs">
+		<attribute key="floorchange" value="down" />
+	</item>
+	<item id="30207" article="a" name="stair railing">
+	</item>
+	<item id="30208" article="a" name="stair railing">
+	</item>
+	<item id="30209" article="a" name="stairs">
+	</item>
+	<item id="30210" article="a" name="stairs">
+		<attribute key="floorchange" value="down" />
+	</item>
+	<item id="30211" article="a" name="stair railing">
+	</item>
+	<item id="30212" article="a" name="stairs">
+	</item>
+	<item id="30213" article="a" name="stairs">
+		<attribute key="floorchange" value="down" />
+	</item>
+	<item id="30214" article="a" name="stair railing">
+	</item>
+	<item id="30215" article="a" name="stair railing">
+	</item>
+	<item id="30216" article="a" name="stair landing">
+	</item>
+	<item id="30217" article="a" name="stair landing">
+	</item>
+	<item id="30218" article="a" name="stair landing">
+	</item>
+	<item id="30219" article="a" name="stairs">
+	</item>
+	<item id="30220" article="a" name="vending machine">
+		<attribute key="rotateTo" value="30221" />
+	</item>
+	<item id="30221" article="a" name="vending machine">
+		<attribute key="rotateTo" value="30220" />
+	</item>
+	<item id="30222" article="a" name="vending machine">
+		<attribute key="rotateTo" value="30223" />
+	</item>
+	<item id="30223" article="a" name="vending machine">
+		<attribute key="rotateTo" value="30222" />
+	</item>
+	<item id="30224" article="a" name="pokecenter floor">
+	</item>
+	<item id="30225" article="a" name="red carpet">
+	</item>
+	<item id="30226" article="a" name="red carpet">
+	</item>
+	<item id="30227" article="a" name="red carpet">
+	</item>
+	<item id="30228" article="a" name="red carpet">
+	</item>
+	<item id="30229" article="a" name="red carpet">
+	</item>
+	<item id="30230" article="a" name="red carpet">
+	</item>
+	<item id="30231" article="a" name="red carpet">
+	</item>
+	<item id="30232" article="a" name="red carpet">
+	</item>
+	<item id="30233" article="a" name="red carpet">
+	</item>
+	<item id="30234" article="a" name="pokecenter roof">
+	</item>
+	<item id="30235" article="a" name="pokecenter roof">
+	</item>
+	<item id="30236" article="a" name="pokecenter roof">
+	</item>
+	<item id="30237" article="a" name="pokecenter roof">
+	</item>
+	<item id="30238" article="a" name="pokecenter roof">
+	</item>
+	<item id="30239" article="a" name="pokecenter roof">
+	</item>
+	<item id="30240" article="a" name="pokecenter roof">
+	</item>
+	<item id="30241" article="a" name="pokecenter roof">
+	</item>
+	<item id="30242" article="a" name="pokecenter roof">
+	</item>
+	<item id="30243" article="a" name="roof edge">
+	</item>
+	<item id="30244" article="an" name="air conditioner">
+	</item>
+	<item id="30245" article="an" name="air conditioner">
+	</item>
+	<item id="30246" article="an" name="air conditioner">
+	</item>
+	<item id="30247" article="an" name="air conditioner">
+	</item>
+	<item id="30248" article="an" name="air conditioner">
+	</item>
+	<item id="30249" article="a" name="counter">
+	</item>
+	<item id="30250" article="a" name="counter">
+	</item>
+	<item id="30251" article="a" name="counter">
+	</item>
+	<item id="30252" article="a" name="counter">
+	</item>
+	<item id="30253" article="a" name="counter">
+	</item>
+	<item id="30254" article="a" name="healing machine">
+		<attribute key="rotateTo" value="30255" />
+	</item>
+	<item id="30255" article="a" name="healing machine">
+		<attribute key="rotateTo" value="30256" />
+	</item>
+	<item id="30256" article="a" name="healing machine">
+		<attribute key="rotateTo" value="30257" />
+	</item>
+	<item id="30257" article="a" name="healing machine">
+		<attribute key="rotateTo" value="30254" />
+	</item>
+	<item id="30258" article="a" name="pokemon pc">
+		<attribute key="rotateTo" value="30259" />
+	</item>
+	<item id="30259" article="a" name="pokemon pc">
+		<attribute key="rotateTo" value="30260" />
+	</item>
+	<item id="30260" article="a" name="pokemon pc">
+		<attribute key="rotateTo" value="30261" />
+	</item>
+	<item id="30261" article="a" name="pokemon pc">
+		<attribute key="rotateTo" value="30258" />
+	</item>
+	<item id="30262" article="an" name="armchair">
+		<attribute key="rotateTo" value="30263" />
+	</item>
+	<item id="30263" article="an" name="armchair">
+		<attribute key="rotateTo" value="30264" />
+	</item>
+	<item id="30264" article="an" name="armchair">
+		<attribute key="rotateTo" value="30265" />
+	</item>
+	<item id="30265" article="an" name="armchair">
+		<attribute key="rotateTo" value="30262" />
+	</item>
+	<item id="30266" article="a" name="coffee table">
+	</item>
+	<item id="30267" article="a" name="coffee table">
+	</item>
+	<item id="30268" article="a" name="coffee table">
+	</item>
+	<item id="30269" article="a" name="coffee table">
+	</item>
+	<item id="30270" article="a" name="potted plant">
+	</item>
+	<item id="30271" article="a" name="flat screen tv">
+		<attribute key="description" value="Use para ver os canais ao vivo." />
+	</item>
+	<item id="30272" article="a" name="flat screen tv">
+		<attribute key="description" value="Use para ver os canais ao vivo." />
+	</item>
+	<item id="30273" article="a" name="flat screen tv">
+		<attribute key="description" value="Use para ver os canais ao vivo." />
+	</item>
+	<item id="30274" article="a" name="flat screen tv">
+		<attribute key="description" value="Use para ver os canais ao vivo." />
+	</item>
+	<item id="30275" article="a" name="pokecenter wall">
+	</item>
+	<item id="30276" article="a" name="pokecenter wall">
+	</item>
+	<item id="30277" article="a" name="pokecenter wall">
+	</item>
+	<item id="30278" article="a" name="pokecenter wall">
+	</item>
+	<item id="30279" article="a" name="pokecenter wall">
+	</item>
+	<item id="30280" article="a" name="pokecenter wall">
+	</item>
+	<item id="30281" article="a" name="pokecenter wall">
+	</item>
+	<item id="30282" article="a" name="pokecenter wall">
+	</item>
+	<item id="30283" article="a" name="pokecenter wall">
+	</item>
+	<item id="30284" article="a" name="pokecenter wall">
+	</item>
+	<item id="30285" article="a" name="pokecenter wall">
+	</item>
+	<item id="30286" article="a" name="pokecenter wall">
+	</item>
+	<item id="30287" article="a" name="pokecenter wall">
+	</item>
+	<item id="30288" article="a" name="pokecenter wall">
+	</item>
+	<item id="30289" article="a" name="pokecenter floor">
+	</item>
+	<item id="30290" article="a" name="pokecenter floor">
+	</item>
+	<item id="30291" article="a" name="pokecenter floor">
+	</item>
+	<item id="30292" article="a" name="pokecenter floor">
+	</item>
+	<item id="30293" article="a" name="pokecenter floor">
+	</item>
+	<item id="30294" article="a" name="pokecenter floor">
+	</item>
+	<item id="30295" article="a" name="pokecenter floor">
+	</item>
+	<item id="30296" article="a" name="pokecenter floor">
+	</item>
+	<item id="30297" article="a" name="pokecenter floor">
+	</item>
+	<item id="30298" article="a" name="pokecenter floor">
+	</item>
+	<item id="30299" article="a" name="pokecenter floor">
+	</item>
+	<item id="30300" article="a" name="pokecenter floor">
+	</item>
+	<item id="30301" article="a" name="pokecenter roof">
+	</item>
+	<item id="30302" article="a" name="pokecenter roof">
+	</item>
+	<item id="30303" article="a" name="pokecenter roof">
+	</item>
+	<item id="30304" article="a" name="pokecenter roof">
+	</item>
+	<item id="30305" article="a" name="pokecenter roof">
+	</item>
+	<item id="30306" article="a" name="pokecenter roof">
+	</item>
+	<item id="30307" article="a" name="pokecenter roof">
+	</item>
+	<item id="30308" article="a" name="pokecenter roof">
+	</item>
+	<item id="30309" article="a" name="pokecenter roof">
+	</item>
+	<item id="30310" article="a" name="pokecenter roof">
+	</item>
+	<item id="30311" article="a" name="pokemart wall">
+	</item>
+	<item id="30312" article="a" name="pokemart wall">
+	</item>
+	<item id="30313" article="a" name="pokemart window">
+	</item>
+	<item id="30314" article="a" name="pokemart window">
+	</item>
+	<item id="30315" article="a" name="pokemart window">
+	</item>
+	<item id="30316" article="a" name="pokemart window">
+	</item>
+	<item id="30317" article="a" name="pokemart window">
+	</item>
+	<item id="30318" article="a" name="pokemart window">
+	</item>
+	<item id="30319" article="a" name="pokemart window">
+	</item>
+	<item id="30320" article="a" name="pokemart window">
+	</item>
+	<item id="30321" article="a" name="glass wall">
+	</item>
+	<item id="30322" article="a" name="pokemart wall">
+	</item>
+	<item id="30323" article="a" name="pokemart wall">
+	</item>
+	<item id="30324" article="a" name="pokemart wall">
+	</item>
+	<item id="30325" article="a" name="pokemart wall">
+	</item>
+	<item id="30326" article="an" name="automatic door">
+	</item>
+	<item id="30327" article="an" name="automatic door">
+	</item>
+	<item id="30328" article="an" name="automatic door">
+	</item>
+	<item id="30329" article="an" name="automatic door">
+	</item>
+	<item id="30330" article="an" name="automatic door">
+	</item>
+	<item id="30331" article="an" name="automatic door">
+	</item>
+	<item id="30332" article="an" name="automatic door">
+	</item>
+	<item id="30333" article="an" name="automatic door">
+	</item>
+	<item id="30334" article="an" name="automatic door">
+	</item>
+	<item id="30335" article="an" name="automatic door">
+	</item>
+	<item id="30336" article="an" name="automatic door">
+	</item>
+	<item id="30337" article="an" name="automatic door">
+	</item>
+	<item id="30338" article="a" name="pokemart roof">
+	</item>
+	<item id="30339" article="a" name="pokemart roof">
+	</item>
+	<item id="30340" article="a" name="pokemart roof">
+	</item>
+	<item id="30341" article="a" name="pokemart roof">
+	</item>
+	<item id="30342" article="a" name="pokemart roof">
+	</item>
+	<item id="30343" article="a" name="pokemart roof">
+	</item>
+	<item id="30344" article="a" name="pokemart roof">
+	</item>
+	<item id="30345" article="a" name="pokemart roof">
+	</item>
+	<item id="30346" article="a" name="pokemart roof">
+	</item>
+	<item id="30347" article="an" name="entrance mat">
+	</item>
+	<item id="30348" article="an" name="entrance mat">
+	</item>
+	<item id="30349" article="an" name="entrance mat">
+	</item>
+	<item id="30350" article="a" name="shop counter">
+	</item>
+	<item id="30351" article="a" name="shop counter">
+	</item>
+	<item id="30352" article="a" name="shop counter">
+	</item>
+	<item id="30353" article="a" name="shop counter">
+	</item>
+	<item id="30354" article="a" name="shop counter">
+	</item>
+	<item id="30355" article="a" name="shop shelf">
+	</item>
+	<item id="30356" article="a" name="shop shelf">
+	</item>
+	<item id="30357" article="a" name="shop shelf">
+	</item>
+	<item id="30358" article="a" name="shop shelf">
+	</item>
+	<item id="30359" article="a" name="poster">
+	</item>
+	<item id="30360" article="a" name="poster">
+	</item>
+	<item id="30361" article="a" name="flat screen tv">
+	</item>
+	<item id="30362" article="a" name="flat screen tv">
+	</item>
+	<item id="30363" article="a" name="flat screen tv">
+	</item>
+	<item id="30364" article="a" name="flat screen tv">
+	</item>
+	<item id="30365" article="a" name="stairs">
+		<attribute key="floorchange" value="north" />
+	</item>
+	<item id="30366" article="a" name="stairs">
+		<attribute key="floorchange" value="down" />
+	</item>
+	<item id="30367" article="a" name="stair railing">
+	</item>
+	<item id="30368" article="a" name="stairs">
+		<attribute key="floorchange" value="north" />
+	</item>
+	<item id="30369" article="a" name="stairs">
+		<attribute key="floorchange" value="down" />
+	</item>
+	<item id="30370" article="a" name="stair railing">
+	</item>
+	<item id="30371" article="a" name="stair railing">
+	</item>
+	<item id="30372" article="a" name="stairs">
+	</item>
+	<item id="30373" article="a" name="stairs">
+		<attribute key="floorchange" value="down" />
+	</item>
+	<item id="30374" article="a" name="stair railing">
+	</item>
+	<item id="30375" article="a" name="stairs">
+	</item>
+	<item id="30376" article="a" name="stairs">
+		<attribute key="floorchange" value="down" />
+	</item>
+	<item id="30377" article="a" name="stair railing">
+	</item>
+	<item id="30378" article="a" name="stair railing">
+	</item>
+	<item id="30379" article="a" name="stair landing">
+	</item>
+	<item id="30380" article="a" name="stair landing">
+	</item>
+	<item id="30381" article="a" name="stair landing">
+	</item>
+	<item id="30382" article="a" name="stairs">
+	</item>
+	<item id="30383" article="a" name="fridge">
+	</item>
+	<item id="30384" article="a" name="fridge">
+	</item>
+	<item id="30385" article="a" name="shop shelf">
+	</item>
+	<item id="30386" article="a" name="shop shelf">
+	</item>
+	<item id="30387" article="a" name="cash register">
+	</item>
+	<item id="30388" article="a" name="pokemart wall">
+	</item>
+	<item id="30389" article="a" name="pokemart wall">
+	</item>
+	<item id="30390" article="a" name="pokemart wall">
+	</item>
+	<item id="30391" article="a" name="pokemart wall">
+	</item>
+	<item id="30392" article="a" name="pokemart wall">
+	</item>
+	<item id="30393" article="a" name="pokemart wall">
+	</item>
+	<item id="30394" article="a" name="pokemart wall">
+	</item>
+	<item id="30395" article="a" name="pokemart wall">
+	</item>
+	<item id="30396" article="a" name="pokemart wall">
+	</item>
+	<item id="30397" article="a" name="pokemart wall">
+	</item>
+	<item id="30398" article="a" name="pokemart wall">
+	</item>
+	<item id="30399" article="a" name="pokemart wall">
+	</item>
+	<item id="30400" article="a" name="pokemart wall">
+	</item>
+	<item id="30401" article="a" name="pokemart wall">
+	</item>
+	<item id="30402" article="a" name="pokemart floor">
+	</item>
+	<item id="30403" article="a" name="pokemart floor">
+	</item>
+	<item id="30404" article="a" name="pokemart floor">
+	</item>
+	<item id="30405" article="a" name="pokemart floor">
+	</item>
+	<item id="30406" article="a" name="pokemart floor">
+	</item>
+	<item id="30407" article="a" name="pokemart floor">
+	</item>
+	<item id="30408" article="a" name="pokemart floor">
+	</item>
+	<item id="30409" article="a" name="pokemart floor">
+	</item>
+	<item id="30410" article="a" name="pokemart floor">
+	</item>
+	<item id="30411" article="a" name="pokemart floor">
+	</item>
+	<item id="30412" article="a" name="pokemart floor">
+	</item>
+	<item id="30413" article="a" name="pokemart floor">
+	</item>
+	<item id="30414" article="a" name="pokemart roof">
+	</item>
+	<item id="30415" article="a" name="pokemart roof">
+	</item>
+	<item id="30416" article="a" name="pokemart roof">
+	</item>
+	<item id="30417" article="a" name="pokemart roof">
+	</item>
+	<item id="30418" article="a" name="pokemart roof">
+	</item>
+	<item id="30419" article="a" name="pokemart roof">
+	</item>
+	<item id="30420" article="a" name="pokemart roof">
+	</item>
+	<item id="30421" article="a" name="pokemart roof">
+	</item>
+	<item id="30422" article="a" name="pokemart roof">
+	</item>
+	<item id="30423" article="a" name="pokemart roof">
+	</item>
 	<!-- ITENS-NOVOS fim -->
 </items>

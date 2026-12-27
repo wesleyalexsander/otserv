@@ -21,6 +21,5 @@ MAP_PORTALS = {
 	{ x = 1469, y = 1046, z = 7, text = "Centro" },
 	{ x = 349, y = 1086, z = 7, text = "Centro" },
 	-- vitrine (tools/mapgen/vitrine.py)
-	{ x = 160, y = 126, z = 7, text = "Vitrine" },
 	{ x = 460, y = 1410, z = 7, text = "Centro" },
 }

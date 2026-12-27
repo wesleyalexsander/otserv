@@ -471,5 +471,3569 @@
     "clientId": 23898,
     "serverId": 30173,
     "frames": 4
+  },
+  {
+    "name": "pokecenter wall",
+    "png": "tools/pokesprites/items/pokecenter/ext_wall_h.png",
+    "duration": 200,
+    "template": 1112,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/ext_wall_h",
+    "clientId": 23899,
+    "serverId": 30174,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter wall",
+    "png": "tools/pokesprites/items/pokecenter/ext_wall_v.png",
+    "duration": 200,
+    "template": 1111,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/ext_wall_v",
+    "clientId": 23900,
+    "serverId": 30175,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter window",
+    "png": "tools/pokesprites/items/pokecenter/ext_window_h_s.png",
+    "duration": 200,
+    "template": 1112,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/ext_window_h_s",
+    "clientId": 23901,
+    "serverId": 30176,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter window",
+    "png": "tools/pokesprites/items/pokecenter/ext_window_v_s.png",
+    "duration": 200,
+    "template": 1111,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/ext_window_v_s",
+    "clientId": 23902,
+    "serverId": 30177,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter window",
+    "png": "tools/pokesprites/items/pokecenter/ext_window_h_l.png",
+    "duration": 200,
+    "template": 1112,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/ext_window_h_l",
+    "clientId": 23903,
+    "serverId": 30178,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter window",
+    "png": "tools/pokesprites/items/pokecenter/ext_window_v_l.png",
+    "duration": 200,
+    "template": 1111,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/ext_window_v_l",
+    "clientId": 23904,
+    "serverId": 30179,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter window",
+    "png": "tools/pokesprites/items/pokecenter/ext_window_h_m.png",
+    "duration": 200,
+    "template": 1112,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/ext_window_h_m",
+    "clientId": 23905,
+    "serverId": 30180,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter window",
+    "png": "tools/pokesprites/items/pokecenter/ext_window_v_m.png",
+    "duration": 200,
+    "template": 1111,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/ext_window_v_m",
+    "clientId": 23906,
+    "serverId": 30181,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter window",
+    "png": "tools/pokesprites/items/pokecenter/ext_window_h_r.png",
+    "duration": 200,
+    "template": 1112,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/ext_window_h_r",
+    "clientId": 23907,
+    "serverId": 30182,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter window",
+    "png": "tools/pokesprites/items/pokecenter/ext_window_v_r.png",
+    "duration": 200,
+    "template": 1111,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/ext_window_v_r",
+    "clientId": 23908,
+    "serverId": 30183,
+    "frames": 1
+  },
+  {
+    "name": "glass wall",
+    "png": "tools/pokesprites/items/pokecenter/ext_glass_h.png",
+    "duration": 200,
+    "template": 1112,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/ext_glass_h",
+    "clientId": 23909,
+    "serverId": 30184,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter wall",
+    "png": "tools/pokesprites/items/pokecenter/ext_corner.png",
+    "duration": 200,
+    "template": 1115,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/ext_corner",
+    "clientId": 23910,
+    "serverId": 30185,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter wall",
+    "png": "tools/pokesprites/items/pokecenter/ext_pole.png",
+    "duration": 200,
+    "template": 1113,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/ext_pole",
+    "clientId": 23911,
+    "serverId": 30186,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter wall",
+    "png": "tools/pokesprites/items/pokecenter/int_wall_h.png",
+    "duration": 200,
+    "template": 1112,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/int_wall_h",
+    "clientId": 23912,
+    "serverId": 30187,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter wall",
+    "png": "tools/pokesprites/items/pokecenter/int_wall_v.png",
+    "duration": 200,
+    "template": 1111,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/int_wall_v",
+    "clientId": 23913,
+    "serverId": 30188,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter wall",
+    "png": "tools/pokesprites/items/pokecenter/int_pole.png",
+    "duration": 200,
+    "template": 1113,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/int_pole",
+    "clientId": 23914,
+    "serverId": 30189,
+    "frames": 1
+  },
+  {
+    "name": "automatic door",
+    "png": "tools/pokesprites/items/pokecenter/door_left_closed.png",
+    "duration": 200,
+    "template": 1211,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/door_left_closed",
+    "clientId": 23915,
+    "serverId": 30190,
+    "frames": 1
+  },
+  {
+    "name": "automatic door",
+    "png": "tools/pokesprites/items/pokecenter/door_left_s1.png",
+    "duration": 200,
+    "template": 1211,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/door_left_s1",
+    "clientId": 23916,
+    "serverId": 30191,
+    "frames": 1
+  },
+  {
+    "name": "automatic door",
+    "png": "tools/pokesprites/items/pokecenter/door_left_s2.png",
+    "duration": 200,
+    "template": 1211,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/door_left_s2",
+    "clientId": 23917,
+    "serverId": 30192,
+    "frames": 1
+  },
+  {
+    "name": "automatic door",
+    "png": "tools/pokesprites/items/pokecenter/door_left_open.png",
+    "duration": 200,
+    "template": 1211,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/door_left_open",
+    "clientId": 23918,
+    "serverId": 30193,
+    "frames": 1
+  },
+  {
+    "name": "automatic door",
+    "png": "tools/pokesprites/items/pokecenter/door_mid_closed.png",
+    "duration": 200,
+    "template": 1211,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/door_mid_closed",
+    "clientId": 23919,
+    "serverId": 30194,
+    "frames": 1
+  },
+  {
+    "name": "automatic door",
+    "png": "tools/pokesprites/items/pokecenter/door_mid_s1.png",
+    "duration": 200,
+    "template": 1211,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/door_mid_s1",
+    "clientId": 23920,
+    "serverId": 30195,
+    "frames": 1
+  },
+  {
+    "name": "automatic door",
+    "png": "tools/pokesprites/items/pokecenter/door_mid_s2.png",
+    "duration": 200,
+    "template": 1211,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/door_mid_s2",
+    "clientId": 23921,
+    "serverId": 30196,
+    "frames": 1
+  },
+  {
+    "name": "automatic door",
+    "png": "tools/pokesprites/items/pokecenter/door_mid_open.png",
+    "duration": 200,
+    "template": 1211,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/door_mid_open",
+    "clientId": 23922,
+    "serverId": 30197,
+    "frames": 1
+  },
+  {
+    "name": "automatic door",
+    "png": "tools/pokesprites/items/pokecenter/door_right_closed.png",
+    "duration": 200,
+    "template": 1211,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/door_right_closed",
+    "clientId": 23923,
+    "serverId": 30198,
+    "frames": 1
+  },
+  {
+    "name": "automatic door",
+    "png": "tools/pokesprites/items/pokecenter/door_right_s1.png",
+    "duration": 200,
+    "template": 1211,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/door_right_s1",
+    "clientId": 23924,
+    "serverId": 30199,
+    "frames": 1
+  },
+  {
+    "name": "automatic door",
+    "png": "tools/pokesprites/items/pokecenter/door_right_s2.png",
+    "duration": 200,
+    "template": 1211,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/door_right_s2",
+    "clientId": 23925,
+    "serverId": 30200,
+    "frames": 1
+  },
+  {
+    "name": "automatic door",
+    "png": "tools/pokesprites/items/pokecenter/door_right_open.png",
+    "duration": 200,
+    "template": 1211,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/door_right_open",
+    "clientId": 23926,
+    "serverId": 30201,
+    "frames": 1
+  },
+  {
+    "name": "stairs",
+    "png": "tools/pokesprites/items/pokecenter/stairs_up_tl.png",
+    "duration": 200,
+    "template": 1385,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/stairs_up_tl",
+    "attributes": {
+      "floorchange": "north"
+    },
+    "clientId": 23927,
+    "serverId": 30202,
+    "frames": 1
+  },
+  {
+    "name": "stairs",
+    "png": "tools/pokesprites/items/pokecenter/stairs_down_tl.png",
+    "duration": 200,
+    "template": 411,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/stairs_down_tl",
+    "attributes": {
+      "floorchange": "down"
+    },
+    "clientId": 23928,
+    "serverId": 30203,
+    "frames": 1
+  },
+  {
+    "name": "stair railing",
+    "png": "tools/pokesprites/items/pokecenter/stairs_rail_tl.png",
+    "duration": 200,
+    "template": 1211,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/stairs_rail_tl",
+    "clientId": 23929,
+    "serverId": 30204,
+    "frames": 1
+  },
+  {
+    "name": "stairs",
+    "png": "tools/pokesprites/items/pokecenter/stairs_up_tr.png",
+    "duration": 200,
+    "template": 1385,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/stairs_up_tr",
+    "attributes": {
+      "floorchange": "north"
+    },
+    "clientId": 23930,
+    "serverId": 30205,
+    "frames": 1
+  },
+  {
+    "name": "stairs",
+    "png": "tools/pokesprites/items/pokecenter/stairs_down_tr.png",
+    "duration": 200,
+    "template": 411,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/stairs_down_tr",
+    "attributes": {
+      "floorchange": "down"
+    },
+    "clientId": 23931,
+    "serverId": 30206,
+    "frames": 1
+  },
+  {
+    "name": "stair railing",
+    "png": "tools/pokesprites/items/pokecenter/stairs_rail_tr.png",
+    "duration": 200,
+    "template": 1211,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/stairs_rail_tr",
+    "clientId": 23932,
+    "serverId": 30207,
+    "frames": 1
+  },
+  {
+    "name": "stair railing",
+    "png": "tools/pokesprites/items/pokecenter/stairs_up_rail_tr.png",
+    "duration": 200,
+    "template": 1211,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/stairs_up_rail_tr",
+    "clientId": 23933,
+    "serverId": 30208,
+    "frames": 1
+  },
+  {
+    "name": "stairs",
+    "png": "tools/pokesprites/items/pokecenter/stairs_up_bl.png",
+    "duration": 200,
+    "template": 7520,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/stairs_up_bl",
+    "clientId": 23934,
+    "serverId": 30209,
+    "frames": 1
+  },
+  {
+    "name": "stairs",
+    "png": "tools/pokesprites/items/pokecenter/stairs_down_bl.png",
+    "duration": 200,
+    "template": 411,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/stairs_down_bl",
+    "attributes": {
+      "floorchange": "down"
+    },
+    "clientId": 23935,
+    "serverId": 30210,
+    "frames": 1
+  },
+  {
+    "name": "stair railing",
+    "png": "tools/pokesprites/items/pokecenter/stairs_rail_bl.png",
+    "duration": 200,
+    "template": 1211,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/stairs_rail_bl",
+    "clientId": 23936,
+    "serverId": 30211,
+    "frames": 1
+  },
+  {
+    "name": "stairs",
+    "png": "tools/pokesprites/items/pokecenter/stairs_up_br.png",
+    "duration": 200,
+    "template": 7520,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/stairs_up_br",
+    "clientId": 23937,
+    "serverId": 30212,
+    "frames": 1
+  },
+  {
+    "name": "stairs",
+    "png": "tools/pokesprites/items/pokecenter/stairs_down_br.png",
+    "duration": 200,
+    "template": 411,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/stairs_down_br",
+    "attributes": {
+      "floorchange": "down"
+    },
+    "clientId": 23938,
+    "serverId": 30213,
+    "frames": 1
+  },
+  {
+    "name": "stair railing",
+    "png": "tools/pokesprites/items/pokecenter/stairs_rail_br.png",
+    "duration": 200,
+    "template": 1211,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/stairs_rail_br",
+    "clientId": 23939,
+    "serverId": 30214,
+    "frames": 1
+  },
+  {
+    "name": "stair railing",
+    "png": "tools/pokesprites/items/pokecenter/stairs_up_rail_br.png",
+    "duration": 200,
+    "template": 1211,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/stairs_up_rail_br",
+    "clientId": 23940,
+    "serverId": 30215,
+    "frames": 1
+  },
+  {
+    "name": "stair landing",
+    "png": "tools/pokesprites/items/pokecenter/stairs_landing_left.png",
+    "duration": 200,
+    "template": 5470,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/stairs_landing_left",
+    "clientId": 23941,
+    "serverId": 30216,
+    "frames": 1
+  },
+  {
+    "name": "stair landing",
+    "png": "tools/pokesprites/items/pokecenter/stairs_landing_right.png",
+    "duration": 200,
+    "template": 5470,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/stairs_landing_right",
+    "clientId": 23942,
+    "serverId": 30217,
+    "frames": 1
+  },
+  {
+    "name": "stair landing",
+    "png": "tools/pokesprites/items/pokecenter/stairs_landing_left_cut.png",
+    "duration": 200,
+    "template": 5470,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/stairs_landing_left_cut",
+    "clientId": 23943,
+    "serverId": 30218,
+    "frames": 1
+  },
+  {
+    "name": "stairs",
+    "png": "tools/pokesprites/items/pokecenter/stairs_up_tl_side.png",
+    "duration": 200,
+    "template": 7520,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/stairs_up_tl_side",
+    "clientId": 23944,
+    "serverId": 30219,
+    "frames": 1
+  },
+  {
+    "name": "vending machine",
+    "png": "tools/pokesprites/items/pokecenter/vending_red_s.png",
+    "duration": 700,
+    "template": 921,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/vending_red_s",
+    "rotate": "vending_red",
+    "clientId": 23945,
+    "serverId": 30220,
+    "frames": 2
+  },
+  {
+    "name": "vending machine",
+    "png": "tools/pokesprites/items/pokecenter/vending_red_e.png",
+    "duration": 700,
+    "template": 921,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/vending_red_e",
+    "rotate": "vending_red",
+    "clientId": 23946,
+    "serverId": 30221,
+    "frames": 2
+  },
+  {
+    "name": "vending machine",
+    "png": "tools/pokesprites/items/pokecenter/vending_blue_s.png",
+    "duration": 700,
+    "template": 921,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/vending_blue_s",
+    "rotate": "vending_blue",
+    "clientId": 23947,
+    "serverId": 30222,
+    "frames": 2
+  },
+  {
+    "name": "vending machine",
+    "png": "tools/pokesprites/items/pokecenter/vending_blue_e.png",
+    "duration": 700,
+    "template": 921,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/vending_blue_e",
+    "rotate": "vending_blue",
+    "clientId": 23948,
+    "serverId": 30223,
+    "frames": 2
+  },
+  {
+    "name": "pokecenter floor",
+    "png": "tools/pokesprites/items/pokecenter/floor.png",
+    "duration": 200,
+    "template": 406,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/floor",
+    "clientId": 23949,
+    "serverId": 30224,
+    "frames": 1
+  },
+  {
+    "name": "red carpet",
+    "png": "tools/pokesprites/items/pokecenter/red_carpet_top_left.png",
+    "duration": 200,
+    "template": 5569,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/red_carpet_top_left",
+    "clientId": 23950,
+    "serverId": 30225,
+    "frames": 1
+  },
+  {
+    "name": "red carpet",
+    "png": "tools/pokesprites/items/pokecenter/red_carpet_top_mid.png",
+    "duration": 200,
+    "template": 5569,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/red_carpet_top_mid",
+    "clientId": 23951,
+    "serverId": 30226,
+    "frames": 1
+  },
+  {
+    "name": "red carpet",
+    "png": "tools/pokesprites/items/pokecenter/red_carpet_top_right.png",
+    "duration": 200,
+    "template": 5569,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/red_carpet_top_right",
+    "clientId": 23952,
+    "serverId": 30227,
+    "frames": 1
+  },
+  {
+    "name": "red carpet",
+    "png": "tools/pokesprites/items/pokecenter/red_carpet_mid_left.png",
+    "duration": 200,
+    "template": 5569,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/red_carpet_mid_left",
+    "clientId": 23953,
+    "serverId": 30228,
+    "frames": 1
+  },
+  {
+    "name": "red carpet",
+    "png": "tools/pokesprites/items/pokecenter/red_carpet_mid_mid.png",
+    "duration": 200,
+    "template": 5569,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/red_carpet_mid_mid",
+    "clientId": 23954,
+    "serverId": 30229,
+    "frames": 1
+  },
+  {
+    "name": "red carpet",
+    "png": "tools/pokesprites/items/pokecenter/red_carpet_mid_right.png",
+    "duration": 200,
+    "template": 5569,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/red_carpet_mid_right",
+    "clientId": 23955,
+    "serverId": 30230,
+    "frames": 1
+  },
+  {
+    "name": "red carpet",
+    "png": "tools/pokesprites/items/pokecenter/red_carpet_bottom_left.png",
+    "duration": 200,
+    "template": 5569,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/red_carpet_bottom_left",
+    "clientId": 23956,
+    "serverId": 30231,
+    "frames": 1
+  },
+  {
+    "name": "red carpet",
+    "png": "tools/pokesprites/items/pokecenter/red_carpet_bottom_mid.png",
+    "duration": 200,
+    "template": 5569,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/red_carpet_bottom_mid",
+    "clientId": 23957,
+    "serverId": 30232,
+    "frames": 1
+  },
+  {
+    "name": "red carpet",
+    "png": "tools/pokesprites/items/pokecenter/red_carpet_bottom_right.png",
+    "duration": 200,
+    "template": 5569,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/red_carpet_bottom_right",
+    "clientId": 23958,
+    "serverId": 30233,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter roof",
+    "png": "tools/pokesprites/items/pokecenter/pokecenter_roof_top_left.png",
+    "duration": 200,
+    "template": 926,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/pokecenter_roof_top_left",
+    "clientId": 23959,
+    "serverId": 30234,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter roof",
+    "png": "tools/pokesprites/items/pokecenter/pokecenter_roof_top_mid.png",
+    "duration": 200,
+    "template": 926,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/pokecenter_roof_top_mid",
+    "clientId": 23960,
+    "serverId": 30235,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter roof",
+    "png": "tools/pokesprites/items/pokecenter/pokecenter_roof_top_right.png",
+    "duration": 200,
+    "template": 926,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/pokecenter_roof_top_right",
+    "clientId": 23961,
+    "serverId": 30236,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter roof",
+    "png": "tools/pokesprites/items/pokecenter/pokecenter_roof_mid_left.png",
+    "duration": 200,
+    "template": 926,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/pokecenter_roof_mid_left",
+    "clientId": 23962,
+    "serverId": 30237,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter roof",
+    "png": "tools/pokesprites/items/pokecenter/pokecenter_roof_mid_mid.png",
+    "duration": 200,
+    "template": 926,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/pokecenter_roof_mid_mid",
+    "clientId": 23963,
+    "serverId": 30238,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter roof",
+    "png": "tools/pokesprites/items/pokecenter/pokecenter_roof_mid_right.png",
+    "duration": 200,
+    "template": 926,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/pokecenter_roof_mid_right",
+    "clientId": 23964,
+    "serverId": 30239,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter roof",
+    "png": "tools/pokesprites/items/pokecenter/pokecenter_roof_bottom_left.png",
+    "duration": 200,
+    "template": 926,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/pokecenter_roof_bottom_left",
+    "clientId": 23965,
+    "serverId": 30240,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter roof",
+    "png": "tools/pokesprites/items/pokecenter/pokecenter_roof_bottom_mid.png",
+    "duration": 200,
+    "template": 926,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/pokecenter_roof_bottom_mid",
+    "clientId": 23966,
+    "serverId": 30241,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter roof",
+    "png": "tools/pokesprites/items/pokecenter/pokecenter_roof_bottom_right.png",
+    "duration": 200,
+    "template": 926,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/pokecenter_roof_bottom_right",
+    "clientId": 23967,
+    "serverId": 30242,
+    "frames": 1
+  },
+  {
+    "name": "roof edge",
+    "png": "tools/pokesprites/items/pokecenter/roof_block.png",
+    "duration": 200,
+    "template": 1617,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/roof_block",
+    "clientId": 23968,
+    "serverId": 30243,
+    "frames": 1
+  },
+  {
+    "name": "air conditioner",
+    "png": "tools/pokesprites/items/pokecenter/ac_small.png",
+    "duration": 110,
+    "template": 5470,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/ac_small",
+    "clientId": 23969,
+    "serverId": 30244,
+    "frames": 4
+  },
+  {
+    "name": "air conditioner",
+    "png": "tools/pokesprites/items/pokecenter/ac_medium.png",
+    "duration": 110,
+    "template": 5470,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/ac_medium",
+    "clientId": 23970,
+    "serverId": 30245,
+    "frames": 4
+  },
+  {
+    "name": "air conditioner",
+    "png": "tools/pokesprites/items/pokecenter/ac_tall.png",
+    "duration": 110,
+    "template": 5470,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/ac_tall",
+    "clientId": 23971,
+    "serverId": 30246,
+    "frames": 4
+  },
+  {
+    "name": "air conditioner",
+    "png": "tools/pokesprites/items/pokecenter/ac_large_left.png",
+    "duration": 110,
+    "template": 5470,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/ac_large_left",
+    "clientId": 23972,
+    "serverId": 30247,
+    "frames": 4
+  },
+  {
+    "name": "air conditioner",
+    "png": "tools/pokesprites/items/pokecenter/ac_large_right.png",
+    "duration": 110,
+    "template": 5470,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/ac_large_right",
+    "clientId": 23973,
+    "serverId": 30248,
+    "frames": 4
+  },
+  {
+    "name": "counter",
+    "png": "tools/pokesprites/items/pokecenter/counter_left.png",
+    "duration": 200,
+    "template": 1617,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/counter_left",
+    "clientId": 23974,
+    "serverId": 30249,
+    "frames": 1
+  },
+  {
+    "name": "counter",
+    "png": "tools/pokesprites/items/pokecenter/counter_mid.png",
+    "duration": 200,
+    "template": 1617,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/counter_mid",
+    "clientId": 23975,
+    "serverId": 30250,
+    "frames": 1
+  },
+  {
+    "name": "counter",
+    "png": "tools/pokesprites/items/pokecenter/counter_monitor.png",
+    "duration": 200,
+    "template": 1617,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/counter_monitor",
+    "clientId": 23976,
+    "serverId": 30251,
+    "frames": 1
+  },
+  {
+    "name": "counter",
+    "png": "tools/pokesprites/items/pokecenter/counter_right.png",
+    "duration": 200,
+    "template": 1617,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/counter_right",
+    "clientId": 23977,
+    "serverId": 30252,
+    "frames": 1
+  },
+  {
+    "name": "counter",
+    "png": "tools/pokesprites/items/pokecenter/counter_end.png",
+    "duration": 200,
+    "template": 1617,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/counter_end",
+    "clientId": 23978,
+    "serverId": 30253,
+    "frames": 1
+  },
+  {
+    "name": "healing machine",
+    "png": "tools/pokesprites/items/pokecenter/machine_s.png",
+    "duration": 180,
+    "template": 921,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/machine_s",
+    "rotate": "machine",
+    "clientId": 23979,
+    "serverId": 30254,
+    "frames": 6
+  },
+  {
+    "name": "healing machine",
+    "png": "tools/pokesprites/items/pokecenter/machine_e.png",
+    "duration": 180,
+    "template": 921,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/machine_e",
+    "rotate": "machine",
+    "clientId": 23980,
+    "serverId": 30255,
+    "frames": 6
+  },
+  {
+    "name": "healing machine",
+    "png": "tools/pokesprites/items/pokecenter/machine_n.png",
+    "duration": 180,
+    "template": 921,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/machine_n",
+    "rotate": "machine",
+    "clientId": 23981,
+    "serverId": 30256,
+    "frames": 6
+  },
+  {
+    "name": "healing machine",
+    "png": "tools/pokesprites/items/pokecenter/machine_w.png",
+    "duration": 180,
+    "template": 921,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/machine_w",
+    "rotate": "machine",
+    "clientId": 23982,
+    "serverId": 30257,
+    "frames": 6
+  },
+  {
+    "name": "pokemon pc",
+    "png": "tools/pokesprites/items/pokecenter/pc_s.png",
+    "duration": 500,
+    "template": 921,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/pc_s",
+    "rotate": "pc",
+    "clientId": 23983,
+    "serverId": 30258,
+    "frames": 3
+  },
+  {
+    "name": "pokemon pc",
+    "png": "tools/pokesprites/items/pokecenter/pc_e.png",
+    "duration": 500,
+    "template": 921,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/pc_e",
+    "rotate": "pc",
+    "clientId": 23984,
+    "serverId": 30259,
+    "frames": 3
+  },
+  {
+    "name": "pokemon pc",
+    "png": "tools/pokesprites/items/pokecenter/pc_n.png",
+    "duration": 500,
+    "template": 921,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/pc_n",
+    "rotate": "pc",
+    "clientId": 23985,
+    "serverId": 30260,
+    "frames": 3
+  },
+  {
+    "name": "pokemon pc",
+    "png": "tools/pokesprites/items/pokecenter/pc_w.png",
+    "duration": 500,
+    "template": 921,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/pc_w",
+    "rotate": "pc",
+    "clientId": 23986,
+    "serverId": 30261,
+    "frames": 3
+  },
+  {
+    "name": "armchair",
+    "png": "tools/pokesprites/items/pokecenter/armchair_s.png",
+    "duration": 200,
+    "template": 1646,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/armchair_s",
+    "rotate": "armchair",
+    "clientId": 23987,
+    "serverId": 30262,
+    "frames": 1
+  },
+  {
+    "name": "armchair",
+    "png": "tools/pokesprites/items/pokecenter/armchair_e.png",
+    "duration": 200,
+    "template": 1646,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/armchair_e",
+    "rotate": "armchair",
+    "clientId": 23988,
+    "serverId": 30263,
+    "frames": 1
+  },
+  {
+    "name": "armchair",
+    "png": "tools/pokesprites/items/pokecenter/armchair_n.png",
+    "duration": 200,
+    "template": 1646,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/armchair_n",
+    "rotate": "armchair",
+    "clientId": 23989,
+    "serverId": 30264,
+    "frames": 1
+  },
+  {
+    "name": "armchair",
+    "png": "tools/pokesprites/items/pokecenter/armchair_w.png",
+    "duration": 200,
+    "template": 1646,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/armchair_w",
+    "rotate": "armchair",
+    "clientId": 23990,
+    "serverId": 30265,
+    "frames": 1
+  },
+  {
+    "name": "coffee table",
+    "png": "tools/pokesprites/items/pokecenter/table_tl.png",
+    "duration": 200,
+    "template": 1617,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/table_tl",
+    "clientId": 23991,
+    "serverId": 30266,
+    "frames": 1
+  },
+  {
+    "name": "coffee table",
+    "png": "tools/pokesprites/items/pokecenter/table_tr.png",
+    "duration": 200,
+    "template": 1617,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/table_tr",
+    "clientId": 23992,
+    "serverId": 30267,
+    "frames": 1
+  },
+  {
+    "name": "coffee table",
+    "png": "tools/pokesprites/items/pokecenter/table_bl.png",
+    "duration": 200,
+    "template": 1617,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/table_bl",
+    "clientId": 23993,
+    "serverId": 30268,
+    "frames": 1
+  },
+  {
+    "name": "coffee table",
+    "png": "tools/pokesprites/items/pokecenter/table_br.png",
+    "duration": 200,
+    "template": 1617,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/table_br",
+    "clientId": 23994,
+    "serverId": 30269,
+    "frames": 1
+  },
+  {
+    "name": "potted plant",
+    "png": "tools/pokesprites/items/pokecenter/plant.png",
+    "duration": 200,
+    "template": 5470,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/plant",
+    "clientId": 23995,
+    "serverId": 30270,
+    "frames": 1
+  },
+  {
+    "name": "flat screen tv",
+    "png": "tools/pokesprites/items/pokecenter/wall_tv_left.png",
+    "duration": 200,
+    "template": 5470,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/wall_tv_left",
+    "attributes": {
+      "description": "Use para ver os canais ao vivo."
+    },
+    "clientId": 23996,
+    "serverId": 30271,
+    "frames": 1
+  },
+  {
+    "name": "flat screen tv",
+    "png": "tools/pokesprites/items/pokecenter/wall_tv_right.png",
+    "duration": 200,
+    "template": 5470,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/wall_tv_right",
+    "attributes": {
+      "description": "Use para ver os canais ao vivo."
+    },
+    "clientId": 23997,
+    "serverId": 30272,
+    "frames": 1
+  },
+  {
+    "name": "flat screen tv",
+    "png": "tools/pokesprites/items/pokecenter/wall_tv_top.png",
+    "duration": 200,
+    "template": 5470,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/wall_tv_top",
+    "attributes": {
+      "description": "Use para ver os canais ao vivo."
+    },
+    "clientId": 23998,
+    "serverId": 30273,
+    "frames": 1
+  },
+  {
+    "name": "flat screen tv",
+    "png": "tools/pokesprites/items/pokecenter/wall_tv_bottom.png",
+    "duration": 200,
+    "template": 5470,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/wall_tv_bottom",
+    "attributes": {
+      "description": "Use para ver os canais ao vivo."
+    },
+    "clientId": 23999,
+    "serverId": 30274,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter wall",
+    "png": "tools/pokesprites/items/pokecenter/corner_0_1.png",
+    "duration": 200,
+    "template": 1112,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/corner_0_1",
+    "clientId": 24000,
+    "serverId": 30275,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter wall",
+    "png": "tools/pokesprites/items/pokecenter/corner_0_8.png",
+    "duration": 200,
+    "template": 1112,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/corner_0_8",
+    "clientId": 24001,
+    "serverId": 30276,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter wall",
+    "png": "tools/pokesprites/items/pokecenter/corner_0_9.png",
+    "duration": 200,
+    "template": 1112,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/corner_0_9",
+    "clientId": 24002,
+    "serverId": 30277,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter wall",
+    "png": "tools/pokesprites/items/pokecenter/corner_1_0.png",
+    "duration": 200,
+    "template": 1112,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/corner_1_0",
+    "clientId": 24003,
+    "serverId": 30278,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter wall",
+    "png": "tools/pokesprites/items/pokecenter/corner_1_1.png",
+    "duration": 200,
+    "template": 1112,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/corner_1_1",
+    "clientId": 24004,
+    "serverId": 30279,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter wall",
+    "png": "tools/pokesprites/items/pokecenter/corner_1_8.png",
+    "duration": 200,
+    "template": 1336,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/corner_1_8",
+    "clientId": 24005,
+    "serverId": 30280,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter wall",
+    "png": "tools/pokesprites/items/pokecenter/corner_1_9.png",
+    "duration": 200,
+    "template": 1112,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/corner_1_9",
+    "clientId": 24006,
+    "serverId": 30281,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter wall",
+    "png": "tools/pokesprites/items/pokecenter/corner_13_0.png",
+    "duration": 200,
+    "template": 1112,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/corner_13_0",
+    "clientId": 24007,
+    "serverId": 30282,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter wall",
+    "png": "tools/pokesprites/items/pokecenter/corner_13_1.png",
+    "duration": 200,
+    "template": 1336,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/corner_13_1",
+    "clientId": 24008,
+    "serverId": 30283,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter wall",
+    "png": "tools/pokesprites/items/pokecenter/corner_13_9.png",
+    "duration": 200,
+    "template": 1112,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/corner_13_9",
+    "clientId": 24009,
+    "serverId": 30284,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter wall",
+    "png": "tools/pokesprites/items/pokecenter/corner_14_0.png",
+    "duration": 200,
+    "template": 1112,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/corner_14_0",
+    "clientId": 24010,
+    "serverId": 30285,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter wall",
+    "png": "tools/pokesprites/items/pokecenter/corner_14_1.png",
+    "duration": 200,
+    "template": 1112,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/corner_14_1",
+    "clientId": 24011,
+    "serverId": 30286,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter wall",
+    "png": "tools/pokesprites/items/pokecenter/corner_14_8.png",
+    "duration": 200,
+    "template": 1112,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/corner_14_8",
+    "clientId": 24012,
+    "serverId": 30287,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter wall",
+    "png": "tools/pokesprites/items/pokecenter/corner_14_9.png",
+    "duration": 200,
+    "template": 1112,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokecenter/corner_14_9",
+    "clientId": 24013,
+    "serverId": 30288,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter floor",
+    "png": "tools/pokesprites/items/pokecenter/ground_1_1.png",
+    "duration": 200,
+    "template": 406,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/ground_1_1",
+    "clientId": 24014,
+    "serverId": 30289,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter floor",
+    "png": "tools/pokesprites/items/pokecenter/upfloor_1_1.png",
+    "duration": 200,
+    "template": 406,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/upfloor_1_1",
+    "clientId": 24015,
+    "serverId": 30290,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter floor",
+    "png": "tools/pokesprites/items/pokecenter/ground_1_9.png",
+    "duration": 200,
+    "template": 406,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/ground_1_9",
+    "clientId": 24016,
+    "serverId": 30291,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter floor",
+    "png": "tools/pokesprites/items/pokecenter/upfloor_1_9.png",
+    "duration": 200,
+    "template": 406,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/upfloor_1_9",
+    "clientId": 24017,
+    "serverId": 30292,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter floor",
+    "png": "tools/pokesprites/items/pokecenter/ground_13_9.png",
+    "duration": 200,
+    "template": 406,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/ground_13_9",
+    "clientId": 24018,
+    "serverId": 30293,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter floor",
+    "png": "tools/pokesprites/items/pokecenter/upfloor_13_9.png",
+    "duration": 200,
+    "template": 406,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/upfloor_13_9",
+    "clientId": 24019,
+    "serverId": 30294,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter floor",
+    "png": "tools/pokesprites/items/pokecenter/ground_14_1.png",
+    "duration": 200,
+    "template": 406,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/ground_14_1",
+    "clientId": 24020,
+    "serverId": 30295,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter floor",
+    "png": "tools/pokesprites/items/pokecenter/upfloor_14_1.png",
+    "duration": 200,
+    "template": 406,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/upfloor_14_1",
+    "clientId": 24021,
+    "serverId": 30296,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter floor",
+    "png": "tools/pokesprites/items/pokecenter/ground_14_8.png",
+    "duration": 200,
+    "template": 406,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/ground_14_8",
+    "clientId": 24022,
+    "serverId": 30297,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter floor",
+    "png": "tools/pokesprites/items/pokecenter/upfloor_14_8.png",
+    "duration": 200,
+    "template": 406,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/upfloor_14_8",
+    "clientId": 24023,
+    "serverId": 30298,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter floor",
+    "png": "tools/pokesprites/items/pokecenter/ground_14_9.png",
+    "duration": 200,
+    "template": 406,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/ground_14_9",
+    "clientId": 24024,
+    "serverId": 30299,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter floor",
+    "png": "tools/pokesprites/items/pokecenter/upfloor_14_9.png",
+    "duration": 200,
+    "template": 406,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/upfloor_14_9",
+    "clientId": 24025,
+    "serverId": 30300,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter roof",
+    "png": "tools/pokesprites/items/pokecenter/roof_cut_1_1.png",
+    "duration": 200,
+    "template": 926,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/roof_cut_1_1",
+    "clientId": 24026,
+    "serverId": 30301,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter roof",
+    "png": "tools/pokesprites/items/pokecenter/roof_cut_1_8.png",
+    "duration": 200,
+    "template": 926,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/roof_cut_1_8",
+    "clientId": 24027,
+    "serverId": 30302,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter roof",
+    "png": "tools/pokesprites/items/pokecenter/roof_cut_1_9.png",
+    "duration": 200,
+    "template": 926,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/roof_cut_1_9",
+    "clientId": 24028,
+    "serverId": 30303,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter roof",
+    "png": "tools/pokesprites/items/pokecenter/roof_cut_2_9.png",
+    "duration": 200,
+    "template": 926,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/roof_cut_2_9",
+    "clientId": 24029,
+    "serverId": 30304,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter roof",
+    "png": "tools/pokesprites/items/pokecenter/roof_cut_13_1.png",
+    "duration": 200,
+    "template": 926,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/roof_cut_13_1",
+    "clientId": 24030,
+    "serverId": 30305,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter roof",
+    "png": "tools/pokesprites/items/pokecenter/roof_cut_13_9.png",
+    "duration": 200,
+    "template": 926,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/roof_cut_13_9",
+    "clientId": 24031,
+    "serverId": 30306,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter roof",
+    "png": "tools/pokesprites/items/pokecenter/roof_cut_14_1.png",
+    "duration": 200,
+    "template": 926,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/roof_cut_14_1",
+    "clientId": 24032,
+    "serverId": 30307,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter roof",
+    "png": "tools/pokesprites/items/pokecenter/roof_cut_14_2.png",
+    "duration": 200,
+    "template": 926,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/roof_cut_14_2",
+    "clientId": 24033,
+    "serverId": 30308,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter roof",
+    "png": "tools/pokesprites/items/pokecenter/roof_cut_14_8.png",
+    "duration": 200,
+    "template": 926,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/roof_cut_14_8",
+    "clientId": 24034,
+    "serverId": 30309,
+    "frames": 1
+  },
+  {
+    "name": "pokecenter roof",
+    "png": "tools/pokesprites/items/pokecenter/roof_cut_14_9.png",
+    "duration": 200,
+    "template": 926,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokecenter/roof_cut_14_9",
+    "clientId": 24035,
+    "serverId": 30310,
+    "frames": 1
+  },
+  {
+    "name": "pokemart wall",
+    "png": "tools/pokesprites/items/pokemart/ext_wall_h.png",
+    "duration": 200,
+    "template": 1112,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/ext_wall_h",
+    "clientId": 24036,
+    "serverId": 30311,
+    "frames": 1
+  },
+  {
+    "name": "pokemart wall",
+    "png": "tools/pokesprites/items/pokemart/ext_wall_v.png",
+    "duration": 200,
+    "template": 1111,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/ext_wall_v",
+    "clientId": 24037,
+    "serverId": 30312,
+    "frames": 1
+  },
+  {
+    "name": "pokemart window",
+    "png": "tools/pokesprites/items/pokemart/ext_window_h_s.png",
+    "duration": 200,
+    "template": 1112,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/ext_window_h_s",
+    "clientId": 24038,
+    "serverId": 30313,
+    "frames": 1
+  },
+  {
+    "name": "pokemart window",
+    "png": "tools/pokesprites/items/pokemart/ext_window_v_s.png",
+    "duration": 200,
+    "template": 1111,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/ext_window_v_s",
+    "clientId": 24039,
+    "serverId": 30314,
+    "frames": 1
+  },
+  {
+    "name": "pokemart window",
+    "png": "tools/pokesprites/items/pokemart/ext_window_h_l.png",
+    "duration": 200,
+    "template": 1112,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/ext_window_h_l",
+    "clientId": 24040,
+    "serverId": 30315,
+    "frames": 1
+  },
+  {
+    "name": "pokemart window",
+    "png": "tools/pokesprites/items/pokemart/ext_window_v_l.png",
+    "duration": 200,
+    "template": 1111,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/ext_window_v_l",
+    "clientId": 24041,
+    "serverId": 30316,
+    "frames": 1
+  },
+  {
+    "name": "pokemart window",
+    "png": "tools/pokesprites/items/pokemart/ext_window_h_m.png",
+    "duration": 200,
+    "template": 1112,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/ext_window_h_m",
+    "clientId": 24042,
+    "serverId": 30317,
+    "frames": 1
+  },
+  {
+    "name": "pokemart window",
+    "png": "tools/pokesprites/items/pokemart/ext_window_v_m.png",
+    "duration": 200,
+    "template": 1111,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/ext_window_v_m",
+    "clientId": 24043,
+    "serverId": 30318,
+    "frames": 1
+  },
+  {
+    "name": "pokemart window",
+    "png": "tools/pokesprites/items/pokemart/ext_window_h_r.png",
+    "duration": 200,
+    "template": 1112,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/ext_window_h_r",
+    "clientId": 24044,
+    "serverId": 30319,
+    "frames": 1
+  },
+  {
+    "name": "pokemart window",
+    "png": "tools/pokesprites/items/pokemart/ext_window_v_r.png",
+    "duration": 200,
+    "template": 1111,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/ext_window_v_r",
+    "clientId": 24045,
+    "serverId": 30320,
+    "frames": 1
+  },
+  {
+    "name": "glass wall",
+    "png": "tools/pokesprites/items/pokemart/ext_glass_h.png",
+    "duration": 200,
+    "template": 1112,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/ext_glass_h",
+    "clientId": 24046,
+    "serverId": 30321,
+    "frames": 1
+  },
+  {
+    "name": "pokemart wall",
+    "png": "tools/pokesprites/items/pokemart/ext_corner.png",
+    "duration": 200,
+    "template": 1115,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/ext_corner",
+    "clientId": 24047,
+    "serverId": 30322,
+    "frames": 1
+  },
+  {
+    "name": "pokemart wall",
+    "png": "tools/pokesprites/items/pokemart/int_wall_h.png",
+    "duration": 200,
+    "template": 1112,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/int_wall_h",
+    "clientId": 24048,
+    "serverId": 30323,
+    "frames": 1
+  },
+  {
+    "name": "pokemart wall",
+    "png": "tools/pokesprites/items/pokemart/int_wall_v.png",
+    "duration": 200,
+    "template": 1111,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/int_wall_v",
+    "clientId": 24049,
+    "serverId": 30324,
+    "frames": 1
+  },
+  {
+    "name": "pokemart wall",
+    "png": "tools/pokesprites/items/pokemart/int_pole.png",
+    "duration": 200,
+    "template": 1113,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/int_pole",
+    "clientId": 24050,
+    "serverId": 30325,
+    "frames": 1
+  },
+  {
+    "name": "automatic door",
+    "png": "tools/pokesprites/items/pokemart/door_left_closed.png",
+    "duration": 200,
+    "template": 1211,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/door_left_closed",
+    "clientId": 24051,
+    "serverId": 30326,
+    "frames": 1
+  },
+  {
+    "name": "automatic door",
+    "png": "tools/pokesprites/items/pokemart/door_left_s1.png",
+    "duration": 200,
+    "template": 1211,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/door_left_s1",
+    "clientId": 24052,
+    "serverId": 30327,
+    "frames": 1
+  },
+  {
+    "name": "automatic door",
+    "png": "tools/pokesprites/items/pokemart/door_left_s2.png",
+    "duration": 200,
+    "template": 1211,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/door_left_s2",
+    "clientId": 24053,
+    "serverId": 30328,
+    "frames": 1
+  },
+  {
+    "name": "automatic door",
+    "png": "tools/pokesprites/items/pokemart/door_left_open.png",
+    "duration": 200,
+    "template": 1211,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/door_left_open",
+    "clientId": 24054,
+    "serverId": 30329,
+    "frames": 1
+  },
+  {
+    "name": "automatic door",
+    "png": "tools/pokesprites/items/pokemart/door_mid_closed.png",
+    "duration": 200,
+    "template": 1211,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/door_mid_closed",
+    "clientId": 24055,
+    "serverId": 30330,
+    "frames": 1
+  },
+  {
+    "name": "automatic door",
+    "png": "tools/pokesprites/items/pokemart/door_mid_s1.png",
+    "duration": 200,
+    "template": 1211,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/door_mid_s1",
+    "clientId": 24056,
+    "serverId": 30331,
+    "frames": 1
+  },
+  {
+    "name": "automatic door",
+    "png": "tools/pokesprites/items/pokemart/door_mid_s2.png",
+    "duration": 200,
+    "template": 1211,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/door_mid_s2",
+    "clientId": 24057,
+    "serverId": 30332,
+    "frames": 1
+  },
+  {
+    "name": "automatic door",
+    "png": "tools/pokesprites/items/pokemart/door_mid_open.png",
+    "duration": 200,
+    "template": 1211,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/door_mid_open",
+    "clientId": 24058,
+    "serverId": 30333,
+    "frames": 1
+  },
+  {
+    "name": "automatic door",
+    "png": "tools/pokesprites/items/pokemart/door_right_closed.png",
+    "duration": 200,
+    "template": 1211,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/door_right_closed",
+    "clientId": 24059,
+    "serverId": 30334,
+    "frames": 1
+  },
+  {
+    "name": "automatic door",
+    "png": "tools/pokesprites/items/pokemart/door_right_s1.png",
+    "duration": 200,
+    "template": 1211,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/door_right_s1",
+    "clientId": 24060,
+    "serverId": 30335,
+    "frames": 1
+  },
+  {
+    "name": "automatic door",
+    "png": "tools/pokesprites/items/pokemart/door_right_s2.png",
+    "duration": 200,
+    "template": 1211,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/door_right_s2",
+    "clientId": 24061,
+    "serverId": 30336,
+    "frames": 1
+  },
+  {
+    "name": "automatic door",
+    "png": "tools/pokesprites/items/pokemart/door_right_open.png",
+    "duration": 200,
+    "template": 1211,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/door_right_open",
+    "clientId": 24062,
+    "serverId": 30337,
+    "frames": 1
+  },
+  {
+    "name": "pokemart roof",
+    "png": "tools/pokesprites/items/pokemart/roof_top_left.png",
+    "duration": 200,
+    "template": 926,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokemart/roof_top_left",
+    "clientId": 24063,
+    "serverId": 30338,
+    "frames": 1
+  },
+  {
+    "name": "pokemart roof",
+    "png": "tools/pokesprites/items/pokemart/roof_top_mid.png",
+    "duration": 200,
+    "template": 926,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokemart/roof_top_mid",
+    "clientId": 24064,
+    "serverId": 30339,
+    "frames": 1
+  },
+  {
+    "name": "pokemart roof",
+    "png": "tools/pokesprites/items/pokemart/roof_top_right.png",
+    "duration": 200,
+    "template": 926,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokemart/roof_top_right",
+    "clientId": 24065,
+    "serverId": 30340,
+    "frames": 1
+  },
+  {
+    "name": "pokemart roof",
+    "png": "tools/pokesprites/items/pokemart/roof_mid_left.png",
+    "duration": 200,
+    "template": 926,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokemart/roof_mid_left",
+    "clientId": 24066,
+    "serverId": 30341,
+    "frames": 1
+  },
+  {
+    "name": "pokemart roof",
+    "png": "tools/pokesprites/items/pokemart/roof_mid_mid.png",
+    "duration": 200,
+    "template": 926,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokemart/roof_mid_mid",
+    "clientId": 24067,
+    "serverId": 30342,
+    "frames": 1
+  },
+  {
+    "name": "pokemart roof",
+    "png": "tools/pokesprites/items/pokemart/roof_mid_right.png",
+    "duration": 200,
+    "template": 926,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokemart/roof_mid_right",
+    "clientId": 24068,
+    "serverId": 30343,
+    "frames": 1
+  },
+  {
+    "name": "pokemart roof",
+    "png": "tools/pokesprites/items/pokemart/roof_bottom_left.png",
+    "duration": 200,
+    "template": 926,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokemart/roof_bottom_left",
+    "clientId": 24069,
+    "serverId": 30344,
+    "frames": 1
+  },
+  {
+    "name": "pokemart roof",
+    "png": "tools/pokesprites/items/pokemart/roof_bottom_mid.png",
+    "duration": 200,
+    "template": 926,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokemart/roof_bottom_mid",
+    "clientId": 24070,
+    "serverId": 30345,
+    "frames": 1
+  },
+  {
+    "name": "pokemart roof",
+    "png": "tools/pokesprites/items/pokemart/roof_bottom_right.png",
+    "duration": 200,
+    "template": 926,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokemart/roof_bottom_right",
+    "clientId": 24071,
+    "serverId": 30346,
+    "frames": 1
+  },
+  {
+    "name": "entrance mat",
+    "png": "tools/pokesprites/items/pokemart/entrance_mat_left.png",
+    "duration": 200,
+    "template": 5569,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokemart/entrance_mat_left",
+    "clientId": 24072,
+    "serverId": 30347,
+    "frames": 1
+  },
+  {
+    "name": "entrance mat",
+    "png": "tools/pokesprites/items/pokemart/entrance_mat_mid.png",
+    "duration": 200,
+    "template": 5569,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokemart/entrance_mat_mid",
+    "clientId": 24073,
+    "serverId": 30348,
+    "frames": 1
+  },
+  {
+    "name": "entrance mat",
+    "png": "tools/pokesprites/items/pokemart/entrance_mat_right.png",
+    "duration": 200,
+    "template": 5569,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokemart/entrance_mat_right",
+    "clientId": 24074,
+    "serverId": 30349,
+    "frames": 1
+  },
+  {
+    "name": "shop counter",
+    "png": "tools/pokesprites/items/pokemart/counter_left.png",
+    "duration": 200,
+    "template": 1617,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/counter_left",
+    "clientId": 24075,
+    "serverId": 30350,
+    "frames": 1
+  },
+  {
+    "name": "shop counter",
+    "png": "tools/pokesprites/items/pokemart/counter_mid.png",
+    "duration": 200,
+    "template": 1617,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/counter_mid",
+    "clientId": 24076,
+    "serverId": 30351,
+    "frames": 1
+  },
+  {
+    "name": "shop counter",
+    "png": "tools/pokesprites/items/pokemart/counter_monitor.png",
+    "duration": 200,
+    "template": 1617,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/counter_monitor",
+    "clientId": 24077,
+    "serverId": 30352,
+    "frames": 1
+  },
+  {
+    "name": "shop counter",
+    "png": "tools/pokesprites/items/pokemart/counter_right.png",
+    "duration": 200,
+    "template": 1617,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/counter_right",
+    "clientId": 24078,
+    "serverId": 30353,
+    "frames": 1
+  },
+  {
+    "name": "shop counter",
+    "png": "tools/pokesprites/items/pokemart/counter_end.png",
+    "duration": 200,
+    "template": 1617,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/counter_end",
+    "clientId": 24079,
+    "serverId": 30354,
+    "frames": 1
+  },
+  {
+    "name": "shop shelf",
+    "png": "tools/pokesprites/items/pokemart/gondola_a.png",
+    "duration": 200,
+    "template": 1617,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/gondola_a",
+    "clientId": 24080,
+    "serverId": 30355,
+    "frames": 1
+  },
+  {
+    "name": "shop shelf",
+    "png": "tools/pokesprites/items/pokemart/gondola_b.png",
+    "duration": 200,
+    "template": 1617,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/gondola_b",
+    "clientId": 24081,
+    "serverId": 30356,
+    "frames": 1
+  },
+  {
+    "name": "shop shelf",
+    "png": "tools/pokesprites/items/pokemart/wall_shelf_0.png",
+    "duration": 200,
+    "template": 1617,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/wall_shelf_0",
+    "clientId": 24082,
+    "serverId": 30357,
+    "frames": 1
+  },
+  {
+    "name": "shop shelf",
+    "png": "tools/pokesprites/items/pokemart/wall_shelf_1.png",
+    "duration": 200,
+    "template": 1617,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/wall_shelf_1",
+    "clientId": 24083,
+    "serverId": 30358,
+    "frames": 1
+  },
+  {
+    "name": "poster",
+    "png": "tools/pokesprites/items/pokemart/poster_potion.png",
+    "duration": 200,
+    "template": 5470,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/poster_potion",
+    "clientId": 24084,
+    "serverId": 30359,
+    "frames": 1
+  },
+  {
+    "name": "poster",
+    "png": "tools/pokesprites/items/pokemart/poster_ball.png",
+    "duration": 200,
+    "template": 5470,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/poster_ball",
+    "clientId": 24085,
+    "serverId": 30360,
+    "frames": 1
+  },
+  {
+    "name": "flat screen tv",
+    "png": "tools/pokesprites/items/pokemart/tv_top_left.png",
+    "duration": 200,
+    "template": 5470,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/tv_top_left",
+    "clientId": 24086,
+    "serverId": 30361,
+    "frames": 1
+  },
+  {
+    "name": "flat screen tv",
+    "png": "tools/pokesprites/items/pokemart/tv_top_right.png",
+    "duration": 200,
+    "template": 5470,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/tv_top_right",
+    "clientId": 24087,
+    "serverId": 30362,
+    "frames": 1
+  },
+  {
+    "name": "flat screen tv",
+    "png": "tools/pokesprites/items/pokemart/tv_left_top.png",
+    "duration": 200,
+    "template": 5470,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/tv_left_top",
+    "clientId": 24088,
+    "serverId": 30363,
+    "frames": 1
+  },
+  {
+    "name": "flat screen tv",
+    "png": "tools/pokesprites/items/pokemart/tv_left_bottom.png",
+    "duration": 200,
+    "template": 5470,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/tv_left_bottom",
+    "clientId": 24089,
+    "serverId": 30364,
+    "frames": 1
+  },
+  {
+    "name": "stairs",
+    "png": "tools/pokesprites/items/pokemart/stairs_up_tl.png",
+    "duration": 200,
+    "template": 1385,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/stairs_up_tl",
+    "attributes": {
+      "floorchange": "north"
+    },
+    "clientId": 24090,
+    "serverId": 30365,
+    "frames": 1
+  },
+  {
+    "name": "stairs",
+    "png": "tools/pokesprites/items/pokemart/stairs_down_tl.png",
+    "duration": 200,
+    "template": 411,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokemart/stairs_down_tl",
+    "attributes": {
+      "floorchange": "down"
+    },
+    "clientId": 24091,
+    "serverId": 30366,
+    "frames": 1
+  },
+  {
+    "name": "stair railing",
+    "png": "tools/pokesprites/items/pokemart/stairs_rail_tl.png",
+    "duration": 200,
+    "template": 1211,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/stairs_rail_tl",
+    "clientId": 24092,
+    "serverId": 30367,
+    "frames": 1
+  },
+  {
+    "name": "stairs",
+    "png": "tools/pokesprites/items/pokemart/stairs_up_tr.png",
+    "duration": 200,
+    "template": 1385,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/stairs_up_tr",
+    "attributes": {
+      "floorchange": "north"
+    },
+    "clientId": 24093,
+    "serverId": 30368,
+    "frames": 1
+  },
+  {
+    "name": "stairs",
+    "png": "tools/pokesprites/items/pokemart/stairs_down_tr.png",
+    "duration": 200,
+    "template": 411,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokemart/stairs_down_tr",
+    "attributes": {
+      "floorchange": "down"
+    },
+    "clientId": 24094,
+    "serverId": 30369,
+    "frames": 1
+  },
+  {
+    "name": "stair railing",
+    "png": "tools/pokesprites/items/pokemart/stairs_rail_tr.png",
+    "duration": 200,
+    "template": 1211,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/stairs_rail_tr",
+    "clientId": 24095,
+    "serverId": 30370,
+    "frames": 1
+  },
+  {
+    "name": "stair railing",
+    "png": "tools/pokesprites/items/pokemart/stairs_up_rail_tr.png",
+    "duration": 200,
+    "template": 1211,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/stairs_up_rail_tr",
+    "clientId": 24096,
+    "serverId": 30371,
+    "frames": 1
+  },
+  {
+    "name": "stairs",
+    "png": "tools/pokesprites/items/pokemart/stairs_up_bl.png",
+    "duration": 200,
+    "template": 7520,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/stairs_up_bl",
+    "clientId": 24097,
+    "serverId": 30372,
+    "frames": 1
+  },
+  {
+    "name": "stairs",
+    "png": "tools/pokesprites/items/pokemart/stairs_down_bl.png",
+    "duration": 200,
+    "template": 411,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokemart/stairs_down_bl",
+    "attributes": {
+      "floorchange": "down"
+    },
+    "clientId": 24098,
+    "serverId": 30373,
+    "frames": 1
+  },
+  {
+    "name": "stair railing",
+    "png": "tools/pokesprites/items/pokemart/stairs_rail_bl.png",
+    "duration": 200,
+    "template": 1211,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/stairs_rail_bl",
+    "clientId": 24099,
+    "serverId": 30374,
+    "frames": 1
+  },
+  {
+    "name": "stairs",
+    "png": "tools/pokesprites/items/pokemart/stairs_up_br.png",
+    "duration": 200,
+    "template": 7520,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/stairs_up_br",
+    "clientId": 24100,
+    "serverId": 30375,
+    "frames": 1
+  },
+  {
+    "name": "stairs",
+    "png": "tools/pokesprites/items/pokemart/stairs_down_br.png",
+    "duration": 200,
+    "template": 411,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokemart/stairs_down_br",
+    "attributes": {
+      "floorchange": "down"
+    },
+    "clientId": 24101,
+    "serverId": 30376,
+    "frames": 1
+  },
+  {
+    "name": "stair railing",
+    "png": "tools/pokesprites/items/pokemart/stairs_rail_br.png",
+    "duration": 200,
+    "template": 1211,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/stairs_rail_br",
+    "clientId": 24102,
+    "serverId": 30377,
+    "frames": 1
+  },
+  {
+    "name": "stair railing",
+    "png": "tools/pokesprites/items/pokemart/stairs_up_rail_br.png",
+    "duration": 200,
+    "template": 1211,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/stairs_up_rail_br",
+    "clientId": 24103,
+    "serverId": 30378,
+    "frames": 1
+  },
+  {
+    "name": "stair landing",
+    "png": "tools/pokesprites/items/pokemart/stairs_landing_left.png",
+    "duration": 200,
+    "template": 5470,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/stairs_landing_left",
+    "clientId": 24104,
+    "serverId": 30379,
+    "frames": 1
+  },
+  {
+    "name": "stair landing",
+    "png": "tools/pokesprites/items/pokemart/stairs_landing_right.png",
+    "duration": 200,
+    "template": 5470,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/stairs_landing_right",
+    "clientId": 24105,
+    "serverId": 30380,
+    "frames": 1
+  },
+  {
+    "name": "stair landing",
+    "png": "tools/pokesprites/items/pokemart/stairs_landing_left_cut.png",
+    "duration": 200,
+    "template": 5470,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/stairs_landing_left_cut",
+    "clientId": 24106,
+    "serverId": 30381,
+    "frames": 1
+  },
+  {
+    "name": "stairs",
+    "png": "tools/pokesprites/items/pokemart/stairs_up_tl_side.png",
+    "duration": 200,
+    "template": 7520,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/stairs_up_tl_side",
+    "clientId": 24107,
+    "serverId": 30382,
+    "frames": 1
+  },
+  {
+    "name": "fridge",
+    "png": "tools/pokesprites/items/pokemart/fridge_white.png",
+    "duration": 200,
+    "template": 1617,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/fridge_white",
+    "clientId": 24108,
+    "serverId": 30383,
+    "frames": 1
+  },
+  {
+    "name": "fridge",
+    "png": "tools/pokesprites/items/pokemart/fridge_blue.png",
+    "duration": 200,
+    "template": 1617,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/fridge_blue",
+    "clientId": 24109,
+    "serverId": 30384,
+    "frames": 1
+  },
+  {
+    "name": "shop shelf",
+    "png": "tools/pokesprites/items/pokemart/cubby_a.png",
+    "duration": 200,
+    "template": 1617,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/cubby_a",
+    "clientId": 24110,
+    "serverId": 30385,
+    "frames": 1
+  },
+  {
+    "name": "shop shelf",
+    "png": "tools/pokesprites/items/pokemart/cubby_b.png",
+    "duration": 200,
+    "template": 1617,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/cubby_b",
+    "clientId": 24111,
+    "serverId": 30386,
+    "frames": 1
+  },
+  {
+    "name": "cash register",
+    "png": "tools/pokesprites/items/pokemart/counter_register.png",
+    "duration": 400,
+    "template": 1617,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/counter_register",
+    "clientId": 24112,
+    "serverId": 30387,
+    "frames": 4
+  },
+  {
+    "name": "pokemart wall",
+    "png": "tools/pokesprites/items/pokemart/corner_0_1.png",
+    "duration": 200,
+    "template": 1112,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/corner_0_1",
+    "clientId": 24113,
+    "serverId": 30388,
+    "frames": 1
+  },
+  {
+    "name": "pokemart wall",
+    "png": "tools/pokesprites/items/pokemart/corner_0_8.png",
+    "duration": 200,
+    "template": 1112,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/corner_0_8",
+    "clientId": 24114,
+    "serverId": 30389,
+    "frames": 1
+  },
+  {
+    "name": "pokemart wall",
+    "png": "tools/pokesprites/items/pokemart/corner_0_9.png",
+    "duration": 200,
+    "template": 1112,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/corner_0_9",
+    "clientId": 24115,
+    "serverId": 30390,
+    "frames": 1
+  },
+  {
+    "name": "pokemart wall",
+    "png": "tools/pokesprites/items/pokemart/corner_1_0.png",
+    "duration": 200,
+    "template": 1112,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/corner_1_0",
+    "clientId": 24116,
+    "serverId": 30391,
+    "frames": 1
+  },
+  {
+    "name": "pokemart wall",
+    "png": "tools/pokesprites/items/pokemart/corner_1_1.png",
+    "duration": 200,
+    "template": 1112,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/corner_1_1",
+    "clientId": 24117,
+    "serverId": 30392,
+    "frames": 1
+  },
+  {
+    "name": "pokemart wall",
+    "png": "tools/pokesprites/items/pokemart/corner_1_8.png",
+    "duration": 200,
+    "template": 1336,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/corner_1_8",
+    "clientId": 24118,
+    "serverId": 30393,
+    "frames": 1
+  },
+  {
+    "name": "pokemart wall",
+    "png": "tools/pokesprites/items/pokemart/corner_1_9.png",
+    "duration": 200,
+    "template": 1112,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/corner_1_9",
+    "clientId": 24119,
+    "serverId": 30394,
+    "frames": 1
+  },
+  {
+    "name": "pokemart wall",
+    "png": "tools/pokesprites/items/pokemart/corner_13_0.png",
+    "duration": 200,
+    "template": 1112,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/corner_13_0",
+    "clientId": 24120,
+    "serverId": 30395,
+    "frames": 1
+  },
+  {
+    "name": "pokemart wall",
+    "png": "tools/pokesprites/items/pokemart/corner_13_1.png",
+    "duration": 200,
+    "template": 1336,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/corner_13_1",
+    "clientId": 24121,
+    "serverId": 30396,
+    "frames": 1
+  },
+  {
+    "name": "pokemart wall",
+    "png": "tools/pokesprites/items/pokemart/corner_13_9.png",
+    "duration": 200,
+    "template": 1112,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/corner_13_9",
+    "clientId": 24122,
+    "serverId": 30397,
+    "frames": 1
+  },
+  {
+    "name": "pokemart wall",
+    "png": "tools/pokesprites/items/pokemart/corner_14_0.png",
+    "duration": 200,
+    "template": 1112,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/corner_14_0",
+    "clientId": 24123,
+    "serverId": 30398,
+    "frames": 1
+  },
+  {
+    "name": "pokemart wall",
+    "png": "tools/pokesprites/items/pokemart/corner_14_1.png",
+    "duration": 200,
+    "template": 1112,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/corner_14_1",
+    "clientId": 24124,
+    "serverId": 30399,
+    "frames": 1
+  },
+  {
+    "name": "pokemart wall",
+    "png": "tools/pokesprites/items/pokemart/corner_14_8.png",
+    "duration": 200,
+    "template": 1112,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/corner_14_8",
+    "clientId": 24125,
+    "serverId": 30400,
+    "frames": 1
+  },
+  {
+    "name": "pokemart wall",
+    "png": "tools/pokesprites/items/pokemart/corner_14_9.png",
+    "duration": 200,
+    "template": 1112,
+    "size": [
+      2,
+      2
+    ],
+    "key": "pokemart/corner_14_9",
+    "clientId": 24126,
+    "serverId": 30401,
+    "frames": 1
+  },
+  {
+    "name": "pokemart floor",
+    "png": "tools/pokesprites/items/pokemart/ground_1_1.png",
+    "duration": 200,
+    "template": 406,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokemart/ground_1_1",
+    "clientId": 24127,
+    "serverId": 30402,
+    "frames": 1
+  },
+  {
+    "name": "pokemart floor",
+    "png": "tools/pokesprites/items/pokemart/upfloor_1_1.png",
+    "duration": 200,
+    "template": 406,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokemart/upfloor_1_1",
+    "clientId": 24128,
+    "serverId": 30403,
+    "frames": 1
+  },
+  {
+    "name": "pokemart floor",
+    "png": "tools/pokesprites/items/pokemart/ground_1_9.png",
+    "duration": 200,
+    "template": 406,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokemart/ground_1_9",
+    "clientId": 24129,
+    "serverId": 30404,
+    "frames": 1
+  },
+  {
+    "name": "pokemart floor",
+    "png": "tools/pokesprites/items/pokemart/upfloor_1_9.png",
+    "duration": 200,
+    "template": 406,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokemart/upfloor_1_9",
+    "clientId": 24130,
+    "serverId": 30405,
+    "frames": 1
+  },
+  {
+    "name": "pokemart floor",
+    "png": "tools/pokesprites/items/pokemart/ground_13_9.png",
+    "duration": 200,
+    "template": 406,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokemart/ground_13_9",
+    "clientId": 24131,
+    "serverId": 30406,
+    "frames": 1
+  },
+  {
+    "name": "pokemart floor",
+    "png": "tools/pokesprites/items/pokemart/upfloor_13_9.png",
+    "duration": 200,
+    "template": 406,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokemart/upfloor_13_9",
+    "clientId": 24132,
+    "serverId": 30407,
+    "frames": 1
+  },
+  {
+    "name": "pokemart floor",
+    "png": "tools/pokesprites/items/pokemart/ground_14_1.png",
+    "duration": 200,
+    "template": 406,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokemart/ground_14_1",
+    "clientId": 24133,
+    "serverId": 30408,
+    "frames": 1
+  },
+  {
+    "name": "pokemart floor",
+    "png": "tools/pokesprites/items/pokemart/upfloor_14_1.png",
+    "duration": 200,
+    "template": 406,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokemart/upfloor_14_1",
+    "clientId": 24134,
+    "serverId": 30409,
+    "frames": 1
+  },
+  {
+    "name": "pokemart floor",
+    "png": "tools/pokesprites/items/pokemart/ground_14_8.png",
+    "duration": 200,
+    "template": 406,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokemart/ground_14_8",
+    "clientId": 24135,
+    "serverId": 30410,
+    "frames": 1
+  },
+  {
+    "name": "pokemart floor",
+    "png": "tools/pokesprites/items/pokemart/upfloor_14_8.png",
+    "duration": 200,
+    "template": 406,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokemart/upfloor_14_8",
+    "clientId": 24136,
+    "serverId": 30411,
+    "frames": 1
+  },
+  {
+    "name": "pokemart floor",
+    "png": "tools/pokesprites/items/pokemart/ground_14_9.png",
+    "duration": 200,
+    "template": 406,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokemart/ground_14_9",
+    "clientId": 24137,
+    "serverId": 30412,
+    "frames": 1
+  },
+  {
+    "name": "pokemart floor",
+    "png": "tools/pokesprites/items/pokemart/upfloor_14_9.png",
+    "duration": 200,
+    "template": 406,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokemart/upfloor_14_9",
+    "clientId": 24138,
+    "serverId": 30413,
+    "frames": 1
+  },
+  {
+    "name": "pokemart roof",
+    "png": "tools/pokesprites/items/pokemart/roof_cut_1_1.png",
+    "duration": 200,
+    "template": 926,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokemart/roof_cut_1_1",
+    "clientId": 24139,
+    "serverId": 30414,
+    "frames": 1
+  },
+  {
+    "name": "pokemart roof",
+    "png": "tools/pokesprites/items/pokemart/roof_cut_1_8.png",
+    "duration": 200,
+    "template": 926,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokemart/roof_cut_1_8",
+    "clientId": 24140,
+    "serverId": 30415,
+    "frames": 1
+  },
+  {
+    "name": "pokemart roof",
+    "png": "tools/pokesprites/items/pokemart/roof_cut_1_9.png",
+    "duration": 200,
+    "template": 926,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokemart/roof_cut_1_9",
+    "clientId": 24141,
+    "serverId": 30416,
+    "frames": 1
+  },
+  {
+    "name": "pokemart roof",
+    "png": "tools/pokesprites/items/pokemart/roof_cut_2_9.png",
+    "duration": 200,
+    "template": 926,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokemart/roof_cut_2_9",
+    "clientId": 24142,
+    "serverId": 30417,
+    "frames": 1
+  },
+  {
+    "name": "pokemart roof",
+    "png": "tools/pokesprites/items/pokemart/roof_cut_13_1.png",
+    "duration": 200,
+    "template": 926,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokemart/roof_cut_13_1",
+    "clientId": 24143,
+    "serverId": 30418,
+    "frames": 1
+  },
+  {
+    "name": "pokemart roof",
+    "png": "tools/pokesprites/items/pokemart/roof_cut_13_9.png",
+    "duration": 200,
+    "template": 926,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokemart/roof_cut_13_9",
+    "clientId": 24144,
+    "serverId": 30419,
+    "frames": 1
+  },
+  {
+    "name": "pokemart roof",
+    "png": "tools/pokesprites/items/pokemart/roof_cut_14_1.png",
+    "duration": 200,
+    "template": 926,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokemart/roof_cut_14_1",
+    "clientId": 24145,
+    "serverId": 30420,
+    "frames": 1
+  },
+  {
+    "name": "pokemart roof",
+    "png": "tools/pokesprites/items/pokemart/roof_cut_14_2.png",
+    "duration": 200,
+    "template": 926,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokemart/roof_cut_14_2",
+    "clientId": 24146,
+    "serverId": 30421,
+    "frames": 1
+  },
+  {
+    "name": "pokemart roof",
+    "png": "tools/pokesprites/items/pokemart/roof_cut_14_8.png",
+    "duration": 200,
+    "template": 926,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokemart/roof_cut_14_8",
+    "clientId": 24147,
+    "serverId": 30422,
+    "frames": 1
+  },
+  {
+    "name": "pokemart roof",
+    "png": "tools/pokesprites/items/pokemart/roof_cut_14_9.png",
+    "duration": 200,
+    "template": 926,
+    "size": [
+      1,
+      1
+    ],
+    "key": "pokemart/roof_cut_14_9",
+    "clientId": 24148,
+    "serverId": 30423,
+    "frames": 1
   }
 ]

@@ -171,13 +171,12 @@ void MapView::drawFloor(short floor, const Position& cameraPosition, const TileP
         }
     }
 
-    // Pokémon com o sprite centralizado no sqm são desenhados depois de todos os sqms do andar (ver Tile::deferredCreatures)
-    std::vector<std::pair<CreaturePtr, Point>> deferred;
-    Tile::deferredCreatures = &deferred;
-
-    // shadows must be drawn over every ground of the floor, so ground has to be drawn first
+    // o chão do andar inteiro vem primeiro: o sprite centralizado no sqm (Pokémon, treinador e NPC maiores que 1 sqm)
+    // passa um pouco para os sqms vizinhos e o chão deles não pode cobri-lo. A criatura continua sendo desenhada no
+    // próprio sqm (na ordem das diagonais), para o balcão, a estante ou a parede logo à frente cobrirem quem está atrás
+    // (desenhada depois de todos os sqms ela ficava por cima dos móveis)
     bool drawShadows = m_shadows.enabled && (m_shadows.creatures || m_shadows.items);
-    if (g_game.getFeature(Otc::GameMapDrawGroundFirst) || drawShadows) {
+    {
         // ground
         for (auto& tile : tiles) {
             Point tileDrawPos = transformPositionTo2D(tile->getPosition(), cameraPosition);
@@ -204,35 +203,7 @@ void MapView::drawFloor(short floor, const Position& cameraPosition, const TileP
             tile->drawCreatures(tileDrawPos, m_lightView.get());
             tile->drawTop(tileDrawPos, m_lightView.get());
         }
-    } else {
-        // ground, bottom, creatures, top
-        for (auto& tile : tiles) {
-            Point tileDrawPos = transformPositionTo2D(tile->getPosition(), cameraPosition);
-
-            if (m_lightView) {
-                ItemPtr ground = tile->getGround();
-                if (ground && ground->isGround() && !ground->isTranslucent()) {
-                    m_lightView->setFieldBrightness(tileDrawPos, lightFloorStart, 0);
-                }
-            }
-
-            tile->drawGround(tileDrawPos, m_lightView.get());
-
-            tile->drawBottom(tileDrawPos, m_lightView.get());
-
-            if (m_crosshair && tile == crosshairTile) {
-                g_drawQueue->addTexturedRect(Rect(tileDrawPos, tileDrawPos + g_sprites.spriteSize() - 1),
-                                             m_crosshair, Rect(0, 0, m_crosshair->getSize()));
-            }
-
-            tile->drawCreatures(tileDrawPos, m_lightView.get());
-            tile->drawTop(tileDrawPos, m_lightView.get());
-        }
     }
-
-    Tile::deferredCreatures = nullptr;
-    for (auto& entry : deferred)
-        entry.first->draw(entry.second, true, m_lightView.get());
 
     for (const MissilePtr& missile : g_map.getFloorMissiles(floor)) {
         missile->draw(transformPositionTo2D(missile->getPosition(), cameraPosition), true, m_lightView.get());

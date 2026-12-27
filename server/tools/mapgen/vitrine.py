@@ -91,8 +91,9 @@ def build(g):
             g.add(ox + sx + index * 4 + col, oy + sy + row, (sets[poke][piece], locked))
 
 
-def place_entrance():
-    """Põe o teleporte de entrada no sqm da praça do Centro (troca o que já houver lá, mantendo o chão)."""
+def remove_entrance():
+    """Tira o teleporte de entrada do sqm da praça do Centro (o usuário pediu sem o portal; a sala continua, com o
+    teleporte de saída)."""
     ident, root = otbm.read(MAP)
     md = root.children[0]
     x, y = CENTRO_PORTAL
@@ -105,21 +106,18 @@ def place_entrance():
         for tile in area.children:
             if tile.type == otbm.OTBM_TILE and (bx + tile.data[0], by + tile.data[1]) == (x, y):
                 tile.children = [c for c in tile.children if struct.unpack_from('<H', c.data)[0] != TELEPORT]
-                ex, ey = ORIGIN[0] + ENTRY[0], ORIGIN[1] + ENTRY[1]
-                tile.children.append(otbm.item(TELEPORT, otbm.teleport_attrs(ex, ey, Z)))
                 otbm.write(MAP, ident, root)
                 return
-    sys.exit(f'não achei o sqm {x}, {y}, {Z} na praça do Centro para o teleporte de entrada')
+    sys.exit(f'não achei o sqm {x}, {y}, {Z} na praça do Centro')
 
 
 def write_portal_texts():
-    """Texto em cima dos dois teleportes, no fim do MAP_PORTALS (troca o bloco da vitrine se já existir)."""
+    """Texto em cima do teleporte de saída da sala, no fim do MAP_PORTALS (troca o bloco da vitrine se já existir)."""
     text = open(PORTALS_LUA, encoding='utf-8').read()
     if PORTALS_MARK in text:
         text = text[:text.index(PORTALS_MARK)] + '}\n'
     ex, ey = ORIGIN[0] + EXIT[0], ORIGIN[1] + EXIT[1]
-    block = PORTALS_MARK + (f'\t{{ x = {CENTRO_PORTAL[0]}, y = {CENTRO_PORTAL[1]}, z = {Z}, text = "Vitrine" }},\n'
-                            f'\t{{ x = {ex}, y = {ey}, z = {Z}, text = "Centro" }},\n')
+    block = PORTALS_MARK + f'\t{{ x = {ex}, y = {ey}, z = {Z}, text = "Centro" }},\n'
     end = text.rindex('}')
     open(PORTALS_LUA, 'w', encoding='utf-8', newline='\n').write(text[:end] + block + text[end:])
 
@@ -128,10 +126,9 @@ def main():
     g = Grid()
     build(g)
     laboratorio.apply_map(g, VITRINE_AREA)
-    place_entrance()
+    remove_entrance()
     write_portal_texts()
-    ex, ey = ORIGIN[0] + ENTRY[0], ORIGIN[1] + ENTRY[1]
-    print(f'vitrine dos sets em {ORIGIN} ({WIDTH}x{HEIGHT}), entrada em {ex}, {ey}, {Z}')
+    print(f'vitrine dos sets em {ORIGIN} ({WIDTH}x{HEIGHT}), sem portal de entrada na praça')
 
 
 if __name__ == '__main__':

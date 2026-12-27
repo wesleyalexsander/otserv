@@ -77,6 +77,13 @@ function Player:onTurn(direction)
 	return true
 end
 
+function Player:onRotateItem(item)
+	if hasEventCallback(EVENT_CALLBACK_ONROTATEITEM) then
+		return EventCallback(EVENT_CALLBACK_ONROTATEITEM, self, item)
+	end
+	return true
+end
+
 function Player:onTradeRequest(target, item)
 	if hasEventCallback(EVENT_CALLBACK_ONTRADEREQUEST) then
 		return EventCallback(EVENT_CALLBACK_ONTRADEREQUEST, self, target, item)

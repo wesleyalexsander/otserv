@@ -2426,6 +2426,10 @@ void Game::playerRotateItem(uint32_t playerId, const Position& pos, uint8_t stac
 		return;
 	}
 
+	if (!g_events->eventPlayerOnRotateItem(player, item)) {
+		return;
+	}
+
 	uint16_t newId = Item::items[item->getID()].rotateTo;
 	if (newId != 0) {
 		transformItem(item, newId);

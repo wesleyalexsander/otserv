@@ -42,6 +42,7 @@ class Events
 		int32_t playerOnReportRuleViolation = -1;
 		int32_t playerOnReportBug = -1;
 		int32_t playerOnTurn = -1;
+		int32_t playerOnRotateItem = -1;
 		int32_t playerOnTradeRequest = -1;
 		int32_t playerOnTradeAccept = -1;
 		int32_t playerOnTradeCompleted = -1;
@@ -84,6 +85,7 @@ class Events
 		void eventPlayerOnReportRuleViolation(Player* player, const std::string& targetName, uint8_t reportType, uint8_t reportReason, const std::string& comment, const std::string& translation);
 		bool eventPlayerOnReportBug(Player* player, const std::string& message, const Position& position, uint8_t category);
 		bool eventPlayerOnTurn(Player* player, Direction direction);
+		bool eventPlayerOnRotateItem(Player* player, Item* item);
 		bool eventPlayerOnTradeRequest(Player* player, Player* target, Item* item);
 		bool eventPlayerOnTradeAccept(Player* player, Player* target, Item* item, Item* targetItem);
 		void eventPlayerOnTradeCompleted(Player* player, Player* target, Item* item, Item* targetItem, bool isSuccess);

@@ -31,8 +31,10 @@ EVENT_CALLBACK_ONWRAPITEM = 27
 -- Monster
 EVENT_CALLBACK_ONDROPLOOT = 28
 EVENT_CALLBACK_ONSPAWN = 29
+-- Player (adicionado depois: girar item)
+EVENT_CALLBACK_ONROTATEITEM = 30
 -- last (for correct table counting)
-EVENT_CALLBACK_LAST = EVENT_CALLBACK_ONSPAWN
+EVENT_CALLBACK_LAST = EVENT_CALLBACK_ONROTATEITEM
 
 local callbacks = {
 	-- Creature
@@ -67,7 +69,8 @@ local callbacks = {
 	["onWrapItem"] = EVENT_CALLBACK_ONWRAPITEM,
 	-- Monster
 	["onDropLoot"] = EVENT_CALLBACK_ONDROPLOOT,
-	["onSpawn"] = EVENT_CALLBACK_ONSPAWN
+	["onSpawn"] = EVENT_CALLBACK_ONSPAWN,
+	["onRotateItem"] = EVENT_CALLBACK_ONROTATEITEM
 }
 
 local auxargs = {
