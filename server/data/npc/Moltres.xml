@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Moltres do laboratório inicial: parado voando ao lado do Professor Burst Unlimited (só decoração) -->
+<npc name="Moltres" walkinterval="0" floorchange="0">
+	<health now="100" max="100" />
+	<look type="2056" />
+</npc>

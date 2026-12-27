@@ -29,6 +29,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import otbm  # noqa: E402
 import fix_spawns  # noqa: E402
 import instances  # noqa: E402
+import laboratorio  # noqa: E402
 import minimap  # noqa: E402
 import rme  # noqa: E402
 from common import (BIG_ROCKS, BUSHES, COUNTER, DIRT, GRASS, GRASS_DECOR, HOUSES, LAMP, MAP, SAND, SERVER,  # noqa: E402
@@ -388,6 +389,7 @@ def main():
     spawns = pick_spawns(g, rng, hunts)
     apply_map(g)
     instances.main()  # os modelos das instâncias (o apply_map apagou todos os sqm)
+    laboratorio.main()  # o laboratório inicial dos personagens novos
     write_spawns(spawns, npcs)
     fix_spawns.fix()  # move os que caíram em borda de água ou árvore colocada depois (rme.py)
     write_houses()
