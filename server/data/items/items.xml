@@ -37762,4 +37762,168 @@
 		<attribute key="weight" value="20" />
 	</item>
 	<!-- EQUIP-ITEMS fim -->
+	<!-- ITENS-NOVOS: gerado por client/tools/pokesprites/import_items.py, nao edite a mao -->
+	<item id="30135" article="a" name="charizard helmet">
+		<attribute key="weight" value="4200" />
+		<attribute key="slotType" value="head" />
+		<attribute key="armor" value="9" />
+	</item>
+	<item id="30136" article="a" name="charizard armor">
+		<attribute key="weight" value="9500" />
+		<attribute key="slotType" value="body" />
+		<attribute key="armor" value="15" />
+	</item>
+	<item id="30137" article="a" name="charizard legs">
+		<attribute key="weight" value="6800" />
+		<attribute key="slotType" value="legs" />
+		<attribute key="armor" value="9" />
+	</item>
+	<item id="30138" article="a" name="charizard boots">
+		<attribute key="weight" value="2900" />
+		<attribute key="slotType" value="feet" />
+		<attribute key="armor" value="4" />
+	</item>
+	<item id="30139" article="a" name="charizard shield">
+		<attribute key="weight" value="6200" />
+		<attribute key="weaponType" value="shield" />
+		<attribute key="defense" value="36" />
+	</item>
+	<item id="30140" article="a" name="charizard backpack">
+		<attribute key="weight" value="1800" />
+		<attribute key="containerSize" value="20" />
+		<attribute key="slotType" value="backpack" />
+	</item>
+	<item id="30141" article="a" name="charizard flame sword">
+		<attribute key="weight" value="5000" />
+		<attribute key="weaponType" value="sword" />
+		<attribute key="attack" value="46" />
+		<attribute key="defense" value="28" />
+	</item>
+	<item id="30142" article="a" name="charizard ring">
+		<attribute key="weight" value="90" />
+		<attribute key="slotType" value="ring" />
+	</item>
+	<item id="30143" article="a" name="charizard necklace">
+		<attribute key="weight" value="500" />
+		<attribute key="slotType" value="necklace" />
+	</item>
+	<item id="30144" article="a" name="blastoise helmet">
+		<attribute key="weight" value="4200" />
+		<attribute key="slotType" value="head" />
+		<attribute key="armor" value="9" />
+	</item>
+	<item id="30145" article="a" name="blastoise armor">
+		<attribute key="weight" value="9500" />
+		<attribute key="slotType" value="body" />
+		<attribute key="armor" value="15" />
+	</item>
+	<item id="30146" article="a" name="blastoise legs">
+		<attribute key="weight" value="6800" />
+		<attribute key="slotType" value="legs" />
+		<attribute key="armor" value="9" />
+	</item>
+	<item id="30147" article="a" name="blastoise boots">
+		<attribute key="weight" value="2900" />
+		<attribute key="slotType" value="feet" />
+		<attribute key="armor" value="4" />
+	</item>
+	<item id="30148" article="a" name="blastoise shield">
+		<attribute key="weight" value="6200" />
+		<attribute key="weaponType" value="shield" />
+		<attribute key="defense" value="36" />
+	</item>
+	<item id="30149" article="a" name="blastoise backpack">
+		<attribute key="weight" value="1800" />
+		<attribute key="containerSize" value="20" />
+		<attribute key="slotType" value="backpack" />
+	</item>
+	<item id="30150" article="a" name="blastoise water cannon">
+		<attribute key="weight" value="5000" />
+		<attribute key="weaponType" value="sword" />
+		<attribute key="attack" value="46" />
+		<attribute key="defense" value="28" />
+	</item>
+	<item id="30151" article="a" name="blastoise ring">
+		<attribute key="weight" value="90" />
+		<attribute key="slotType" value="ring" />
+	</item>
+	<item id="30152" article="a" name="blastoise necklace">
+		<attribute key="weight" value="500" />
+		<attribute key="slotType" value="necklace" />
+	</item>
+	<item id="30153" article="a" name="venusaur helmet">
+		<attribute key="weight" value="4200" />
+		<attribute key="slotType" value="head" />
+		<attribute key="armor" value="9" />
+	</item>
+	<item id="30154" article="a" name="venusaur armor">
+		<attribute key="weight" value="9500" />
+		<attribute key="slotType" value="body" />
+		<attribute key="armor" value="15" />
+	</item>
+	<item id="30155" article="a" name="venusaur legs">
+		<attribute key="weight" value="6800" />
+		<attribute key="slotType" value="legs" />
+		<attribute key="armor" value="9" />
+	</item>
+	<item id="30156" article="a" name="venusaur boots">
+		<attribute key="weight" value="2900" />
+		<attribute key="slotType" value="feet" />
+		<attribute key="armor" value="4" />
+	</item>
+	<item id="30157" article="a" name="venusaur shield">
+		<attribute key="weight" value="6200" />
+		<attribute key="weaponType" value="shield" />
+		<attribute key="defense" value="36" />
+	</item>
+	<item id="30158" article="a" name="venusaur backpack">
+		<attribute key="weight" value="1800" />
+		<attribute key="containerSize" value="20" />
+		<attribute key="slotType" value="backpack" />
+	</item>
+	<item id="30159" article="a" name="venusaur leaf blade">
+		<attribute key="weight" value="5000" />
+		<attribute key="weaponType" value="sword" />
+		<attribute key="attack" value="46" />
+		<attribute key="defense" value="28" />
+	</item>
+	<item id="30160" article="a" name="venusaur ring">
+		<attribute key="weight" value="90" />
+		<attribute key="slotType" value="ring" />
+	</item>
+	<item id="30161" article="a" name="venusaur necklace">
+		<attribute key="weight" value="500" />
+		<attribute key="slotType" value="necklace" />
+	</item>
+	<item id="30162" article="a" name="mimic helmet">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30163" article="a" name="mimic armor">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30164" article="a" name="mimic boots">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30165" article="a" name="mimic shield">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30166" article="a" name="mimic sword">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30167" article="a" name="shiny mimic helmet">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30168" article="a" name="shiny mimic armor">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30169" article="a" name="shiny mimic boots">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30170" article="a" name="shiny mimic shield">
+		<attribute key="weight" value="20" />
+	</item>
+	<item id="30171" article="a" name="shiny mimic sword">
+		<attribute key="weight" value="20" />
+	</item>
+	<!-- ITENS-NOVOS fim -->
 </items>

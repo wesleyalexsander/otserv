@@ -1,20 +1,53 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Mimic" nameDescription="a mimic" race="blood" experience="0" speed="170">
-	<health now="30" max="30" />
-	<look type="92" corpse="1740" />
-	<targetchange interval="5000" chance="8" />
+<!-- Mimic: boss (ghost/dark), sprite própria (client/tools/pokesprites/import_creatures.py). Solta o set Mimic e o Shiny Mimic
+     (data/scripts/lib/pokemon_sets_custom.lua); a espécie fica em lib/pokemon_data.lua -->
+<monster name="Mimic" nameDescription="a Mimic" race="blood" experience="7000" speed="320">
+	<health now="40000" max="40000" />
+	<look type="3162" corpse="6336" />
+	<targetchange interval="4000" chance="10" />
 	<flags>
 		<flag summonable="0" />
 		<flag attackable="1" />
 		<flag hostile="1" />
 		<flag illusionable="0" />
 		<flag convinceable="0" />
-		<flag pushable="1" />
-		<flag canpushitems="0" />
-		<flag canpushcreatures="0" />
-		<flag targetdistance="5" />
-		<flag staticattack="0" />
+		<flag pushable="0" />
+		<flag canpushitems="1" />
+		<flag canpushcreatures="1" />
+		<flag targetdistance="1" />
+		<flag staticattack="90" />
 		<flag runonhealth="0" />
 	</flags>
-	<defenses armor="2" defense="3" />
+	<attacks>
+		<attack name="melee" interval="2000" min="0" max="-300" />
+		<!-- Crunch (dark, single) -->
+		<attack name="death" interval="2000" chance="22" min="-300" max="-450" range="1" target="1">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+		<!-- Lick (ghost, beam): a língua -->
+		<attack name="death" interval="2000" chance="18" min="-280" max="-420" length="5" spread="0">
+			<attribute key="areaEffect" value="mortarea" />
+		</attack>
+		<!-- Shadow Ball (ghost, single) -->
+		<attack name="death" interval="2000" chance="20" min="-320" max="-480" range="5" target="1">
+			<attribute key="shootEffect" value="death" />
+			<attribute key="areaEffect" value="mortarea" />
+		</attack>
+		<!-- poder do boss: a caixa abre e morde tudo em volta -->
+		<attack name="death" interval="2000" chance="20" radius="4" target="0" min="-450" max="-700">
+			<attribute key="areaEffect" value="mortarea" />
+		</attack>
+		<attack name="lifedrain" interval="2000" chance="12" radius="3" target="0" min="-300" max="-500">
+			<attribute key="areaEffect" value="redshimmer" />
+		</attack>
+	</attacks>
+	<defenses armor="40" defense="40">
+		<defense name="healing" interval="2000" chance="8" min="1000" max="2000">
+			<attribute key="areaEffect" value="redshimmer" />
+		</defense>
+	</defenses>
+	<immunities>
+		<immunity paralyze="1" />
+		<immunity invisible="1" />
+	</immunities>
 </monster>

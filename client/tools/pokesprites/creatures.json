@@ -1,0 +1,10 @@
+[
+  {
+    "name": "mimic",
+    "png": "tools/pokesprites/creatures/mimic.png",
+    "size": 64,
+    "duration": 120,
+    "lookType": 3162,
+    "frames": 10
+  }
+]

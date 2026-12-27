@@ -1,0 +1,450 @@
+[
+  {
+    "name": "charizard helmet",
+    "png": "tools/pokesprites/items/charizard_helmet.png",
+    "duration": 100,
+    "weight": 4200,
+    "attributes": {
+      "slotType": "head",
+      "armor": 9
+    },
+    "clientId": 23860,
+    "serverId": 30135,
+    "frames": 12
+  },
+  {
+    "name": "charizard armor",
+    "png": "tools/pokesprites/items/charizard_armor.png",
+    "duration": 100,
+    "weight": 9500,
+    "attributes": {
+      "slotType": "body",
+      "armor": 15
+    },
+    "clientId": 23861,
+    "serverId": 30136,
+    "frames": 12
+  },
+  {
+    "name": "charizard legs",
+    "png": "tools/pokesprites/items/charizard_legs.png",
+    "duration": 100,
+    "weight": 6800,
+    "attributes": {
+      "slotType": "legs",
+      "armor": 9
+    },
+    "clientId": 23862,
+    "serverId": 30137,
+    "frames": 12
+  },
+  {
+    "name": "charizard boots",
+    "png": "tools/pokesprites/items/charizard_boots.png",
+    "duration": 100,
+    "weight": 2900,
+    "attributes": {
+      "slotType": "feet",
+      "armor": 4
+    },
+    "clientId": 23863,
+    "serverId": 30138,
+    "frames": 12
+  },
+  {
+    "name": "charizard shield",
+    "png": "tools/pokesprites/items/charizard_shield.png",
+    "duration": 100,
+    "weight": 6200,
+    "attributes": {
+      "weaponType": "shield",
+      "defense": 36
+    },
+    "clientId": 23864,
+    "serverId": 30139,
+    "frames": 12
+  },
+  {
+    "name": "charizard backpack",
+    "png": "tools/pokesprites/items/charizard_backpack.png",
+    "duration": 100,
+    "weight": 1800,
+    "container": 20,
+    "attributes": {
+      "slotType": "backpack"
+    },
+    "clientId": 23865,
+    "serverId": 30140,
+    "frames": 12
+  },
+  {
+    "name": "charizard flame sword",
+    "png": "tools/pokesprites/items/charizard_sword.png",
+    "duration": 100,
+    "weight": 5000,
+    "attributes": {
+      "weaponType": "sword",
+      "attack": 46,
+      "defense": 28
+    },
+    "clientId": 23866,
+    "serverId": 30141,
+    "frames": 12
+  },
+  {
+    "name": "charizard ring",
+    "png": "tools/pokesprites/items/charizard_ring.png",
+    "duration": 100,
+    "weight": 90,
+    "attributes": {
+      "slotType": "ring"
+    },
+    "clientId": 23867,
+    "serverId": 30142,
+    "frames": 12
+  },
+  {
+    "name": "charizard necklace",
+    "png": "tools/pokesprites/items/charizard_amulet.png",
+    "duration": 100,
+    "weight": 500,
+    "attributes": {
+      "slotType": "necklace"
+    },
+    "clientId": 23868,
+    "serverId": 30143,
+    "frames": 12
+  },
+  {
+    "name": "blastoise helmet",
+    "png": "tools/pokesprites/items/blastoise_helmet.png",
+    "duration": 100,
+    "weight": 4200,
+    "attributes": {
+      "slotType": "head",
+      "armor": 9
+    },
+    "clientId": 23869,
+    "serverId": 30144,
+    "frames": 12
+  },
+  {
+    "name": "blastoise armor",
+    "png": "tools/pokesprites/items/blastoise_armor.png",
+    "duration": 100,
+    "weight": 9500,
+    "attributes": {
+      "slotType": "body",
+      "armor": 15
+    },
+    "clientId": 23870,
+    "serverId": 30145,
+    "frames": 12
+  },
+  {
+    "name": "blastoise legs",
+    "png": "tools/pokesprites/items/blastoise_legs.png",
+    "duration": 100,
+    "weight": 6800,
+    "attributes": {
+      "slotType": "legs",
+      "armor": 9
+    },
+    "clientId": 23871,
+    "serverId": 30146,
+    "frames": 12
+  },
+  {
+    "name": "blastoise boots",
+    "png": "tools/pokesprites/items/blastoise_boots.png",
+    "duration": 100,
+    "weight": 2900,
+    "attributes": {
+      "slotType": "feet",
+      "armor": 4
+    },
+    "clientId": 23872,
+    "serverId": 30147,
+    "frames": 12
+  },
+  {
+    "name": "blastoise shield",
+    "png": "tools/pokesprites/items/blastoise_shield.png",
+    "duration": 100,
+    "weight": 6200,
+    "attributes": {
+      "weaponType": "shield",
+      "defense": 36
+    },
+    "clientId": 23873,
+    "serverId": 30148,
+    "frames": 12
+  },
+  {
+    "name": "blastoise backpack",
+    "png": "tools/pokesprites/items/blastoise_backpack.png",
+    "duration": 100,
+    "weight": 1800,
+    "container": 20,
+    "attributes": {
+      "slotType": "backpack"
+    },
+    "clientId": 23874,
+    "serverId": 30149,
+    "frames": 12
+  },
+  {
+    "name": "blastoise water cannon",
+    "png": "tools/pokesprites/items/blastoise_sword.png",
+    "duration": 100,
+    "weight": 5000,
+    "attributes": {
+      "weaponType": "sword",
+      "attack": 46,
+      "defense": 28
+    },
+    "clientId": 23875,
+    "serverId": 30150,
+    "frames": 12
+  },
+  {
+    "name": "blastoise ring",
+    "png": "tools/pokesprites/items/blastoise_ring.png",
+    "duration": 100,
+    "weight": 90,
+    "attributes": {
+      "slotType": "ring"
+    },
+    "clientId": 23876,
+    "serverId": 30151,
+    "frames": 12
+  },
+  {
+    "name": "blastoise necklace",
+    "png": "tools/pokesprites/items/blastoise_amulet.png",
+    "duration": 100,
+    "weight": 500,
+    "attributes": {
+      "slotType": "necklace"
+    },
+    "clientId": 23877,
+    "serverId": 30152,
+    "frames": 12
+  },
+  {
+    "name": "venusaur helmet",
+    "png": "tools/pokesprites/items/venusaur_helmet.png",
+    "duration": 100,
+    "weight": 4200,
+    "attributes": {
+      "slotType": "head",
+      "armor": 9
+    },
+    "clientId": 23878,
+    "serverId": 30153,
+    "frames": 12
+  },
+  {
+    "name": "venusaur armor",
+    "png": "tools/pokesprites/items/venusaur_armor.png",
+    "duration": 100,
+    "weight": 9500,
+    "attributes": {
+      "slotType": "body",
+      "armor": 15
+    },
+    "clientId": 23879,
+    "serverId": 30154,
+    "frames": 12
+  },
+  {
+    "name": "venusaur legs",
+    "png": "tools/pokesprites/items/venusaur_legs.png",
+    "duration": 100,
+    "weight": 6800,
+    "attributes": {
+      "slotType": "legs",
+      "armor": 9
+    },
+    "clientId": 23880,
+    "serverId": 30155,
+    "frames": 12
+  },
+  {
+    "name": "venusaur boots",
+    "png": "tools/pokesprites/items/venusaur_boots.png",
+    "duration": 100,
+    "weight": 2900,
+    "attributes": {
+      "slotType": "feet",
+      "armor": 4
+    },
+    "clientId": 23881,
+    "serverId": 30156,
+    "frames": 12
+  },
+  {
+    "name": "venusaur shield",
+    "png": "tools/pokesprites/items/venusaur_shield.png",
+    "duration": 100,
+    "weight": 6200,
+    "attributes": {
+      "weaponType": "shield",
+      "defense": 36
+    },
+    "clientId": 23882,
+    "serverId": 30157,
+    "frames": 12
+  },
+  {
+    "name": "venusaur backpack",
+    "png": "tools/pokesprites/items/venusaur_backpack.png",
+    "duration": 100,
+    "weight": 1800,
+    "container": 20,
+    "attributes": {
+      "slotType": "backpack"
+    },
+    "clientId": 23883,
+    "serverId": 30158,
+    "frames": 12
+  },
+  {
+    "name": "venusaur leaf blade",
+    "png": "tools/pokesprites/items/venusaur_sword.png",
+    "duration": 100,
+    "weight": 5000,
+    "attributes": {
+      "weaponType": "sword",
+      "attack": 46,
+      "defense": 28
+    },
+    "clientId": 23884,
+    "serverId": 30159,
+    "frames": 12
+  },
+  {
+    "name": "venusaur ring",
+    "png": "tools/pokesprites/items/venusaur_ring.png",
+    "duration": 100,
+    "weight": 90,
+    "attributes": {
+      "slotType": "ring"
+    },
+    "clientId": 23885,
+    "serverId": 30160,
+    "frames": 12
+  },
+  {
+    "name": "venusaur necklace",
+    "png": "tools/pokesprites/items/venusaur_amulet.png",
+    "duration": 100,
+    "weight": 500,
+    "attributes": {
+      "slotType": "necklace"
+    },
+    "clientId": 23886,
+    "serverId": 30161,
+    "frames": 12
+  },
+  {
+    "name": "mimic helmet",
+    "png": "tools/pokesprites/items/mimic_helmet.png",
+    "duration": 120,
+    "weight": 20,
+    "attributes": {},
+    "clientId": 23887,
+    "serverId": 30162,
+    "frames": 7
+  },
+  {
+    "name": "mimic armor",
+    "png": "tools/pokesprites/items/mimic_armor.png",
+    "duration": 120,
+    "weight": 20,
+    "attributes": {},
+    "clientId": 23888,
+    "serverId": 30163,
+    "frames": 7
+  },
+  {
+    "name": "mimic boots",
+    "png": "tools/pokesprites/items/mimic_boots.png",
+    "duration": 120,
+    "weight": 20,
+    "attributes": {},
+    "clientId": 23889,
+    "serverId": 30164,
+    "frames": 7
+  },
+  {
+    "name": "mimic shield",
+    "png": "tools/pokesprites/items/mimic_shield.png",
+    "duration": 120,
+    "weight": 20,
+    "attributes": {},
+    "clientId": 23890,
+    "serverId": 30165,
+    "frames": 7
+  },
+  {
+    "name": "mimic sword",
+    "png": "tools/pokesprites/items/mimic_sword.png",
+    "duration": 120,
+    "weight": 20,
+    "attributes": {},
+    "clientId": 23891,
+    "serverId": 30166,
+    "frames": 7
+  },
+  {
+    "name": "shiny mimic helmet",
+    "png": "tools/pokesprites/items/shiny_mimic_helmet.png",
+    "duration": 120,
+    "weight": 20,
+    "attributes": {},
+    "clientId": 23892,
+    "serverId": 30167,
+    "frames": 7
+  },
+  {
+    "name": "shiny mimic armor",
+    "png": "tools/pokesprites/items/shiny_mimic_armor.png",
+    "duration": 120,
+    "weight": 20,
+    "attributes": {},
+    "clientId": 23893,
+    "serverId": 30168,
+    "frames": 7
+  },
+  {
+    "name": "shiny mimic boots",
+    "png": "tools/pokesprites/items/shiny_mimic_boots.png",
+    "duration": 120,
+    "weight": 20,
+    "attributes": {},
+    "clientId": 23894,
+    "serverId": 30169,
+    "frames": 7
+  },
+  {
+    "name": "shiny mimic shield",
+    "png": "tools/pokesprites/items/shiny_mimic_shield.png",
+    "duration": 120,
+    "weight": 20,
+    "attributes": {},
+    "clientId": 23895,
+    "serverId": 30170,
+    "frames": 7
+  },
+  {
+    "name": "shiny mimic sword",
+    "png": "tools/pokesprites/items/shiny_mimic_sword.png",
+    "duration": 120,
+    "weight": 20,
+    "attributes": {},
+    "clientId": 23896,
+    "serverId": 30171,
+    "frames": 7
+  }
+]

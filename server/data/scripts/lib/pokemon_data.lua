@@ -600,4 +600,11 @@ POKEMON_SPECIES = {
 		catchRate = 3, wildLevel = { 65, 75 }, abilities = { "corpo_igneo", "ferocidade" }, evYield = { atk = 1, spatk = 2 },
 		moves = { { 1, "brasa" }, { 30, "sopro_de_fogo" }, { 45, "drenar_vida" }, { 60, "erupcao" }, { 70, "ceifar" } },
 	},
+	-- boss: não é capturado e não escala pelo nível (força do monsters/mimic.xml); solta o set Mimic (lib/pokemon_sets_custom.lua)
+	["mimic"] = {
+		boss = true,
+		types = { "ghost", "dark" }, base = { hp = 150, atk = 130, def = 140, spatk = 100, spdef = 120, speed = 60 },
+		catchRate = 3, wildLevel = { 165, 165 }, abilities = { "carapaca", "ferocidade" }, evYield = { def = 3 },
+		moves = { { 1, "mordida" }, { 1, "toque_sombrio" }, { 1, "drenar_vida" }, { 1, "ceifar" } },
+	},
 }
