@@ -72,6 +72,7 @@ OUTFIT_SHADERS = {
 		{id = "namorados", name = "Dia dos Namorados", desc = "Corações subindo e brilho rosa pulsando."},
 		{id = "carnaval", name = "Carnaval", desc = "Confete colorido caindo e contorno arco-íris."},
 		{id = "festajunina", name = "Festa Junina", desc = "Bandeirinhas, brasas da fogueira e luz quente."},
+		{id = "crystal", name = "Cristal", desc = "Cristal lapidado com um feixe de prisma passando."},
 	},
 }
 
@@ -168,6 +169,8 @@ function OutfitShaders.apply(player, target, id)
 		entry.data.shader = id
 		Pokemon.save(player, entry)
 		CreatureForms.setShader(summon, id)
+		-- o Poke Inventário mostra o Pokémon com o shader
+		Pokemon.sendParty(player)
 		return true, Pokemon.displayName(entry.data)
 	end
 	player:setStorageValue(OUTFIT_SHADERS.storage, id ~= "" and indexOf(id) or 0)

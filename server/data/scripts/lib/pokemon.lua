@@ -3521,6 +3521,8 @@ function Pokemon.sendParty(player)
 			end
 			local info = Pokemon.describe(data, player)
 			info.clientId = ball:getType():getClientId()
+			-- shader escolhido (creaturescripts/outfitshaders.lua): o Poke Inventário desenha o Pokémon com ele
+			info.shader = data.shader or ""
 			creatures[#creatures + 1] = info
 		end
 	end

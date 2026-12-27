@@ -68,6 +68,15 @@ local function setFill(bar, ratio, width)
   fill:setVisible(w >= 4)
 end
 
+-- aparência do Pokémon da equipe com o shader escolhido para ele (game_outfitshaders, registrados no game_shaders)
+local function creatureOutfit(creature)
+  local outfit = {type = creature.lookType}
+  if creature.shader and creature.shader ~= '' then
+    outfit.shader = 'outfit_' .. creature.shader
+  end
+  return outfit
+end
+
 local function activeCreature()
   for _, creature in ipairs(party and party.creatures or {}) do
     if creature.out then return creature end
@@ -86,7 +95,7 @@ local function updateHero()
   if creature then
     hero.name:setText((creature.shiny and 'Shiny ' or '') .. creature.name)
     hero.level:setText('Nv. ' .. creature.level)
-    hero.portrait.creature:setOutfit({type = creature.lookType})
+    hero.portrait.creature:setOutfit(creatureOutfit(creature))
     OutfitCenter.apply(hero.portrait.creature, creature.lookType)
     local health, maxHealth = creature.health or 0, math.max(1, creature.maxHealth or 1)
     hero.hpValue:setText(tostring(health))
@@ -123,7 +132,7 @@ local function updateTeam()
     local slot = g_ui.createWidget('PokeInvTeamSlot', team)
     if creature then
       total = total + creature.level
-      slot.creature:setOutfit({type = creature.lookType})
+      slot.creature:setOutfit(creatureOutfit(creature))
       -- corpo no centro mesmo com lança/cauda de um lado só (gamelib/outfitcenter.lua)
       OutfitCenter.apply(slot.creature, creature.lookType)
       -- desmaiado: apagado sob uma camada escura (o UICreature não tinge a outfit), moldura avermelhada e sem a barra

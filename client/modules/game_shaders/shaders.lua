@@ -32,7 +32,7 @@ function init()
       "sage", "sharingan", "rinnegan", "chidori", "rasengan", "eightgates", "cursemark", "amaterasu",
       "ssjtwo", "ssjfour", "ssjgod", "ssjblue", "ultrainstinct", "ultraego", "legendary", "kamehameha",
       "flashvibrate",
-      "halloween", "natal", "anonovo", "pascoa", "namorados", "carnaval", "festajunina" }) do
+      "halloween", "natal", "anonovo", "pascoa", "namorados", "carnaval", "festajunina", "crystal" }) do
     g_shaders.createOutfitShader("outfit_" .. id, "/shaders/outfit_outline_ultra", "/shaders/outfit_" .. id)
   end
   -- silhueta branca da animação de evoluir (servidor: Pokemon.evolveAnimated); não é escolhido pelo jogador

@@ -58,6 +58,12 @@ local function applyShader(creature, shader, force)
   if shader and creature.auraShader == shader and not force then return end
   local outfit = creature:getOutfit()
   if not outfit then return end
+  -- invisível (/ghost ou magia): o servidor manda o outfit vazio, que vira o efeito 13. Sem shader nem aura, senão
+  -- eles continuam desenhados; quando o outfit de verdade volta, o onOutfitChange põe o shader de novo
+  if outfit.type == 0 and outfit.auxType == 13 then
+    creature.auraShader = nil
+    return
+  end
   outfit.shader = shader or ''
   creature.auraShader = shader
   creature.applyingForm = true
