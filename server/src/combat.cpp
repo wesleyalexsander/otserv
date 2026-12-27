@@ -6,6 +6,7 @@
 #include "combat.h"
 
 #include "game.h"
+#include "spectate/spectate.h"
 #include "weapons.h"
 #include "configmanager.h"
 #include "events.h"
@@ -324,6 +325,10 @@ bool Combat::isProtected(const Player* attacker, const Player* target)
 
 ReturnValue Combat::canDoCombat(Creature* attacker, Creature* target)
 {
+	if (g_spectate.isSpectator(target)) {
+		return RETURNVALUE_NOTPOSSIBLE;
+	}
+
 	if (!attacker) {
 		return g_events->eventCreatureOnTargetCombat(attacker, target);
 	}

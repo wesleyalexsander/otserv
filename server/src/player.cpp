@@ -10,6 +10,7 @@
 #include "creatureevent.h"
 #include "events.h"
 #include "game.h"
+#include "spectate/spectate.h"
 #include "iologindata.h"
 #include "monster.h"
 #include "movement.h"
@@ -708,6 +709,11 @@ bool Player::canSeeCreature(const Creature* creature) const
 {
 	if (creature == this) {
 		return true;
+	}
+
+	// espectador (spectate) não aparece para ninguém, nem para GM
+	if (g_spectate.isSpectator(creature)) {
+		return false;
 	}
 
 	if (creature->isInGhostMode() && !canSeeGhostMode(creature)) {

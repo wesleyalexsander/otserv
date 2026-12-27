@@ -1097,6 +1097,10 @@ function Pokemon.setAddon(player, index)
 end
 
 function Pokemon.release(player, ball)
+	-- assistindo uma transmissão o jogador é um fantasma no sqm de quem transmite (data/scripts/spectate)
+	if player:isSpectating() then
+		return false
+	end
 	local data = Pokemon.read(ball)
 	if not data then
 		return false

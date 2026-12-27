@@ -1,0 +1,9 @@
+Module
+  name: game_tv
+  description: TV ao vivo: transmita com a câmera e assista pela televisão
+  author: Klauszera
+  sandboxed: true
+  scripts: [ tv ]
+  dependencies: [ game_interface ]
+  @onLoad: init()
+  @onUnload: terminate()

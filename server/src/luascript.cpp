@@ -10,6 +10,7 @@
 #include "chat.h"
 #include "player.h"
 #include "game.h"
+#include "spectate/spectate.h"
 #include "protocolstatus.h"
 #include "spells.h"
 #include "iologindata.h"
@@ -3087,6 +3088,8 @@ void LuaScriptInterface::registerFunctions()
 
 	// exclusively for wands & distance weapons
 	registerMethod("Weapon", "shootType", LuaScriptInterface::luaWeaponShootType);
+
+	Spectate::registerLua(luaState);
 }
 
 #undef registerEnum

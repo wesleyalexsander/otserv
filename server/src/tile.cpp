@@ -11,6 +11,7 @@
 #include "creature.h"
 #include "combat.h"
 #include "game.h"
+#include "spectate/spectate.h"
 #include "mailbox.h"
 #include "monster.h"
 #include "movement.h"
@@ -1352,7 +1353,8 @@ void Tile::postAddNotification(Thing* thing, const Cylinder* oldParent, int32_t 
 		}
 	}
 
-	if (link == LINK_OWNER) {
+	// espectador (spectate) anda como fantasma: sem teleporte, scripts de passo nem campos
+	if (link == LINK_OWNER && !g_spectate.isSpectator(creature)) {
 		if (hasFlag(TILESTATE_TELEPORT)) {
 			Teleport* teleport = getTeleportItem();
 			if (teleport) {
@@ -1401,7 +1403,7 @@ void Tile::postRemoveNotification(Thing* thing, const Cylinder* newParent, int32
 
 	//calling movement scripts
 	Creature* creature = thing->getCreature();
-	if (creature) {
+	if (creature && !g_spectate.isSpectator(creature)) {
 		g_moveEvents->onCreatureMove(creature, this, MOVE_EVENT_STEP_OUT);
 	} else {
 		Item* item = thing->getItem();

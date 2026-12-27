@@ -446,5 +446,30 @@
     "clientId": 23896,
     "serverId": 30171,
     "frames": 7
+  },
+  {
+    "name": "camera",
+    "png": "tools/pokesprites/items/tv_camera.png",
+    "duration": 500,
+    "weight": 800,
+    "attributes": {
+      "description": "Use para transmitir ao vivo: outros jogadores assistem pela TV."
+    },
+    "clientId": 23897,
+    "serverId": 30172,
+    "frames": 2
+  },
+  {
+    "name": "television",
+    "png": "tools/pokesprites/items/tv_screen.png",
+    "duration": 220,
+    "weight": 0,
+    "fixed": true,
+    "attributes": {
+      "description": "Use para ver os canais ao vivo."
+    },
+    "clientId": 23898,
+    "serverId": 30173,
+    "frames": 4
   }
 ]

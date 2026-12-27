@@ -5,6 +5,7 @@ A lista está em items.json (nesta pasta): [{"name", "png", "duration", "weight"
 ordem dos ids. O 1º item novo fica com o client id (itens do .dat original + 1) e o server id (maior id do items.otb
 original + 1), os outros em seguida; o script grava os ids no json e imprime a lista. "attributes" vira
 <attribute key value> no items.xml (slotType, armor, attack...) e "container" deixa o item abrir como mochila.
+"fixed": true faz um objeto de chão (TV do sistema de TV): bloqueia o sqm e não pode ser pego nem arrastado.
 
 A primeira execução guarda os originais em Tibia.antes-itens.dat|spr e items.antes-itens.otb e todas partem deles, então
 dá para rodar de novo (mudar um PNG, acrescentar um item) sem duplicar nada. Se outro importador (import_outfits.py,
@@ -49,10 +50,11 @@ MARK_BEGIN = '\t<!-- ITENS-NOVOS: gerado por client/tools/pokesprites/import_ite
 MARK_END = '\t<!-- ITENS-NOVOS fim -->\n'
 
 # atributos do .dat 10.98 (código no arquivo)
-DAT_CONTAINER, DAT_PICKUPABLE = 4, 17
+DAT_CONTAINER, DAT_NOT_WALKABLE, DAT_NOT_MOVEABLE, DAT_NOT_PATHABLE, DAT_PICKUPABLE = 4, 12, 13, 15, 17
 # items.otb: grupo do nó e flags
 OTB_GROUP_NONE, OTB_GROUP_CONTAINER = 0, 2
 OTB_ATTR_SERVERID, OTB_ATTR_CLIENTID = 0x10, 0x11
+FLAG_BLOCK_SOLID, FLAG_BLOCK_PATHFIND = 1 << 0, 1 << 2
 FLAG_PICKUPABLE, FLAG_MOVEABLE, FLAG_ANIMATION = 1 << 5, 1 << 6, 1 << 24
 
 
@@ -109,7 +111,10 @@ def main():
                 sprite_ids.append(count + len(blobs))
         if item.get('container'):
             things.append(DAT_CONTAINER)
-        things.append(DAT_PICKUPABLE)
+        if item.get('fixed'):
+            things += bytes([DAT_NOT_WALKABLE, DAT_NOT_MOVEABLE, DAT_NOT_PATHABLE])
+        else:
+            things.append(DAT_PICKUPABLE)
         things.append(0xFF)
         things += bytes([1, 1, 1, 1, 1, 1, phases])  # 1x1, 1 camada, sem padrões, quadros
         if phases > 1:
@@ -144,7 +149,11 @@ def main():
 
     # items.otb: os itens novos no fim
     for item in items:
-        flags = FLAG_PICKUPABLE | FLAG_MOVEABLE | (FLAG_ANIMATION if item['frames'] > 1 else 0)
+        if item.get('fixed'):
+            flags = FLAG_BLOCK_SOLID | FLAG_BLOCK_PATHFIND
+        else:
+            flags = FLAG_PICKUPABLE | FLAG_MOVEABLE
+        flags |= FLAG_ANIMATION if item['frames'] > 1 else 0
         node = otbm.Node(OTB_GROUP_CONTAINER if item.get('container') else OTB_GROUP_NONE)
         node.data += struct.pack('<I', flags)
         node.data += struct.pack('<BHH', OTB_ATTR_SERVERID, 2, item['serverId'])
@@ -161,7 +170,8 @@ def main():
     for item in items:
         article = 'an' if item['name'][0] in 'aeiou' else 'a'
         block.append('\t<item id="%d" article="%s" name="%s">\n' % (item['serverId'], article, item['name']))
-        block.append('\t\t<attribute key="weight" value="%d" />\n' % item['weight'])
+        if item.get('weight'):
+            block.append('\t\t<attribute key="weight" value="%d" />\n' % item['weight'])
         if item.get('container'):
             block.append('\t\t<attribute key="containerSize" value="%d" />\n' % item['container'])
         for key, value in item.get('attributes', {}).items():

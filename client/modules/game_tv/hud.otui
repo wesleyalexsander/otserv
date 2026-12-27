@@ -1,0 +1,104 @@
+TvHudButton < UIButton
+  size: 58 22
+  font: gacha-small
+  color: #ffffff
+  text-offset: 0 1
+  image-source: /images/game/tv/hud_blue
+  change-cursor-image: true
+  cursor: pointer
+  $hover:
+    image-source: /images/game/tv/hud_blue_hover
+  $pressed:
+    image-source: /images/game/tv/hud_blue_down
+
+TvHudRedButton < TvHudButton
+  image-source: /images/game/tv/hud_red
+  $hover:
+    image-source: /images/game/tv/hud_red_hover
+  $pressed:
+    image-source: /images/game/tv/hud_red_down
+
+UIWidget
+  id: tvHud
+  size: 340 58
+  anchors.top: parent.top
+  anchors.horizontalCenter: parent.horizontalCenter
+  margin-top: 8
+  image-source: /images/game/pokemon/bar
+  image-border: 12
+  focusable: false
+  visible: false
+
+  UIWidget
+    id: dot
+    size: 10 10
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 12
+    margin-top: 13
+    image-source: /images/game/tv/live_dot
+    phantom: true
+
+  Label
+    id: state
+    anchors.left: dot.right
+    anchors.verticalCenter: dot.verticalCenter
+    margin-left: 6
+    margin-top: 1
+    font: gacha-small
+    color: #ff6b6b
+    text-auto-resize: true
+    phantom: true
+
+  Label
+    id: title
+    height: 20
+    anchors.left: state.right
+    anchors.right: primary.left
+    anchors.verticalCenter: dot.verticalCenter
+    margin-left: 8
+    margin-right: 8
+    margin-top: 1
+    font: gacha-bold
+    color: #f1f3f8
+    phantom: true
+
+  UIWidget
+    id: eye
+    size: 14 14
+    anchors.left: parent.left
+    anchors.bottom: parent.bottom
+    margin-left: 10
+    margin-bottom: 11
+    image-source: /images/game/tv/icon_eye
+    image-color: #c9cedb
+    phantom: true
+
+  Label
+    id: info
+    height: 18
+    anchors.left: eye.right
+    anchors.right: primary.left
+    anchors.verticalCenter: eye.verticalCenter
+    margin-left: 6
+    margin-right: 8
+    margin-top: 1
+    font: gacha-small
+    color: #c9cedb
+    phantom: true
+
+  TvHudRedButton
+    id: primary
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-right: 10
+    margin-bottom: 7
+    @onClick: modules.game_tv.hudPrimary()
+
+  TvHudButton
+    id: secondary
+    anchors.right: parent.right
+    anchors.top: parent.top
+    margin-right: 10
+    margin-top: 7
+    @onClick: modules.game_tv.hudSecondary()

@@ -8,6 +8,7 @@
 #include "combat.h"
 #include "creature.h"
 #include "game.h"
+#include "spectate/spectate.h"
 #include "monster.h"
 
 extern Game g_game;
@@ -325,6 +326,8 @@ void Map::moveCreature(Creature& creature, Tile& newTile, bool forceTeleport/* =
 
 	oldTile.postRemoveNotification(&creature, &newTile, 0);
 	newTile.postAddNotification(&creature, &oldTile, 0);
+
+	g_spectate.onCreatureMove(&creature);
 }
 
 void Map::getSpectatorsInternal(SpectatorVec& spectators, const Position& centerPos, int32_t minRangeX, int32_t maxRangeX, int32_t minRangeY, int32_t maxRangeY, int32_t minRangeZ, int32_t maxRangeZ, bool onlyPlayers) const

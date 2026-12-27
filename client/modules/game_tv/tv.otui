@@ -1,0 +1,414 @@
+TvSmall < Label
+  font: gacha-small
+  color: #8a91a3
+  text-auto-resize: true
+
+TvBold < Label
+  font: gacha-bold
+  color: #f1f3f8
+  text-auto-resize: true
+
+TvIconButton < UIButton
+  size: 30 30
+  image-source: /images/game/eggbanner/iconbutton
+  image-border: 8
+  change-cursor-image: true
+  cursor: pointer
+  $hover:
+    image-source: /images/game/eggbanner/iconbutton_hover
+
+TvTab < UIButton
+  height: 30
+  font: gacha-bold
+  color: #c9d1e2
+  text-offset: 0 1
+  image-source: /images/game/pokebuild/tab
+  image-border: 8
+  change-cursor-image: true
+  cursor: pointer
+  $hover !on:
+    image-source: /images/game/pokebuild/tab_hover
+    color: #ffffff
+  $on:
+    image-source: /images/game/pokebuild/tab_on
+    color: #ffffff
+
+TvModalButton < UIButton
+  size: 150 34
+  font: gacha-bold
+  color: #ffffff
+  text-offset: 0 1
+  image-source: /images/game/tv/modal_blue
+  change-cursor-image: true
+  cursor: pointer
+  $hover:
+    image-source: /images/game/tv/modal_blue_hover
+  $pressed:
+    image-source: /images/game/tv/modal_blue_down
+
+TvCancelButton < UIButton
+  size: 150 34
+  font: gacha-bold
+  color: #c9d1e2
+  text-offset: 0 1
+  image-source: /images/game/pokebuild/tab
+  image-border: 8
+  change-cursor-image: true
+  cursor: pointer
+  $hover:
+    image-source: /images/game/pokebuild/tab_hover
+    color: #ffffff
+
+TvRow < UIWidget
+  height: 62
+  image-source: /images/game/pokebuild/row
+  image-border: 8
+  change-cursor-image: true
+  cursor: pointer
+  $hover !on:
+    image-source: /images/game/pokebuild/row_hover
+  $on:
+    image-source: /images/game/pokebuild/row_on
+
+  UIWidget
+    id: slot
+    size: 50 50
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 6
+    image-source: /images/game/pokebuild/slot
+    image-border: 6
+    phantom: true
+
+    UICreature
+      id: outfit
+      size: 48 48
+      anchors.centerIn: parent
+      phantom: true
+
+  UIWidget
+    id: eye
+    size: 14 14
+    anchors.right: parent.right
+    anchors.top: parent.top
+    margin-right: 12
+    margin-top: 14
+    image-source: /images/game/tv/icon_eye
+    image-color: #c9cedb
+    phantom: true
+
+  Label
+    id: viewers
+    anchors.right: eye.left
+    anchors.verticalCenter: eye.verticalCenter
+    margin-right: 6
+    margin-top: 1
+    font: gacha-bold
+    color: #f1f3f8
+    text-auto-resize: true
+    phantom: true
+
+  UIWidget
+    id: lock
+    size: 14 14
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-right: 12
+    margin-bottom: 14
+    image-source: /images/game/battlepass/icon_lock
+    phantom: true
+
+  Label
+    id: access
+    anchors.right: lock.left
+    anchors.verticalCenter: lock.verticalCenter
+    margin-right: 6
+    margin-top: 1
+    font: gacha-small
+    color: #c9cedb
+    text-auto-resize: true
+    phantom: true
+
+  Label
+    id: title
+    height: 20
+    anchors.left: slot.right
+    anchors.right: viewers.left
+    anchors.top: parent.top
+    margin-left: 12
+    margin-right: 10
+    margin-top: 13
+    font: gacha-bold
+    color: #f1f3f8
+    phantom: true
+
+  Label
+    id: info
+    height: 18
+    anchors.left: title.left
+    anchors.right: access.left
+    anchors.bottom: parent.bottom
+    margin-right: 10
+    margin-bottom: 13
+    font: gacha-small
+    color: #c9cedb
+    phantom: true
+
+UIWindow
+  id: tvWindow
+  size: 480 560
+  anchors.centerIn: parent
+  image-source: /images/game/pokebuild/window
+  image-border: 10
+  visible: false
+
+  Label
+    id: title
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 16
+    margin-left: 20
+    font: gacha-title
+    color: #f1f3f8
+    text: TV ao vivo
+    text-auto-resize: true
+
+  UIWidget
+    id: liveDot
+    size: 10 10
+    anchors.left: title.right
+    anchors.verticalCenter: title.verticalCenter
+    margin-left: 10
+    image-source: /images/game/tv/live_dot
+
+  TvSmall
+    id: subtitle
+    anchors.left: liveDot.right
+    anchors.verticalCenter: liveDot.verticalCenter
+    margin-left: 6
+    margin-top: 1
+
+  TvIconButton
+    id: closeButton
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 14
+    margin-right: 16
+    @onClick: modules.game_tv.hide()
+
+    UIWidget
+      size: 16 16
+      anchors.centerIn: parent
+      phantom: true
+      image-source: /images/game/eggbanner/icon_close
+
+  TvIconButton
+    id: refreshButton
+    anchors.top: closeButton.top
+    anchors.right: closeButton.left
+    margin-right: 6
+    @onClick: modules.game_tv.refresh()
+
+    UIWidget
+      size: 14 14
+      anchors.centerIn: parent
+      phantom: true
+      image-source: /images/game/pokeinventory/icon_refresh
+
+  UIWidget
+    id: tabs
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 62
+    margin-left: 20
+    margin-right: 20
+    height: 30
+    layout:
+      type: horizontalBox
+      spacing: 6
+      fit-children: false
+
+    TvTab
+      id: all
+      width: 142
+      @onClick: modules.game_tv.setFilter('all')
+
+    TvTab
+      id: open
+      width: 142
+      @onClick: modules.game_tv.setFilter('open')
+
+    TvTab
+      id: locked
+      width: 142
+      @onClick: modules.game_tv.setFilter('locked')
+
+  ModernInput
+    id: search
+    anchors.top: tabs.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 10
+    margin-left: 20
+    margin-right: 20
+    height: 32
+    padding-left: 34
+    max-length: 32
+
+    UIWidget
+      id: icon
+      size: 14 14
+      anchors.left: parent.left
+      anchors.top: parent.top
+      margin-left: -22
+      image-source: /images/game/battlepass/icon_search
+      image-color: #8a91a3
+      phantom: true
+
+    Label
+      id: placeholder
+      anchors.left: parent.left
+      anchors.top: parent.top
+      font: gacha-body
+      color: #6c7386
+      text: Buscar por título ou jogador
+      text-auto-resize: true
+      phantom: true
+
+  ScrollablePanel
+    id: list
+    anchors.top: search.bottom
+    anchors.left: parent.left
+    anchors.right: listScroll.left
+    anchors.bottom: footer.top
+    margin-top: 12
+    margin-left: 20
+    margin-right: 6
+    margin-bottom: 10
+    vertical-scrollbar: listScroll
+    layout:
+      type: verticalBox
+      spacing: 6
+
+  ModernVScrollBar
+    id: listScroll
+    anchors.top: search.bottom
+    anchors.right: parent.right
+    anchors.bottom: footer.top
+    margin-top: 12
+    margin-right: 20
+    margin-bottom: 10
+    step: 34
+
+  TvSmall
+    id: empty
+    anchors.top: search.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 90
+    text-align: center
+    visible: false
+    phantom: true
+
+  TvSmall
+    id: footer
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    margin-bottom: 18
+    margin-left: 20
+    text: Clique num canal para assistir.
+
+  UIWidget
+    id: overlay
+    anchors.fill: parent
+    background-color: #05070cb0
+    visible: false
+
+    UIWidget
+      id: modal
+      size: 360 232
+      anchors.centerIn: parent
+      image-source: /images/game/eggbanner/modal
+      image-border: 12
+
+      Label
+        id: heading
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-top: 16
+        margin-left: 18
+        font: eggbanner-16
+        color: #f1f3f8
+        text: Canal com senha
+        text-auto-resize: true
+
+      UIWidget
+        id: headingLock
+        size: 14 14
+        anchors.left: heading.right
+        anchors.verticalCenter: heading.verticalCenter
+        margin-left: 8
+        image-source: /images/game/battlepass/icon_lock
+
+      Label
+        id: channel
+        height: 20
+        anchors.top: heading.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 10
+        margin-left: 18
+        margin-right: 18
+        font: gacha-bold
+        color: #c9cedb
+
+      ModernInput
+        id: password
+        anchors.top: channel.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 14
+        margin-left: 18
+        margin-right: 18
+        height: 36
+        text-hidden: true
+        max-length: 16
+
+        Label
+          id: placeholder
+          anchors.left: parent.left
+          anchors.top: parent.top
+          font: gacha-body
+          color: #6c7386
+          text: Digite a senha
+          text-auto-resize: true
+          phantom: true
+
+      Label
+        id: error
+        anchors.top: password.bottom
+        anchors.left: password.left
+        margin-top: 8
+        font: gacha-small
+        color: #ff6b6b
+        text: Senha incorreta.
+        text-auto-resize: true
+        visible: false
+
+      TvCancelButton
+        id: cancel
+        anchors.bottom: parent.bottom
+        anchors.left: parent.left
+        margin-bottom: 18
+        margin-left: 18
+        text: Cancelar
+        @onClick: modules.game_tv.closePassword()
+
+      TvModalButton
+        id: confirm
+        anchors.bottom: parent.bottom
+        anchors.right: parent.right
+        margin-bottom: 18
+        margin-right: 18
+        text: Assistir
+        @onClick: modules.game_tv.confirmPassword()

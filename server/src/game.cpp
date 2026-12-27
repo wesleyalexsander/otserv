@@ -13,6 +13,7 @@
 #include "databasetasks.h"
 #include "events.h"
 #include "game.h"
+#include "spectate/spectate.h"
 #include "globalevent.h"
 #include "iologindata.h"
 #include "iomarket.h"
@@ -571,6 +572,8 @@ bool Game::removeCreature(Creature* creature, bool isLogout/* = true*/)
 		return false;
 	}
 
+	g_spectate.onCreatureRemove(creature);
+
 	Tile* tile = creature->getTile();
 
 	std::vector<int32_t> oldStackPosVector;
@@ -628,11 +631,25 @@ void Game::executeDeath(uint32_t creatureId)
 	}
 }
 
+// espectador (spectate) é um fantasma no sqm de quem assiste: não mexe no mapa, não usa itens nem ataca
+static bool blockSpectator(Player* player)
+{
+	if (!g_spectate.isSpectator(player)) {
+		return false;
+	}
+	player->sendCancelMessage(RETURNVALUE_NOTPOSSIBLE);
+	return true;
+}
+
 void Game::playerMoveThing(uint32_t playerId, const Position& fromPos,
                            uint16_t spriteId, uint8_t fromStackPos, const Position& toPos, uint16_t count)
 {
 	Player* player = getPlayerByID(playerId);
 	if (!player) {
+		return;
+	}
+
+	if ((fromPos.x != 0xFFFF || toPos.x != 0xFFFF) && blockSpectator(player)) {
 		return;
 	}
 
@@ -2065,6 +2082,10 @@ void Game::playerUseItemEx(uint32_t playerId, const Position& fromPos, uint8_t f
 		return;
 	}
 
+	if (blockSpectator(player)) {
+		return;
+	}
+
 	bool isHotkey = (fromPos.x == 0xFFFF && fromPos.y == 0 && fromPos.z == 0);
 	if (isHotkey && !g_config.getBoolean(ConfigManager::AIMBOT_HOTKEY_ENABLED)) {
 		return;
@@ -2149,6 +2170,10 @@ void Game::playerUseItem(uint32_t playerId, const Position& pos, uint8_t stackPo
 		return;
 	}
 
+	if (blockSpectator(player)) {
+		return;
+	}
+
 	bool isHotkey = (pos.x == 0xFFFF && pos.y == 0 && pos.z == 0);
 	if (isHotkey && !g_config.getBoolean(ConfigManager::AIMBOT_HOTKEY_ENABLED)) {
 		return;
@@ -2205,6 +2230,10 @@ void Game::playerUseWithCreature(uint32_t playerId, const Position& fromPos, uin
 {
 	Player* player = getPlayerByID(playerId);
 	if (!player) {
+		return;
+	}
+
+	if (blockSpectator(player)) {
 		return;
 	}
 
@@ -2364,6 +2393,10 @@ void Game::playerRotateItem(uint32_t playerId, const Position& pos, uint8_t stac
 {
 	Player* player = getPlayerByID(playerId);
 	if (!player) {
+		return;
+	}
+
+	if (blockSpectator(player)) {
 		return;
 	}
 
@@ -2598,6 +2631,10 @@ void Game::playerRequestTrade(uint32_t playerId, const Position& pos, uint8_t st
 {
 	Player* player = getPlayerByID(playerId);
 	if (!player) {
+		return;
+	}
+
+	if (blockSpectator(player)) {
 		return;
 	}
 
@@ -3185,6 +3222,11 @@ void Game::playerSetAttackedCreature(uint32_t playerId, uint32_t creatureId)
 		return;
 	}
 
+	if (g_spectate.isSpectator(player)) {
+		player->sendCancelTarget();
+		return;
+	}
+
 	if (player->getAttackedCreature() && creatureId == 0) {
 		player->setAttackedCreature(nullptr);
 		player->sendCancelTarget();
@@ -3214,6 +3256,11 @@ void Game::playerFollowCreature(uint32_t playerId, uint32_t creatureId)
 {
 	Player* player = getPlayerByID(playerId);
 	if (!player) {
+		return;
+	}
+
+	if (g_spectate.isSpectator(player)) {
+		player->sendCancelTarget();
 		return;
 	}
 
@@ -3482,6 +3529,11 @@ bool Game::playerSaySpell(Player* player, SpeakClasses type, const std::string& 
 	TalkActionResult_t result = g_talkActions->playerSaySpell(player, type, words);
 	if (result == TALKACTION_BREAK) {
 		return true;
+	}
+
+	// espectador não fala no mapa, com NPC nem usa magias (comandos continuam)
+	if (g_spectate.isSpectator(player)) {
+		return type == TALKTYPE_SAY || type == TALKTYPE_WHISPER || type == TALKTYPE_YELL || type == TALKTYPE_PRIVATE_PN;
 	}
 
 	result = g_spells->playerSaySpell(player, words);
@@ -3969,6 +4021,10 @@ void Game::combatGetTypeInfo(CombatType_t combatType, Creature* target, TextColo
 
 bool Game::combatChangeHealth(Creature* attacker, Creature* target, CombatDamage& damage)
 {
+	if (damage.primary.value < 0 && g_spectate.isSpectator(target)) {
+		return false;
+	}
+
 	const Position& targetPos = target->getPosition();
 	if (damage.primary.value > 0) {
 		if (target->getHealth() <= 0) {

@@ -1,0 +1,297 @@
+TvButton < UIButton
+  size: 340 36
+  font: gacha-bold
+  color: #ffffff
+  text-offset: 0 1
+  opacity: 1
+  image-source: /images/game/tv/button_blue
+  change-cursor-image: true
+  cursor: pointer
+  $hover !disabled:
+    image-source: /images/game/tv/button_blue_hover
+  $pressed:
+    image-source: /images/game/tv/button_blue_down
+  $disabled:
+    image-source: /images/game/tv/button_disabled
+    color: #9aa0ae
+
+TvStopButton < TvButton
+  image-source: /images/game/tv/button_red
+  $hover !disabled:
+    image-source: /images/game/tv/button_red_hover
+  $pressed:
+    image-source: /images/game/tv/button_red_down
+
+TvFieldLabel < Label
+  font: gacha-bold
+  color: #c9cedb
+  text-auto-resize: true
+
+TvChip < UIWidget
+  height: 30
+  image-source: /images/game/eggbanner/panel
+  image-border: 8
+
+  UIWidget
+    id: icon
+    size: 14 14
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 10
+    image-color: #c9cedb
+    phantom: true
+
+  Label
+    id: value
+    anchors.left: icon.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 6
+    margin-top: 1
+    font: gacha-bold
+    color: #f1f3f8
+    text-auto-resize: true
+    phantom: true
+
+  Label
+    id: unit
+    anchors.left: value.right
+    anchors.bottom: value.bottom
+    margin-left: 4
+    margin-bottom: 1
+    font: gacha-small
+    color: #8a91a3
+    text-auto-resize: true
+    phantom: true
+
+UIWindow
+  id: tvSetupWindow
+  size: 380 330
+  anchors.centerIn: parent
+  image-source: /images/game/pokebuild/window
+  image-border: 10
+  visible: false
+
+  Label
+    id: heading
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 16
+    margin-left: 20
+    font: gacha-title
+    color: #f1f3f8
+    text: Transmitir
+    text-auto-resize: true
+
+  UIWidget
+    id: closeButton
+    size: 30 30
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 14
+    margin-right: 16
+    image-source: /images/game/eggbanner/iconbutton
+    image-border: 8
+    change-cursor-image: true
+    cursor: pointer
+    @onClick: modules.game_tv.hideSetup()
+    $hover:
+      image-source: /images/game/eggbanner/iconbutton_hover
+
+    UIWidget
+      size: 16 16
+      anchors.centerIn: parent
+      phantom: true
+      image-source: /images/game/eggbanner/icon_close
+
+  UIWidget
+    id: form
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-top: 62
+
+    TvFieldLabel
+      id: titleLabel
+      anchors.top: parent.top
+      anchors.left: parent.left
+      margin-left: 20
+      text: Título do canal
+
+    Label
+      id: counter
+      anchors.right: parent.right
+      anchors.bottom: titleLabel.bottom
+      margin-right: 20
+      font: gacha-small
+      color: #8a91a3
+      text-auto-resize: true
+
+    ModernInput
+      id: title
+      anchors.top: titleLabel.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 6
+      margin-left: 20
+      margin-right: 20
+      height: 36
+      max-length: 32
+
+      Label
+        id: placeholder
+        anchors.left: parent.left
+        anchors.top: parent.top
+        font: gacha-body
+        color: #6c7386
+        text: Ex.: Caçando shiny na caverna
+        text-auto-resize: true
+        phantom: true
+
+    TvFieldLabel
+      id: passwordLabel
+      anchors.top: title.bottom
+      anchors.left: parent.left
+      margin-top: 16
+      margin-left: 20
+      text: Senha
+
+    Label
+      id: optional
+      anchors.left: passwordLabel.right
+      anchors.bottom: passwordLabel.bottom
+      margin-left: 6
+      font: gacha-small
+      color: #8a91a3
+      text: (opcional)
+      text-auto-resize: true
+
+    ModernInput
+      id: password
+      anchors.top: passwordLabel.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 6
+      margin-left: 20
+      margin-right: 20
+      height: 36
+      text-hidden: true
+      max-length: 16
+
+      Label
+        id: placeholder
+        anchors.left: parent.left
+        anchors.top: parent.top
+        font: gacha-body
+        color: #6c7386
+        text: Deixe vazio para canal aberto
+        text-auto-resize: true
+        phantom: true
+
+    Label
+      id: hint
+      anchors.top: password.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 10
+      margin-left: 20
+      margin-right: 20
+      font: gacha-small
+      color: #8a91a3
+      text-wrap: true
+      text-auto-resize: true
+
+    TvButton
+      id: start
+      anchors.bottom: parent.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-bottom: 20
+      text: Iniciar transmissão
+      @onClick: modules.game_tv.startBroadcast()
+
+  UIWidget
+    id: live
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-top: 62
+    visible: false
+
+    UIWidget
+      id: dot
+      size: 10 10
+      anchors.top: parent.top
+      anchors.left: parent.left
+      margin-top: 4
+      margin-left: 20
+      image-source: /images/game/tv/live_dot
+
+    Label
+      id: badge
+      anchors.left: dot.right
+      anchors.verticalCenter: dot.verticalCenter
+      margin-left: 8
+      margin-top: 1
+      font: gacha-bold
+      color: #ff6b6b
+      text: AO VIVO
+      text-auto-resize: true
+
+    Label
+      id: time
+      anchors.right: parent.right
+      anchors.verticalCenter: dot.verticalCenter
+      margin-right: 20
+      margin-top: 1
+      font: gacha-bold
+      color: #c9cedb
+      text-auto-resize: true
+
+    Label
+      id: title
+      anchors.top: dot.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 14
+      margin-left: 20
+      margin-right: 20
+      font: gacha-title
+      color: #f1f3f8
+      text-wrap: true
+      text-auto-resize: true
+
+    TvChip
+      id: viewers
+      anchors.top: title.bottom
+      anchors.left: parent.left
+      margin-top: 16
+      margin-left: 20
+
+    TvChip
+      id: access
+      anchors.top: viewers.top
+      anchors.left: viewers.right
+      margin-left: 8
+
+    Label
+      id: note
+      anchors.top: viewers.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 14
+      margin-left: 20
+      margin-right: 20
+      font: gacha-small
+      color: #8a91a3
+      text-wrap: true
+      text-auto-resize: true
+      text: Quem assiste acompanha você pela TV até você encerrar ou sair do jogo.
+
+    TvStopButton
+      id: stop
+      anchors.bottom: parent.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-bottom: 20
+      text: Encerrar transmissão
+      @onClick: modules.game_tv.stopBroadcast()

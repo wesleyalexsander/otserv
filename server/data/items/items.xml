@@ -37925,5 +37925,12 @@
 	<item id="30171" article="a" name="shiny mimic sword">
 		<attribute key="weight" value="20" />
 	</item>
+	<item id="30172" article="a" name="camera">
+		<attribute key="weight" value="800" />
+		<attribute key="description" value="Use para transmitir ao vivo: outros jogadores assistem pela TV." />
+	</item>
+	<item id="30173" article="a" name="television">
+		<attribute key="description" value="Use para ver os canais ao vivo." />
+	</item>
 	<!-- ITENS-NOVOS fim -->
 </items>

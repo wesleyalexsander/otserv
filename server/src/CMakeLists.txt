@@ -42,6 +42,7 @@ set(tfs_SRC
 	${CMAKE_CURRENT_LIST_DIR}/pokemon/pokemon_lua.cpp
 	${CMAKE_CURRENT_LIST_DIR}/instance/instance.cpp
 	${CMAKE_CURRENT_LIST_DIR}/instance/instance_lua.cpp
+	${CMAKE_CURRENT_LIST_DIR}/spectate/spectate.cpp
 	${CMAKE_CURRENT_LIST_DIR}/mounts.cpp
 	${CMAKE_CURRENT_LIST_DIR}/movement.cpp
 	${CMAKE_CURRENT_LIST_DIR}/networkmessage.cpp

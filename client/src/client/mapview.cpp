@@ -255,7 +255,8 @@ void MapView::drawMapForeground(const Rect& rect)
     // creatures
     std::vector<std::pair<CreaturePtr, Point>> creatures;
     for (const CreaturePtr& creature : g_map.getSpectatorsInRangeEx(cameraPosition, false, m_visibleDimension.width() / 2, m_visibleDimension.width() / 2 + 1, m_visibleDimension.height() / 2, m_visibleDimension.height() / 2 + 1)) {
-        if (!creature->canBeSeen())
+        // escondida (ex.: o próprio personagem assistindo a TV): sem nome nem barras
+        if (!creature->canBeSeen() || creature->isHidden())
             continue;
 
         PointF jumpOffset = creature->getJumpOffset();
