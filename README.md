@@ -14,7 +14,8 @@ otserv/
 ├── docker-compose.yml    MariaDB + phpMyAdmin
 ├── iniciar-banco.bat
 ├── iniciar-servidor.bat
-└── iniciar-client.bat
+├── iniciar-client-32.bat
+└── iniciar-client-64.bat
 ```
 
 ## Requisitos
@@ -29,7 +30,7 @@ otserv/
 1. Abra o Docker Desktop e rode `iniciar-banco.bat`.
    Na primeira vez, o banco é criado com o `schema.sql` e o `02-seed.sql`.
 2. Rode `iniciar-servidor.bat` e espere aparecer `Forgotten Server Online!`.
-3. Compile o client (uma vez) e rode `iniciar-client.bat`.
+3. Compile o client (uma vez) e rode `iniciar-client-64.bat` (ou `iniciar-client-32.bat` para o de 32 bits).
    Escolha o servidor **OTServ Local** e entre com:
 
 | Conta | Senha | Personagens |
@@ -42,11 +43,11 @@ O phpMyAdmin fica em http://127.0.0.1:8080.
 
 | Script | O que faz |
 |---|---|
-| `compilar-client.bat` | Compila o OTCv8 (OpenGL) e gera `client\otclient_gl.exe`. Use `compilar-client.bat dx` para a versão DirectX. |
+| `compilar-client.bat` | Compila o OTCv8 (OpenGL) em 32 e 64 bits: `client\otclient_gl.exe` e `client\otclient_gl64.exe`. Use `compilar-client.bat 32` ou `64` para só um deles e `compilar-client.bat dx` para a versão DirectX (32 bits). O 64 bits usa as dependências `x64-windows-static` do vcpkg. |
 | `compilar-servidor.bat` | Instala as dependências do TFS no vcpkg (só demora na primeira vez), compila Release x64 e copia o `.exe` e as DLLs para `server\`. O executável oficial da release fica guardado como `theforgottenserver-x64.release.exe`. |
 
 Os dois usam o vcpkg em `C:\vcpkg` e compilam com pouco paralelismo, para não esgotar a memória.
-Se o PC tiver bastante RAM, adicione `rapido` no final (`compilar-servidor.bat rapido`, `compilar-client.bat gl rapido`).
+Se o PC tiver bastante RAM, adicione `rapido` no final (`compilar-servidor.bat rapido`, `compilar-client.bat rapido`).
 
 ## Dados de acesso do banco
 
