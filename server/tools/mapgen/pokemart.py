@@ -1,4 +1,5 @@
-"""PokéMart moderno ao lado do Centro Pokémon, na praça do Centro (mesma linguagem do Centro, em azul).
+"""PokéMart moderno no quarteirão do sudoeste da cidade do Centro, num pátio de pedra com a porta para a rua do
+sul (mesma linguagem do Centro Pokémon, em azul).
 
   térreo (z 7)   fachada com janelas em fita e a porta automática larga (3 sqm), o balcão de parede a parede com a
                  vendedora (NPC Vendedora, vende pelo POKEMON.shop como o Mercador), geladeiras, prateleiras de
@@ -30,7 +31,8 @@ ITEMS_JSON = os.path.join(SERVER, '..', 'client', 'tools', 'pokesprites', 'items
 CORNERS_JSON = os.path.join(SERVER, '..', 'client', 'tools', 'pokesprites', 'items', 'pokemart', 'layout.json')
 LUA = os.path.join(SERVER, 'data', 'scripts', 'lib', 'pokemart_positions.lua')
 
-ORIGIN = (170, 114)  # canto de cima à esquerda (parede); à direita do Centro, do mesmo tamanho e alinhado com ele
+ORIGIN = (110, 156)  # canto de cima à esquerda (parede): quarteirão do sudoeste da cidade, porta para a rua do sul
+# (x % 4 e y % 2 iguais aos de antes, 170,114: o chão de fora das quinas usa o padrão 4x2 do piso 424 por posição)
 WIDTH, HEIGHT = 15, 10  # com as paredes
 DOOR = (6, 7, 8)  # colunas da porta larga na linha de baixo
 GROUND_OUTSIDE = 424  # piso da praça
@@ -83,6 +85,10 @@ FURNITURE = {
 POSTERS = [(5, 0, 'pokemart/poster_potion'), (11, 0, 'pokemart/poster_ball')]  # na parede de cima
 # TVs de tela plana (2 sqm) com o anúncio animado: (x, y) da primeira peça; na parede de cima as peças vão para a
 # direita (left/right), na da esquerda para baixo (top/bottom)
+# do lado de fora (pátio, y = 10): bancos de madeira do Centro na frente das janelas do térreo
+OUTSIDE_PROPS = [(3, 10, 'pokecenter/bench_left'), (4, 10, 'pokecenter/bench_right'),
+                 (10, 10, 'pokecenter/bench_left'), (11, 10, 'pokecenter/bench_right')]
+LOGO = (7, 9)  # emblema de pokébola azul na fachada do andar de cima: peça do meio (177, 123, 6) e uma de cada lado
 TVS = {
     UPPER: [(5, 0, 'top'), (8, 0, 'top')],  # no meio, separadas por 1 sqm
     GROUND: [(0, 4, 'left'), (0, 6, 'left')],
@@ -169,6 +175,8 @@ def layout():
                 part = 'gondola' if key == 'GONDOLA' else 'cubby'
                 t(x, y, 'pokemart/%s_a' % part, z)
                 t(x + 1, y, 'pokemart/%s_b' % part, z)
+            elif key == 'pokecenter/plant':  # os 2 modelos de planta alternados pela posição
+                t(x, y, 'pokecenter/plant_2' if (x + y) % 2 else key, z)
             else:
                 t(x, y, key, z)
     # térreo: tapete, cartazes, balcão e a escada (a mesma do Centro, com o guarda-corpo em volta da abertura em cima)
@@ -177,6 +185,11 @@ def layout():
         t(x, my, 'pokemart/entrance_mat_' + ('left' if x == mx0 else 'right' if x == mx1 else 'mid'), GROUND)
     for x, y, key in POSTERS:
         t(x, y, key, GROUND)
+    for x, y, key in OUTSIDE_PROPS:
+        tiles.setdefault((x, y, GROUND), ['OUTSIDE'])
+        t(x, y, key, GROUND)
+    for dx, part in ((-1, 'left'), (0, 'mid'), (1, 'right')):
+        t(LOGO[0] + dx, LOGO[1], 'pokemart/wall_logo_' + part, UPPER)
     for z, tvs in TVS.items():
         for x, y, wall in tvs:
             first, second, dx, dy = ('left', 'right', 1, 0) if wall == 'top' else ('top', 'bottom', 0, 1)
@@ -285,6 +298,9 @@ def write_lua(ids):
         '\tdoorSensors = {\n\t\t%s,\n\t},\n' % ',\n\t\t'.join(sensors),
         '\t-- canto de cima à esquerda da escada 2x2 no térreo (a abertura fica nos mesmos x/y no andar de cima)\n',
         '\tstairs = %s,\n' % pos(*STAIRS),
+        '\t-- TVs de tela plana (as peças das duas paredes): abrem os canais do Spectate (lib/spectate_config.lua)\n',
+        '\ttvItems = { %s },\n' % ', '.join(
+            str(ids['pokemart/tv_%s' % p]) for p in ('top_left', 'top_right', 'left_top', 'left_bottom')),
         '}\n',
     ]
     open(LUA, 'w', encoding='utf-8', newline='\n').write(''.join(lines))

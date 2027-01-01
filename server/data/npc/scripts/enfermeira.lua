@@ -20,6 +20,60 @@ function onThink()                          npcHandler:onThink()                
 npcHandler:setMessage(MESSAGE_GREET, Pokemon.latin1("Bem-vindo ao Centro Pokémon, |PLAYERNAME|! Quer que eu {cure} você e suas criaturas? O {pc} guarda os Pokémon que não cabem na equipe."))
 npcHandler:setMessage(MESSAGE_FAREWELL, "Volte sempre!")
 
+-- máquina de cura do Centro (lib/pokecenter_positions.lua, healMachineItems): na cura, as peças perto da enfermeira
+-- trocam para o modelo com n pokébolas (animado) e depois de HEAL_SHOW ms voltam para a vazia
+local HEAL_SHOW = 3500
+local healToken = 0
+local function showHealing(n)
+	if not POKECENTER_POSITIONS then
+		pcall(dofile, "data/scripts/lib/pokecenter_positions.lua")
+	end
+	local models = POKECENTER_POSITIONS and POKECENTER_POSITIONS.healMachineItems
+	if not models or n <= 0 then
+		return
+	end
+	local byId = {}
+	for _, ids in pairs(models) do
+		for _, id in ipairs(ids) do
+			byId[id] = ids
+		end
+	end
+	local center = Npc():getPosition()
+	local found = {}
+	for dx = -3, 3 do
+		for dy = -3, 3 do
+			local pos = Position(center.x + dx, center.y + dy, center.z)
+			local tile = Tile(pos)
+			for _, item in ipairs(tile and tile:getItems() or {}) do
+				local ids = byId[item:getId()]
+				if ids then
+					item:transform(ids[math.min(n, 6) + 1])
+					found[#found + 1] = pos
+				end
+			end
+		end
+	end
+	if #found == 0 then
+		return
+	end
+	healToken = healToken + 1
+	local token = healToken
+	addEvent(function()
+		if token ~= healToken then
+			return
+		end
+		for _, pos in ipairs(found) do
+			local tile = Tile(pos)
+			for _, item in ipairs(tile and tile:getItems() or {}) do
+				local ids = byId[item:getId()]
+				if ids then
+					item:transform(ids[1])
+				end
+			end
+		end
+	end, HEAL_SHOW)
+end
+
 -- cura o treinador (vida e mana cheias, sem veneno, queimadura e lentidão) e todas as criaturas que ele carrega
 local function heal(cid, message, keywords, parameters, node)
 	if not npcHandler:isFocused(cid) then
@@ -50,6 +104,7 @@ local function heal(cid, message, keywords, parameters, node)
 	-- novo, e o Domador responde com as vidas curadas (Poke Inventário e barra de golpes)
 	player:sendExtendedOpcode(POKEMON.opcode, '{"action":"refresh"}')
 	player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
+	showHealing(count)
 	if count == 0 then
 		npcHandler:say(Pokemon.latin1("Pronto! Você está totalmente recuperado."), cid)
 	else

@@ -13486,7 +13486,4 @@
 		<monster name="Iron Valiant" x="3" y="-2" z="7" spawntime="15" />
 		<monster name="Iron Valiant" x="0" y="-3" z="7" spawntime="15" />
 	</spawn>
-	<spawn centerx="159" centery="151" centerz="7" radius="1">
-		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
-	</spawn>
 </spawns>

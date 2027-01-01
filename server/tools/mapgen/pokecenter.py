@@ -80,10 +80,13 @@ NURSE = (7, 2)
 # na frente da enfermeira
 COUNTER = (3, 14, 3)  # a última peça (end) vai até a face da parede da direita
 COUNTER_MONITORS = (6, 8)
-CARPET = (6, 4, 8, 8)  # x0, y0, x1, y1: da porta até o balcão
+CARPET = (4, 5, 10, 7)  # x0, y0, x1, y1: tapete na horizontal entre o balcão e a porta (7x3, CARPET_SIZES)
 FURNITURE = {
     GROUND: [
-        (3, 1, 'plant'), (5, 1, 'machine_s'), (9, 1, 'machine_s'), (11, 1, 'pc_s'), (13, 1, 'plant'),
+        (3, 1, 'plant'), (13, 1, 'plant'),
+        # máquina de cura única (3 sqm) atrás da enfermeira; o PC fica do lado de fora do balcão
+        (6, 1, 'heal_machine_0_left'), (7, 1, 'heal_machine_0_mid'), (8, 1, 'heal_machine_0_right'),
+        (13, 4, 'pc_s'),
         (2, 8, 'plant'), (5, 8, 'plant'), (9, 8, 'plant'), (12, 8, 'plant'),
     ],
     UPPER: [
@@ -93,10 +96,14 @@ FURNITURE = {
         (13, 1, 'plant'), (2, 8, 'plant'), (5, 8, 'plant'), (9, 8, 'plant'), (12, 8, 'plant'),
     ],
 }
-UPPER_CARPET = (5, 2, 9, 7)  # tapete do lounge
+UPPER_CARPET = (4, 3, 10, 6)  # tapete do lounge, na horizontal (7x4, CARPET_SIZES do build_pokecenter.py)
 # TVs de tela plana (2 sqm) na parede do fundo do andar de cima, no meio, separadas por 1 sqm (as duas abrem os canais
 # do Spectate)
 WALL_TVS = [(5, 0), (8, 0)]
+# do lado de fora (praça, y = 10): bancos de madeira na frente das janelas do térreo e a lixeira ao lado da porta
+OUTSIDE_PROPS = [(3, 10, 'bench_left'), (4, 10, 'bench_right'), (10, 10, 'bench_left'), (11, 10, 'bench_right'),
+                 (5, 10, 'trash_can')]
+LOGO = (7, 9)  # emblema de pokébola na fachada do andar de cima: peça do meio (160, 123, 6) e uma de cada lado
 # TVs na parede da esquerda do térreo (peça de cima no sqm dado, a de baixo no seguinte), abaixo da escada
 LEFT_TVS = [(0, 4), (0, 6)]
 # ar-condicionado no telhado (vários tamanhos, ventilador girando): (x, y, tipo); large ocupa x e x + 1
@@ -173,7 +180,7 @@ def layout():
     cx0, cy0, cx1, cy1 = CARPET
     for x in range(cx0, cx1 + 1):
         for y in range(cy0, cy1 + 1):
-            t(x, y, nine_key('red_carpet', x, y, cx0, cy0, cx1, cy1), GROUND)
+            t(x, y, 'carpet_ground_%d_%d' % (x - cx0, y - cy0), GROUND)
     bx0, bx1, by = COUNTER
     for x in range(bx0, bx1 + 1):
         part = 'left' if x == bx0 else 'end' if x == bx1 else 'monitor' if x in COUNTER_MONITORS else 'mid'
@@ -188,6 +195,11 @@ def layout():
     for tx, ty in LEFT_TVS:
         t(tx, ty, 'wall_tv_top', GROUND)
         t(tx, ty + 1, 'wall_tv_bottom', GROUND)
+    for dx, part in ((-1, 'left'), (0, 'mid'), (1, 'right')):
+        t(LOGO[0] + dx, LOGO[1], 'wall_logo_' + part, UPPER)
+    for x, y, key in OUTSIDE_PROPS:
+        tiles.setdefault((x, y, GROUND), ['OUTSIDE'])
+        t(x, y, key, GROUND)
     for tx, ty in WALL_TVS:
         t(tx, ty, 'wall_tv_left', UPPER)
         t(tx + 1, ty, 'wall_tv_right', UPPER)
@@ -198,12 +210,14 @@ def layout():
     cx0, cy0, cx1, cy1 = UPPER_CARPET
     for x in range(cx0, cx1 + 1):
         for y in range(cy0, cy1 + 1):
-            t(x, y, nine_key('red_carpet', x, y, cx0, cy0, cx1, cy1), UPPER)
+            t(x, y, 'carpet_upper_%d_%d' % (x - cx0, y - cy0), UPPER)
     for z, furniture in FURNITURE.items():
         for x, y, key in furniture:
             if key == 'TABLE':  # mesa 2x2 a partir do canto de cima à esquerda
                 for dx, dy, part in ((0, 0, 'tl'), (1, 0, 'tr'), (0, 1, 'bl'), (1, 1, 'br')):
                     t(x + dx, y + dy, 'table_' + part, z)
+            elif key == 'plant':  # os 2 modelos de planta alternados pela posição
+                t(x, y, 'plant_2' if (x + y) % 2 else 'plant', z)
             else:
                 t(x, y, key, z)
 
@@ -306,6 +320,10 @@ def write_lua(ids):
         '\t-- o PC gira (4 direções): qualquer uma abre o PC Pokémon\n',
         '\tpcItems = { %s },\n' % ', '.join(str(ids['pokecenter/pc_' + f]) for f in 'senw'),
         '\tpcs = { %s },\n' % ', '.join(pcs),
+        '\t-- máquina de cura (3 peças): ids do modelo com 0 a 6 pokébolas; a Enfermeira Joy troca na cura\n',
+        '\thealMachineItems = {\n%s\t},\n' % ''.join(
+            '\t\t%s = { %s },\n' % (part, ', '.join(str(ids['pokecenter/heal_machine_%d_%s' % (n, part)])
+                                                    for n in range(7))) for part in ('left', 'mid', 'right')),
         '\t-- canto de cima à esquerda da escada 2x2 no térreo (a abertura fica nos mesmos x/y no andar de cima)\n',
         '\tstairs = %s,\n' % pos(*STAIRS),
         '\ttelevisions = { %s },\n' % ', '.join(tvs),

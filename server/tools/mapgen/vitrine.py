@@ -55,6 +55,8 @@ def set_pieces():
     """{set: {peça: server id}} a partir do items.json."""
     sets = {}
     for entry in json.load(open(ITEMS_JSON, encoding='utf-8')):
+        if 'key' in entry:  # peças de prédio e de rua (pokecenter/..., street/...), não de set
+            continue
         name = os.path.splitext(os.path.basename(entry['png']))[0]  # ex.: charizard_helmet, shiny_mimic_sword
         poke, piece = name.rsplit('_', 1)
         sets.setdefault(poke, {})[piece] = entry['serverId']

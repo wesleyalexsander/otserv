@@ -2,8 +2,9 @@
 espécie só (hunt de Bulbasaur, hunt de Charizard...), uma para cada Pokémon (os da PokeAPI e as formas regionais;
 ficam de fora as Mega, que são transformação, e os shiny e customizados da base de origem).
 
-- Centro (cidade 1, o templo: todo jogador nasce e volta para lá): um portal para cada geração. O destino de cada
-  portal aparece escrito em cima dele no client (data/scripts/lib/map_portals.lua, gerado aqui).
+- Centro (cidade 1, o templo: todo jogador nasce e volta para lá): cidade com ruas (city.py), o Centro Pokémon na
+  praça do meio e o PokéMart num quarteirão próprio. Sem portais para as gerações (o usuário tirou); os portais de
+  volta das ilhas continuam, com o destino escrito em cima (data/scripts/lib/map_portals.lua, gerado aqui).
 - Uma ilha por geração (cidades 2 a 10): no alto, o centro da geração (Enfermeira Joy cura, Mercador vende, teleporte
   de volta para o Centro); embaixo, as hunts na ordem da Pokédex (a forma regional logo depois da original). Na
   entrada de cada hunt há uma placa (Look) com o número, o Pokémon e o nível.
@@ -31,6 +32,7 @@ import fix_spawns  # noqa: E402
 import instances  # noqa: E402
 import laboratorio  # noqa: E402
 import vitrine  # noqa: E402
+import city  # noqa: E402
 import pokecenter  # noqa: E402
 import pokemart  # noqa: E402
 import minimap  # noqa: E402
@@ -48,8 +50,8 @@ GENERATIONS = [  # (nome, região, primeiro e último número da Pokédex)
     ('Geração 7', 'Alola', 722, 809), ('Geração 8', 'Galar', 810, 905), ('Geração 9', 'Paldea', 906, 1025),
 ]
 MAIN_TOWN = (1, 'Centro')
-MAIN_ORIGIN = (100, 100)  # canto da ilha do Centro
-MAIN_SIZE = (120, 60)
+MAIN_ORIGIN = (70, 88)  # canto da ilha do Centro (a cidade do city.py, com a praça no meio)
+MAIN_SIZE = (180, 104)
 COLUMNS_X = [100, 660, 1220]  # as ilhas das gerações, em 3 colunas
 FIRST_ISLAND_Y = 200
 ISLAND_GAP = 40
@@ -72,6 +74,8 @@ BOSS_RESPAWN = 60  # segundos para um boss renascer
 PER_SPAWN = (2, 3)
 REGIONAL = ('alola ', 'galar ', 'hisui ', 'paldea ')
 
+
+DUMMIES = [(159, 152)]  # Bonecos de Treino fixos (no parque ao sul da avenida, fora da zona de proteção)
 
 BOSSES = set()  # lendários e míticos (boss = true): a hunt deles tem um boss só, no centro
 
@@ -132,7 +136,7 @@ def layout():
 
 
 ISLANDS = layout()
-MAIN_HUB = (MAIN_ORIGIN[0] + MAIN_SIZE[0] // 2, MAIN_ORIGIN[1] + MAIN_SIZE[1] // 2)
+MAIN_HUB = (160, 130)  # o templo, na praça da cidade (na frente do Centro Pokémon)
 
 
 def hub_of(island):
@@ -256,22 +260,15 @@ def build(rng):
     npcs = []
     PORTALS.clear()
 
-    # Centro: um teleporte por geração
+    # Centro: a cidade
     mx0, my0 = MAIN_ORIGIN
-    sea_island(g, rng, mx0, my0, mx0 + MAIN_SIZE[0] - 1, my0 + MAIN_SIZE[1] - 1, GRASS)
+    mx1, my1 = mx0 + MAIN_SIZE[0] - 1, my0 + MAIN_SIZE[1] - 1
+    # a ilha antiga (100,100 de 120x60) gastava estes sorteios: gasta os mesmos num rascunho para as hunts das outras
+    # ilhas saírem iguais, e a ilha da cidade usa um sorteio só dela
+    sea_island(Grid(), rng, 100, 100, 219, 159, GRASS)
+    sea_island(g, random.Random(1560), mx0, my0, mx1, my1, GRASS)
     hx, hy = MAIN_HUB
-    plaza(g, hx, hy, 50, 18)
-    g.add(hx, hy - 12, ('sign', f'{MAIN_TOWN[1]}: escolha a geração no portal. Cada uma tem a Enfermeira Joy e o '
-                               'Mercador no centro dela.'))
-    spacing = 3  # portais lado a lado (com um sqm entre eles), o destino escrito em cima de cada um
-    first_x = hx - spacing * (len(GENERATIONS) - 1) // 2
-    for island in ISLANDS:
-        i = island[0]
-        name, region, first, last = GENERATIONS[i]
-        tx = first_x + i * spacing
-        gx, gy = hub_of(island)
-        g.add(tx, hy + 2, ('tp', (gx, gy + 4)))
-        PORTALS.append((tx, hy + 2, f'{name}\n{region}'))
+    city.paint(g, random.Random(1561), mx0 + 7, my0 + 7, mx1 - 7, my1 - 7)  # ruas, praça e parques (fora da areia)
 
     hunts = []
     for island in ISLANDS:

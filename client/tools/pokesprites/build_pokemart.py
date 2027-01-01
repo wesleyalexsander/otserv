@@ -370,10 +370,10 @@ def counter_register(frame=0):
     return img
 
 
-def mart_tv(part, wall='top'):
+def mart_tv(part, wall='top', frame=0):
     """TV de tela plana de 2 sqm presa na parede: na de cima (wall='top', peças left/right, face sul) ou na da esquerda
     (wall='left', peças top/bottom, face leste). Moldura fina escura com o brilho na borda de cima, a barra prateada
-    embaixo com o LED vermelho de stand-by e a tela desligada com o reflexo do vidro (pc.tv_off)."""
+    embaixo com o LED vermelho de stand-by respirando (pc.tv_led) e a tela desligada (pc.tv_off)."""
     img = canvas()
     off = 0 if part in ('left', 'top') else 32
     g0, g1 = 5, 59  # a TV inteira ao longo da parede (coordenadas de 2 sqm)
@@ -389,13 +389,13 @@ def mart_tv(part, wall='top'):
             gu = W - 1 - gu  # na parede da esquerda a tela é vista de lado: a direita de quem olha é o norte
         if v <= 1:
             if gu == W - 6 and v == 1:
-                return (230, 50, 50)  # LED de stand-by
+                return pc.tv_led(frame)  # LED de stand-by
             return (196, 202, 214) if v == 1 else (130, 136, 150)  # barra prateada
         if gu <= 0 or gu >= W - 1 or v >= V - 1:
             return (70, 74, 88) if v >= V - 1 else (20, 22, 28)  # moldura (a de cima pega luz)
         if gu == 1 or gu == W - 2 or v == V - 2 or v == 2:
             return (34, 36, 44)
-        return pc.tv_off(gu - 2, v - 3, W - 4, V - 5, side=wall == 'left')
+        return pc.tv_off(gu - 2, v - 3, W - 4, V - 5)
 
     # sem a luz automática do box: a quina clara/escura dela entra na ponta de cada peça e marcava o meio da TV
     dark = lambda *a: (40, 44, 54)
@@ -443,7 +443,7 @@ def poster(kind):
 
 # ---------------------------------------------------------------- cantos chanfrados
 
-ORIGIN = (170, 114)  # o mesmo ORIGIN do server/tools/mapgen/pokemart.py (o chão de fora segue o padrão por posição)
+ORIGIN = (110, 156)  # o mesmo ORIGIN do server/tools/mapgen/pokemart.py (o chão de fora segue o padrão por posição)
 W, H = 15, 10
 
 
@@ -493,10 +493,14 @@ def entries():
         add('shop shelf', 'wall_shelf_%d' % i, wall_shelf(i * 3), pc.T_COUNTER)
     for kind in ('potion', 'ball'):
         add('poster', 'poster_' + kind, poster(kind), pc.T_DECOR)
+    for part in pc.LOGO_PARTS:  # o mesmo emblema do Centro, em azul
+        add('pokeball emblem', 'wall_logo_' + part, pc.wall_logo(part), pc.T_DECOR, duration=90)
     # TVs de tela plana (2 sqm), desligadas: na parede de cima e na da esquerda
     for wall, parts in (('top', ('left', 'right')), ('left', ('top', 'bottom'))):
         for part in parts:
-            add('flat screen tv', 'tv_%s_%s' % (wall, part), mart_tv(part, wall), pc.T_DECOR)
+            add('flat screen tv', 'tv_%s_%s' % (wall, part), [mart_tv(part, wall, f) for f in range(pc.TV_FRAMES)],
+                pc.T_DECOR, duration=250,
+                attrs={'description': 'Use para ver os canais ao vivo.'})
     # escada azul (a mesma do Centro, com corrimão, guarda-corpo e frisos azuis e a borda dos degraus azul-clara)
     for piece in ('tl', 'tr', 'bl', 'br'):
         if piece in ('tl', 'tr'):
@@ -548,6 +552,8 @@ def main():
                  'size': [w, h], 'key': 'pokemart/' + file}
         if attrs:
             entry['attributes'] = attrs
+        if file.startswith('wall_logo_'):
+            entry['sync'] = True  # o brilho atravessa as 3 peças do emblema: todas no mesmo quadro
         items.append(entry)
     json.dump(items, open(LIST, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
     print('%d sprites do PokéMart em items/pokemart; rode o import_items.py' % len(made))

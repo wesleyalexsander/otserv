@@ -567,21 +567,60 @@ def edge_dist(x, y, e):
     return d
 
 
-def carpet(x, y, e):
-    """Tapete de veludo: borda escura com friso branco e o miolo com trama."""
-    d = edge_dist(x, y, e)
+# tapetes vermelhos (na horizontal): tamanho em sqm de cada um (os mesmos do tools/mapgen/pokecenter.py)
+CARPET_SIZES = {'ground': (7, 3), 'upper': (7, 4)}
+CARPET_SWEEP = 12  # quadros do brilho atravessando o tapete
+CARPET_FRAMES = CARPET_SWEEP + 6  # + uma pausa antes de recomeçar
+
+
+def carpet_pixel(gx, gy, Wp, Hp, frame):
+    """Pixel do tapete na posição (gx, gy) do tapete inteiro (Wp x Hp px): borda escura, friso dourado com volume e o
+    miolo de veludo com trama. O light sweep é uma faixa larga e suave que atravessa o tapete inteiro na diagonal
+    (da esquerda para a direita), forte no dourado e um brilho leve no veludo; depois uma pausa."""
+    d = min(gx, gy, Wp - 1 - gx, Hp - 1 - gy)
     if d == 0:
-        return (120, 24, 32)
-    if d == 1:
-        return (156, 32, 42)
-    if d == 3:
-        return (244, 222, 224)
-    if d <= 4:
-        return (178, 38, 48)
-    c = (200, 44, 54) if (x + y) % 2 else (192, 40, 50)
-    if (x * 3 + y) % 7 == 0:
-        c = (212, 52, 62)
-    return grain(c, x, y, 0.03, 13)
+        c = (120, 24, 32)
+    elif d == 1:
+        c = (156, 32, 42)
+    elif d in (2, 3):
+        c = (226, 178, 66) if d == 2 else (170, 122, 36)  # friso dourado
+    elif d == 4:
+        c = (178, 38, 48)
+    else:
+        c = (200, 44, 54) if (gx + gy) % 2 else (192, 40, 50)
+        if (gx * 3 + gy) % 7 == 0:
+            c = (212, 52, 62)
+        c = grain(c, gx, gy, 0.03, 13)
+    if frame < CARPET_SWEEP:
+        span = Wp + Hp
+        pos = -24 + (span + 48) * frame / (CARPET_SWEEP - 1)
+        dist = abs(gx + gy * 0.6 - pos)
+        if dist < 14:
+            t = 1 - dist / 14
+            t = t * t * (3 - 2 * t)  # smoothstep
+            if d in (2, 3):  # só no friso dourado (no veludo ele vazava para o vermelho)
+                c = mix(c, (255, 246, 200), 0.9 * t)
+    return c
+
+
+def carpet_pieces(name):
+    """{(cx, cy): [quadros 32x32]} de cada sqm do tapete: cada peça sabe onde está no tapete, então a borda e o brilho
+    são contínuos (com as 9 peças repetidas o brilho aparecia em vários pontos ao mesmo tempo)."""
+    W, H = CARPET_SIZES[name]
+    Wp, Hp = W * 32, H * 32
+    pieces = {}
+    for cx in range(W):
+        for cy in range(H):
+            frames = []
+            for f in range(CARPET_FRAMES):
+                img = Image.new('RGBA', (32, 32))
+                p = img.load()
+                for y in range(32):
+                    for x in range(32):
+                        p[x, y] = carpet_pixel(cx * 32 + x, cy * 32 + y, Wp, Hp, f)[:3] + (255,)
+                frames.append(img)
+            pieces[(cx, cy)] = frames
+    return pieces
 
 
 # o telhado para antes da parede de fora na direita e embaixo (8 px, a espessura dela no último sqm): assim o topo dela
@@ -796,7 +835,8 @@ def ac(kind, frame, part=None):
 
 # ---------------------------------------------------------------- escada (2 sqm lado a lado, branca e vermelha)
 
-STEPS = 16  # degraus da escada inteira (4 px de piso e 2 px de espelho cada)
+STEPS = 8  # degraus da escada inteira: fundos, com 8 px de piso e 4 px de espelho cada
+TREAD, RISE = 8, 4  # profundidade do piso e altura do espelho de cada degrau (8 x 8 = 64 de comprimento, 32 de altura)
 STAIR_W, STAIR_L = 64, 64  # 2 sqm de largura e 2 de comprimento
 RAIL_WALL = 4  # espessura da mureta
 PIECES = {'tl': (0, 0), 'tr': (1, 0), 'bl': (0, 1), 'br': (1, 1)}
@@ -815,7 +855,7 @@ def stair_height(gy):
 
 GOLD = (232, 184, 74)
 GOLD_LIGHT = (255, 226, 140)
-COOL_SHADOW = (150, 162, 192)  # sombra azulada embaixo dos degraus (como nas referências)
+COOL_SHADOW = (176, 158, 148)  # sombra embaixo dos degraus, no tom quente das paredes
 
 
 def banister(img, path, off, axis, r=2.4, wall=True):
@@ -849,7 +889,7 @@ def banister(img, path, off, axis, r=2.4, wall=True):
             v = 0.0
             while v < h:
                 # mureta: face de fora branca (parede do centro) com friso vermelho logo abaixo do tubo
-                c = (232, 235, 242) if v < h - r - 1.2 else shade(RED, 0.94)
+                c = (240, 232, 222) if v < h - r - 1.2 else shade(RED, 0.94)
                 c = shade(c, 0.86 + 0.14 * v / max(1.0, h))
                 if axis == 'y':
                     plot(x + r * 0.8, y, v, c)
@@ -900,7 +940,7 @@ def railing_strip(img, gx0, gx1, gy0, gy1, base, off, posts):
             return RED
         if v >= top - 2:
             return RED_LIGHT
-        return mix((216, 220, 228), WHITE, v / max(1.0, top))
+        return mix((226, 214, 202), WHITE, v / max(1.0, top))
 
     sub_steps = 4
     # mureta: face leste e topo, de trás (norte) para a frente (sul)
@@ -915,7 +955,7 @@ def railing_strip(img, gx0, gx1, gy0, gy1, base, off, posts):
             v += 0.5
         x = gx0
         while x < gx1:
-            plot(x, gy, top, (252, 252, 254) if x > gx1 - 1 else (244, 234, 220))
+            plot(x, gy, top, (252, 248, 240) if x > gx1 - 1 else (244, 234, 220))
             x += 0.5
     # ponta da frente da mureta (face sul)
     if oy <= gy1 - 1 < oy + 32:
@@ -960,7 +1000,7 @@ def newel(img, gx, gy, base, off):
     box(img, lx, lx + 5, ly - 4, ly + 1, 0, b + 15,
         top=lambda u, v, U, V: RED_LIGHT if u == 0 or v == 0 else RED,
         south=lambda u, v, U, V: RED if v >= V - 2 else mix((226, 212, 198), WHITE, v / V),
-        east=lambda u, v, U, V: RED if v >= V - 2 else (212, 216, 224))
+        east=lambda u, v, U, V: RED if v >= V - 2 else (222, 210, 198))
 
 
 def stairs_up(piece):
@@ -976,24 +1016,39 @@ def stairs_up(piece):
         # o corrimão da esquerda fica a oeste dos degraus, mais longe de quem olha: vem antes (e por baixo de quem
         # sobe); o da direita é o item stairs_up_rail_* (por cima)
         banister(img, stair_banister_path('left'), off, 'y')
+    def end_shade(c, gu):
+        # as pontas do degrau, junto aos corrimãos, ficam um pouco mais escuras (o canto pega menos luz)
+        e = min(gu - gx0, gx1 - 1 - gu)
+        return shade(c, 0.86) if e < 1 else (shade(c, 0.93) if e < 2 else c)
+
     for i in range(STEPS - 1, -1, -1):  # do degrau de cima (longe) para o de baixo (perto)
-        gy0, gy1 = STAIR_L - 4 * (i + 1), STAIR_L - 4 * i
+        gy0, gy1 = STAIR_L - TREAD * (i + 1), STAIR_L - TREAD * i
         if not (off[1] <= gy0 < off[1] + 32):
             continue
         y0, y1 = gy0 - off[1], gy1 - off[1]
-        h1 = 2 * (i + 1)
+        h1 = RISE * (i + 1)
 
         def tread(u, v, U, V, i=i):
+            gu = u + lx0 + off[0]
             if v >= V - 1:
-                return GOLD_LIGHT  # borda dourada do degrau pegando luz
-            c = (250, 242, 228) if v < V - 2 else (238, 226, 210)
-            return grain(c, u + lx0 + off[0], v + i * 4, 0.012, 23)
+                return end_shade(GOLD_LIGHT, gu)  # filete dourado na borda do degrau pegando luz
+            if v == V - 2:
+                return end_shade((254, 250, 242), gu)  # focinho arredondado: o brilho logo atrás da borda
+            if v <= 1:
+                c = (214, 200, 186) if v == 0 else (226, 213, 199)  # fundo do piso, na sombra do degrau de cima
+            else:
+                c = mix((236, 224, 208), (248, 240, 226), (v - 2) / max(1, V - 4))
+            return end_shade(grain(c, gu, v + i * TREAD, 0.014, 23), gu)
 
         def riser(u, v, U, V):
+            gu = u + lx0 + off[0]
             # espelho inteiro e opaco: a parte de baixo fica escondida pelo degrau da frente (desenhado depois)
             if v == V - 1:
-                return GOLD  # focinho dourado
-            return COOL_SHADOW if v == V - 2 else (176, 186, 210)
+                return end_shade(GOLD, gu)  # focinho dourado
+            if v == V - 2:
+                return end_shade((150, 132, 122), gu)  # sombra embaixo do focinho
+            c = mix((196, 180, 168), (218, 204, 192), v / max(1, V - 2))
+            return end_shade(grain(c, gu, v, 0.012, 29), gu)
         box(img, lx0, lx1, y0, y1, 0, h1, top=tread, south=riser, light=False)
     return img
 
@@ -1014,16 +1069,18 @@ def stairs_landing(part, cut=False):
     encostar na parede chanfrada sem o patamar aparecer do lado de fora."""
     img = canvas()
     top = lambda u, v, U, V: None if cut and u + v < 30 else TOP_CREAM
+    top.flat = True  # sem a quina clara do lit_top: ela virava uma linha branca no meio do patamar
 
     def face(u, v, U, V):
         if v >= V - 2:
-            return RED if v == V - 2 else RED_LIGHT
+            return RED  # friso na cor do prédio, sem o fio claro em cima
         if v <= 1:
             return lambri_color(0.0, 0.62)  # rodapé no tom do lambri das paredes
         c = mix((232, 218, 204), WHITE, v / V)  # o creme das paredes
         if panel_seam(u + (0 if part == 'left' else 32), 16) < 0:
             c = shade(c, 0.92)
         return grain(c, u, v, 0.01, 67)
+    face.flat = True
     box(img, 0, 32, 0, 32, 0, 32, top=top, south=face, east=face if part == 'right' else None)
     return img
 
@@ -1045,19 +1102,20 @@ def stairs_down(piece):
             while d < 70:
                 x, y, h = X0 - d, Y0 - d, -d
                 if x < 0:
-                    c = grain((218, 222, 229), int(y * 2), int(d * 2), 0.02, 71)
+                    c = grain((228, 216, 204), int(y * 2), int(d * 2), 0.02, 71)
                     break
                 if y < 0:
-                    c = grain((230, 233, 239), int(x * 2), int(d * 2), 0.02, 73)
+                    c = grain((238, 228, 216), int(x * 2), int(d * 2), 0.02, 73)
                     break
-                j = min(STEPS - 1, int(y // 4))
-                top = -2 * (j + 1)
+                j = min(STEPS - 1, int(y // TREAD))
+                top = -RISE * (j + 1)
                 if h <= top:
                     if prev_j is not None and prev_j != j:
-                        c = GOLD if h > top - 0.6 else COOL_SHADOW  # espelho
+                        c = GOLD if h > top - 0.6 else ((150, 132, 122) if h > top - 1.4 else (206, 192, 180))
                     else:
-                        front = 4 * (j + 1) - y
-                        c = GOLD_LIGHT if front < 0.8 else ((250, 251, 253) if front < 1.6 else (236, 238, 243))
+                        front = TREAD * (j + 1) - y
+                        c = GOLD_LIGHT if front < 0.8 else ((254, 250, 242) if front < 1.6 else
+                                                            mix((248, 240, 226), (214, 200, 186), front / TREAD))
                     break
                 prev_j = j
                 d += 0.25
@@ -1181,7 +1239,7 @@ def counter_desk(H):
         for y in g.frange(15.4, 18.8):
             d = ((x - 24.0) / 1.4) ** 2 + ((y - 17.1) / 1.7) ** 2
             if d <= 1:
-                c = (252, 252, 254) if d < 0.5 else (206, 212, 226)
+                c = (252, 248, 240) if d < 0.5 else (206, 212, 226)
                 if abs(x - 24.0) < 0.15 and y < 16.8:
                     c = (140, 148, 166)  # divisão dos botões
                 g.plot(x, y, H + 0.7 + 0.5 * (1 - d), c)
@@ -1209,7 +1267,7 @@ def counter(part):
         if v >= V - 2:
             return mix(RED_LIGHT, (255, 255, 255), 0.55) if v == V - 1 else RED  # friso vermelho na borda da frente
         if v == V - 3:
-            return (250, 251, 253)
+            return (252, 246, 236)
         # quartzo liso: sem o reflexo em faixas, que atravessava de uma peça para a outra
         return grain(mix((232, 235, 241), (246, 248, 251), v / V), gu, v, 0.015, 29)
 
@@ -1477,84 +1535,243 @@ class Hi3D:
 MACHINE_FRAMES = 6
 
 
-def machine(f, frame):
-    """Máquina de cura (desenho próprio, guiado pelas referências): gabinete de metal azulado claro, moldura vermelha
-    curva em volta de uma bandeja escura rebaixada com as 6 esferas grandes (acendem uma por vez, a sequência da cura)
-    e uma faixa de luz ciano na frente que pulsa; painel em arco atrás com o friso vermelho."""
-    g = Hi3D(f)
+HEAL_PARTS = {'left': 0, 'mid': 32, 'right': 64}  # máquina de cura de 3 sqm: x global onde cada peça começa
+
+
+class Hi3DPiece(Hi3D):
+    """Hi3D de um objeto largo (vários sqm na horizontal) virado para o sul: o desenho usa o x global e cada peça só
+    pinta o que cai no seu sqm (o sqm da direita é desenhado depois e fica na frente, como no 3D)."""
+
+    def __init__(self, off):
+        super().__init__('s')
+        self.off = off
+
+    def plot(self, lx, ly, h, c):
+        if self.off <= lx < self.off + 32:
+            Hi3D.plot(self, lx - self.off, ly, h, c)
+
+    def ball(self, cx, cy, ch, r, colors, glow=0.0):
+        """Pokébola redonda na tela (como o Hi3D.ball), recortada pelo x global de cada ponto da esfera; glow clareia
+        a bola inteira (a luz da cura)."""
+        sx0, sy0 = (O + cx - self.off - ch) * self.K, (O + cy - ch) * self.K
+        R = r * self.K
+        depth0 = cx + cy + ch
+        for sy in range(int(sy0 - R) - 1, int(sy0 + R) + 2):
+            for sx in range(int(sx0 - R) - 1, int(sx0 + R) + 2):
+                dx, dy = (sx + 0.5 - sx0) / R, (sy + 0.5 - sy0) / R
+                q = dx * dx + dy * dy
+                if q > 1 or not (0 <= sx < self.W and 0 <= sy < self.W):
+                    continue
+                if not (self.off <= cx + dx * r < self.off + 32):
+                    continue
+                nz = math.sqrt(1 - q)
+                depth = depth0 + r * nz * 1.7
+                if self.z.get((sx, sy), -1e9) > depth:
+                    continue
+                self.z[(sx, sy)] = depth
+                if q > 0.8:
+                    c = (22, 22, 30)
+                elif abs(dy) < 0.11:
+                    c = INK
+                    if abs(dx) < 0.28:
+                        c = (250, 250, 252) if abs(dx) < 0.17 and abs(dy) < 0.08 else INK
+                else:
+                    base = colors[0] if dy < 0 else colors[1]
+                    d = max(0.0, -0.5 * dx - 0.55 * dy + 0.65 * nz)
+                    c = shade(base, 0.7 + 0.45 * d)
+                    if math.hypot(dx + 0.38, dy + 0.5) < 0.16:
+                        c = mix(c, (255, 255, 255), 0.75)
+                if glow:
+                    c = mix(c, (255, 214, 232), glow)
+                self.px[sx, sy] = tuple(int(v) for v in c[:3]) + (255,)
+
+    def finish_piece(self):
+        """Reduz sem contorno (o contorno marcaria a emenda entre as peças) e sem borrar: cada pixel fica com a cor
+        que mais aparece no seu bloco K x K (o LANCZOS misturava os detalhes finos e deixava tudo desfocado)."""
+        return majority_reduce(self.img, self.K)
+
+
+def majority_reduce(big, K):
+    """Reduz uma imagem K vezes maior pegando, em cada bloco K x K, a cor mais frequente (transparente se ganhar):
+    contornos e detalhes ficam nítidos, como pixel art, sem o borrão da média."""
+    from collections import Counter
+    src = big.load()
+    out = canvas()
+    dst = out.load()
+    for y in range(S):
+        for x in range(S):
+            cnt = Counter(src[x * K + i, y * K + j] for j in range(K) for i in range(K))
+            c, _ = cnt.most_common(1)[0]
+            if c[3] == 0:
+                solid = [(k, v) for k, v in cnt.items() if k[3]]
+                if solid and sum(v for _, v in solid) * 2 >= K * K:  # meio coberto: fica a cor mais frequente
+                    c = max(solid, key=lambda kv: kv[1])[0]
+            dst[x, y] = c if c[3] else (0, 0, 0, 0)
+    return out
+
+
+HEAL_SOCKETS = [(38, 16.4), (48, 16.4), (58, 16.4), (38, 23.2), (48, 23.2), (58, 23.2)]  # ordem em que as bolas entram
+
+
+def heal_machine(part, n, frame):
+    """Máquina de cura grande (3 sqm, peças left/mid/right) encostada na parede do fundo, atrás da enfermeira, com n
+    pokébolas (0 a 6) nos 6 encaixes da bandeja do meio. Módulo da esquerda: monitor com o batimento; da direita: 6
+    barras (uma por encaixe) que enchem durante a cura; atrás, painel em arco com o friso vermelho e a cruz da cura.
+    Com n = 0 ela fica em espera (luzes fracas, batimento calmo); com bolas, as bolas brilham em sequência, a faixa
+    de luz pulsa forte e as barras das bolas presentes enchem. O NPC (npc/scripts/enfermeira.lua) troca o modelo
+    pela quantidade de Pokémon curados e depois volta para o 0."""
+    g = Hi3DPiece(HEAL_PARTS[part])
     METAL = (226, 233, 244)
     METAL_D = (188, 198, 216)
     CYAN = (96, 226, 255)
-    pulse = 0.75 + 0.25 * math.cos(frame / MACHINE_FRAMES * 2 * math.pi)
-    TX0, TX1, TY0, TY1, TR = 5.5, 26.5, 12.5, 26.0, 3.0  # bandeja (cantos arredondados)
+    busy = n > 0
+    ph = frame / MACHINE_FRAMES
+    pulse = 0.5 + 0.5 * math.cos(ph * 2 * math.pi)
+    X0, X1, Y0, Y1, H = 4, 92, 9, 29, 12
+    MODS = (30, 66)  # divisões entre os módulos (esquerda | bandeja | direita)
+    TX0, TX1, TY0, TY1, TR = 32.0, 64.0, 12.6, 27.0, 3.0
 
     def rr_dist(x, y, x0, x1, y0, y1, r):
-        # distância para dentro de um retângulo arredondado (negativa = fora)
         qx = max(x0 + r - x, 0, x - (x1 - r))
         qy = max(y0 + r - y, 0, y - (y1 - r))
         if qx > 0 and qy > 0:
             return r - math.hypot(qx, qy)
         return min(x - x0, x1 - x, y - y0, y1 - y)
 
-    def base(face, u, v, U, V):
+    def cabinet(face, u, v, U, V):
         if face == 'top':
-            return None  # o topo é desenhado à parte (moldura e bandeja)
+            return None
         if v < 1.0:
-            return (120, 130, 152)  # rodapé
+            return (120, 130, 152)
         if face == 'front':
-            if 6.8 <= v <= 8.6:
-                return RED_LIGHT if v > 8.0 else RED  # a moldura vermelha desce pela frente
-            if 3.0 <= v <= 4.6 and 4 <= u <= U - 4:
-                if v < 3.4 or v > 4.2 or u < 4.4 or u > U - 4.4:
+            x = X0 + u
+            if any(abs(x - m) < 0.5 for m in MODS):
+                return METAL_D  # junta entre os módulos
+            if 8.6 <= v <= 10.4:
+                return RED_LIGHT if v > 9.8 else RED
+            if 3.0 <= v <= 4.6 and 6 <= u <= U - 6:
+                if v < 3.4 or v > 4.2:
                     return (40, 50, 70)
-                return mix(CYAN, (230, 255, 255), 0.35 * pulse)  # faixa de luz
+                k = (0.55 + 0.45 * pulse) if busy else 0.2
+                wave = 0.5 + 0.5 * math.sin((x / 9.0 - ph * 2) * math.pi) if busy else 1.0
+                return mix((50, 90, 120), mix(CYAN, (230, 255, 255), 0.3), k * wave)
+            if 5.6 <= v <= 7.2 and (MODS[0] + 4 <= x <= MODS[1] - 4):
+                return (200, 208, 224) if int(x) % 3 else (150, 160, 182)  # grade de ventilação
         return mix(METAL_D, METAL, v / V)
-    g.box(3, 29, 9, 28, 0, 11, base)
-    for x in g.frange(3, 29):
-        for y in g.frange(9, 28):
+    g.box(X0, X1, Y0, Y1, 0, H, cabinet)
+    for x in g.frange(X0, X1):
+        for y in g.frange(Y0, Y1):
             d = rr_dist(x, y, TX0, TX1, TY0, TY1, TR)
             if d >= 0:
-                g.plot(x, y, 10.0, (38, 46, 64) if d > 0.6 else (24, 30, 44))  # bandeja escura rebaixada
+                g.plot(x, y, H - 1.0, (38, 46, 64) if d > 0.6 else (24, 30, 44))  # bandeja rebaixada
             elif d > -1.6:
-                g.plot(x, y, 11.3, RED_LIGHT if d > -0.5 else RED)  # moldura vermelha curva
+                g.plot(x, y, H + 0.3, RED_LIGHT if d > -0.5 else RED)  # moldura vermelha
             else:
-                edge = min(x - 3, 29 - x, y - 9, 28 - y)
-                g.plot(x, y, 11, (246, 249, 255) if edge < 0.6 else METAL)
-    lit = frame % MACHINE_FRAMES
-    for idx, (i, j) in enumerate(((0, 0), (1, 0), (2, 0), (0, 1), (1, 1), (2, 1))):
-        cx, cy = 9.5 + i * 6.5, 16.2 + j * 6.2
-        # aro escuro em volta (contorno nítido da esfera vista de cima)
-        for x in g.frange(cx - 3.4, cx + 3.4):
-            for y in g.frange(cy - 3.4, cy + 3.4):
-                if math.hypot(x - cx, y - cy) < 3.3:
-                    g.plot(x, y, 10.2, (14, 16, 24))
-        on = idx == lit
-        top = (255, 140, 166) if on else (244, 64, 74)
-        g.ball(cx, cy, 11.6, 3.25, (top, (255, 240, 246) if on else (246, 248, 252)))
+                edge = min(x - X0, X1 - x, y - Y0, Y1 - y)
+                g.plot(x, y, H, (246, 249, 255) if edge < 0.6 else METAL)
+    for idx, (cx, cy) in enumerate(HEAL_SOCKETS):
+        # encaixe: aro (ciano quando está curando) e o fundo escuro
+        for x in g.frange(cx - 4.2, cx + 4.2):
+            for y in g.frange(cy - 4.2, cy + 4.2):
+                d = math.hypot(x - cx, y - cy)
+                if d < 4.0:
+                    ring = d > 3.3
+                    if ring:
+                        c = mix((70, 84, 110), CYAN, 0.35 + 0.5 * pulse) if busy else (70, 84, 110)
+                    else:
+                        c = (16, 20, 30) if idx >= n else (14, 16, 24)
+                    g.plot(x, y, H - 0.8, c)
+        if idx < n:
+            seq = (frame + MACHINE_FRAMES - idx % MACHINE_FRAMES) % MACHINE_FRAMES
+            glow = 0.55 if seq == 0 else (0.25 if seq == 1 else 0.0)
+            g.ball(cx, cy, H + 0.6, 3.3, ((244, 64, 74), (246, 248, 252)), glow)
+
+    def screen_box(x0, x1, draw):
+        """Monitor em pé sobre o módulo: caixa de metal com a tela na frente (draw(u, v, U, V) -> cor da tela)."""
+        def fn(face, u, v, U, V):
+            if face == 'top':
+                return (240, 244, 252)
+            if face != 'front':
+                return mix(METAL_D, METAL, v / V)
+            if u < 1.2 or u > U - 1.2 or v < 1.2 or v > V - 1.2:
+                return (32, 38, 54)  # moldura
+            return draw(u - 1.2, v - 1.2, U - 2.4, V - 2.4)
+        g.box(x0, x1, 15, 19, H, H + 13, fn)
+
+    def heartbeat(u, v, U, V):
+        c = (12, 30, 34)
+        if int(u) % 4 == 0 or int(v) % 4 == 0:
+            c = (18, 44, 48)  # grade da tela
+        t = (u / U + ph) % 1.0
+        mid = V * 0.45
+        amp = 1.0 if busy else 0.45
+        y = mid
+        if 0.42 < t < 0.47:
+            y = mid + V * 0.38 * amp
+        elif 0.47 <= t < 0.52:
+            y = mid - V * 0.3 * amp
+        elif 0.6 < t < 0.7:
+            y = mid + V * 0.1 * amp
+        if abs(v - y) < 0.7 or (0.42 < t < 0.52 and min(mid, y) <= v <= max(mid, y)):
+            return (120, 255, 170) if busy else (70, 170, 120)
+        return c
+    screen_box(8, 27, heartbeat)
+
+    def bars(u, v, U, V):
+        c = (12, 22, 40)
+        slot_w = U / 6.0
+        i = int(u // slot_w)
+        if (u % slot_w) < 0.7 or (u % slot_w) > slot_w - 0.7 or v < 0.8:
+            return c
+        if i < n:
+            level = (V - 1.2) * min(1.0, 0.25 + 0.75 * (frame + 1) / MACHINE_FRAMES)
+            if v - 0.8 < level:
+                return mix((60, 200, 255), (200, 250, 255), (v / V) * 0.6)
+            return (24, 40, 66)
+        return (22, 34, 56) if busy else (18, 30, 50)
+    screen_box(69, 88, bars)
 
     def arch_h(x):
-        t = (x - 16) / 13.0
-        return 19 + 4 * math.sqrt(max(0.0, 1 - t * t))
+        t = (x - 48) / 46.0
+        return 20 + 7 * math.sqrt(max(0.0, 1 - t * t))
+
+    def cross(u, v, U, V):
+        """Placa redonda com a cruz da cura no meio do painel (u, v em px do painel)."""
+        dx, dy = u - 44.0, v - 20.5
+        d = math.hypot(dx, dy)
+        if d > 4.6:
+            return None
+        if d > 3.9:
+            return RED_DARK
+        on = (0.65 + 0.35 * pulse) if busy else 0.35
+        if abs(dx) < 1.1 or abs(dy) < 1.1:
+            return mix(RED, (255, 150, 170), on)
+        return mix((236, 238, 246), (255, 255, 255), on * 0.5)
 
     def panel(face, u, v, U, V):
-        x = 3 + u if face in ('front', 'back') else None
+        x = 4 + u if face in ('front', 'back') else None
         if x is not None and v > arch_h(x):
             return None
         if face == 'front':
             if v >= arch_h(x) - 1.6:
-                return RED_LIGHT if v >= arch_h(x) - 0.6 else RED  # friso vermelho no arco
-            if 13 <= v <= 15 and 7 <= u <= U - 7:
-                k = int((u - 7) // 3)
-                if (u - 7) % 3 < 2:
-                    return CYAN if (k + frame) % 4 == 0 else (60, 120, 150)  # luzes de status
+                return RED_LIGHT if v >= arch_h(x) - 0.6 else RED
+            c = cross(u, v, U, V)
+            if c is not None:
+                return c
+            if 13 <= v <= 14.6 and 8 <= u <= U - 8 and not 34 <= u <= 54:
+                k = int((u - 8) // 3)
+                if (u - 8) % 3 < 2:
+                    if busy:
+                        return CYAN if (k + frame) % 3 == 0 else (60, 120, 150)
+                    return (60, 120, 150) if (k + frame) % 6 else (90, 170, 200)
                 return (40, 50, 70)
         return mix(METAL_D, METAL, v / max(1.0, V))
-    g.box(3, 29, 5, 9, 0, 23, panel)
-    for x in g.frange(3, 29):
+    g.box(4, 92, 5, 9, 0, 27, panel)
+    for x in g.frange(4, 92):
         h = arch_h(x)
         for y in g.frange(5, 9):
             g.plot(x, y, h, (248, 250, 255) if y > 8.4 else (220, 228, 240))
-    return g.finish(shadow=(3, 29, 5, 28, 4, 75), outline_color=(24, 30, 48, 170))
+    return g.finish_piece()
 
 
 def pc(f, frame):
@@ -2165,154 +2382,176 @@ def table(part):
     return img
 
 
-def plant():
-    """Planta em vaso, em pixel art: copa compacta de 9 folhas largas e pontudas abertas em estrela (5 embaixo, 4 em
-    cima) e o vaso baixo cor de malva aparecendo embaixo à direita. As folhas são montadas em 3D (na projeção de 45
-    graus do jogo) só para saber qual folha aparece em cada pixel; cada folha tem a metade de cima clara e a de baixo
-    escura, a nervura central escura, a borda iluminada puxando para o verde-limão, linha escura onde uma folha passa
-    na frente da outra e contorno verde quase preto."""
+# folhas da planta em vaso (64x64, PNG em base64): só a copa, o vaso é desenhado por plant()
+PLANT_LEAVES = (
+    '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'
+    'euTW1QAAAABJRU5ErkJggg=='
+)
+
+
+# 2º modelo (copa mais alta e aberta), com o mesmo vaso
+PLANT_LEAVES_2 = (
+    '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'
+    'SUVORK5CYII='
+)
+
+PLANT_SCALE = 0.85  # a planta inteira (copa e vaso) um pouco menor que o desenho original
+
+
+def plant(variant=1):
+    """Planta em vaso: a copa de folhas (PLANT_LEAVES) por cima de um vaso de cerâmica branca moderno, desenhado em 3D
+    na projeção do jogo em 4x e reduzido (sem pixel aparente): cilindro um pouco mais estreito embaixo, frente clara e
+    lado escurecido, borda branca em cima com a terra escura dentro. O vaso fica onde a copa assenta
+    (embaixo à direita) e as folhas passam por cima dele."""
+    import base64
+    import io
     K = 4
-    light = (-0.45, -0.45, 0.77)
-    greens = [(10, 34, 20), (30, 72, 30), (52, 106, 38), (82, 146, 48), (128, 188, 70), (186, 222, 110)]
-    mauve = [(58, 42, 54), (104, 80, 94), (146, 120, 130), (178, 156, 160), (212, 194, 196)]
-    buf = {}  # (sx, sy) em 4x -> (profundidade, peça, tom)
+    cx, cy, hp, r0, r1 = 20.0, 20.0, 7.5, 6.8, 8.2  # centro no sqm, altura, raio embaixo e em cima
+    layer = Image.new('RGBA', (S * K, S * K), (0, 0, 0, 0))
+    lp = layer.load()
+    zbuf = {}
 
-    def norm(v):
-        n = math.sqrt(sum(c * c for c in v)) or 1
-        return tuple(c / n for c in v)
+    def plot(X, Y, h, c):
+        sx, sy = int((O + X - h) * K), int((O + Y - h) * K)
+        if 0 <= sx < S * K and 0 <= sy < S * K:
+            d = X + Y + h
+            if zbuf.get((sx, sy), -1e9) <= d:
+                zbuf[(sx, sy)] = d
+                lp[sx, sy] = tuple(int(v) for v in c[:3]) + (255,)
 
-    def plot(x, y, h, piece, tone):
-        sx, sy = int((O + x - h) * K), int((O + y - h) * K)
-        d = x + y + h
-        old = buf.get((sx, sy))
-        if old is None or old[0] <= d:
-            buf[(sx, sy)] = (d, piece, tone)
-
-    cx, cy = 16.5, 20.5
-    R, H = 6.2, 6.0
-    # vaso baixo: lateral malva com brilho à esquerda e a terra escura em cima
-    for hi in range(int(H * K) + 1):
-        h = hi / K
-        r = R * (0.86 + 0.14 * h / H)
-        n_t = int(2 * math.pi * r * K * 1.8)
-        for i in range(n_t):
-            th = 2 * math.pi * i / n_t
-            nx, ny = math.cos(th), math.sin(th)
-            lam = max(0.0, nx * light[0] + ny * light[1] + 0.35)
-            tone = 1 + min(3, int(lam * 3.2))
-            if h > H - 0.8:
-                tone = 4  # borda do vaso
-            plot(cx + nx * r, cy + ny * r, h, 'pot', tone)
-    for ri in range(int(R * K)):
-        r = ri / K
-        n_t = max(6, int(2 * math.pi * r * K * 1.8))
-        for i in range(n_t):
-            th = 2 * math.pi * i / n_t
-            plot(cx + math.cos(th) * r, cy + math.sin(th) * r, H, 'soil', 0)
-
-    # folhas: (azimute em graus, 0 = leste, 90 = sul; inclinação para cima; caule; comprimento; largura)
-    leaves = []
-    for i in range(5):
-        leaves.append((i * 72 + 20, 14, 1.5, 15.5, 5.6))
-    for i in range(4):
-        leaves.append((i * 90 + 55, 44, 3.0, 12.5, 5.0))
-    top = (cx - 0.8, cy - 0.8, H + 1.0)
-    for idx, (az, el, stem, length, width) in enumerate(leaves):
-        a, e = math.radians(az), math.radians(el)
-        d0 = (math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e))
-        side = (-math.sin(a), math.cos(a), 0.0)
-        base = tuple(top[k] + d0[k] * stem for k in range(3))
-        droop = 0.8 * math.cos(e) + 0.1
-        n_t = int(length * K * 3)
-        for it in range(n_t + 1):
-            t = it / n_t
-            c0 = (base[0] + d0[0] * length * t, base[1] + d0[1] * length * t,
-                  base[2] + d0[2] * length * t - 0.45 * droop * length * t * t)
-            half = width * math.sin(math.pi * min(1.0, t ** 0.7)) ** 0.9  # larga no meio e pontuda
-            n_s = max(2, int(half * K * 2.6))
-            for js in range(-n_s, n_s + 1):
-                sv = js / n_s
-                p = (c0[0] + side[0] * half * sv, c0[1] + side[1] * half * sv, c0[2] - 0.22 * half * sv * sv)
-                # metade de cima (a que pega luz: lado esquerdo/de cima) clara, a outra escura
-                up = (side[0] * sv * light[0] + side[1] * sv * light[1]) < 0
-                tone = 3 if up else 2
-                if el > 30 and up:
-                    tone = 4  # as folhas de cima pegam mais luz
-                if not up and t < 0.35:
-                    tone = 1  # perto do centro, embaixo das outras
-                if abs(sv) < 0.1 and t < 0.9:
-                    tone = 1  # nervura
-                elif abs(sv) > 0.8 and up and t > 0.25:
-                    tone = 5 if el > 30 else 4  # borda iluminada
-                plot(p[0], p[1], p[2], ('leaf', idx), min(5, tone))
-
-    # reduz para 1x: em cada pixel vale a peça que mais aparece na frente, com o tom mais comum dela
-    cells = {}
-    for (sx, sy), sample in buf.items():
-        cells.setdefault((sx // K, sy // K), []).append(sample)
-    pix = {}
-    for key, samples in cells.items():
-        if len(samples) < K * K * 0.45:
-            continue
-        front = max(sm[0] for sm in samples)
-        near = [sm for sm in samples if sm[0] > front - 1.5]
-        count = {}
-        for d, piece, tone in near:
-            count[piece] = count.get(piece, 0) + 1
-        piece = max(count, key=count.get)
-        tones = [sm[2] for sm in near if sm[1] == piece]
-        tone = max(set(tones), key=tones.count)
-        pix[key] = (piece, tone, max(sm[0] for sm in near if sm[1] == piece))
-    img = canvas()
-    for (x, y), (piece, tone, d) in pix.items():
-        if piece == 'soil':
-            c = (52, 34, 26)
-        elif piece == 'pot':
-            c = mauve[tone]
-        else:
-            c = greens[tone]
-        img.putpixel((x, y), c + (255,))
-    for (x, y), (piece, tone, d) in pix.items():
-        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-            o = pix.get((x + dx, y + dy))
-            if o is None:
-                img.putpixel((x, y), ((26, 20, 26) if piece == 'pot' else greens[0]) + (255,))
-                break
-            if o[0] != piece and o[2] >= d:
-                img.putpixel((x, y), (mauve[0] if piece == 'pot' else greens[1]) + (255,))  # folha passando na frente
-                break
+    step = 1.0 / K
+    n = int(r1 * K * 8)
+    h = 0.0
+    while h < hp:
+        r = r0 + (r1 - r0) * h / hp
+        for i in range(n):
+            ang = 2 * math.pi * i / n
+            nx, ny = math.cos(ang), math.sin(ang)
+            if nx + ny < -0.3:
+                continue
+            k = (0.93 * max(0.0, ny) + 0.80 * max(0.0, nx)) / (max(0.0, nx) + max(0.0, ny) + 1e-6) if nx + ny > 0 \
+                else 0.78
+            c = mix((214, 218, 228), (246, 247, 251), h / hp)
+            if h < 0.8:
+                c = shade(c, 0.86)  # pé do vaso
+            elif hp - h < 0.9:
+                c = mix(c, (255, 255, 255), 0.5)  # borda de cima pegando luz
+            plot(cx + nx * r, cy + ny * r, h, shade(c, k))
+        h += step
+    y = cy - r1
+    while y < cy + r1:
+        x = cx - r1
+        while x < cx + r1:
+            d = math.hypot(x - cx, y - cy)
+            if d <= r1:
+                c = (250, 250, 252) if d > r1 - 1.1 else grain((74, 56, 44), int(x * 3), int(y * 3), 0.08, 31)
+                plot(x, y, hp, c)
+            x += step
+        y += step
+    small = layer.resize((S, S), Image.LANCZOS)
+    sp = small.load()
+    for yy in range(S):
+        for xx in range(S):
+            r_, g_, b_, a_ = sp[xx, yy]
+            sp[xx, yy] = (r_, g_, b_, 255) if a_ >= 120 else (0, 0, 0, 0)
+    img = small  # sem contorno: a borda escura marcava o vaso branco
+    data = PLANT_LEAVES if variant == 1 else PLANT_LEAVES_2
+    leaves = Image.open(io.BytesIO(base64.b64decode(''.join(data)))).convert('RGBA')
+    img.alpha_composite(leaves)
+    # um pouco menor (PLANT_SCALE), reduzida em volta da base do vaso para continuar apoiada no mesmo ponto do sqm
+    ax, ay = O + cx, O + cy
+    w = int(round(S * PLANT_SCALE))
+    small = img.resize((w, w), Image.LANCZOS)
     out = canvas()
-    floor_shadow(out, int(cx - R), int(cx + R), int(cy - R), int(cy + R), 4, 75)
-    out.alpha_composite(img)
+    out.alpha_composite(small, (int(round(ax - ax * PLANT_SCALE)), int(round(ay - ay * PLANT_SCALE))))
+    op = out.load()
+    for yy in range(S):
+        for xx in range(S):
+            r_, g_, b_, a_ = op[xx, yy]
+            op[xx, yy] = (r_, g_, b_, 255) if a_ >= 128 else (0, 0, 0, 0)
     return out
 
 
-def tv_off(gu, v, W, H, side=False):
-    """Tela de TV desligada (gu, v dentro da tela, v = 0 embaixo): preto-azulado com um degradê bem leve e o reflexo do
-    vidro, uma faixa larga e suave com um fio de brilho mais forte. side: a TV da parede da esquerda (face leste); lá a
-    faixa segue a coluna da face (gu), que na tela vira uma diagonal certinha de 45 graus (inclinada pela altura, ela
-    virava uma escadinha irregular de pixels)."""
-    c = mix((14, 16, 24), (30, 34, 46), v / max(1, H - 1))
-    if side:
-        # TV da parede da esquerda: na face leste cada altura (v) é uma coluna da tela, então faixas por v ficam
-        # retas e verticais na tela (as diagonais por gu ainda pareciam pixeladas); por baixo, um brilho suave
-        c = mix(c, (60, 70, 92), 0.35 * (1 - gu / max(1, W - 1)) * (v / max(1, H - 1)))
-        d = v
-        bands = ((H * 0.72, 2.5, 0.12), (H * 0.40, 1.2, 0.18))
-    else:
-        d = gu + (H - 1 - v) * 1.2
-        bands = ((W * 0.32, 7.0, 0.16), (W * 0.32 + 9, 1.6, 0.28), (W * 0.72, 3.5, 0.08))
-    for center, width, k in bands:
-        x = abs(d - center)
-        if x < width:
-            t = 1 - x / width
-            c = mix(c, (210, 222, 240), k * t * t * (3 - 2 * t))  # falloff suave (smoothstep)
-    return c
+TV_FRAMES = 8  # TV desligada: o LED de stand-by "respira" (acende e apaga devagar)
 
 
-def wall_tv(part):
+def tv_off(gu, v, W, H):
+    """Tela de TV desligada (gu, v dentro da tela, v = 0 embaixo): preto-azulado com um degradê bem leve, sem
+    reflexo."""
+    return mix((14, 16, 24), (30, 34, 46), v / max(1, H - 1))
+
+
+def tv_led(frame):
+    """Cor do LED de stand-by no quadro: sobe e desce suave (cosseno) entre o vermelho apagado e o aceso."""
+    t = 0.5 - 0.5 * math.cos(2 * math.pi * frame / TV_FRAMES)
+    return mix((96, 24, 26), (255, 72, 72), t)
+
+
+def wall_tv(part, frame=0):
     """TV de tela plana presa na parede do fundo (2 sqm de largura, peça esquerda ou direita): moldura fina escura,
-    borda prateada embaixo com o LED vermelho de stand-by e a tela desligada com o reflexo do vidro (tv_off). Fica na
+    borda prateada embaixo com o LED vermelho de stand-by respirando (tv_led) e a tela desligada (tv_off). Fica na
     face sul da parede de cima (y = 32), entre as alturas 9 e 29. Peças top/bottom: a mesma TV na parede da esquerda
     (face leste, x = 32), descendo de um sqm para o de baixo."""
     img = canvas()
@@ -2330,13 +2569,13 @@ def wall_tv(part):
             gu = W - 1 - gu  # na parede da esquerda a tela é vista de lado: a direita de quem olha é o norte
         if v <= 1:
             if gu == W - 6 and v == 1:
-                return (230, 50, 50)  # LED de stand-by
+                return tv_led(frame)  # LED de stand-by
             return (176, 182, 194) if v == 1 else (130, 136, 150)  # barra prateada de baixo
         if gu <= 0 or gu >= W - 1 or v >= V - 1:
             return (24, 26, 32)
         if gu == 1 or gu == W - 2 or v == V - 2 or v == 2:
             return (38, 41, 50)
-        return tv_off(gu - 2, v - 3, W - 4, V - 5, side=part in ('top', 'bottom'))
+        return tv_off(gu - 2, v - 3, W - 4, V - 5)
 
     # sem a luz automática do box: a quina clara/escura dela entra na ponta de cada peça e marcava o meio da TV
     dark = lambda u, v, U, V: (40, 44, 54)
@@ -2347,6 +2586,242 @@ def wall_tv(part):
         box(img, 30, 32, lx0, lx1, h0, h1, top=lambda u, v, U, V: (60, 64, 76), east=front,
             south=dark if part == 'bottom' else None, light=False)
     return img
+
+
+LOGO_K = 6  # o emblema é desenhado em 6x e reduzido pela média (borda suave com alpha, sem serrilhado)
+LOGO_PARTS = {'left': -1, 'mid': 0, 'right': 1}  # 3 peças, cada uma no seu sqm da parede (x do meio = o centro)
+LOGO_SWEEP = 14  # quadros do brilho atravessando o emblema
+LOGO_FRAMES = LOGO_SWEEP + 10  # + a pausa antes de recomeçar
+LOGO_GEO = dict(cx=16, ch=17, rx=21, rh=11.5, T=3.5)  # centro (x no sqm do meio, altura), raios e o relevo
+LOGO_BAND, LOGO_RING, LOGO_BUTTON = 0.22, 0.5, 0.28  # faixa vazada (meia altura), anel vazado e botão (em q)
+
+
+def logo_frame(part, frame):
+    """Peça (left/mid/right) do emblema de pokébola na fachada, no quadro frame. É só a silhueta (disco com a faixa do
+    meio e o anel do botão vazados), deitada no plano da face sul da parede (y = 32) na projeção de 45° (x anda para a
+    direita, a altura sobe para cima-esquerda), saindo T px da parede. Detalhes: degradê metálico de cima para baixo,
+    contorno escuro, filete claro por dentro da borda, anel fino no botão e um brilho (light sweep) que atravessa as 3
+    peças; o topo do relevo aparece como uma beira clara. Cada peça só desenha o x do seu sqm (a parede do sqm vizinho
+    é pintada depois e cobriria o que passasse). Cor = RED do prédio (azul no PokéMart pelo blue_theme)."""
+    import numpy as np
+    K = LOGO_K
+    g = LOGO_GEO
+    k = LOGO_PARTS[part]
+    n = S * K
+    sx, sy = np.meshgrid((np.arange(n) + 0.5) / K - O, (np.arange(n) + 0.5) / K - O)
+    hit = np.zeros((n, n), bool)
+    front = np.zeros((n, n), bool)
+    gx = np.zeros((n, n))
+    gh = np.zeros((n, n))
+    depth = np.zeros((n, n))  # quanto o ponto visível está atrás da frente (0 = frente, T = na parede)
+    steps = int(g['T'] * K)
+    for i in range(steps + 1):  # da frente (mais perto de quem olha) para a parede: o primeiro que acertar aparece
+        y = 32 + g['T'] - i / K
+        h = y - sy
+        x = sx + h
+        dx, dh = (x + 32 * k - g['cx']) / g['rx'], (h - g['ch']) / g['rh']
+        q = np.hypot(dx, dh)
+        inside = (q <= 1) & (x >= 0) & (x < 32) & (
+            (q < LOGO_BUTTON) | ((q >= LOGO_RING) & (np.abs(dh) > LOGO_BAND)))
+        new = inside & ~hit
+        if i == 0:
+            front |= new
+        gx[new], gh[new] = (x + 32 * k)[new], h[new]
+        depth[new] = i / K
+        hit |= new
+    # distância (em px da parede) até a borda mais perto da silhueta, para contorno e filete
+    dx, dh = (gx - g['cx']) / g['rx'], (gh - g['ch']) / g['rh']
+    q = np.hypot(dx, dh)
+    r_px = g['rh']
+    d_out = (1 - q) * r_px
+    d_band = (np.abs(dh) - LOGO_BAND) * g['rh']
+    d_ring = (q - LOGO_RING) * r_px
+    d_btn = (LOGO_BUTTON - q) * r_px
+    edge = np.where(q < LOGO_BUTTON, d_btn, np.minimum(np.minimum(d_out, d_band), d_ring))
+    top = np.array(RED[:3], float)
+    dark = np.array(shade(RED, 0.55)[:3], float)
+    light = np.array(mix(RED, (255, 255, 255), 0.55)[:3], float)
+    # degradê metálico: claro em cima, escuro embaixo, com uma faixa de reflexo
+    t = np.clip((gh - (g['ch'] - g['rh'])) / (2 * g['rh']), 0, 1)
+    f = 0.78 + 0.34 * t + 0.08 * np.exp(-((t - 0.72) / 0.08) ** 2)
+    col = top[None, None, :] * f[..., None]
+    col = np.where((edge < 0.9)[..., None], dark, col)  # contorno
+    inner = (edge >= 1.4) & (edge < 2.1)
+    col = np.where(inner[..., None], col * 0.6 + light * 0.4, col)  # filete claro por dentro
+    ring = (q < LOGO_BUTTON) & (np.abs(q * r_px - LOGO_BUTTON * r_px * 0.55) < 0.45)
+    col = np.where(ring[..., None], dark * 0.5 + col * 0.5, col)  # anel fino no botão
+    # light sweep: faixa diagonal que atravessa as 3 peças
+    if frame < LOGO_SWEEP:
+        span = 2 * g['rx'] + 2 * g['rh']
+        pos = -span / 2 - 10 + (span + 20) * frame / (LOGO_SWEEP - 1)
+        dist = np.abs((gx - g['cx']) + (gh - g['ch']) * 0.9 - pos)
+        tt = np.clip(1 - dist / 5.5, 0, 1)
+        tt = tt * tt * (3 - 2 * tt)
+        glow = np.array(mix(RED, (255, 255, 255), 0.6)[:3], float)  # brilho suave, no tom do prédio
+        col = col + (glow - col) * (0.38 * tt)[..., None]
+    # lateral do relevo (o topo de cada parte pegando luz): clara junto da frente, escurecendo até a parede, com um
+    # filete claro na quina da frente e uma linha escura onde encosta na parede
+    rim_hi = np.array(shade(mix(RED, (255, 255, 255), 0.35), 1.05)[:3], float)
+    rim_lo = np.array(shade(RED, 0.62)[:3], float)
+    u = np.clip(depth / g['T'], 0, 1)[..., None]
+    rim = rim_hi * (1 - u) + rim_lo * u
+    rim = np.where((depth < 0.5)[..., None], np.array(mix(RED, (255, 255, 255), 0.55)[:3], float), rim)
+    rim = np.where((depth > g['T'] - 0.4)[..., None], np.array(shade(RED, 0.45)[:3], float), rim)
+    col = np.where((hit & ~front)[..., None], rim, col)
+    a = hit.astype(float)
+    # redução pela média com alpha pré-multiplicado
+    pre = np.concatenate([col * a[..., None], a[..., None]], axis=2)
+    small = pre.reshape(S, K, S, K, 4).mean(axis=(1, 3))
+    alpha = small[..., 3]
+    rgb = np.where(alpha[..., None] > 0, small[..., :3] / np.maximum(alpha, 1e-6)[..., None], 0)
+    alpha = np.where(alpha < 0.08, 0, alpha)
+    out = np.concatenate([np.clip(rgb, 0, 255), (alpha * 255)[..., None]], axis=2).astype('uint8')
+    return Image.fromarray(out, 'RGBA')
+
+
+def wall_logo(part):
+    return [logo_frame(part, f) for f in range(LOGO_FRAMES)]
+
+
+WOOD = (124, 78, 42)  # madeira escura (nogueira)
+IRON = (38, 40, 46)  # ferro fundido preto
+
+
+def bench(part):
+    """Banco de praça americano (2 sqm, peças left/right) virado para o sul, na frente das janelas do térreo:
+    laterais de ferro fundido preto (pés, braço curvo e o encosto inclinado para trás) e ripas de madeira escura no
+    assento e no encosto, desenhado em 3D em 4x (Hi3DPiece) e reduzido sem borrar. Medidas de banco de praça de ferro
+    e ripas (assento a ~46 cm, braço a ~65 cm, encosto até ~81 cm, ~66 cm de fundo) na escala do player (1 m de altura
+    = 14,5 px; ver HEIGHT_PX no build_street.py); o comprimento cobre os 2 sqm (~2,4 m)."""
+    g = Hi3DPiece(0 if part == 'left' else 32)
+
+    def wood(face, u, v, U, V):
+        if face == 'top':
+            c = WOOD
+            if int(u * 1.7 + v * 5) % 9 == 0:
+                c = shade(WOOD, 0.86)  # veio
+            if v < 0.4 or v > V - 0.4:
+                c = shade(c, 0.82)  # fresta entre as ripas
+            return grain(c, int(u * 2), int(v * 2), 0.05, 51)
+        return shade(WOOD, 0.8 if face == 'front' else 0.7)
+
+    def iron(face, u, v, U, V):
+        if face == 'top':
+            return (78, 82, 92)
+        return IRON
+
+    def end(xa):
+        """Lateral de ferro fundido em x [xa, xa + 2.2)."""
+        x0, x1 = xa, xa + 2.2
+        g.box(x0, x1, 19.6, 21.6, 0, 5.8, iron)  # pé da frente
+        g.box(x0, x1, 9.2, 11.2, 0, 5.8, iron)  # pé de trás
+        g.box(x0, x1, 9.2, 21.6, 5.0, 5.8, iron)  # travessa do assento
+        g.box(x0, x1, 19.8, 21.4, 6.6, 8.6, iron)  # apoio do braço
+        g.box(x0, x1, 11.0, 21.4, 8.6, 9.4, iron)  # braço (~65 cm)
+        g.box(x0, x1, 20.6, 22.4, 8.0, 9.4, iron)  # ponta curva do braço (voluta)
+        for y0, h0 in ((9.8, 5.8), (9.0, 7.8), (8.2, 9.8)):
+            g.box(x0, x1, y0, y0 + 1.8, h0, h0 + 2.2, iron)  # encosto subindo e inclinando para trás
+
+    end(5.5)
+    for y0 in (11.6, 14.0, 16.4, 18.8):  # ripas do assento (~46 cm do chão, ~46 cm de fundo)
+        g.box(8, 56.5, y0, y0 + 2.1, 5.8, 6.6, wood)
+    for y0, h0 in ((9.9, 7.0), (9.1, 8.7), (8.3, 10.4)):  # ripas do encosto, inclinadas, até ~81 cm
+        g.box(8, 56.5, y0, y0 + 0.9, h0, h0 + 1.4, wood)
+    end(56.3)
+    return g.finish_piece()
+
+
+def trash_can():
+    """Lixeira de rua americana: lata redonda de aço galvanizado com frisos (anéis) no corpo, tampa redonda abaulada
+    com a aba um pouco mais larga e a alça em cima. Desenhada em 3D em 4x e reduzida."""
+    K = 4
+    cx, cy, hb, r = 16.0, 19.0, 11.0, 7.2  # centro no sqm, altura do corpo, raio
+    layer = Image.new('RGBA', (S * K, S * K), (0, 0, 0, 0))
+    lp = layer.load()
+    zbuf = {}
+
+    def plot(X, Y, h, c):
+        sx, sy = int((O + X - h) * K), int((O + Y - h) * K)
+        if 0 <= sx < S * K and 0 <= sy < S * K:
+            d = X + Y + h
+            if zbuf.get((sx, sy), -1e9) <= d:
+                zbuf[(sx, sy)] = d
+                lp[sx, sy] = tuple(int(v) for v in c[:3]) + (255,)
+
+    METAL = (160, 166, 178)
+
+    def side_color(nx, ny, h, rad):
+        k = 0.62 + 0.42 * max(0.0, 0.25 * -nx + 0.97 * ny) + 0.18 * max(0.0, ny - 0.2)
+        c = shade(METAL, k)
+        # brilho vertical do metal (reflexo) um pouco à esquerda da frente
+        if abs(math.atan2(ny, nx) - 1.95) < 0.12:
+            c = mix(c, (250, 252, 255), 0.55)
+        return c
+
+    step = 1.0 / K
+    n = int(9 * K * 8)
+    h = 0.0
+    while h < hb:
+        rib_h = min((2.4, 5.6, 8.8), key=lambda hr: abs(h - hr))
+        rib = abs(h - rib_h)
+        rad = r + (0.5 if rib < 0.6 else 0.0)  # frisos salientes
+        for i in range(n):
+            ang = 2 * math.pi * i / n
+            nx, ny = math.cos(ang), math.sin(ang)
+            if nx + ny < -0.3:
+                continue
+            c = side_color(nx, ny, h, rad)
+            if rib < 0.6:
+                c = shade(c, 1.2 if h > rib_h else 0.7)  # friso: claro em cima, sombra embaixo
+            if hb - h < 0.7:
+                c = shade(c, 0.55)  # sombra embaixo da aba da tampa
+            if h < 0.6:
+                c = shade(c, 0.7)  # pé
+            plot(cx + nx * rad, cy + ny * rad, h, c)
+        h += step
+    # tampa: aba (um pouco mais larga), domo e a alça
+    R = r + 0.9
+    h = hb
+    while h < hb + 1.2:
+        for i in range(n):
+            ang = 2 * math.pi * i / n
+            nx, ny = math.cos(ang), math.sin(ang)
+            if nx + ny < -0.3:
+                continue
+            plot(cx + nx * R, cy + ny * R, h, shade(side_color(nx, ny, h, R), 0.92))
+        h += step
+    y = cy - R
+    while y < cy + R:
+        x = cx - R
+        while x < cx + R:
+            d = math.hypot(x - cx, y - cy)
+            if d <= R:
+                t = d / R
+                hd = hb + 1.2 + 2.2 * (1 - t * t)  # domo
+                dx, dy = (x - cx) / R, (y - cy) / R
+                k = 1.0 + 0.22 * max(0.0, -dx - dy) * t - 0.12 * max(0.0, dx + dy) * t
+                c = shade(METAL, k)
+                if abs(t - 0.62) < 0.07:
+                    c = shade(c, 0.8)  # friso da tampa
+                if t > 0.93:
+                    c = shade(c, 0.82)  # borda da aba
+                plot(x, y, hd, c)
+            x += step
+        y += step
+    # alça: arco por cima do centro, ao longo de x
+    a = -3.0
+    while a <= 3.0:
+        hh = hb + 3.4 + 1.6 * math.sqrt(max(0.0, 1 - (a / 3.0) ** 2))
+        for t in (-0.45, 0.0, 0.45):
+            plot(cx + a, cy + t, hh, (196, 202, 214) if t < 0 else (84, 90, 102))
+        a += step
+    small = layer.resize((S, S), Image.LANCZOS)
+    sp = small.load()
+    for yy in range(S):
+        for xx in range(S):
+            r_, g_, b_, a_ = sp[xx, yy]
+            sp[xx, yy] = (r_, g_, b_, 255) if a_ >= 120 else (0, 0, 0, 0)
+    return small
 
 
 # ---------------------------------------------------------------- saída
@@ -2391,8 +2866,9 @@ def entries():
             add('vending machine', 'vending_%s_%s' % (color, f), [vending(variant, f, fr) for fr in range(2)],
                 T_ROT_BLOCK, duration=700, rotate='vending_' + color)
     add('pokecenter floor', 'floor', floor_tile(), T_FLOOR, (1, 1))
-    for file, img in nine('red carpet', carpet):
-        add('red carpet', file, img, T_CARPET, (1, 1))
+    for name in CARPET_SIZES:
+        for (cx, cy), frames in sorted(carpet_pieces(name).items()):
+            add('red carpet', 'carpet_%s_%d_%d' % (name, cx, cy), frames, T_CARPET, (1, 1), duration=90)
     for file, img in nine('pokecenter roof', roof):
         add('pokecenter roof', file, img, T_ROOF, (1, 1))
     # beirada do telhado: item invisível que bloqueia a passagem nos sqm cortados pela diagonal das quinas (o chão do
@@ -2405,19 +2881,26 @@ def entries():
             duration=110)
     for part in ('left', 'mid', 'monitor', 'right', 'end'):
         add('counter', 'counter_' + part, counter(part), T_COUNTER)
-    for f in FACINGS:
-        add('healing machine', 'machine_' + f, [machine(f, fr) for fr in range(MACHINE_FRAMES)], T_ROT_BLOCK, duration=180,
-            rotate='machine')
+    for n in range(7):  # máquina de cura: vazia (0) e com 1 a 6 pokébolas (a enfermeira troca na hora da cura)
+        for part in HEAL_PARTS:
+            add('healing machine', 'heal_machine_%d_%s' % (n, part),
+                [heal_machine(part, n, fr) for fr in range(MACHINE_FRAMES)], T_COUNTER, duration=180)
+    for part in ('left', 'right'):
+        add('wooden bench', 'bench_' + part, bench(part), T_SEAT)
+    add('trash can', 'trash_can', trash_can(), T_COUNTER)
     for f in FACINGS:
         add('pokemon pc', 'pc_' + f, [pc(f, fr) for fr in range(3)], T_ROT_BLOCK, duration=500, rotate='pc')
     for f in FACINGS:
         add('armchair', 'armchair_' + f, armchair(f), T_ROT_SEAT, rotate='armchair')
     for part in ('tl', 'tr', 'bl', 'br'):
         add('coffee table', 'table_' + part, table(part), T_COUNTER)
-    add('potted plant', 'plant', plant(), T_DECOR)
+    add('potted plant', 'plant', plant(1), T_DECOR)
+    add('potted plant', 'plant_2', plant(2), T_DECOR)
+    for part in LOGO_PARTS:  # emblema de pokébola na fachada do andar de cima (3 sqm), com brilho animado
+        add('pokeball emblem', 'wall_logo_' + part, wall_logo(part), T_DECOR, duration=90)
     for part in ('left', 'right', 'top', 'bottom'):
-        add('flat screen tv', 'wall_tv_' + part, wall_tv(part), T_DECOR,
-            attrs={'description': 'Use para ver os canais ao vivo.'})
+        add('flat screen tv', 'wall_tv_' + part, [wall_tv(part, f) for f in range(TV_FRAMES)], T_DECOR,
+            duration=250, attrs={'description': 'Use para ver os canais ao vivo.'})
     # quinas chanfradas (uma parede só por quina, as mesmas peças nos dois andares), pisos divididos (térreo com o
     # chão da praça, andar de cima transparente fora) e telhado recortado; o layout vai para o mapgen
     import corner_walls as cw
@@ -2454,6 +2937,8 @@ def main():
             entry['attributes'] = attrs
         if rotate:
             entry['rotate'] = rotate  # o import_items.py liga as 4 direções por rotateTo
+        if file.startswith(('carpet_', 'wall_logo_', 'heal_machine_')):
+            entry['sync'] = True  # o brilho atravessa as peças (tapete, emblema): todas no mesmo quadro
         items.append(entry)
     json.dump(items, open(LIST, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
     print('%d sprites do Centro Pokémon em items/pokecenter; rode o import_items.py' % len(made))

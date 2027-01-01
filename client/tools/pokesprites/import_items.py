@@ -67,6 +67,8 @@ OTB_ATTR_SERVERID, OTB_ATTR_CLIENTID = 0x10, 0x11
 FLAG_BLOCK_SOLID, FLAG_BLOCK_PATHFIND = 1 << 0, 1 << 2
 FLAG_ROTATABLE = 1 << 15
 FLAG_PICKUPABLE, FLAG_MOVEABLE, FLAG_ANIMATION = 1 << 5, 1 << 6, 1 << 24
+# cabeçalho do animador síncrono: async = 1 (não), loop infinito, começa no quadro 0
+SYNC_ANIMATOR = bytes([1]) + (0).to_bytes(4, 'little', signed=True) + bytes([0])
 
 
 def scan(data):
@@ -165,7 +167,9 @@ def main():
             things.append(SIZE * max(w, h))
         things += bytes([1, 1, 1, 1, phases])  # 1 camada, sem padrões, quadros
         if phases > 1:
-            things += animator_head
+            # "sync": animação no relógio global (todas as cópias e itens vizinhos no mesmo quadro, ex.: um brilho que
+            # atravessa várias peças); o cabeçalho copiado do .dat é assíncrono e começa num quadro aleatório
+            things += SYNC_ANIMATOR if item.get('sync') else animator_head
             for _ in range(phases):
                 things += struct.pack('<II', item['duration'], item['duration'])
         things += struct.pack('<%dI' % len(sprite_ids), *sprite_ids)

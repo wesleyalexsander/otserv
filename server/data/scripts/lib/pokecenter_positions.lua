@@ -20,11 +20,17 @@ POKECENTER_POSITIONS = {
 		{ x = 161, y = 124, z = 7 },
 	},
 	-- o PC gira (4 direções): qualquer uma abre o PC Pokémon
-	pcItems = { 30258, 30259, 30260, 30261 },
-	pcs = { { x = 164, y = 115, z = 7 } },
+	pcItems = { 30318, 30319, 30320, 30321 },
+	pcs = { { x = 166, y = 118, z = 7 } },
+	-- máquina de cura (3 peças): ids do modelo com 0 a 6 pokébolas; a Enfermeira Joy troca na cura
+	healMachineItems = {
+		left = { 30294, 30297, 30300, 30303, 30306, 30309, 30312 },
+		mid = { 30295, 30298, 30301, 30304, 30307, 30310, 30313 },
+		right = { 30296, 30299, 30302, 30305, 30308, 30311, 30314 },
+	},
 	-- canto de cima à esquerda da escada 2x2 no térreo (a abertura fica nos mesmos x/y no andar de cima)
 	stairs = { x = 154, y = 116, z = 7 },
 	televisions = {  },
 	-- TV de tela plana da parede (as duas peças): também abre os canais do Spectate (lib/spectate_config.lua)
-	wallTvItems = { 30271, 30272, 30273, 30274 },
+	wallTvItems = { 30335, 30336, 30337, 30338 },
 }
